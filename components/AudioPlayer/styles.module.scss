@@ -1,0 +1,13 @@
+.player {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  .waveform{
+    margin-left: 20px;
+    margin-right: 20px;
+    wave {
+      top: 45px;
+    }
+  }
+
+}

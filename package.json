@@ -12,9 +12,13 @@
     "@reduxjs/toolkit": "^1.8.6",
     "next": "12.3.1",
     "react": "18.2.0",
+    "react-audio-player": "^0.17.0",
     "react-dom": "18.2.0",
+    "react-h5-audio-player": "^3.8.6",
     "react-redux": "^8.0.4",
-    "sass": "^1.55.0"
+    "sass": "^1.55.0",
+    "wavesurfer-react": "^2.2.2",
+    "wavesurfer.js": "^6.3.0"
   },
   "devDependencies": {
     "@types/node": "18.11.2",

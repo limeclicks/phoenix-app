@@ -14,7 +14,10 @@ const Home: NextPage = () => {
       </Head>
 
       <main className={styles.main}>
-
+        <h1>Home</h1>
+        <Link href="/search">
+          <a>Go to Search</a>
+        </Link>
       </main>
 
       <footer className={styles.footer}>
