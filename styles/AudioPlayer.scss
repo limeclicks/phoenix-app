@@ -98,6 +98,10 @@ $rhap_font-family: inherit !default;
   -webkit-user-select: none;
 }
 
+.rhap_current-time::after {
+  content: "/";
+}
+
 .rhap_progress-bar {
   box-sizing: border-box;
   position: relative;
@@ -148,11 +152,11 @@ $rhap_font-family: inherit !default;
   align-items: center;
 }
 
-.rhap_additional-controls {
-  display: flex;
-  flex: 1 0 auto;
-  align-items: center;
-}
+// .rhap_additional-controls {
+//   display: flex;
+//   flex: 1 0 auto;
+//   align-items: center;
+// }
 
 .rhap_repeat-button {
   font-size: 26px;
@@ -187,8 +191,11 @@ $rhap_font-family: inherit !default;
 .rhap_volume-controls {
   display: flex;
   flex: 1 0 auto;
-  justify-content: flex-end;
   align-items: center;
+  // display: flex;
+  // flex: 1 0 auto;
+  // justify-content: flex-end;
+  // align-items: center;
 }
 
 .rhap_volume-button {

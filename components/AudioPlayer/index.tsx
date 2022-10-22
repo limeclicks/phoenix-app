@@ -19,9 +19,10 @@ const Audio = () => {
         ]}
         customControlsSection={
           [
-            RHAP_UI.ADDITIONAL_CONTROLS,
-            RHAP_UI.MAIN_CONTROLS,
             RHAP_UI.VOLUME_CONTROLS,
+            RHAP_UI.MAIN_CONTROLS,
+            RHAP_UI.CURRENT_TIME,
+            RHAP_UI.DURATION
           ]
         }
       />
