@@ -5,6 +5,7 @@ import { Provider } from 'react-redux'
 
 function MyApp({ Component, pageProps }: AppProps) {
   return <Provider store={store}>
+    <h1>Do not Change</h1>
     <Component {...pageProps} />
   </Provider>
 }
