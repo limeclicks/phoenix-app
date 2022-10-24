@@ -2,11 +2,24 @@
   position: fixed;
   bottom: 0;
   width: 100%;
-  .waveform{
+
+  .waveform {
     margin-left: 20px;
     margin-right: 20px;
+
     wave {
-      top: 45px;
+      top: 60px;
+    }
+  }
+
+  @media (min-width: 720px) {
+    width: 720px;
+    left: 50%;
+    transform: translateX(-50%);
+    .waveform {
+      margin-left: 10px;
+      margin-right: 15px;
+  
     }
   }
 
