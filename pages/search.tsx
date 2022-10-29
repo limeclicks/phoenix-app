@@ -20,7 +20,7 @@ const Seach: NextPage = () => {
         <h1>Seach</h1>
         <Waveform />
         <Link href="/">
-          <a>Go to Home</a>
+          Go to Home
         </Link>
       </main>
 

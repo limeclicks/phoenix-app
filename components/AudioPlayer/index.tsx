@@ -11,7 +11,7 @@ const Audio = () => {
       </div>
       <AudioPlayer
         autoPlay
-        src="https://file-examples.com/storage/fe4b4c6261634c76e91986b/2017/11/file_example_MP3_2MG.mp3"
+        src="http://localhost:3000/file.mp3"
         onPlay={e => console.log("onPlay")}
         showSkipControls
         customProgressBarSection={[

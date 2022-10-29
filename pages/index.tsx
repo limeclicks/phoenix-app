@@ -16,7 +16,7 @@ const Home: NextPage = () => {
       <main className={styles.main}>
         <h1>Home</h1>
         <Link href="/search">
-          <a>Go to Search</a>
+          Go to Search
         </Link>
       </main>
 
