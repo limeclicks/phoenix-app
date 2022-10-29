@@ -2,20 +2,23 @@ import React from 'react'
 import AudioPlayer, { RHAP_UI } from 'react-h5-audio-player'
 import styles from './styles.module.scss'
 import Waveform from './Waveform'
-import { useDispatch } from 'react-redux'
-import { updateTime } from '../../store/playerSlice'
+import { RootState } from '../../store'
+import { useDispatch, useSelector } from 'react-redux'
+import { updateTime, updateDuration } from '../../store/playerSlice'
 
 const Audio = () => {
   const dispatch = useDispatch()
+  const { currentTime, duration, track } = useSelector( (state: RootState) => state.player )
 
   return (
     <div className={styles.player} >
       <div className={styles.waveform}>
-        <Waveform />
+        <Waveform duration={duration} time={currentTime} track={track} />
       </div>
       <AudioPlayer
         autoPlay
-        src="http://localhost:3000/file.mp3"
+        src={track}
+        onLoadedMetaData={e => dispatch(updateDuration(e.target.duration))}
         onPlay={e => console.log(e)}
         onListen={e => dispatch(updateTime(e.target.currentTime))}
         customProgressBarSection={[

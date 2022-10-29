@@ -1,8 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react'
 import WaveSurfer from 'wavesurfer.js'
 
-const Waveform = () => {
+type WaveProps = {
+  duration: number,
+  time: number,
+  track: string
+}
+
+
+const Waveform = ({ duration, time, track }: WaveProps) => {
   const containerRef = useRef()
+
+  const [waveSurf, setWaveSurf] = useState(null);
 
   useEffect(() => {
     const waveSurfer = WaveSurfer.create({
@@ -19,12 +28,21 @@ const Waveform = () => {
       normalize: true,
       partialRender: true
     })
-    waveSurfer.load('http://localhost:3000/file.mp3')
+    waveSurfer.load(track)
+    setWaveSurf(waveSurfer)
 
     return () => {
       waveSurfer.destroy()
     }
-  })
+  }, [])
+
+  useEffect( () => {
+    if (duration !== 0) {
+      const progress = ((time / duration)).toFixed(2)
+      waveSurf.drawer.progress(progress)
+    }
+  }, [time])
+
 
   return <div ref={containerRef} />
 }

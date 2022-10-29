@@ -9,12 +9,14 @@ interface historyItem {
 interface Player {
   track: string,
   currentTime: number,
+  duration: number,
   history: Array<historyItem>
 }
 
 const initialState = {
-  track: '',
+  track: 'http://localhost:3000/file.mp3',
   currentTime: 0,
+  duration: 0,
   history: []
 } as Player
 
@@ -25,11 +27,14 @@ const playerSlice = createSlice({
     changeTrack(state, action: PayloadAction<string>) {
       state.track = action.payload
     },
+    updateDuration(state, action: PayloadAction<number>) {
+      state.duration = action.payload
+    },
     updateTime(state, action: PayloadAction<number>) {
       state.currentTime = action.payload
     },
   },
 })
 
-export const { changeTrack, updateTime } = playerSlice.actions
+export const { changeTrack, updateDuration, updateTime } = playerSlice.actions
 export default playerSlice.reducer
