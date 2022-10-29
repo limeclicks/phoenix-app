@@ -18,9 +18,8 @@ const Seach: NextPage = () => {
 
       <main className={styles.main}>
         <h1>Seach</h1>
-        <Waveform />
         <Link href="/">
-          Go to Home
+          Go to Search
         </Link>
       </main>
 

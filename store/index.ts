@@ -1,7 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit'
+import playerSlice from './playerSlice'
 
 export const store = configureStore({
-  reducer: {},
+  reducer: {
+    player: playerSlice
+  },
 })
 
 // Infer the `RootState` and `AppDispatch` types from the store itself
