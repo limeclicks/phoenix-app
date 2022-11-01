@@ -45,7 +45,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
     }
   }, [time])
 
-
+// @ts-ignore
   return <div ref={containerRef} />
 }
 
