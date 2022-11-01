@@ -40,6 +40,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
   useEffect( () => {
     if (duration !== 0) {
       const progress = ((time / duration)).toFixed(2)
+      // @ts-ignore
       waveSurf.drawer.progress(progress)
     }
   }, [time])
