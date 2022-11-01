@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react'
-// @ts-ignore
 import WaveSurfer from 'wavesurfer.js'
 
 type WaveProps = {
@@ -40,12 +39,11 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
   useEffect( () => {
     if (duration !== 0) {
       const progress = ((time / duration)).toFixed(2)
-      // @ts-ignore
       waveSurf.drawer.progress(progress)
     }
   }, [time])
 
-// @ts-ignore
+
   return <div ref={containerRef} />
 }
 
