@@ -4957,7 +4957,8 @@ input[type="number"]::-webkit-outer-spin-button {
         .staffItemImg {
           object-fit: cover;
           aspect-ratio: 1/1;
-          max-height: 250px !important;
+          width: 224px;
+          height: 224px;
         }
       }
       .staffBio {
