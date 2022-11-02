@@ -149,7 +149,6 @@ $rhap_font-family: inherit !default;
 
 .rhap_controls-section {
   display: flex;
-  flex: 1 1 auto;
   justify-content: space-between;
   align-items: center;
 }
@@ -169,10 +168,7 @@ $rhap_font-family: inherit !default;
 }
 
 .rhap_main-controls {
-  flex: 3 1 auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  margin: 0 10px;
 }
 
 .rhap_main-controls-button {
@@ -192,12 +188,8 @@ $rhap_font-family: inherit !default;
 
 .rhap_volume-controls {
   display: flex;
-  flex: 1 0 auto;
   align-items: center;
-  // display: flex;
-  // flex: 1 0 auto;
-  // justify-content: flex-end;
-  // align-items: center;
+  width: 120px;
 }
 
 .rhap_volume-button {

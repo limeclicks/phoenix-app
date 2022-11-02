@@ -40,8 +40,6 @@ import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
 import Carousel from "react-bootstrap/Carousel";
-import CarouselMood from "react-elastic-carousel";
-import $ from "jquery";
 
 import InpageLoader from "../components/InpageLoader";
 
