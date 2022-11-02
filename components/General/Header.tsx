@@ -15,7 +15,7 @@ function Header() {
       <div className="fixed-container">
         <Navbar collapseOnSelect expand="md" variant="dark" className="custom-nav">
           <Navbar.Brand href="/">
-            <Image src={logo} alt="LOGO" className="logo-icon"/>
+            <Image src={logo} unoptimized={true} alt="LOGO" className="logo-icon"/>
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="responsive-navbar-nav" />
           <Navbar.Collapse id="responsive-navbar-nav">

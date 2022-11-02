@@ -16,7 +16,7 @@ const Audio = () => {
         <Waveform duration={duration} time={currentTime} track={track} />
       </div>
       <AudioPlayer
-        autoPlay
+        autoPlay={false}
         src={track}
         onLoadedMetaData={e => dispatch(updateDuration(e.target.duration))}
         onPlay={e => console.log(e)}
