@@ -7,7 +7,10 @@ const AudioPlayer = dynamic(() => import("../AudioPlayer"), {
   ssr: false,
 });
 
-const Layout = ({ children }) => {
+type Prop = {
+  children: JSX.Element;
+};
+const Layout = ({ children }: Prop) => {
   return (
     <>
       <Header />

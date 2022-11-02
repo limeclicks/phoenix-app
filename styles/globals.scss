@@ -5428,6 +5428,12 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 @media #{$desktop-start} {
+  .aboutUs {
+    .staffWrapper {
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 20px;
+    }
+  }
   .pricing {
     .pricingPlans {
       .plan {
