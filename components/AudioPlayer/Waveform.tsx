@@ -9,13 +9,13 @@ type WaveProps = {
 
 
 const Waveform = ({ duration, time, track }: WaveProps) => {
-  const containerRef = useRef()
+  const containerRef = useRef<HTMLDivElement>()
 
-  const [waveSurf, setWaveSurf] = useState(null);
+  const [waveSurf, setWaveSurf] = useState<WaveSurfer | null>(null);
 
   useEffect(() => {
     const waveSurfer = WaveSurfer.create({
-      container: containerRef.current,
+      container: containerRef.current!,
       progressColor: "#C1D72E",
       cursorColor: "",
       cursorWidth: 0,
@@ -37,14 +37,14 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
   }, [])
 
   useEffect( () => {
-    if (duration !== 0) {
+    if (waveSurf && duration !== 0) {
       const progress = ((time / duration)).toFixed(2)
-      waveSurf.drawer.progress(progress)
+      waveSurf.drawer!.progress(progress)
     }
   }, [time])
 
 
-  return <div ref={containerRef} />
+  return <div ref={containerRef as React.RefObject<HTMLDivElement>} />
 }
 
 export default Waveform
