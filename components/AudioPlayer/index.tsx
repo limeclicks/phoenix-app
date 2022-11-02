@@ -6,6 +6,7 @@ import { RootState } from '../../store'
 import { useDispatch, useSelector } from 'react-redux'
 import { updateTime, updateDuration } from '../../store/playerSlice'
 
+
 const Audio = () => {
   const dispatch = useDispatch()
   const { currentTime, duration, track } = useSelector( (state: RootState) => state.player )
@@ -18,9 +19,13 @@ const Audio = () => {
       <AudioPlayer
         autoPlay={false}
         src={track}
-        onLoadedMetaData={e => dispatch(updateDuration(e.target.duration))}
+        onLoadedMetaData={e => // @ts-ignore  
+          e.target && dispatch(updateDuration(e.target.duration))
+        }
         onPlay={e => console.log(e)}
-        onListen={e => dispatch(updateTime(e.target.currentTime))}
+        onListen={e => // @ts-ignore  
+          dispatch(updateTime(e.target.currentTime))
+        }
         customProgressBarSection={[
           RHAP_UI.PROGRESS_BAR
         ]}
