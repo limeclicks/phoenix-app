@@ -23,17 +23,17 @@ function Header() {
             </Nav>
             <Nav >
               <Navbar.Toggle aria-controls="responsive-navbar-nav" className="closeConditional" />
-                <Nav.Link href="/search" eventKey="1" className={router.pathname.toLowerCase() === "/search" && "active"}>
+                <Nav.Link href="/search" eventKey="1" >
                   Music
                 </Nav.Link>
-                <Nav.Link eventKey="2" href="/sfx" className={router.pathname.toLowerCase() === "/sfx" && "active"}>
+                <Nav.Link eventKey="2" href="/sfx" >
                   SFX
                 </Nav.Link>
                 <NavDropdown title="Playlists" id="collasible-nav-dropdown" className={playlistRoutes.some(route => router.pathname.toLowerCase().includes(route)) ? "menuDrop active" : "menuDrop"}>
-                  <NavDropdown.Item href="/playlist/curatedPlaylist" className={router.pathname.toLowerCase().includes("/curatedplaylist") && "active"}>
+                  <NavDropdown.Item href="/playlist/curatedPlaylist" >
                       <span>Curated Playlists</span>
                   </NavDropdown.Item>
-                  <NavDropdown.Item href="/playlist/creatorKits" className={router.pathname.toLowerCase().includes("/creatorkit") && "active"}>
+                  <NavDropdown.Item href="/playlist/creatorKits" >
                       <span>Creator Kits</span>
                   </NavDropdown.Item>
                   {/* {isLoggedIn &&
