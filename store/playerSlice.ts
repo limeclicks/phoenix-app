@@ -14,7 +14,7 @@ interface Player {
 }
 
 const initialState = {
-  track: 'http://localhost:3000/file.mp3',
+  track: '/file.mp3',
   currentTime: 0,
   duration: 0,
   history: []
