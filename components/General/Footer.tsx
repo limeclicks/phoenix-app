@@ -2,6 +2,7 @@ import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import styles from "../../styles/Home.module.scss";
 import Image from "next/image";
+import Link from "next/link";
 import logo from "../../images/logoAudiosocket.svg";
 import { LoaderImage } from "./LoaderImage";
 
@@ -43,7 +44,7 @@ const Footer = () => {
                       <a href=''>Contact Us</a>
                     </li>
                     <li>
-                      <a href=''>FAQs</a>
+                      <Link href='/faqs' >FAQs</Link>
                     </li>
                   </ul>
                 </div>
@@ -72,7 +73,7 @@ const Footer = () => {
                     </li>
 
                     <li>
-                      <a href=''>about us</a>
+                      <Link href='/about' >about us</Link>
                     </li>
 
                     <li>
@@ -84,11 +85,11 @@ const Footer = () => {
                     </li>
 
                     <li>
-                      <a href=''>privacy policy</a>
+                      <Link href='/privacypolicy' >privacy policy</Link>
                     </li>
 
                     <li>
-                      <a href=''>terms and conditions</a>
+                      <Link href='/termsconditions' >terms and conditions</Link>
                     </li>
                   </ul>
                 </div>
