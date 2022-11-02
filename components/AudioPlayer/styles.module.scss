@@ -7,28 +7,22 @@
     display: flex;
     flex: 1 1 auto;
     position: absolute;
-    width: 47%;
+    width: 70%;
 
     wave {
       overflow: hidden !important;
     }
   }
 
-  @media (min-width: 1480px) {
-    .waveform {
-      width: 1000px;
-    }
-  }
-  
-  @media (min-width: 720px) and (max-width: 1480px) {
-    .waveform {
-      width: 600px;
-    }
-  }
-
   @media (min-width: 480px) and (max-width: 720px) {
     .waveform {
       width: 300px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .waveform {
+      display: none;
     }
   }
 
