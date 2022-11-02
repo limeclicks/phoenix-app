@@ -69,6 +69,7 @@ $rhap_font-family: inherit !default;
 }
 
 .rhap_progress-section {
+  position: relative;
   display: flex;
   flex: 3 1 auto;
   align-items: center;
@@ -80,12 +81,11 @@ $rhap_font-family: inherit !default;
   display: flex;
   align-items: center;
   height: 20px;
-  flex: 1 0 auto;
   align-self: center;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-
+  z-index: 99999;
   &:focus:not(:focus-visible) {
     outline: 0;
   }
@@ -96,11 +96,12 @@ $rhap_font-family: inherit !default;
   font-size: 16px;
   user-select: none;
   -webkit-user-select: none;
+  margin: 0px 15px;
 }
 
-.rhap_current-time::after {
-  content: "/";
-}
+// .rhap_current-time::after {
+//   content: "/";
+// }
 
 .rhap_progress-bar {
   box-sizing: border-box;
@@ -285,4 +286,23 @@ $rhap_font-family: inherit !default;
   }
 }    
 
+@media (min-width: 1480px) {
+  .rhap_progress-container {
+    width: 1000px;
+  }
+}
 
+@media (min-width: 720px) and (max-width: 1480px) {
+  .rhap_progress-container {
+    width: 600px;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 720px) {
+  .rhap_progress-container {
+    width: 300px;
+  }
+  .rhap_volume-controls {
+    display: none;
+  }
+}

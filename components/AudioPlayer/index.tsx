@@ -13,12 +13,12 @@ const Audio = () => {
 
   return (
     <div className={styles.player} >
-      <div className={styles.waveform}>
-        <Waveform duration={duration} time={currentTime} track={track} />
-      </div>
+
       <AudioPlayer
         autoPlay={false}
         src={track}
+        layout='horizontal-reverse'
+        showJumpControls={false}
         onLoadedMetaData={e => // @ts-ignore  
           e.target && dispatch(updateDuration(e.target.duration))
         }
@@ -27,14 +27,18 @@ const Audio = () => {
           dispatch(updateTime(e.target.currentTime))
         }
         customProgressBarSection={[
-          RHAP_UI.PROGRESS_BAR
+          <div className={styles.waveform}>
+            <Waveform duration={duration} time={currentTime} track={track} />
+          </div>,
+          RHAP_UI.PROGRESS_BAR,
+          RHAP_UI.CURRENT_TIME,
+          RHAP_UI.VOLUME_CONTROLS
         ]}
         customControlsSection={
           [
-            RHAP_UI.VOLUME_CONTROLS,
+            <>Song Name</>,
             RHAP_UI.MAIN_CONTROLS,
-            RHAP_UI.CURRENT_TIME,
-            RHAP_UI.DURATION
+
           ]
         }
       />

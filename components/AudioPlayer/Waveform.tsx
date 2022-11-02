@@ -44,7 +44,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
   }, [time])
 
 
-  return <div ref={containerRef as React.RefObject<HTMLDivElement>} />
+  return <div style={{ width: '100%' }} ref={containerRef as React.RefObject<HTMLDivElement>} />
 }
 
 export default Waveform
