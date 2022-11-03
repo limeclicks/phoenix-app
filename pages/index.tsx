@@ -6,7 +6,6 @@ import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import Collapse from "react-bootstrap/Collapse";
 import Image from "next/image";
-import Select from "react-select";
 import amazon from "../images/amazon.svg";
 import disnep from "../images/Disnep.svg";
 import hbo from "../images/HBO.svg";
@@ -40,6 +39,9 @@ import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
 import Carousel from "react-bootstrap/Carousel";
+import $ from "jquery";
+import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
+// import { getFilters } from "../redux/actions/filterActions";
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -47,7 +49,154 @@ import { useRouter } from "next/router";
 import { useContext, useEffect, useState, useRef } from "react";
 import styles from "../styles/Home.module.scss";
 
+const breakPoints = [
+  { width: 1, itemsToShow: 2, pagination: true },
+  { width: 550, itemsToShow: 2, itemsToScroll: 2, pagination: false },
+  { width: 750, itemsToShow: 3, itemsToScroll: 2, pagination: false },
+  { width: 1100, itemsToShow: 4, itemsToScroll: 2, pagination: false },
+];
+const images = [
+  slick001,
+  slick002,
+  slick003,
+  slick004,
+  slick005,
+  slick006,
+  slick007,
+  slick008,
+  slick009,
+  slick010,
+  slick011,
+  slick012,
+  slick013,
+  slick014,
+];
+
+function toggleClass(e) {
+  var x = e.clientX;
+  var y = e.clientY;
+  var result = 690 - y;
+  $(".tab").each(function (i, obj) {
+    obj.classList.remove("tabSelected");
+  });
+
+  //window.scrollTo(0,y+result)
+  e.currentTarget.classList.add("tabSelected");
+  var tabSelectedHeight =
+    e.currentTarget.nextElementSibling.children[0].clientHeight + 80;
+  tabSelectedHeight = tabSelectedHeight <= 697 ? "auto" : tabSelectedHeight;
+  let height =
+    tabSelectedHeight == "auto" ? "auto" : tabSelectedHeight.toString() + "px";
+  e.currentTarget.parentElement.parentElemstyle.height = height;
+  e.currentTarget.parentElement.parentElement.style.minHeight = height;
+}
 const Home: NextPage = () => {
+  const router = useRouter();
+
+  // let genresArray = [];
+  // let vocalsArray = [];
+
+  const [step1, setStep1] = useState("");
+  const [step2, setStep2] = useState("");
+  const [step3, setStep3] = useState("");
+  const [imageIndex, setImageIndex] = useState(0);
+  const [videoPlay, setVideoPlay] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  function togglePlay(e) {
+    if (!videoPlay) {
+      e.target.nextSibling.style.zIndex = 1000;
+      e.target.nextSibling.play();
+      setVideoPlay(true);
+    } else {
+      e.target.style.zIndex = -1;
+      setVideoPlay(false);
+    }
+  }
+  // function handleSubmit() {
+  //   setLoading(true);
+  //   step1 &&
+  //     localStorage.setItem(
+  //       "genre",
+  //       genresArray.filter((filter) => filter.name == step1)[0]?.id,
+  //     );
+  //   step2 &&
+  //     localStorage.setItem(
+  //       "vocal",
+  //       vocalsArray.filter((filter) => filter.name == step2)[0]?.id,
+  //     );
+  //   localStorage.setItem("filterKeyword", step3);
+  //   router.push("/search");
+  // }
+  // const handleFiltersKeywordStep1 = (e) => {
+  //   setStep1(e.target.value);
+  // };
+
+  // const handleFiltersKeywordStep2 = (e) => {
+  //   setStep2(e.target.value);
+  // };
+
+  // const handleFiltersKeywordStep3 = (e) => {
+  //   setStep3(e.target.value);
+  // };
+
+  const NextArrow = ({ onClick }) => {
+    return (
+      <div className='arrow next' onClick={onClick}>
+        <FaArrowRight />
+      </div>
+    );
+  };
+
+  const PrevArrow = ({ onClick }) => {
+    return (
+      <div className='arrow prev' onClick={onClick}>
+        <FaArrowLeft />
+      </div>
+    );
+  };
+
+  const settings2 = {
+    speed: 300,
+    slidesToShow: 5,
+    centerMode: true,
+    centerPadding: "0",
+    nextArrow: <NextArrow />,
+    prevArrow: <PrevArrow />,
+    responsive: [
+      { breakpoint: 1200, settings: { slidesToShow: 5, slidesToScroll: 2 } },
+      { breakpoint: 768, settings: { slidesToShow: 3 } },
+      { breakpoint: 550, settings: { slidesToShow: 1, centerPadding: "70px" } },
+    ],
+    beforeChange: (current, next) => setImageIndex(next),
+  };
+  var settings = {
+    // infinite: true,
+    speed: 500,
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    centerPadding: "0",
+    centerMode: true,
+    responsive: [
+      { breakpoint: 550, settings: { slidesToShow: 1 } },
+      { breakpoint: 768, settings: { slidesToShow: 3 } },
+      { breakpoint: 1200, settings: { slidesToShow: 5, slidesToScroll: 2 } },
+    ],
+  };
+
+  const handleSearchCatalog = async () => {
+    setLoading(true);
+    router.push("/search");
+  };
+  const handleSearchPlaylists = async () => {
+    setLoading(true);
+    router.push("/playlist/curatedPlaylist");
+  };
+  const handleCreatorKits = async () => {
+    setLoading(true);
+    router.push("/playlist/creatorKits");
+  };
+  const [open, setOpen] = useState(false);
   return (
     <>
       <Head>
@@ -98,12 +247,13 @@ const Home: NextPage = () => {
           </div>
         </div>
       </section>
+
       <section className='howToUse'>
         <div className='fixed-container'>
           <h2>Learn how to use our search tools to find tracks quickly.</h2>
           <div className='tabsContainer'>
             <div className='tabs'>
-              <div className='tab tabSelected'>
+              <div className='tab tabSelected' onClick={toggleClass}>
                 <div className='tabImg'>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -183,13 +333,15 @@ const Home: NextPage = () => {
                 <div className='tabsInnerContent'>
                   <div className='searchvideoSection'>
                     <p>Watch the filters &amp; keywords guide</p>
-                    <div className='videoContainer'>
+                    <div className='videoContainer' onClick={togglePlay}>
                       <span></span>
                       <video poster='./searchFilters.png' controls>
                         <source src='./searchFilters.mp4' type='video/mp4' />
                       </video>
                     </div>
-                    <div className='catalogBtn-block'>
+                    <div
+                      className='catalogBtn-block'
+                      onClick={handleSearchCatalog}>
                       <button className='btn btnMainLarge'>
                         Search the catalog
                       </button>
@@ -210,17 +362,20 @@ const Home: NextPage = () => {
                     <div className='stepContent selectOption'>
                       <Form>
                         <Form.Label className='stepsLabel'>
-                          Select Genre :
+                          Select Genre : <span>{step1}</span>
                         </Form.Label>
                         <div className='roundedForm'>
-                          <select
+                          {/* <select
                             aria-label='Default select example'
-                            className='form-control circularInput'>
+                            className='form-control circularInput'
+                            onChange={(e) => handleFiltersKeywordStep1(e)}>
                             <option>Select Genre</option>
-                            {/* {genresArray.map(filter =>
-                                    <option key={filter.id} value={filter.name}>{filter.name}</option>
-                                  )} */}
-                          </select>
+                            {/* {genresArray.map((filter) => (
+                              <option key={filter.id} value={filter.name}>
+                                {filter.name}
+                              </option>
+                            ))} 
+                          </select> */}
 
                           <div className='circularBtn'>
                             <svg
@@ -278,23 +433,23 @@ const Home: NextPage = () => {
                     <div className='stepContent'>
                       <Form className='newThemeRadio'>
                         <Form.Label className='stepsLabel'>
-                          Select Vocals :
+                          Select Vocals : <span>{step2}</span>
                         </Form.Label>
-                        {["radio"].map((type) => (
+                        {/* {["radio"].map((type) => (
                           <div key={`inline-${type}`}>
-                            {/* {vocalsArray.map(filter =>
-                                    <Form.Check
-                                      key={filter.id}
-                                      label={filter.name}
-                                      name="group1"
-                                      type={type}
-                                      id={`inline-${filter.id}-1`}
-                                      value={filter.name}
-                                      onClick={(e) => handleFiltersKeywordStep2(e)}
-                                    />
-                                  )} */}
+                            {vocalsArray.map((filter) => (
+                              <Form.Check
+                                key={filter.id}
+                                label={filter.name}
+                                name='group1'
+                                type={type}
+                                id={`inline-${filter.id}-1`}
+                                value={filter.name}
+                                onClick={(e) => handleFiltersKeywordStep2(e)}
+                              />
+                            ))}
                           </div>
-                        ))}
+                        ))} */}
                       </Form>
                     </div>
                   </div>
@@ -311,15 +466,17 @@ const Home: NextPage = () => {
                           Add “David Guetta”” in keyword search.
                         </Form.Label>
                         <div className='roundedForm'>
-                          <Form.Control
+                          {/* <Form.Control
                             type='text'
                             className='circularInput'
                             placeholder='Enter David Guetta'
-                          />
-                          <Button
+                            onChange={(e) => handleFiltersKeywordStep3(e)}
+                          /> */}
+                          {/* <Button
                             variant='default'
                             type='submit'
-                            className='circularBtn'>
+                            className='circularBtn'
+                            onClick={() => handleSubmit()}>
                             <svg
                               xmlns='http://www.w3.org/2000/svg'
                               width='15.014'
@@ -364,7 +521,7 @@ const Home: NextPage = () => {
                                 />
                               </g>
                             </svg>
-                          </Button>
+                          </Button> */}
                         </div>
                       </Form>
                     </div>
@@ -374,7 +531,7 @@ const Home: NextPage = () => {
             </div>
 
             <div className='tabs'>
-              <div className='tab'>
+              <div className='tab' onClick={toggleClass}>
                 <div className='tabImg'>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -459,7 +616,7 @@ const Home: NextPage = () => {
                 <div className='tabsInnerContent'>
                   <div className='searchvideoSection'>
                     <p>Watch the curated playlists &amp; creator kits guide.</p>
-                    <div className='videoContainer'>
+                    <div className='videoContainer' onClick={togglePlay}>
                       <span></span>
                       <video poster='./creatorKits.png' controls>
                         <source src='./creatorKits.mp4' type='video/mp4' />
@@ -473,7 +630,9 @@ const Home: NextPage = () => {
                       your project. Playlists are created by genre/mood or by
                       the type of project you’re working on.
                     </p>
-                    <div className='catalogBtn-block text-center mt-5'>
+                    <div
+                      className='catalogBtn-block text-center mt-5'
+                      onClick={handleSearchPlaylists}>
                       <button className='btn btnMainLarge'>
                         Go to Playlists
                       </button>
@@ -487,7 +646,9 @@ const Home: NextPage = () => {
                       Design. The projects includes stems so you can tailor the
                       kit to fit your needs.
                     </p>
-                    <div className='catalogBtn-block text-center mt-5'>
+                    <div
+                      className='catalogBtn-block text-center mt-5'
+                      onClick={handleCreatorKits}>
                       <button className='btn btnMainLarge'>
                         Go to Creator Kits
                       </button>
@@ -498,7 +659,7 @@ const Home: NextPage = () => {
             </div>
 
             <div className='tabs'>
-              <div className='tab'>
+              <div className='tab' onClick={toggleClass}>
                 <div className='tabImg'>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -589,7 +750,7 @@ const Home: NextPage = () => {
                 <div className='tabsInnerContent'>
                   <div className='searchvideoSection'>
                     <p>Watch the upload a track search guide.</p>
-                    <div className='videoContainer'>
+                    <div className='videoContainer' onClick={togglePlay}>
                       <span></span>
                       <video poster='./uploadTrack.png' controls>
                         <source
@@ -598,7 +759,9 @@ const Home: NextPage = () => {
                         />
                       </video>
                     </div>
-                    <div className='catalogBtn-block'>
+                    <div
+                      className='catalogBtn-block'
+                      onClick={handleSearchCatalog}>
                       <button className='btn btnMainLarge'>
                         Search catalog
                       </button>
@@ -621,7 +784,10 @@ const Home: NextPage = () => {
                         Chose an mp3 or WAV file from your computer to get
                         results within seconds!
                       </Form.Label>
-                      <Form.Control type='file' />
+                      {/* <Form.Control
+                        type='file'
+                        onChange={(e) => handleUploadTrack(e)}
+                      /> */}
                     </Form.Group>
                   </div>
                 </div>
@@ -629,7 +795,7 @@ const Home: NextPage = () => {
             </div>
 
             <div className='tabs'>
-              <div className='tab'>
+              <div className='tab' onClick={toggleClass}>
                 <div className='tabImg'>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -734,13 +900,15 @@ const Home: NextPage = () => {
                 <div className='tabsInnerContent'>
                   <div className='searchvideoSection'>
                     <p>Watch the link a track search guide.</p>
-                    <div className='videoContainer'>
+                    <div className='videoContainer' onClick={togglePlay}>
                       <span></span>
                       <video poster='./youtubeUrl.png' controls>
                         <source src='./simpleSearch.mp4' type='video/mp4' />
                       </video>
                     </div>
-                    <div className='catalogBtn-block'>
+                    <div
+                      className='catalogBtn-block'
+                      onClick={handleSearchCatalog}>
                       <button className='btn btnMainLarge'>
                         Search catalog
                       </button>
@@ -765,12 +933,13 @@ const Home: NextPage = () => {
                         type='text'
                         placeholder='Paste in a YouTube link or Spotify song link'
                       />
-                      <Button
+                      {/* <Button
                         variant='default'
                         type='submit'
-                        className='btnMainLarge stickyBtn'>
+                        className='btnMainLarge stickyBtn'
+                        onClick={(e) => handleAimsSearch(e)}>
                         Search
-                      </Button>
+                      </Button> */}
                     </Form>
                   </div>
                 </div>
@@ -779,7 +948,8 @@ const Home: NextPage = () => {
           </div>
         </div>
       </section>
-      <section className='moodSlider'>
+
+      {/* <section className='moodSlider'> 
         <div className='testimonialContainer'>
           <div className='moodContent'>
             <div className='moodText'>
@@ -791,17 +961,32 @@ const Home: NextPage = () => {
             </div>
             <div className='moodFilters hideOntablet'>
               <Link href='/playlist/creatorKits'>
-                {/* <a className='btn btnMainOutline'>Creator Kits</a> */}
+                <a className='btn btnMainOutline'>Creator Kits</a>
               </Link>
-              {/* <a href="javascript:void(0)" className="btn btnMainOutline"> */}
-              Moods
-              {/* </a> */}
-              {/* <a href="javascript:void(0)"  className="btn btnMainOutline"> */}
-              Genres
-              {/* </a> */}
-              {/* <a href="javascript:void(0)"  className="btn btnMainOutline"> */}
-              Themes
-              {/* </a> */}
+              <a
+                href='javascript:void(0)'
+                onClick={() => {
+                  handleCuratedPlaylistFilter("moods");
+                }}
+                className='btn btnMainOutline'>
+                Moods
+              </a>
+              <a
+                href='javascript:void(0)'
+                onClick={() => {
+                  handleCuratedPlaylistFilter("genres");
+                }}
+                className='btn btnMainOutline'>
+                Genres
+              </a>
+              <a
+                href='javascript:void(0)'
+                onClick={() => {
+                  handleCuratedPlaylistFilter("themes");
+                }}
+                className='btn btnMainOutline'>
+                Themes
+              </a>
             </div>
             <div className='MoodFilterDropdown ShowOntablet'>
               <Form>
@@ -861,23 +1046,31 @@ const Home: NextPage = () => {
               </Form>
             </div>
           </div>
-          {/* <CarouselMood breakPoints={breakPoints}>
-                  {trendingPlaylists.map((playlist) => (
-                    <Link href={"/playlist/curatedPlaylist/" + playlist.id} key={playlist}>
-                      <div className="moodSlide">
-                        {playlist.compressed_playlist_image && <Image src={playlist.compressed_playlist_image} alt="Mood" className="moodImage" layout="fill"></Image>}
-                        <span className="moodOverlayText">{playlist.name}</span>
-                      </div>
-                    </Link>
-                  ))}
-                </CarouselMood>  */}
+          <CarouselMood breakPoints={breakPoints}>
+            {trendingPlaylists.map((playlist) => (
+              <Link
+                href={"/playlist/curatedPlaylist/" + playlist.id}
+                key={playlist}>
+                <div className='moodSlide'>
+                  {playlist.compressed_playlist_image && (
+                    <Image
+                      src={playlist.compressed_playlist_image}
+                      alt='Mood'
+                      className='moodImage'
+                      layout='fill'></Image>
+                  )}
+                  <span className='moodOverlayText'>{playlist.name}</span>
+                </div>
+              </Link>
+            ))}
+          </CarouselMood>
         </div>
         <div className='ViewPlaylist'>
           <Link href='/playlist/curatedPlaylist'>
-            {/* <a className='btn btnMainLarge'>View All Playlists</a> */}
+            <a className='btn btnMainLarge'>View All Playlists</a>
           </Link>
         </div>
-      </section>
+       </section> */}
 
       <section className='pricing'>
         <div className='bgWave'>
@@ -898,13 +1091,14 @@ const Home: NextPage = () => {
                 </p>
                 <div className='PlanBtnContainer'>
                   <Link
+                    legacyBehavior
                     href={{
                       pathname: "pricing",
                       query: {
                         personal: true,
                       },
                     }}>
-                    {/* <a className='btn btnMainLarge'>Learn More</a> */}
+                    <a className='btn btnMainLarge'>Learn More</a>
                   </Link>
                 </div>
               </div>
@@ -927,13 +1121,14 @@ const Home: NextPage = () => {
                 </p>
                 <div className='PlanBtnContainer'>
                   <Link
+                    legacyBehavior
                     href={{
                       pathname: "pricing",
                       query: {
                         commercial: true,
                       },
                     }}>
-                    {/* <a className='btn btnMainLarge'>Learn More</a> */}
+                    <a className='btn btnMainLarge'>Learn More</a>
                   </Link>
                 </div>
               </div>
@@ -953,13 +1148,14 @@ const Home: NextPage = () => {
                 </p>
                 <div className='PlanBtnContainer'>
                   <Link
+                    legacyBehavior
                     href={{
                       pathname: "pricing",
                       query: {
                         enterprise: true,
                       },
                     }}>
-                    {/* <a className='btn btnMainLarge'>Request a custom quote</a> */}
+                    <a className='btn btnMainLarge'>Request a custom quote</a>
                   </Link>
                 </div>
               </div>
@@ -970,7 +1166,7 @@ const Home: NextPage = () => {
               <div className='licenseHeading'>
                 <h3>We also offer single-use licenses.</h3>
               </div>
-              <Collapse>
+              <Collapse in={open}>
                 <div id='example-collapse-text'>
                   <p className='singleTrackDesc'>
                     When browsing for tracks, click the Add To Cart button and
@@ -1047,28 +1243,28 @@ const Home: NextPage = () => {
                     </div>
                     <div className='licenseType'>
                       <span className='licenseName'>Custom License</span>
-                      <Link href='/pricing?enterprise=true'>
-                        {/* <a className='contactSale'>Contact Sales</a> */}
+                      <Link legacyBehavior href='/pricing?enterprise=true'>
+                        <a className='contactSale'>Contact Sales</a>
                       </Link>
                     </div>
                   </div>
                 </div>
               </Collapse>
               <div className='text-center mt-5'>
-                {/* <Button
-                        variant="link"
-                        onClick={() => setOpen(!open)}
-                        aria-controls="example-collapse-text"
-                        aria-expanded={open}
-                        className="btnMainLarge"
-                      >
-                        See {open ? "Less" : "More"}
-                      </Button> */}
+                <Button
+                  variant='link'
+                  onClick={() => setOpen(!open)}
+                  aria-controls='example-collapse-text'
+                  aria-expanded={open}
+                  className='btnMainLarge'>
+                  See {open ? "Less" : "More"}
+                </Button>
               </div>
             </div>
           </div>
         </div>
       </section>
+
       <section className='slickSlider'>
         <div className='testimonialContainer'>
           <div className='slickContent'>
@@ -1081,14 +1277,16 @@ const Home: NextPage = () => {
             </p>
           </div>
           {/* <Slider {...settings2}>
-                  {imagess.map((img, idx) => (
-                    <div className={idx === imageIndex ? "slide activeSlide" : "slide"} key={idx}>
-                      <div className="slickSlides">
-                        <Image src={img} alt={img} />
-                      </div>
-                    </div>
-                  ))}
-                </Slider> */}
+              {images.map((img, idx) => (
+                <div
+                  className={idx === imageIndex ? "slide activeSlide" : "slide"}
+                  key={idx}>
+                  <div className='slickSlides'>
+                    <Image src={img} alt={img} />
+                  </div>
+                </div>
+              ))}
+            </Slider> */}
         </div>
       </section>
     </>
