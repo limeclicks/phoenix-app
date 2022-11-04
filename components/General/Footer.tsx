@@ -28,10 +28,24 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <a href=''>All Songs</a>
+                      <Link href='/search' eventKey='1'>
+                        All Songs
+                      </Link>
                     </li>
                     <li>
-                      <a href=''>Curated Playlists</a>
+                      <Link href='/sfx' eventKey='1'>
+                        All SFX
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href='/playlist/curatedPlaylist' eventKey='1'>
+                        Curated Playlists
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href='https://www.asxmusic.com/' eventKey='1'>
+                        ASX Film/TV Catalog
+                      </Link>
                     </li>
                   </ul>
                 </div>
@@ -41,10 +55,12 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <a href=''>Contact Us</a>
+                      <a href='/'>Contact Us</a>
                     </li>
                     <li>
-                      <Link href='/faqs' >FAQs</Link>
+                      <Link href='/faqs' eventKey='1'>
+                        FAQs
+                      </Link>
                     </li>
                   </ul>
                 </div>
@@ -54,10 +70,14 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <a href=''>Curated Playlists</a>
+                      <Link href='https://artists.audiosocket.com' eventKey='1'>
+                        Submit Music
+                      </Link>
                     </li>
                     <li>
-                      <a href=''>Influencer Application</a>
+                      <a href='https://audiosocket.firstpromoter.com'>
+                        Influencer Application
+                      </a>
                     </li>
                   </ul>
                 </div>
@@ -69,27 +89,61 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <a href=''>blog</a>
+                      <a href='https://www.audiosocket.com/blog/'>blog</a>
+                    </li>
+                    <li>
+                      <Link href='/about' eventKey='1'>
+                        about us
+                      </Link>
                     </li>
 
                     <li>
-                      <Link href='/about' >about us</Link>
+                      <a
+                        href='https://www.youtube.com/user/audiosocket'
+                        target='_blank'
+                        rel='noreferrer'>
+                        our work
+                      </a>
                     </li>
 
                     <li>
-                      <a href=''>our work</a>
+                      <Link href='/pricing' eventKey='1'>
+                        pricing
+                      </Link>
                     </li>
 
                     <li>
-                      <a href=''>pricing</a>
+                      <Link href='/privacypolicy' eventKey='1'>
+                        privacy policy
+                      </Link>
                     </li>
 
                     <li>
-                      <Link href='/privacypolicy' >privacy policy</Link>
+                      <Link href='/termsconditions' eventKey='1'>
+                        terms and conditions
+                      </Link>
                     </li>
-
+                  </ul>
+                </div>
+              </div>
+              <div className='footerListPack'>
+                <span className='footer-heading'>Technology</span>
+                <div className='footer-list'>
+                  <ul>
                     <li>
-                      <Link href='/termsconditions' >terms and conditions</Link>
+                      <Link href='https://synchits.com/' eventKey='1'>
+                        MaaS API for Developers
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href='https://synchits.com/' eventKey='1'>
+                        MaaS Storefront for Partners
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href='https://synchits.com/' eventKey='1'>
+                        Music in the Metaverse
+                      </Link>
                     </li>
                   </ul>
                 </div>
