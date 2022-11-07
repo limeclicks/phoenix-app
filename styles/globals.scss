@@ -4018,9 +4018,12 @@ section {
 
   .ViewPlaylist {
     text-align: center;
+    margin-top: 40px;
   }
 }
-
+.react-multi-carousel-item {
+  width: 280px !important;
+}
 /******************* Camparision Section ***************/
 .campareWithCompetitor {
   background-color: $grey;

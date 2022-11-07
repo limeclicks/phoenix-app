@@ -38,7 +38,8 @@ import mood4 from "../images/mood4.jpg";
 import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
-import Carousel from "react-bootstrap/Carousel";
+import Carousel from "react-multi-carousel";
+import "react-multi-carousel/lib/styles.css";
 import $ from "jquery";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 // import { getFilters } from "../redux/actions/filterActions";
@@ -48,12 +49,6 @@ import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/router";
 import { useContext, useEffect, useState, useRef, SetStateAction } from "react";
 
-const breakPoints = [
-  { width: 1, itemsToShow: 2, pagination: true },
-  { width: 550, itemsToShow: 2, itemsToScroll: 2, pagination: false },
-  { width: 750, itemsToShow: 3, itemsToScroll: 2, pagination: false },
-  { width: 1100, itemsToShow: 4, itemsToScroll: 2, pagination: false },
-];
 const imagess = [Sample1, Sample2, Sample3, mood1, mood2, mood4];
 const images = [
   slick001,
@@ -158,7 +153,7 @@ const Home: NextPage = () => {
 
   const settings2 = {
     speed: 300,
-    slidesToShow: 5,
+    slidesToShow: 4,
     centerMode: true,
     centerPadding: "0",
     nextArrow: <NextArrow />,
@@ -173,15 +168,30 @@ const Home: NextPage = () => {
   };
   var settings = {
     // infinite: true,
+    speed: 300,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    centerPadding: "0",
+    centerMode: true,
+
+    responsive: [
+      { breakpoint: 550, settings: { slidesToShow: 1 } },
+      { breakpoint: 768, settings: { slidesToShow: 2 } },
+      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } },
+    ],
+  };
+  var settings3 = {
     speed: 500,
-    slidesToShow: 5,
+    slidesToShow: 4,
+    dots: true,
     slidesToScroll: 1,
     centerPadding: "0",
     centerMode: true,
     responsive: [
-      { breakpoint: 550, settings: { slidesToShow: 1 } },
-      { breakpoint: 768, settings: { slidesToShow: 3 } },
-      { breakpoint: 1200, settings: { slidesToShow: 5, slidesToScroll: 2 } },
+      { breakpoint: 476, settings: { slidesToShow: 2 } },
+      { breakpoint: 550, settings: { slidesToShow: 2 } },
+      { breakpoint: 768, settings: { slidesToShow: 2 } },
+      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } },
     ],
   };
 
@@ -1059,25 +1069,16 @@ const Home: NextPage = () => {
               </Form>
             </div>
           </div>
-          {/* <Carousel breakPoints={breakPoints}>
-            <Carousel.Item>
-              {imagess.map((imgs) => (
-                <Link href='/'>
-                  <div className='moodSlide'>
-                    <div>
-                      {imgs && (
-                        <Image
-                          src={imgs}
-                          alt='Mood'
-                          className='moodImage'></Image>
-                      )}
-                    </div>
-                    <span className='moodOverlayText'>Love Notes</span>
-                  </div>
-                </Link>
-              ))}
-            </Carousel.Item>
-          </Carousel> */}
+          <Slider {...settings3}>
+            {imagess.map((imgs) => (
+              <Link href='/'>
+                <div className='moodSlide'>
+                  <div>{imgs && <Image src={imgs} alt={imgs} />}</div>
+                  <span className='moodOverlayText'>love note</span>
+                </div>
+              </Link>
+            ))}
+          </Slider>
         </div>
         <div className='ViewPlaylist'>
           <Link legacyBehavior href='/playlist/curatedPlaylist'>
