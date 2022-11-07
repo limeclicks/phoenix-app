@@ -1,15 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react'
-import WaveSurfer from 'wavesurfer.js'
+import React, { useEffect, useRef, useState } from "react";
+import WaveSurfer from "wavesurfer.js";
 
 type WaveProps = {
-  duration: number,
-  time: number,
-  track: string
-}
-
+  duration: number;
+  time: number;
+  track: string;
+};
 
 const Waveform = ({ duration, time, track }: WaveProps) => {
-  const containerRef = useRef<HTMLDivElement>()
+  const containerRef = useRef<HTMLDivElement>();
 
   const [waveSurf, setWaveSurf] = useState<WaveSurfer | null>(null);
 
@@ -26,25 +25,29 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
       height: 50,
       barGap: 1,
       normalize: true,
-      partialRender: true
-    })
-    waveSurfer.load(track)
-    setWaveSurf(waveSurfer)
+      partialRender: true,
+    });
+    waveSurfer.load(track);
+    setWaveSurf(waveSurfer);
 
     return () => {
-      waveSurfer.destroy()
-    }
-  }, [])
+      waveSurfer.destroy();
+    };
+  }, [track]);
 
-  useEffect( () => {
+  useEffect(() => {
     if (waveSurf && duration !== 0) {
-      const progress = ((time / duration)).toFixed(2)
-      waveSurf.drawer!.progress(progress)
+      const progress = (time / duration).toFixed(2);
+      waveSurf.drawer!.progress(progress);
     }
-  }, [time])
+  }, [duration, time, waveSurf]);
 
+  return (
+    <div
+      style={{ width: "100%" }}
+      ref={containerRef as React.RefObject<HTMLDivElement>}
+    />
+  );
+};
 
-  return <div style={{ width: '100%' }} ref={containerRef as React.RefObject<HTMLDivElement>} />
-}
-
-export default Waveform
+export default Waveform;

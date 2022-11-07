@@ -28,22 +28,18 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <Link href='/search' eventKey='1'>
-                        All Songs
-                      </Link>
+                      <Link href='/search'>All Songs</Link>
                     </li>
                     <li>
-                      <Link href='/sfx' eventKey='1'>
-                        All SFX
-                      </Link>
+                      <Link href='/sfx'>All SFX</Link>
                     </li>
                     <li>
-                      <Link href='/playlist/curatedPlaylist' eventKey='1'>
+                      <Link href='/playlist/curatedPlaylist'>
                         Curated Playlists
                       </Link>
                     </li>
                     <li>
-                      <Link href='https://www.asxmusic.com/' eventKey='1'>
+                      <Link href='https://www.asxmusic.com/'>
                         ASX Film/TV Catalog
                       </Link>
                     </li>
@@ -55,12 +51,10 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <a href='/'>Contact Us</a>
+                      <Link href='/'>Contact Us</Link>
                     </li>
                     <li>
-                      <Link href='/faqs' eventKey='1'>
-                        FAQs
-                      </Link>
+                      <Link href='/faqs'>FAQs</Link>
                     </li>
                   </ul>
                 </div>
@@ -70,7 +64,7 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <Link href='https://artists.audiosocket.com' eventKey='1'>
+                      <Link href='https://artists.audiosocket.com'>
                         Submit Music
                       </Link>
                     </li>
@@ -92,9 +86,7 @@ const Footer = () => {
                       <a href='https://www.audiosocket.com/blog/'>blog</a>
                     </li>
                     <li>
-                      <Link href='/about' eventKey='1'>
-                        about us
-                      </Link>
+                      <Link href='/about'>about us</Link>
                     </li>
 
                     <li>
@@ -107,21 +99,15 @@ const Footer = () => {
                     </li>
 
                     <li>
-                      <Link href='/pricing' eventKey='1'>
-                        pricing
-                      </Link>
+                      <Link href='/pricing'>pricing</Link>
                     </li>
 
                     <li>
-                      <Link href='/privacypolicy' eventKey='1'>
-                        privacy policy
-                      </Link>
+                      <Link href='/privacypolicy'>privacy policy</Link>
                     </li>
 
                     <li>
-                      <Link href='/termsconditions' eventKey='1'>
-                        terms and conditions
-                      </Link>
+                      <Link href='/termsconditions'>terms and conditions</Link>
                     </li>
                   </ul>
                 </div>
@@ -131,17 +117,17 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <Link href='https://synchits.com/' eventKey='1'>
+                      <Link href='https://synchits.com/'>
                         MaaS API for Developers
                       </Link>
                     </li>
                     <li>
-                      <Link href='https://synchits.com/' eventKey='1'>
+                      <Link href='https://synchits.com/'>
                         MaaS Storefront for Partners
                       </Link>
                     </li>
                     <li>
-                      <Link href='https://synchits.com/' eventKey='1'>
+                      <Link href='https://synchits.com/'>
                         Music in the Metaverse
                       </Link>
                     </li>

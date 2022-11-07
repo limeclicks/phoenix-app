@@ -67,7 +67,18 @@ const images = [
   slick014,
 ];
 
-function toggleClass(e) {
+function toggleClass(e: {
+  clientX: any;
+  clientY: any;
+  currentTarget: {
+    classList: { add: (arg0: string) => void };
+    nextElementSibling: { children: { clientHeight: number }[] };
+    parentElement: {
+      parentElemstyle: { height: string };
+      parentElement: { style: { minHeight: string } };
+    };
+  };
+}) {
   var x = e.clientX;
   var y = e.clientY;
   var result = 690 - y;
@@ -98,7 +109,12 @@ const Home: NextPage = () => {
   const [videoPlay, setVideoPlay] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  function togglePlay(e) {
+  function togglePlay(e: {
+    target: {
+      nextSibling: { style: { zIndex: number }; play: () => void };
+      style: { zIndex: number };
+    };
+  }) {
     if (!videoPlay) {
       e.target.nextSibling.style.zIndex = 1000;
       e.target.nextSibling.play();
@@ -1071,7 +1087,7 @@ const Home: NextPage = () => {
           </div>
           <Slider {...settings3}>
             {imagess.map((imgs) => (
-              <Link href='/'>
+              <Link href='/' key={imgs}>
                 <div className='moodSlide'>
                   <div>{imgs && <Image src={imgs} alt={imgs} />}</div>
                   <span className='moodOverlayText'>love note</span>
