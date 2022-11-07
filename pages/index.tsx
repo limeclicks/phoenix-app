@@ -38,7 +38,7 @@ import mood4 from "../images/mood4.jpg";
 import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
-import CarouselMood from "react-elastic-carousel";
+import Carousel from "react-bootstrap/Carousel";
 import $ from "jquery";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 // import { getFilters } from "../redux/actions/filterActions";
@@ -1059,23 +1059,25 @@ const Home: NextPage = () => {
               </Form>
             </div>
           </div>
-          <CarouselMood breakPoints={breakPoints}>
-            {imagess.map((imgs) => (
-              <Link href='/'>
-                <div className='moodSlide'>
-                  <div>
-                    {imgs && (
-                      <Image
-                        src={imgs}
-                        alt='Mood'
-                        className='moodImage'></Image>
-                    )}
+          {/* <Carousel breakPoints={breakPoints}>
+            <Carousel.Item>
+              {imagess.map((imgs) => (
+                <Link href='/'>
+                  <div className='moodSlide'>
+                    <div>
+                      {imgs && (
+                        <Image
+                          src={imgs}
+                          alt='Mood'
+                          className='moodImage'></Image>
+                      )}
+                    </div>
+                    <span className='moodOverlayText'>Love Notes</span>
                   </div>
-                  <span className='moodOverlayText'>Love Notes</span>
-                </div>
-              </Link>
-            ))}
-          </CarouselMood>
+                </Link>
+              ))}
+            </Carousel.Item>
+          </Carousel> */}
         </div>
         <div className='ViewPlaylist'>
           <Link legacyBehavior href='/playlist/curatedPlaylist'>
