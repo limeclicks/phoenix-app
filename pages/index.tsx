@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -88,12 +89,13 @@ function toggleClass(e: {
 
   //window.scrollTo(0,y+result)
   e.currentTarget.classList.add("tabSelected");
-  var tabSelectedHeight =
-    e.currentTarget.nextElementSibling.children[0].clientHeight + 80;
-  tabSelectedHeight = tabSelectedHeight <= 697 ? "auto" : tabSelectedHeight;
-  let height =
-    tabSelectedHeight == "auto" ? "auto" : tabSelectedHeight.toString() + "px";
-  e.currentTarget.parentElement.parentElement.style.height = height;
+  let tabSelectedHeight = (
+    e.currentTarget.nextElementSibling.children[0].clientHeight + 80
+  ).toString();
+  tabSelectedHeight =
+    parseInt(tabSelectedHeight) <= 697 ? "auto" : tabSelectedHeight;
+  let height = tabSelectedHeight == "auto" ? "auto" : tabSelectedHeight + "px";
+  e.currentTarget.parentElement.parentElemstyle.height = height;
   e.currentTarget.parentElement.parentElement.style.minHeight = height;
 }
 const Home: NextPage = () => {
