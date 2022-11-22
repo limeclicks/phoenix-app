@@ -51,8 +51,9 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
 
     waveSurfer.on('seek', function (position) {
       const currentTime = (position * waveSurfer.getDuration())
-      if (currentTime !== 0)
-        dispatch(updateSeekTo(parseFloat((currentTime*1000).toFixed(3))))
+      if (currentTime !== 0) {
+        dispatch(updateSeekTo(parseFloat((currentTime * 1000).toFixed(3))))
+      }
     })
 
     return () => {
