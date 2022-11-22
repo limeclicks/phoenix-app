@@ -2,6 +2,9 @@ import React from "react";
 import dynamic from "next/dynamic";
 import Header from "./Header";
 import Footer from "./Footer";
+import { useRouter } from "next/router";
+import ProfileMenu from "../ProfileMenu";
+import user from "../../styles/User.module.scss";
 
 const AudioPlayer = dynamic(() => import("../AudioPlayer"), {
   ssr: false,
@@ -11,12 +14,25 @@ type Prop = {
   children: JSX.Element;
 };
 const Layout = ({ children }: Prop) => {
+  const router = useRouter();
   return (
     <>
       <Header />
       <div className='content-area'>
         <main className='main'>
-          {children}
+          {router.pathname.toLowerCase().indexOf("/user/") !== -1 ? (
+            <div className={user.accountWrapper}>
+              <div className='fixed-container'>
+                <div className={user.accountHeader}>
+                  <h1>Account</h1>
+                  <ProfileMenu />
+                </div>
+                <div className='userAccountInner'>{children}</div>
+              </div>
+            </div>
+          ) : (
+            [children]
+          )}
           <AudioPlayer />
         </main>
       </div>
