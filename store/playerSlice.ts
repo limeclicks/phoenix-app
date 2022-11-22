@@ -11,6 +11,7 @@ interface Player {
   track: string,
   currentTime: number,
   duration: number,
+  seekTo: number,
   history: Array<historyItem>
 }
 
@@ -19,6 +20,7 @@ const initialState = {
   track: '/file.mp3',
   currentTime: 0,
   duration: 0,
+  seekTo:0,
   history: []
 } as Player
 
@@ -35,8 +37,11 @@ const playerSlice = createSlice({
     updateTime(state, action: PayloadAction<number>) {
       state.currentTime = action.payload
     },
+    updateSeekTo(state, action: PayloadAction<number>) {
+      state.seekTo = action.payload
+    },
   },
 })
 
-export const { changeTrack, updateDuration, updateTime } = playerSlice.actions
+export const { changeTrack, updateDuration, updateTime, updateSeekTo } = playerSlice.actions
 export default playerSlice.reducer

@@ -1,22 +1,30 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import AudioPlayer, { RHAP_UI } from 'react-h5-audio-player'
 import styles from './styles.module.scss'
 import Waveform from './Waveform'
 import { RootState } from '../../store'
 import { useDispatch, useSelector } from 'react-redux'
-import { updateTime, updateDuration } from '../../store/playerSlice'
+import { updateTime, updateDuration, updateSeekTo } from '../../store/playerSlice'
 
 
 const Audio = () => {
   const dispatch = useDispatch()
-  const { currentTime, duration, track } = useSelector((state: RootState) => state.player)
+  const { currentTime, duration, track, seekTo } = useSelector((state: RootState) => state.player)
+  const player = useRef()
+
+  useEffect( () => {
+    if (seekTo !== 0) {
+      player.current.audio.current.currentTime = seekTo 
+      dispatch(updateSeekTo(0))
+    }
+  } , [seekTo])
 
   return (
     <div className={styles.player} >
-
       <AudioPlayer
         autoPlay={false}
         src={track}
+        ref={player}
         layout='horizontal-reverse'
         showJumpControls={false}
         onLoadedMetaData={e => // @ts-ignore  

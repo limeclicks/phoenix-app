@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import WaveSurfer from "wavesurfer.js";
+import { useDispatch } from "react-redux";
+import { updateSeekTo } from '../../store/playerSlice'
 
 type WaveProps = {
   duration: number;
@@ -8,8 +10,8 @@ type WaveProps = {
 };
 
 const Waveform = ({ duration, time, track }: WaveProps) => {
-  const containerRef = useRef<HTMLDivElement>();
-
+  const containerRef = useRef<HTMLDivElement>()
+  const dispatch = useDispatch()
   const [waveSurf, setWaveSurf] = useState<WaveSurfer | null>(null);
 
   useEffect(() => {
@@ -48,12 +50,9 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
     setWaveSurf(waveSurfer);
 
     waveSurfer.on('seek', function (position) {
-      const currentTime = position * waveSurfer.getDuration()
-      console.log("*****************************")
-      console.log("*****************************")
-      console.log("Duration:", currentTime)
-      console.log("*****************************")
-      console.log("*****************************")
+      const currentTime = (position * waveSurfer.getDuration())
+      if (currentTime !== 0)
+        dispatch(updateSeekTo(parseFloat((currentTime*1000).toFixed(3))))
     })
 
     return () => {
