@@ -4,7 +4,10 @@ import Link from "next/link";
 import styles from "../styles/Home.module.scss";
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import Tracks from "../components/Tracks";
+const Track = dynamic(() => import("../components/Tracks/Track"), {
+  ssr: false,
+})
+
 const Waveform = dynamic(() => import("../components/AudioPlayer/Waveform"), {
   ssr: false,
 });
@@ -20,9 +23,9 @@ const Search: NextPage = () => {
 
       <div>
         <div className='container'>
-          <Tracks />
-          <Tracks />
-          <Tracks />
+          <Track trackId={1} />
+          <Track trackId={2} />
+          <Track trackId={3} />
         </div>
       </div>
     </>

@@ -47,6 +47,15 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
     // waveSurfer.load(track);
     setWaveSurf(waveSurfer);
 
+    waveSurfer.on('seek', function (position) {
+      const currentTime = position * waveSurfer.getDuration()
+      console.log("*****************************")
+      console.log("*****************************")
+      console.log("Duration:", currentTime)
+      console.log("*****************************")
+      console.log("*****************************")
+    })
+
     return () => {
       waveSurfer.destroy();
     };

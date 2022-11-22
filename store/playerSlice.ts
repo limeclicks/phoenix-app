@@ -7,6 +7,7 @@ interface historyItem {
 }
 
 interface Player {
+  id: number,
   track: string,
   currentTime: number,
   duration: number,
@@ -14,6 +15,7 @@ interface Player {
 }
 
 const initialState = {
+  id: 2,
   track: '/file.mp3',
   currentTime: 0,
   duration: 0,
