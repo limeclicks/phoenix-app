@@ -30,7 +30,15 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
       partialRender: true,
     });
 
-    fetch("/file.json")
+    fetch(
+      "https://audiosocket-all-tracks-staging.s3.amazonaws.com/28908166/28908166_fono_on-the-line.json.gz",
+      {
+        method: "get",
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+        },
+      },
+    )
       .then((response) => {
         if (!response.ok) {
           throw new Error("HTTP error " + response.status);
@@ -53,9 +61,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
 
     waveSurfer.on("seek", function (position) {
       const currentTime = position * waveSurfer.getDuration();
-      if (currentTime !== 0) {
-        dispatch(updateSeekTo(parseFloat((currentTime * 1000).toFixed(3))));
-      }
+      dispatch(updateSeekTo(parseFloat(position.toFixed("2"))));
     });
 
     return () => {
