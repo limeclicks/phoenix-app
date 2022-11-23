@@ -14,6 +14,7 @@ const Audio = () => {
 
   useEffect( () => {
     if (seekTo !== 0) {
+      // @ts-ignore
       player.current.audio.current.currentTime = (player.current.audio.current.duration * seekTo) 
       dispatch(updateSeekTo(0))
     }
