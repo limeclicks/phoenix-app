@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import WaveSurfer from "wavesurfer.js";
 import { useDispatch } from "react-redux";
-import { updateSeekTo } from '../../store/playerSlice'
+import { updateSeekTo } from "../../store/playerSlice";
 
 type WaveProps = {
   duration: number;
@@ -10,8 +10,8 @@ type WaveProps = {
 };
 
 const Waveform = ({ duration, time, track }: WaveProps) => {
-  const containerRef = useRef<HTMLDivElement>()
-  const dispatch = useDispatch()
+  const containerRef = useRef<HTMLDivElement>();
+  const dispatch = useDispatch();
   const [waveSurf, setWaveSurf] = useState<WaveSurfer | null>(null);
 
   useEffect(() => {
@@ -30,31 +30,33 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
       partialRender: true,
     });
 
-    fetch('/file.json')
-      .then(response => {
+    fetch("/file.json")
+      .then((response) => {
         if (!response.ok) {
-          throw new Error('HTTP error ' + response.status);
+          throw new Error("HTTP error " + response.status);
         }
         return response.json();
       })
-      .then(peaks => {
-        // load peaks into wavesurfer.js              
-        waveSurfer.load('data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV', peaks.data);
-
+      .then((peaks) => {
+        // load peaks into wavesurfer.js
+        waveSurfer.load(
+          "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
+          peaks.data,
+        );
       })
-      .catch(e => {
-        console.error('error', e);
+      .catch((e) => {
+        console.error("error", e);
       });
 
     // waveSurfer.load(track);
     setWaveSurf(waveSurfer);
 
-    waveSurfer.on('seek', function (position) {
-      const currentTime = (position * waveSurfer.getDuration())
+    waveSurfer.on("seek", function (position) {
+      const currentTime = position * waveSurfer.getDuration();
       if (currentTime !== 0) {
-        dispatch(updateSeekTo(parseFloat((currentTime * 1000).toFixed(3))))
+        dispatch(updateSeekTo(parseFloat((currentTime * 1000).toFixed(3))));
       }
-    })
+    });
 
     return () => {
       waveSurfer.destroy();

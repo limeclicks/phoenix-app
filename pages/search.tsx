@@ -2,11 +2,12 @@ import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import styles from "../styles/Home.module.scss";
+import { Row, Col } from "react-bootstrap";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 const Track = dynamic(() => import("../components/Tracks/Track"), {
   ssr: false,
-})
+});
 
 const Waveform = dynamic(() => import("../components/AudioPlayer/Waveform"), {
   ssr: false,
@@ -21,8 +22,24 @@ const Search: NextPage = () => {
         <link rel='icon' href='/favicon.ico' />
       </Head>
 
-      <div>
+      <div className={styles.main}>
         <div className='container'>
+          <Row>
+            <Col lg={8}>
+              <div style={{ color: "#6e7377", paddingLeft: "25px" }}>
+                Title/Artist
+              </div>
+            </Col>
+            <Col lg={4}>
+              <div
+                style={{
+                  marginBottom: "5px",
+                  color: "#6e7377",
+                }}>
+                Duration
+              </div>
+            </Col>
+          </Row>
           <Track trackId={1} />
           <Track trackId={2} />
           <Track trackId={3} />
