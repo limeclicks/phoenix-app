@@ -40,7 +40,7 @@ const playerSlice = createSlice({
       state.title = action.payload.title
       state.isPlaying = true
     },
-    pauseTrack(state, action: PayloadAction<Boolean>) {
+    playingStatus(state, action: PayloadAction<Boolean>) {
       state.isPlaying = action.payload
     },
     updateDuration(state, action: PayloadAction<number>) {
@@ -55,5 +55,5 @@ const playerSlice = createSlice({
   },
 })
 
-export const { changeTrack, pauseTrack, updateDuration, updateTime, updateSeekTo } = playerSlice.actions
+export const { changeTrack, playingStatus, updateDuration, updateTime, updateSeekTo } = playerSlice.actions
 export default playerSlice.reducer

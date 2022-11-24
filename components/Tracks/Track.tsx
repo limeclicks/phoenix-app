@@ -8,7 +8,7 @@ import Image from "next/image";
 import PlayIcon from "../../images/playIcon.svg";
 import PauseIcon from "../../images/pause.svg";
 import { IoIosInformationCircleOutline } from "react-icons/io";
-import { changeTrack, pauseTrack } from '../../store/playerSlice'
+import { changeTrack, playingStatus } from '../../store/playerSlice'
 import { ITrack } from '../../store/tracksSlice'
 
 interface ITrackProps {
@@ -42,7 +42,7 @@ const Track = ({ music }: ITrackProps) => {
                       src={PauseIcon}
                       alt='pauseIcon'
                       style={{ width: "40px" }}
-                      onClick={() => dispatch(pauseTrack(false))}
+                      onClick={() => dispatch(playingStatus(false))}
                     />
                     :
                     <Image

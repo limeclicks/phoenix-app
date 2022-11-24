@@ -4,7 +4,7 @@ import styles from './styles.module.scss'
 import Waveform from './Waveform'
 import { RootState } from '../../store'
 import { useDispatch, useSelector } from 'react-redux'
-import { updateTime, updateDuration, updateSeekTo } from '../../store/playerSlice'
+import { playingStatus, updateTime, updateDuration, updateSeekTo } from '../../store/playerSlice'
 import { isEmpty } from 'lodash'
 
 
@@ -42,7 +42,8 @@ const Audio = () => {
         onLoadedMetaData={e => // @ts-ignore  
           e.target && dispatch(updateDuration(e.target.duration))
         }
-        onPlay={e => console.log(e)}
+        onPlay={e => dispatch(playingStatus(true)) }
+        onPause={e => dispatch(playingStatus(false)) }
         onListen={e => // @ts-ignore  
           dispatch(updateTime(e.target.currentTime))
         }
