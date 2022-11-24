@@ -10,16 +10,26 @@ import { isEmpty } from 'lodash'
 
 const Audio = () => {
   const dispatch = useDispatch()
-  const { currentTime, duration, track, seekTo, peakData } = useSelector((state: RootState) => state.player)
+  const { id, title, currentTime, duration, track, isPlaying, seekTo, peakData } = useSelector((state: RootState) => state.player)
   const player = useRef()
 
-  useEffect( () => {
+  useEffect(() => {
     if (seekTo !== 0) {
       // @ts-ignore
-      player.current.audio.current.currentTime = (player.current.audio.current.duration * seekTo) 
+      player.current.audio.current.currentTime = (player.current.audio.current.duration * seekTo)
       dispatch(updateSeekTo(0))
     }
-  } , [seekTo])
+  }, [seekTo])
+
+  useEffect(() => {
+    if ((id !== 0) && !isPlaying) {
+      // @ts-ignore
+      player.current.audio.current.pause()
+    } else {
+      // @ts-ignore
+      player.current.audio.current.play()
+    }
+  }, [isPlaying])
 
   return (
     <div className={styles.player} >
@@ -38,7 +48,7 @@ const Audio = () => {
         }
         customProgressBarSection={[
           <div className={styles.waveform} key='audio-player-waveform' >
-            { !isEmpty(track) && <Waveform duration={duration} time={currentTime} track={track} /> }  
+            {!isEmpty(track) && <Waveform duration={duration} time={currentTime} track={track} />}
           </div>,
           RHAP_UI.PROGRESS_BAR,
           RHAP_UI.CURRENT_TIME,
@@ -49,7 +59,7 @@ const Audio = () => {
         ]}
         customControlsSection={
           [
-            <>Song Name</>,
+            <>{title}</>,
             RHAP_UI.MAIN_CONTROLS,
 
           ]

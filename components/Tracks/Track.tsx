@@ -6,8 +6,9 @@ import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import { useDispatch, useSelector } from "react-redux";
 import Image from "next/image";
 import PlayIcon from "../../images/playIcon.svg";
+import PauseIcon from "../../images/pause.svg";
 import { IoIosInformationCircleOutline } from "react-icons/io";
-import { changeTrack } from '../../store/playerSlice'
+import { changeTrack, pauseTrack } from '../../store/playerSlice'
 import { ITrack } from '../../store/tracksSlice'
 
 interface ITrackProps {
@@ -16,7 +17,7 @@ interface ITrackProps {
 
 const Track = ({ music }: ITrackProps) => {
   const dispatch = useDispatch()
-  const { id, currentTime, duration } = useSelector(
+  const { id, currentTime, duration, isPlaying } = useSelector(
     (state: RootState) => state.player,
   );
   const convertSecInToMin = (duration: number) => {
@@ -35,17 +36,28 @@ const Track = ({ music }: ITrackProps) => {
           <div className='trackRow'>
             <Col lg={2}>
               <div className='rowParticipant artistName'>
-                <Image
-                  src={PlayIcon}
-                  alt='playIcon'
-                  style={{ width: "40px" }}
-                  onClick={ () => dispatch(changeTrack({ id: music.id, track: music.opusFile })) }
-                />
+                {
+                  ( (music.id === id) && isPlaying ) ?
+                    <Image
+                      src={PauseIcon}
+                      alt='pauseIcon'
+                      style={{ width: "40px" }}
+                      onClick={() => dispatch(pauseTrack(false))}
+                    />
+                    :
+                    <Image
+                      src={PlayIcon}
+                      alt='playIcon'
+                      style={{ width: "40px" }}
+                      onClick={() => dispatch(changeTrack({ id: music.id, title: music.title, track: music.opusFile }))}
+                    />
+                }
+
                 <div className='playButtonIcon'>
-                  <span className='PlayTitle'>{ music.title }</span>
+                  <span className='PlayTitle'>{music.title}</span>
                   <a className='fire'></a>
                   <p>
-                    <a className='playArtist'>{ music.performedBy }</a>
+                    <a className='playArtist'>{music.performedBy}</a>
                   </p>
                 </div>
               </div>

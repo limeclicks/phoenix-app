@@ -9,20 +9,24 @@ interface historyItem {
 interface Player {
   id: number,
   track: string,
+  title?: string,
   peakData?: string,
   currentTime?: number,
   duration?: number,
   seekTo?: number,
+  isPlaying?: Boolean,
   history?: Array<historyItem>
 }
 
 const initialState = {
   id: 0,
   track: '',
+  title: '',
   peakData: '',
   currentTime: 0,
   duration: 0,
   seekTo:0,
+  isPlaying: false,
   history: []
 } as Player
 
@@ -32,7 +36,12 @@ const playerSlice = createSlice({
   reducers: {
     changeTrack(state, action: PayloadAction<Player>) {
       state.id = action.payload.id
-      state.track = action.payload.track 
+      state.track = action.payload.track
+      state.title = action.payload.title
+      state.isPlaying = true
+    },
+    pauseTrack(state, action: PayloadAction<Boolean>) {
+      state.isPlaying = action.payload
     },
     updateDuration(state, action: PayloadAction<number>) {
       state.duration = action.payload
@@ -46,5 +55,5 @@ const playerSlice = createSlice({
   },
 })
 
-export const { changeTrack, updateDuration, updateTime, updateSeekTo } = playerSlice.actions
+export const { changeTrack, pauseTrack, updateDuration, updateTime, updateSeekTo } = playerSlice.actions
 export default playerSlice.reducer
