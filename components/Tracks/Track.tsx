@@ -51,7 +51,7 @@ const Track = ({ music }: ITrackProps) => {
               <Waveform
                 duration={duration}
                 time={music.id == id ? currentTime : 0}
-                track={track}
+                peakData={music.peakDataFile}
               />
             </Col>
             <Col lg={1}>

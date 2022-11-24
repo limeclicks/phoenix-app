@@ -6,10 +6,10 @@ import { updateSeekTo } from "../../store/playerSlice";
 type WaveProps = {
   duration: number;
   time: number;
-  track: string;
+  peakData: string;
 };
 
-const Waveform = ({ duration, time, track }: WaveProps) => {
+const Waveform = ({ duration, time, peakData }: WaveProps) => {
   const containerRef = useRef<HTMLDivElement>();
   const dispatch = useDispatch();
   const [waveSurf, setWaveSurf] = useState<WaveSurfer | null>(null);
@@ -28,10 +28,15 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
       barGap: 1,
       normalize: true,
       partialRender: true,
-    });
+    })
 
-    fetch(
-      "https://dqmxqb27skyyh.cloudfront.net/28908166/28908166_fono_on-the-line.json",
+    console.log("********************************")
+    console.log("********************************")
+    console.log("Peak Data:", process.env.cloudFront)
+    console.log("********************************")
+    console.log("********************************")
+
+    fetch(`${process.env.cloudFront}/${peakData}`,
       {
         method: "get",
         headers: {
@@ -67,7 +72,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
     return () => {
       waveSurfer.destroy();
     };
-  }, [track]);
+  }, [peakData]);
 
   useEffect(() => {
     if (waveSurf && duration !== 0) {

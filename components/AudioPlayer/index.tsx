@@ -9,7 +9,7 @@ import { updateTime, updateDuration, updateSeekTo } from '../../store/playerSlic
 
 const Audio = () => {
   const dispatch = useDispatch()
-  const { currentTime, duration, track, seekTo } = useSelector((state: RootState) => state.player)
+  const { currentTime, duration, track, seekTo, peakData } = useSelector((state: RootState) => state.player)
   const player = useRef()
 
   useEffect( () => {
@@ -37,7 +37,7 @@ const Audio = () => {
         }
         customProgressBarSection={[
           <div className={styles.waveform} key='audio-player-waveform' >
-            <Waveform duration={duration} time={currentTime} track={track} />
+            <Waveform duration={duration} time={currentTime} peakData={peakData} />
           </div>,
           RHAP_UI.PROGRESS_BAR,
           RHAP_UI.CURRENT_TIME,
