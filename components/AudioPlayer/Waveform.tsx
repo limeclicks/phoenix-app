@@ -35,7 +35,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
     waveSurfer.load(`${process.env.cloudFront}/${track}`)
 
     // waveSurfer.on('ready', function () {
-    //   const pcmData = waveSurfer.exportPCM(2048, 10000, false);
+    //   const pcmData = waveSurfer.exportPCM(1024, 10000, false);
     //   console.log("*******************************************")
     //   console.log("*******************************************")  
     //   console.log(pcmData)
@@ -43,7 +43,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
     //   console.log("*******************************************")
     // });
 
-    // fetch(`${process.env.cloudFront}/${peakData}`,
+    // fetch('/pcm.json', //`${process.env.cloudFront}/${peakData}`
     //   {
     //     method: "get",
     //     headers: {
@@ -61,7 +61,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
     //     // load peaks into wavesurfer.js
     //     waveSurfer.load(
     //       "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
-    //       peaks.data.filter(function (value: number) { return value >= 0; }),
+    //       peaks,
     //     );
     //   })
     //   .catch((e) => {
