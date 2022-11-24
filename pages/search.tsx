@@ -1,19 +1,32 @@
-import type { NextPage } from "next";
-import Head from "next/head";
-import Link from "next/link";
-import styles from "../styles/Home.module.scss";
-import { Row, Col } from "react-bootstrap";
-import { useState } from "react";
-import dynamic from "next/dynamic";
+import type { NextPage } from "next"
+import Head from "next/head"
+import Link from "next/link"
+import styles from "../styles/Home.module.scss"
+import { Row, Col } from "react-bootstrap"
+import React, { useEffect } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import dynamic from "next/dynamic"
+import { RootState, AppDispatch } from "../store"
+import { fetchTracks, ISearch } from '../store/services/track'
+import { setLoadingStatus } from '../store/tracksSlice'
 const Track = dynamic(() => import("../components/Tracks/Track"), {
   ssr: false,
-});
-
-const Waveform = dynamic(() => import("../components/AudioPlayer/Waveform"), {
-  ssr: false,
-});
+})
 
 const Search: NextPage = () => {
+  const dispatch = useDispatch<AppDispatch>()
+  const { loading } = useSelector((state: RootState) => state.tracks)
+  let search: ISearch = {
+    q: {}
+  }
+
+  useEffect(() => {
+    if (!loading) {
+      dispatch(setLoadingStatus(true))
+      dispatch(fetchTracks(search))
+    }
+  }, [])
+
   return (
     <>
       <Head>

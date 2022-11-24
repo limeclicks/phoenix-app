@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
+import { fetchTracks } from './services/track'
 
 interface Track {
   _id: string,
@@ -29,7 +30,7 @@ interface Tracks {
   totalRecords: number,
   totalPages: number,
   currentPage: number,
-  isLoading: Boolean
+  loading: Boolean
 }
 
 const initialState = {
@@ -37,7 +38,7 @@ const initialState = {
   totalRecords: 0,
   totalPages: 0,
   currentPage: 0,
-  isLoading: false
+  loading: false
 } as Tracks
 
 const playerSlice = createSlice({
@@ -45,8 +46,15 @@ const playerSlice = createSlice({
   initialState,
   reducers: {
     setLoadingStatus(state, action: PayloadAction<Boolean>) {
-      state.isLoading = action.payload
+      state.loading = action.payload
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(fetchTracks.fulfilled, (state, action) => {
+      debugger
+      state.tracks = action.payload.tracks;
+      state.loading = false;
+    });
   },
 })
 

@@ -4,7 +4,6 @@ import { store } from '../store'
 import { Provider } from 'react-redux'
 import Layout from '../components/General/Layout'
 
-
 function MyApp({ Component, pageProps }: AppProps) {
   return <Provider store={store}>
     <Layout>
