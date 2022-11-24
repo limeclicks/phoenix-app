@@ -5,6 +5,7 @@ import Waveform from './Waveform'
 import { RootState } from '../../store'
 import { useDispatch, useSelector } from 'react-redux'
 import { updateTime, updateDuration, updateSeekTo } from '../../store/playerSlice'
+import { isEmpty } from 'lodash'
 
 
 const Audio = () => {
@@ -24,7 +25,7 @@ const Audio = () => {
     <div className={styles.player} >
       <AudioPlayer
         autoPlay={false}
-        src={track}
+        src={`${process.env.cloudFront}/${track}`}
         ref={player}
         layout='horizontal-reverse'
         showJumpControls={false}
@@ -37,7 +38,7 @@ const Audio = () => {
         }
         customProgressBarSection={[
           <div className={styles.waveform} key='audio-player-waveform' >
-            <Waveform duration={duration} time={currentTime} peakData={peakData} />
+            { !isEmpty(track) && <Waveform duration={duration} time={currentTime} track={track} /> }  
           </div>,
           RHAP_UI.PROGRESS_BAR,
           RHAP_UI.CURRENT_TIME,

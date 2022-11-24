@@ -6,10 +6,12 @@ import { updateSeekTo } from "../../store/playerSlice";
 type WaveProps = {
   duration: number;
   time: number;
-  peakData: string;
+  track: string;
+  // Do something about data
+  // peakData: string;
 };
 
-const Waveform = ({ duration, time, peakData }: WaveProps) => {
+const Waveform = ({ duration, time, track }: WaveProps) => {
   const containerRef = useRef<HTMLDivElement>();
   const dispatch = useDispatch();
   const [waveSurf, setWaveSurf] = useState<WaveSurfer | null>(null);
@@ -20,7 +22,7 @@ const Waveform = ({ duration, time, peakData }: WaveProps) => {
       progressColor: "#C1D72E",
       cursorColor: "",
       cursorWidth: 0,
-      barWidth: 3,
+      barWidth: 1,
       barRadius: 0,
       responsive: true,
       barHeight: 47,
@@ -30,38 +32,42 @@ const Waveform = ({ duration, time, peakData }: WaveProps) => {
       partialRender: true,
     })
 
-    console.log("********************************")
-    console.log("********************************")
-    console.log("Peak Data:", process.env.cloudFront)
-    console.log("********************************")
-    console.log("********************************")
+    waveSurfer.load(`${process.env.cloudFront}/${track}`)
 
-    fetch(`${process.env.cloudFront}/${peakData}`,
-      {
-        method: "get",
-        headers: {
-          "Access-Control-Allow-Origin": "*",
-        },
-      },
-    )
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("HTTP error " + response.status);
-        }
-        return response.json();
-      })
-      .then((peaks) => {
-        // load peaks into wavesurfer.js
-        waveSurfer.load(
-          "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
-          peaks.data,
-        );
-      })
-      .catch((e) => {
-        console.error("error", e);
-      });
+    // waveSurfer.on('ready', function () {
+    //   const pcmData = waveSurfer.exportPCM(2048, 10000, false);
+    //   console.log("*******************************************")
+    //   console.log("*******************************************")  
+    //   console.log(pcmData)
+    //   console.log("*******************************************")
+    //   console.log("*******************************************")
+    // });
 
-    // waveSurfer.load(track);
+    // fetch(`${process.env.cloudFront}/${peakData}`,
+    //   {
+    //     method: "get",
+    //     headers: {
+    //       "Access-Control-Allow-Origin": "*",
+    //     },
+    //   },
+    // )
+    //   .then((response) => {
+    //     if (!response.ok) {
+    //       throw new Error("HTTP error " + response.status);
+    //     }
+    //     return response.json();
+    //   })
+    //   .then((peaks) => {
+    //     // load peaks into wavesurfer.js
+    //     waveSurfer.load(
+    //       "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
+    //       peaks.data.filter(function (value: number) { return value >= 0; }),
+    //     );
+    //   })
+    //   .catch((e) => {
+    //     console.error("error", e);
+    //   });
+
     setWaveSurf(waveSurfer);
 
     waveSurfer.on("seek", function (position) {
@@ -72,7 +78,7 @@ const Waveform = ({ duration, time, peakData }: WaveProps) => {
     return () => {
       waveSurfer.destroy();
     };
-  }, [peakData]);
+  }, [track]);
 
   useEffect(() => {
     if (waveSurf && duration !== 0) {
