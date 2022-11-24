@@ -31,7 +31,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
     });
 
     fetch(
-      "https://audiosocket-all-tracks-staging.s3.amazonaws.com/28908166/28908166_fono_on-the-line.json.gz",
+      "https://dqmxqb27skyyh.cloudfront.net/28908166/28908166_fono_on-the-line.json",
       {
         method: "get",
         headers: {
