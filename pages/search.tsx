@@ -15,7 +15,7 @@ const Track = dynamic(() => import("../components/Tracks/Track"), {
 
 const Search: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>()
-  const { loading } = useSelector((state: RootState) => state.tracks)
+  const { loading, tracks } = useSelector((state: RootState) => state.tracks)
   let search: ISearch = {
     q: {}
   }
@@ -53,9 +53,7 @@ const Search: NextPage = () => {
               </div>
             </Col>
           </Row>
-          <Track trackId={1} />
-          <Track trackId={2} />
-          <Track trackId={3} />
+          { tracks.map( (track) => <Track music={track} key={track.id} /> ) }
         </div>
       </div>
     </>

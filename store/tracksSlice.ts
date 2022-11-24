@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { fetchTracks } from './services/track'
 
-interface Track {
+export interface ITrack {
   _id: string,
   id: number,
   title: string,
@@ -26,7 +26,7 @@ interface Track {
 }
 
 interface Tracks {
-  tracks: Array<Track>,
+  tracks: Array<ITrack>,
   totalRecords: number,
   totalPages: number,
   currentPage: number,

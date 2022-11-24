@@ -7,20 +7,21 @@ import { useSelector } from "react-redux";
 import Image from "next/image";
 import PlayIcon from "../../images/playIcon.svg";
 import { IoIosInformationCircleOutline } from "react-icons/io";
+import { ITrack } from '../../store/tracksSlice'
 
-interface TrackProps {
-  trackId: number;
+interface ITrackProps {
+  music: ITrack
 }
 
-const Track = ({ trackId }: TrackProps) => {
+const Track = ({ music }: ITrackProps) => {
   const { id, currentTime, duration, track } = useSelector(
     (state: RootState) => state.player,
   );
-  const convertSecInToMin = (duration) => {
+  const convertSecInToMin = (duration: number) => {
     if (duration != null) {
       let minutes = Math.floor(duration / 60).toString();
       minutes = minutes.length == 1 ? "0" + minutes : minutes;
-      let seconds = parseInt(duration - minutes * 60).toString();
+      let seconds = (duration - parseInt(minutes) * 60).toString();
       seconds = seconds.length == 1 ? "0" + seconds : seconds;
       return minutes + ":" + seconds;
     }
@@ -38,10 +39,10 @@ const Track = ({ trackId }: TrackProps) => {
                   style={{ width: "40px" }}
                 />
                 <div className='playButtonIcon'>
-                  <span className='PlayTitle'>BAE</span>
+                  <span className='PlayTitle'>{ music.title }</span>
                   <a className='fire'></a>
                   <p>
-                    <a className='playArtist'>17th Chapter</a>
+                    <a className='playArtist'>{ music.performedBy }</a>
                   </p>
                 </div>
               </div>
@@ -49,14 +50,14 @@ const Track = ({ trackId }: TrackProps) => {
             <Col lg={6}>
               <Waveform
                 duration={duration}
-                time={trackId == id ? currentTime : 0}
+                time={music.id == id ? currentTime : 0}
                 track={track}
               />
             </Col>
             <Col lg={1}>
               <div className='rowParticipant duration'>
                 <div style={{ display: "flex", alignItems: "center" }}>
-                  {convertSecInToMin(duration)}
+                  {convertSecInToMin(music.duration)}
                 </div>
               </div>
             </Col>
