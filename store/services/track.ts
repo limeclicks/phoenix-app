@@ -16,7 +16,6 @@ export const fetchTracks = createAsyncThunk(
   async (search: ISearch, thunkAPI) => {
     const query = isEmpty(search) ? '' : `?q=${JSON.stringify(search.q)}`
     const response = await baseAxios.get(`/tracks/?page=1&limit=20&${query}`)
-    debugger
-    return response
+    return response.data
   }
 )

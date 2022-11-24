@@ -1,12 +1,13 @@
 import axios from "axios"
 
-const instance = axios.create({
-  baseURL: process.env.BASE_URL,
+const baseAxios = axios.create({
+  baseURL: process.env.baseUrl,
   headers: {
     common: {
+      "Access-Control-Allow-Origin": "*",
       'Content-Type': 'application/json'
     }
   }
-});
+})
 
-export default instance
+export default baseAxios

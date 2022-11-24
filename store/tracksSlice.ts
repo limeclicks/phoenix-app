@@ -51,7 +51,6 @@ const playerSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(fetchTracks.fulfilled, (state, action) => {
-      debugger
       state.tracks = action.payload.tracks;
       state.loading = false;
     });
