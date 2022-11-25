@@ -49,7 +49,7 @@ const Track = ({ music }: ITrackProps) => {
                       src={PlayIcon}
                       alt='playIcon'
                       style={{ width: "40px" }}
-                      onClick={() => dispatch(changeTrack({ id: music.id, title: music.title, track: music.opusFile }))}
+                      onClick={() => dispatch(changeTrack({ id: music.id, title: music.title, track: music.opusFile, peakData: music.peakDataFile, performedBy: music.performedBy }))}
                     />
                 }
 
