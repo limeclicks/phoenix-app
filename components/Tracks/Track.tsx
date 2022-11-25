@@ -24,9 +24,9 @@ const Track = ({ music }: ITrackProps) => {
     if (duration != null) {
       let minutes = Math.floor(duration / 60).toString();
       minutes = minutes.length == 1 ? "0" + minutes : minutes;
-      let seconds = (duration - parseInt(minutes) * 60).toString();
-      seconds = seconds.length == 1 ? "0" + seconds : seconds;
-      return minutes + ":" + seconds;
+      let seconds = parseFloat((duration - parseInt(minutes) * 60).toFixed(1)) || 0;
+
+      return minutes + `:${ seconds > 10 ? '' : '0' }` + Math.ceil(seconds);
     }
   };
   return (

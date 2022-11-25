@@ -34,17 +34,6 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
       partialRender: true,
     })
 
-    // waveSurfer.load(`${process.env.cloudFront}/${track}`)
-
-    // waveSurfer.on('ready', function () {
-    //   const pcmData = waveSurfer.exportPCM(1024, 10000, false);
-    //   console.log("*******************************************")
-    //   console.log("*******************************************")  
-    //   console.log(pcmData)
-    //   console.log("*******************************************")
-    //   console.log("*******************************************")
-    // });
-
     fetch(`${process.env.cloudFront}/${peakData}`,
       {
         method: "get",
@@ -63,7 +52,7 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
         // load peaks into wavesurfer.js
         waveSurfer.load(
           "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
-          peaks.data,
+          peaks,
         );
       })
       .catch((e) => {
@@ -79,7 +68,8 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
 
   useEffect(() => {
     if (waveSurf && duration !== 0) {
-      const progress = (time / duration).toFixed(2);
+      const durationFloat = parseFloat(duration.toFixed(1))
+      const progress = (time / durationFloat).toFixed(2);
       waveSurf.drawer!.progress(progress);
     }
   }, [duration, time, waveSurf]);
