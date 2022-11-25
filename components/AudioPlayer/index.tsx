@@ -49,7 +49,7 @@ const Audio = () => {
         }
         customProgressBarSection={[
           <div className={styles.waveform} key='audio-player-waveform' >
-            {!isEmpty(track) && <Waveform duration={duration} time={currentTime} track={track} />}
+            {!isEmpty(track) && <Waveform duration={duration} time={currentTime} peakData={peakData} />}
           </div>,
           RHAP_UI.PROGRESS_BAR,
           RHAP_UI.CURRENT_TIME,

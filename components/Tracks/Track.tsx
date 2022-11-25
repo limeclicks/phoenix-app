@@ -67,6 +67,7 @@ const Track = ({ music }: ITrackProps) => {
                 duration={duration}
                 time={music.id == id ? currentTime : 0}
                 track={music.opusFile}
+                peakData={music.peakDataFile}
               />
             </Col>
             <Col lg={1}>

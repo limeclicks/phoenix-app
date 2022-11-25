@@ -7,11 +7,10 @@ type WaveProps = {
   duration: number;
   time: number;
   track: string;
-  // Do something about data
-  // peakData: string;
+  peakData: string;
 };
 
-const Waveform = ({ duration, time, track }: WaveProps) => {
+const Waveform = ({ duration, time, track, peakData }: WaveProps) => {
   const containerRef = useRef<HTMLDivElement>();
   const dispatch = useDispatch();
   const [waveSurf, setWaveSurf] = useState<WaveSurfer | null>(null);
@@ -32,7 +31,7 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
       partialRender: true,
     })
 
-    waveSurfer.load(`${process.env.cloudFront}/${track}`)
+    // waveSurfer.load(`${process.env.cloudFront}/${track}`)
 
     // waveSurfer.on('ready', function () {
     //   const pcmData = waveSurfer.exportPCM(1024, 10000, false);
@@ -43,30 +42,30 @@ const Waveform = ({ duration, time, track }: WaveProps) => {
     //   console.log("*******************************************")
     // });
 
-    // fetch('/pcm.json', //`${process.env.cloudFront}/${peakData}`
-    //   {
-    //     method: "get",
-    //     headers: {
-    //       "Access-Control-Allow-Origin": "*",
-    //     },
-    //   },
-    // )
-    //   .then((response) => {
-    //     if (!response.ok) {
-    //       throw new Error("HTTP error " + response.status);
-    //     }
-    //     return response.json();
-    //   })
-    //   .then((peaks) => {
-    //     // load peaks into wavesurfer.js
-    //     waveSurfer.load(
-    //       "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
-    //       peaks,
-    //     );
-    //   })
-    //   .catch((e) => {
-    //     console.error("error", e);
-    //   });
+    fetch(`${process.env.cloudFront}/${peakData}`,
+      {
+        method: "get",
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+        },
+      },
+    )
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("HTTP error " + response.status);
+        }
+        return response.json();
+      })
+      .then((peaks) => {
+        // load peaks into wavesurfer.js
+        waveSurfer.load(
+          "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
+          peaks.data,
+        );
+      })
+      .catch((e) => {
+        console.error("error", e);
+      });
 
     setWaveSurf(waveSurfer);
 
