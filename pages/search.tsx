@@ -30,6 +30,8 @@ const Search: NextPage = () => {
 
   const handlePageClick = (event: { selected: number }) => {
     const page = event.selected + 1
+    dispatch(setLoadingStatus(true));
+    dispatch(fetchTracks(search));
     debugger
   }
 

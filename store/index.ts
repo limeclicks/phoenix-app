@@ -1,11 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit'
 import playerSlice from './playerSlice'
 import tracksSlice from './tracksSlice'
+import searchSlice from './searchSlice'
 
 export const store = configureStore({
   reducer: {
     player: playerSlice,
-    tracks: tracksSlice
+    tracks: tracksSlice,
+    search: searchSlice
   },
 })
 
