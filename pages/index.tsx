@@ -95,7 +95,7 @@ function toggleClass(e: {
   tabSelectedHeight =
     parseInt(tabSelectedHeight) <= 697 ? "auto" : tabSelectedHeight;
   let height = tabSelectedHeight == "auto" ? "auto" : tabSelectedHeight + "px";
-  e.currentTarget.parentElement.parentElemstyle.height = height;
+  e.currentTarget.parentElement.parentElement.style.height = height;
   e.currentTarget.parentElement.parentElement.style.minHeight = height;
 }
 const Home: NextPage = () => {
