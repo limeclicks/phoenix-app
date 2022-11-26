@@ -2354,6 +2354,10 @@ hr {
   .duration {
     padding-inline: 24px !important;
   }
+}
+
+.sortingHeading {
+  @include flexbox;
   .sortingMedium {
     margin-left: 7px;
 
@@ -2378,7 +2382,35 @@ hr {
     }
   }
 }
+.sortingHeadDuration {
+  @include flexbox;
+  .sortingMedium {
+    margin-left: 7px;
 
+    .decending,
+    .ascending {
+      display: inline-block;
+      width: 9px;
+      height: 7px;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+
+    .decending {
+      background: url(../images/downSorting.svg) no-repeat;
+      background-size: 9px;
+      margin-right: 1px;
+    }
+
+    .ascending {
+      background: url(../images/upSorting.svg) no-repeat;
+      background-size: 9px;
+    }
+  }
+}
+.slick-next {
+  right: 35px !important;
+}
 /****************** Row participant ****************/
 .rowParticipant,
 .singleTrackDetail {
@@ -4913,7 +4945,7 @@ input[type="number"]::-webkit-outer-spin-button {
     }
   }
   ul {
-    list-style: disc;
+    list-style: none;
     padding-left: 30px;
     margin-bottom: 28px;
     li {
@@ -6795,7 +6827,38 @@ input[type="number"]::-webkit-outer-spin-button {
       width: 100%;
     }
   }
+  /************Track Music *********/
+  @media #{$tab-portrait} {
+    .trackingRow {
+      .trackingMusicArtist {
+        @include flexbox;
+        justify-content: center;
+      }
+      .trackingWave {
+        margin-left: 36px;
+      }
+      .trackingIcons {
+        @include flexbox;
+        justify-content: center;
+      }
+    }
+  }
 
+  @media #{$mid-point-tablet} {
+    .trackingRow {
+      .trackingMusicArtist {
+        @include flexbox;
+        justify-content: center;
+      }
+      .trackingWave {
+        margin-left: 36px;
+      }
+      .trackingIcons {
+        @include flexbox;
+        justify-content: center;
+      }
+    }
+  }
   /************* Download track license Modal *************/
   .downloadTrackLicense {
     .modal-dialog {

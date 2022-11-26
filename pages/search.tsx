@@ -1,31 +1,32 @@
-import type { NextPage } from "next"
-import Head from "next/head"
-import Link from "next/link"
-import styles from "../styles/Home.module.scss"
-import { Row, Col } from "react-bootstrap"
-import React, { useEffect } from "react"
-import { useDispatch, useSelector } from "react-redux"
-import dynamic from "next/dynamic"
-import { RootState, AppDispatch } from "../store"
-import { fetchTracks, ISearch } from '../store/services/track'
-import { setLoadingStatus } from '../store/tracksSlice'
+import type { NextPage } from "next";
+import Head from "next/head";
+import { Row, Col, Form } from "react-bootstrap";
+import Select from "react-select";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import dynamic from "next/dynamic";
+import { RootState, AppDispatch } from "../store";
+import { fetchTracks, ISearch } from "../store/services/track";
+import { setLoadingStatus } from "../store/tracksSlice";
+import ReactPaginate from "react-paginate";
+
 const Track = dynamic(() => import("../components/Tracks/Track"), {
   ssr: false,
-})
+});
 
 const Search: NextPage = () => {
-  const dispatch = useDispatch<AppDispatch>()
-  const { loading, tracks } = useSelector((state: RootState) => state.tracks)
+  const dispatch = useDispatch<AppDispatch>();
+  const { loading, tracks } = useSelector((state: RootState) => state.tracks);
   let search: ISearch = {
-    q: {}
-  }
+    q: {},
+  };
 
   useEffect(() => {
     if (!loading) {
-      dispatch(setLoadingStatus(true))
-      dispatch(fetchTracks(search))
+      dispatch(setLoadingStatus(true));
+      dispatch(fetchTracks(search));
     }
-  }, [])
+  }, []);
 
   return (
     <>
@@ -35,25 +36,80 @@ const Search: NextPage = () => {
         <link rel='icon' href='/favicon.ico' />
       </Head>
 
-      <div className={styles.main}>
-        <div className='container'>
+      <div className='generalContent'>
+        <div className='fixed-container'>
           <Row>
-            <Col lg={8}>
-              <div style={{ color: "#6e7377", paddingLeft: "25px" }}>
-                Title/Artist
+            <Col lg={9} style={{ marginTop: "35px" }}>
+              <h1>Tracks(8921)</h1>
+            </Col>
+            <Col lg={3} style={{ marginBottom: "50px" }}>
+              <form>
+                <Form.Label className='required'>Sort By:</Form.Label>
+                <Select
+                  className='react-select-container'
+                  classNamePrefix='react-select'
+                  placeholder='Featured'
+                  // options={options}
+                  // onChange={(e) => handleFilterDropdown(e)}
+                  defaultValue='Featured'
+                  isSearchable={false}
+                  theme={(theme) => ({
+                    ...theme,
+                    colors: {
+                      ...theme.colors,
+                      primary: "#c0d72d",
+                    },
+                    height: 43,
+                  })}
+                />
+              </form>
+            </Col>
+          </Row>
+          <Row>
+            <Col lg={8} md={6} sm={4}>
+              <div
+                style={{ color: "#6e7377", paddingLeft: "25px" }}
+                className='sortingHeading'>
+                <div className='sortingArtistName'>Title/Artist</div>
+                <div className='sortingMedium'>
+                  <a className='decending'></a>
+                  <a className='ascending'></a>
+                </div>
               </div>
             </Col>
-            <Col lg={4}>
+            <Col lg={4} md={6} sm={8}>
               <div
+                className='sortingHeadDuration'
                 style={{
                   marginBottom: "5px",
                   color: "#6e7377",
                 }}>
-                Duration
+                <div className='sortingDuration'>Duration</div>
+                <div className='sortingMedium'>
+                  <a className='decending'></a>
+                  <a className='ascending'></a>
+                </div>
               </div>
             </Col>
           </Row>
-          { tracks.map( (track) => <Track music={track} key={track.id} /> ) }
+          {tracks.map((track) => (
+            <Track music={track} key={track.id} />
+          ))}
+          <Row>
+            <Col lg={12}>
+              <ReactPaginate
+                nextLabel='next'
+                previousLabel='prev'
+                marginPagesDisplayed={2}
+                pageRangeDisplayed={3}
+                breakClassName={"break-me"}
+                pageCount={50}
+                // onPageChange={handlePageClick}
+                containerClassName={"pagination"}
+                activeClassName={"active"}
+              />
+            </Col>
+          </Row>
         </div>
       </div>
     </>
