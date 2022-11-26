@@ -30,6 +30,7 @@ interface Tracks {
   totalRecords: number,
   totalPages: number,
   currentPage: number,
+  limit: number,
   loading: Boolean
 }
 
@@ -37,7 +38,8 @@ const initialState = {
   tracks: [],
   totalRecords: 0,
   totalPages: 0,
-  currentPage: 0,
+  currentPage: 1,
+  limit: 25,
   loading: false
 } as Tracks
 
@@ -51,7 +53,9 @@ const playerSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(fetchTracks.fulfilled, (state, action) => {
-      state.tracks = action.payload.tracks;
+      state.tracks = action.payload.tracks
+      state.totalRecords = action.payload.totalRecords
+      state.totalPages = Math.ceil(action.payload.totalRecords/26)
       state.loading = false;
     });
   },

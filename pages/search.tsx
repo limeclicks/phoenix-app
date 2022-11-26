@@ -16,7 +16,7 @@ const Track = dynamic(() => import("../components/Tracks/Track"), {
 
 const Search: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, tracks } = useSelector((state: RootState) => state.tracks);
+  const { loading, tracks, totalRecords, totalPages, currentPage } = useSelector((state: RootState) => state.tracks);
   let search: ISearch = {
     q: {},
   };
@@ -27,6 +27,11 @@ const Search: NextPage = () => {
       dispatch(fetchTracks(search));
     }
   }, []);
+
+  const handlePageClick = (event: { selected: number }) => {
+    const page = event.selected + 1
+    debugger
+  }
 
   return (
     <>
@@ -95,7 +100,7 @@ const Search: NextPage = () => {
           {tracks.map((track) => (
             <Track music={track} key={track.id} />
           ))}
-          <Row>
+          {(totalRecords > 0) && <Row>
             <Col lg={12}>
               <ReactPaginate
                 nextLabel='next'
@@ -103,13 +108,13 @@ const Search: NextPage = () => {
                 marginPagesDisplayed={2}
                 pageRangeDisplayed={3}
                 breakClassName={"break-me"}
-                pageCount={50}
-                // onPageChange={handlePageClick}
+                pageCount={totalPages}
+                onPageChange={handlePageClick}
                 containerClassName={"pagination"}
                 activeClassName={"active"}
               />
             </Col>
-          </Row>
+          </Row>}
         </div>
       </div>
     </>
