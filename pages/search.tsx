@@ -11,7 +11,7 @@ import { updatePage } from "../store/searchSlice";
 import { setLoadingStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
 import { cloneDeep } from "lodash";
-
+import Filters from '../components/Tracks/Filters';
 const Track = dynamic(() => import("../components/Tracks/Track"), {
   ssr: false,
 });
@@ -45,6 +45,8 @@ const Search: NextPage = () => {
 
       <div className='generalContent'>
         <div className='fixed-container'>
+          <Filters />
+          <br />
           <Row>
             <Col lg={9} style={{ marginTop: "35px" }}>
               <h1>Tracks({totalRecords})</h1>

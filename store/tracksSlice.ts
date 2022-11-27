@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { fetchTracks } from './services/track'
+import { sortBy } from 'lodash'
 
 export interface ITrack {
   _id: string,
@@ -73,7 +74,7 @@ const playerSlice = createSlice({
       state.totalRecords = action.payload.totalRecords
       state.totalPages = Math.ceil(action.payload.totalRecords/26)
       state.loading = false;
-      state.genresCount = action.payload.genresCount
+      state.genresCount = sortBy(action.payload.genresCount, genre => genre['_id'] ) 
       state.vocalsCount = action.payload.vocalsCount
       state.themesCount = action.payload.themesCount
       state.moodsCount = action.payload.moodsCount
