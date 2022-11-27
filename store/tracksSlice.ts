@@ -25,13 +25,24 @@ export interface ITrack {
   progress: 0
 }
 
+interface ICount {
+  _id: string,
+  count: number
+}
+
 interface Tracks {
   tracks: Array<ITrack>,
   totalRecords: number,
   totalPages: number,
   currentPage: number,
   limit: number,
-  loading: Boolean
+  loading: Boolean,
+  genresCount: Array<ICount>,
+  vocalsCount: Array<ICount>,
+  themesCount: Array<ICount>,
+  moodsCount: Array<ICount>,
+  instrumentsCount: Array<ICount>
+
 }
 
 const initialState = {
@@ -40,7 +51,12 @@ const initialState = {
   totalPages: 0,
   currentPage: 1,
   limit: 25,
-  loading: false
+  loading: false,
+  genresCount: [],
+  vocalsCount: [],
+  themesCount: [],
+  moodsCount: [],
+  instrumentsCount: []
 } as Tracks
 
 const playerSlice = createSlice({
@@ -57,6 +73,11 @@ const playerSlice = createSlice({
       state.totalRecords = action.payload.totalRecords
       state.totalPages = Math.ceil(action.payload.totalRecords/26)
       state.loading = false;
+      state.genresCount = action.payload.genresCount
+      state.vocalsCount = action.payload.vocalsCount
+      state.themesCount = action.payload.themesCount
+      state.moodsCount = action.payload.moodsCount
+      state.instrumentsCount = action.payload.instrumentsCount
     });
   },
 })
