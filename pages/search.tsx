@@ -6,20 +6,20 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import dynamic from "next/dynamic";
 import { RootState, AppDispatch } from "../store";
-import { fetchTracks, ISearch } from "../store/services/track";
+import { fetchTracks } from "../store/services/track";
+import { updatePage } from "../store/searchSlice";
 import { setLoadingStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
+import { cloneDeep } from "lodash";
 
 const Track = dynamic(() => import("../components/Tracks/Track"), {
   ssr: false,
 });
 
 const Search: NextPage = () => {
-  const dispatch = useDispatch<AppDispatch>();
-  const { loading, tracks, totalRecords, totalPages, currentPage } = useSelector((state: RootState) => state.tracks);
-  let search: ISearch = {
-    q: {},
-  };
+  const dispatch = useDispatch<AppDispatch>()
+  const { loading, tracks, totalRecords, totalPages, currentPage } = useSelector((state: RootState) => state.tracks)
+  let search = cloneDeep(useSelector((state: RootState) => state.search)) 
 
   useEffect(() => {
     if (!loading) {
@@ -29,10 +29,10 @@ const Search: NextPage = () => {
   }, []);
 
   const handlePageClick = (event: { selected: number }) => {
-    const page = event.selected + 1
-    dispatch(setLoadingStatus(true));
-    dispatch(fetchTracks(search));
-    debugger
+    search.page = event.selected + 1
+    dispatch(setLoadingStatus(true))
+    dispatch(updatePage(search))
+    dispatch(fetchTracks(search))
   }
 
   return (
@@ -47,7 +47,7 @@ const Search: NextPage = () => {
         <div className='fixed-container'>
           <Row>
             <Col lg={9} style={{ marginTop: "35px" }}>
-              <h1>Tracks(8921)</h1>
+              <h1>Tracks({totalRecords})</h1>
             </Col>
             <Col lg={3} style={{ marginBottom: "50px" }}>
               <form>
