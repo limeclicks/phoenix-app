@@ -318,7 +318,7 @@ textarea.form-control {
     display: none;
   }
 
-  &>.tooltip-inner {
+  & > .tooltip-inner {
     border: 1px solid $headerColor;
     background-color: $headerColor;
     border-radius: 8px;
@@ -401,7 +401,6 @@ header {
             @include transition(all 0.25s ease-in-out);
 
             svg {
-
               path,
               line {
                 @include transition(all 0.25s ease-in-out);
@@ -429,7 +428,6 @@ header {
               }
 
               svg {
-
                 path,
                 line {
                   stroke: $headerColor;
@@ -678,7 +676,6 @@ footer {
 
 /************** New theme checkbox **************/
 .newThemeRadio {
-
   /* Base for label styling */
   [type="radio"]:not(:checked),
   [type="radio"]:checked {
@@ -686,7 +683,7 @@ footer {
     left: 0;
     opacity: 0.01;
 
-    &+label {
+    & + label {
       position: relative;
       padding-left: 32px;
       font-size: 16px;
@@ -724,48 +721,48 @@ footer {
     }
   }
 
-  [type="radio"]:checked+label:before {
+  [type="radio"]:checked + label:before {
     opacity: 1;
   }
 
   /* checked mark aspect changes */
-  [type="radio"]:not(:checked)+label:after {
+  [type="radio"]:not(:checked) + label:after {
     opacity: 0;
     -webkit-transform: scale(0) rotate(45deg);
     transform: scale(0) rotate(45deg);
   }
 
-  [type="radio"]:checked+label:after {
+  [type="radio"]:checked + label:after {
     opacity: 1;
     -webkit-transform: scale(1) rotate(0);
     transform: scale(1) rotate(0);
   }
 
   /* Disabled radio */
-  [type="radio"]:disabled:not(:checked)+label:before,
-  [type="radio"]:disabled:checked+label:before {
+  [type="radio"]:disabled:not(:checked) + label:before,
+  [type="radio"]:disabled:checked + label:before {
     box-shadow: none;
     border-color: #bbb;
     background-color: #e9e9e9;
   }
 
-  [type="radio"]:disabled:checked+label:after {
+  [type="radio"]:disabled:checked + label:after {
     color: #777;
   }
 
-  [type="radio"]:disabled+label {
+  [type="radio"]:disabled + label {
     color: #aaa;
   }
 
   /* Accessibility */
-  [type="radio"]:checked:focus+label:before,
-  [type="radio"]:not(:checked):focus+label:before {
+  [type="radio"]:checked:focus + label:before,
+  [type="radio"]:not(:checked):focus + label:before {
     opacity: 1;
   }
 
   &.roundShape {
     input[type="radio"] {
-      &+label {
+      & + label {
         &:before {
           border: 1px solid $textClr;
           width: 20px;
@@ -887,16 +884,16 @@ footer {
     cursor: pointer;
   }
 
-  .custom-control-input:checked~.custom-control-label::before {
+  .custom-control-input:checked ~ .custom-control-label::before {
     border-color: $green-light;
     background-color: $green-light;
   }
 
-  .custom-control-input:focus:not(:checked)~.custom-control-label::before {
+  .custom-control-input:focus:not(:checked) ~ .custom-control-label::before {
     border-color: $green-light;
   }
 
-  .custom-control-input:focus~.custom-control-label::before {
+  .custom-control-input:focus ~ .custom-control-label::before {
     box-shadow: 0 0 0 0.2rem hsl(68deg, 80%, 75%);
   }
 }
@@ -1492,8 +1489,8 @@ hr {
   margin-right: -7.5px;
   margin-left: -7.5px;
 
-  &>.col,
-  &>[class*="col-"] {
+  & > .col,
+  & > [class*="col-"] {
     padding-right: 7.5px;
     padding-left: 7.5px;
   }
@@ -1564,7 +1561,7 @@ hr {
           content: none;
         }
 
-        &>div {
+        & > div {
           height: 105px;
         }
       }
@@ -1690,7 +1687,7 @@ hr {
 
 /******************* Sticky Filter *****************/
 .stickUp {
-  &>div {
+  & > div {
     z-index: 1020 !important;
   }
 }
@@ -2009,7 +2006,7 @@ hr {
     }
 
     input[data-index="0"] {
-      &~.MuiSlider-valueLabel {
+      & ~ .MuiSlider-valueLabel {
         top: 40px;
 
         .rangeDuration {
@@ -2023,7 +2020,7 @@ hr {
     }
 
     input[data-index="1"] {
-      &~.MuiSlider-valueLabel {
+      & ~ .MuiSlider-valueLabel {
         .rangeDuration {
           span {
             &:first-child {
@@ -2063,7 +2060,7 @@ hr {
   .aboutPlan {
     padding: 18px 15px 10px 36px;
 
-    &>* {
+    & > * {
       display: block;
     }
 
@@ -2533,7 +2530,6 @@ hr {
     padding-right: 20px;
 
     svg {
-
       path,
       line {
         @include transition(all 0.25s ease-in-out);
@@ -2584,7 +2580,6 @@ hr {
           @include transition(all 0.25s ease-in-out);
 
           svg {
-
             path,
             line {
               @include transition(all 0.25s ease-in-out);
@@ -2611,7 +2606,6 @@ hr {
             }
 
             svg {
-
               path,
               line {
                 stroke: $headerColor;
@@ -2625,7 +2619,6 @@ hr {
     a {
       &.controlActive {
         svg {
-
           path,
           line {
             stroke: $green-light;
@@ -2865,7 +2858,7 @@ hr {
     transform: scale(0.99);
   }
 
-  &>div {
+  & > div {
     aspect-ratio: 1/1;
     width: 100%;
 
@@ -2926,7 +2919,7 @@ hr {
     -webkit-animation: fade-in-fwd 0.6s cubic-bezier(0.39, 0.575, 0.565, 1) both;
     animation: fade-in-fwd 0.6s cubic-bezier(0.39, 0.575, 0.565, 1) both;
 
-    &>div {
+    & > div {
       width: 320px;
 
       img {
@@ -2946,7 +2939,7 @@ hr {
     @include align-items(center);
     gap: 3px;
 
-    &>div {
+    & > div {
       background-color: #333;
       height: 100%;
       width: 6px;
@@ -2978,7 +2971,6 @@ hr {
   }
 
   @-webkit-keyframes sk-stretchdelay {
-
     0%,
     40%,
     100% {
@@ -2991,7 +2983,6 @@ hr {
   }
 
   @keyframes sk-stretchdelay {
-
     0%,
     40%,
     100% {
@@ -3160,7 +3151,6 @@ hr {
 }
 
 @-webkit-keyframes sk-circleFadeDelay {
-
   0%,
   39%,
   100% {
@@ -3173,7 +3163,6 @@ hr {
 }
 
 @keyframes sk-circleFadeDelay {
-
   0%,
   39%,
   100% {
@@ -3480,7 +3469,6 @@ section {
 
           .tabImg {
             svg {
-
               path,
               line {
                 stroke: $white;
@@ -3591,7 +3579,8 @@ section {
               overflow: hidden;
 
               span {
-                background: rgb(49 52 56 / 20%) url(../images/playIcon.svg) no-repeat center;
+                background: rgb(49 52 56 / 20%) url(../images/playIcon.svg)
+                  no-repeat center;
                 background-size: 48px;
                 position: absolute;
                 inset: 0;
@@ -3668,7 +3657,7 @@ section {
             }
           }
 
-          &>div {
+          & > div {
             border-bottom: 1px solid rgb(240 242 244 / 10%);
             padding: 27px 0 28px;
 
@@ -3686,7 +3675,6 @@ section {
 
           .tabImg {
             svg {
-
               path,
               line {
                 stroke: $white;
@@ -3703,7 +3691,7 @@ section {
       }
 
       .tab.tabSelected {
-        &+.tabsContent {
+        & + .tabsContent {
           opacity: 1;
           z-index: 99;
         }
@@ -3721,7 +3709,8 @@ section {
 }
 
 .pricing {
-  background: url("../images/homeBG2.png") no-repeat $headerColor bottom 50px center;
+  background: url("../images/homeBG2.png") no-repeat $headerColor bottom 50px
+    center;
   background-size: contain;
   padding-block: 90px;
   position: relative;
@@ -3814,7 +3803,8 @@ section {
         width: 95px;
         height: 95px;
         border-radius: 100px;
-        background: url("../images/personalUser.svg") no-repeat $textClr center center;
+        background: url("../images/personalUser.svg") no-repeat $textClr center
+          center;
         position: absolute;
         top: -47.5px;
         left: 50%;
@@ -3832,7 +3822,8 @@ section {
 
         &::before {
           content: "";
-          background: url("../images/commercialUser.svg") no-repeat $green-light center center;
+          background: url("../images/commercialUser.svg") no-repeat $green-light
+            center center;
         }
       }
 
@@ -3851,7 +3842,8 @@ section {
 
         &::before {
           content: "";
-          background: url("../images/enterprisesIcon.svg") no-repeat #313438 center center;
+          background: url("../images/enterprisesIcon.svg") no-repeat #313438
+            center center;
         }
       }
     }
@@ -3918,7 +3910,7 @@ section {
           inset: initial;
           padding-block: 30px 35px;
 
-          &>p {
+          & > p {
             font-size: 18px;
             font-weight: 400;
             line-height: 1.56;
@@ -4038,7 +4030,7 @@ section {
       transform: scale(0.99);
     }
 
-    &>div {
+    & > div {
       max-height: 250px;
       height: 250px;
       border-radius: 20px;
@@ -4145,7 +4137,8 @@ section {
           width: 110px;
           height: 110px;
           border-radius: 110px;
-          background: $green-light url(../images/comparePlaylist.svg) no-repeat center;
+          background: $green-light url(../images/comparePlaylist.svg) no-repeat
+            center;
           background-size: 51px;
           display: block;
           position: absolute;
@@ -4529,7 +4522,7 @@ input[type="file"]::file-selector-button {
   select {
     appearance: none;
 
-    &+.circularBtn {
+    & + .circularBtn {
       background-color: white;
     }
   }
@@ -4562,7 +4555,7 @@ input[type="file"]::file-selector-button {
   input[type="radio"].toggle {
     display: none;
 
-    &+label {
+    & + label {
       cursor: pointer;
       min-width: 60px;
       margin-bottom: 0;
@@ -4580,7 +4573,7 @@ input[type="file"]::file-selector-button {
       }
     }
 
-    &.toggleLeft+label {
+    &.toggleLeft + label {
       border-right: 0;
 
       &:after {
@@ -4588,7 +4581,7 @@ input[type="file"]::file-selector-button {
       }
     }
 
-    &.toggleRight+label {
+    &.toggleRight + label {
       margin-left: -5px;
 
       &:after {
@@ -4596,7 +4589,7 @@ input[type="file"]::file-selector-button {
       }
     }
 
-    &:checked+label {
+    &:checked + label {
       cursor: default;
       color: $headerColor;
       transition: color 200ms;
@@ -4647,7 +4640,7 @@ input[type="file"]::file-selector-button {
 
   input {
     &:checked {
-      &+label {
+      & + label {
         background: #c1d72e;
 
         &:after {
@@ -4681,7 +4674,7 @@ input[type="file"]::file-selector-button {
     transform: translate(-50%, -50%);
   }
 
-  &>label {
+  & > label {
     max-width: 100%;
     width: 100%;
     height: inherit;
@@ -4689,18 +4682,18 @@ input[type="file"]::file-selector-button {
     padding: 0;
     border: none;
 
-    &>svg {
+    & > svg {
       display: none !important;
     }
 
-    &>div {
+    & > div {
       span {
         display: none !important;
       }
     }
   }
 
-  &+p {
+  & + p {
     font-size: 13px;
     margin-block: 5px;
     color: $textClr;
@@ -4947,7 +4940,8 @@ input[type="number"]::-webkit-outer-spin-button {
               color: $white;
 
               &:after {
-                filter: invert(100%) sepia(0%) saturate(1%) hue-rotate(280deg) brightness(103%) contrast(101%);
+                filter: invert(100%) sepia(0%) saturate(1%) hue-rotate(280deg)
+                  brightness(103%) contrast(101%);
               }
             }
           }
@@ -5064,7 +5058,7 @@ input[type="number"]::-webkit-outer-spin-button {
         border-radius: 18px;
         overflow: hidden;
 
-        &>div {
+        & > div {
           width: 100%;
           aspect-ratio: 1/1;
         }
@@ -5245,7 +5239,8 @@ input[type="number"]::-webkit-outer-spin-button {
   height: auto;
   min-height: 64px;
   z-index: 999;
-  -webkit-animation: slide-in-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  -webkit-animation: slide-in-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)
+    both;
   animation: slide-in-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 
   .cookiesInner {
@@ -5579,7 +5574,7 @@ input[type="number"]::-webkit-outer-spin-button {
 /******************** Responsive Behaviour *****************/
 @media #{$desktop-between} {
   .stickUp {
-    &>div {
+    & > div {
       .filterBar {
         margin-inline: -20px;
         transition: all 0.2s ease-in-out;
@@ -5685,7 +5680,6 @@ input[type="number"]::-webkit-outer-spin-button {
 @media #{$tab-landscape} {
   .testimonial {
     .carousel {
-
       .carousel-control-next,
       .carousel-control-prev {
         display: none;
@@ -5960,8 +5954,9 @@ input[type="number"]::-webkit-outer-spin-button {
 
           grid-template-columns: 50px 50px 50px 50px;
           grid-template-rows: auto;
-          grid-template-areas: "provider provider"
-          "trackCount planRate";
+          grid-template-areas:
+            "provider provider"
+            "trackCount planRate";
           grid-template-columns: 60% 1fr;
         }
       }
@@ -6084,7 +6079,6 @@ input[type="number"]::-webkit-outer-spin-button {
             min-width: 300px;
 
             .aboutSong {
-
               .songName,
               .songArtist a {
                 max-width: 220px !important;
@@ -6158,7 +6152,6 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 @media #{$tab-portrait} {
-
   /************** Mood Slider ***********/
   .moodSlider {
     padding-block: 65px 80px;
@@ -6229,7 +6222,8 @@ input[type="number"]::-webkit-outer-spin-button {
             right: 24px;
 
             .navbar-toggler-icon {
-              background: url("../images/closeConditional.svg") no-repeat center transparent;
+              background: url("../images/closeConditional.svg") no-repeat center
+                transparent;
             }
           }
 
@@ -6261,8 +6255,7 @@ input[type="number"]::-webkit-outer-spin-button {
             opacity: 1;
             z-index: 1100;
 
-            &> {
-
+            & > {
               .nav-link,
               .dropdown:not(.headerAccount) {
                 padding: 0;
@@ -6349,7 +6342,8 @@ input[type="number"]::-webkit-outer-spin-button {
           margin: 0 -20px;
           width: auto;
           max-width: inherit;
-          -webkit-animation: fade-in 1.2s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+          -webkit-animation: fade-in 1.2s cubic-bezier(0.39, 0.575, 0.565, 1)
+            both;
           animation: fade-in 1.2s cubic-bezier(0.39, 0.575, 0.565, 1) both;
 
           .tabsInnerContent {
@@ -6408,7 +6402,7 @@ input[type="number"]::-webkit-outer-spin-button {
           width: auto;
           max-width: inherit;
 
-          &+.tabsContent {
+          & + .tabsContent {
             opacity: 1;
             z-index: 99;
             display: flex;
@@ -6548,7 +6542,8 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .trackRowWrapper {
-    &:not(.userListingWrapper .trackRowWrapper, .trackListingBlock .trackRowWrapper) {
+    &:not(.userListingWrapper .trackRowWrapper, .trackListingBlock
+        .trackRowWrapper) {
       margin-inline: -20px;
       margin-block-start: 28px;
 
@@ -6663,7 +6658,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
   /*************** Filter behaviuor *************/
   .stickUp {
-    &>div {
+    & > div {
       .filterBar {
         margin: 0 -20px 30px;
       }
@@ -6689,7 +6684,7 @@ input[type="number"]::-webkit-outer-spin-button {
             overflow-x: hidden;
             overflow-y: auto;
 
-            &+.filterChildren {
+            & + .filterChildren {
               max-height: 30vh;
               overflow-x: hidden;
               overflow-y: auto;
@@ -6725,7 +6720,6 @@ input[type="number"]::-webkit-outer-spin-button {
 
   .stickyPlayermobile {
     .stickyMiniPlayerInner {
-
       .waveWithDuration,
       .volumeBarWrapper,
       .btn {
@@ -6831,7 +6825,7 @@ input[type="number"]::-webkit-outer-spin-button {
     gap: 10px;
     @include justify-content(center);
 
-    &>div {
+    & > div {
       width: 20vw;
       height: 35px;
       margin-bottom: 15px !important;
@@ -6914,7 +6908,7 @@ input[type="number"]::-webkit-outer-spin-button {
       aspect-ratio: 1;
       transform: scale(0.9);
 
-      &>div {
+      & > div {
         max-height: initial;
         height: calc((100vw - 40px) / 2);
         aspect-ratio: 1;
@@ -6940,7 +6934,7 @@ input[type="number"]::-webkit-outer-spin-button {
       .carousel-inner {
         .carousel-item {
           .carousel-caption {
-            &>p {
+            & > p {
               font-size: 15px;
             }
 
@@ -7169,7 +7163,8 @@ ul.pagination {
 
         &:hover {
           a {
-            background: url(../images/rightChevron.svg) no-repeat center $green-light;
+            background: url(../images/rightChevron.svg) no-repeat center
+              $green-light;
           }
         }
       }
@@ -7196,7 +7191,8 @@ ul.pagination {
 
         &:hover {
           a {
-            background: url(../images/rightChevron.svg) no-repeat center $green-light;
+            background: url(../images/rightChevron.svg) no-repeat center
+              $green-light;
           }
         }
       }
@@ -7242,7 +7238,7 @@ ul.pagination {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.19;
-  letter-spacing: -.4px;
+  letter-spacing: -0.4px;
   border-radius: 0;
   text-transform: capitalize;
 
@@ -7270,6 +7266,7 @@ ul.pagination {
   color: #fff;
   padding: 5px 10px;
 
+
   .filter-item {
     font-size: 14px;
     padding: 5px 8px;
@@ -7288,3 +7285,26 @@ ul.pagination {
     color: #000;
   }
 }
+
+
+.css-14el2xx-placeholder {
+  margin-left: 25px !important;
+}
+.css-1s2u09g-control {
+  border-radius: 30px !important;
+  height: 56px;
+}
+.css-1pahdxg-control {
+  box-shadow: none !important;
+
+  &:hover {
+    border-radius: 30px !important;
+    border-color: #000000 !important;
+  }
+}
+.css-6j8wv5-Input {
+  height: 46px !important;
+}
+
+
+
