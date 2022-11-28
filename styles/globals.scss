@@ -7281,6 +7281,10 @@ ul.pagination {
       border-color: #313438;
       color: #000;
     }
-
+  }
+  .filter-item-active{
+    background-color: $green-light;
+    border-color: #313438;
+    color: #000;
   }
 }

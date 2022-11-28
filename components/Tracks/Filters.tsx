@@ -1,19 +1,40 @@
 import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { HiChevronDown, HiChevronUp } from 'react-icons/hi'
+import { cloneDeep, remove } from 'lodash'
 import { InfinitySpin } from 'react-loader-spinner'
 import { RootState } from '../../store'
 import { ICount } from '../../store/tracksSlice'
-import { Button, Col, Row } from 'react-bootstrap'
+import { Button } from 'react-bootstrap'
+import { updateQuery } from '../../store/searchSlice'
+import { fetchTracks } from '../../store/services/track'
 
 interface ICountProps {
-  list: Array<ICount>;
+  type: string,
+  list: Array<ICount>
 }
 
-const FilterList = ({ list }: ICountProps) => {
+const FilterList = ({ type, list }: ICountProps) => {
+  const dispatch = useDispatch()
+  let search = cloneDeep(useSelector((state: RootState) => state.search)) 
+  
+  const searchTracks = (searchItem: string) => {
+    search.query[type] = search.query[type] || []
+    if(search.query[type].includes(searchItem)) {
+      search.query[type] = remove(search.query[type], searchItem)
+      debugger
+    } else {
+      search.query[type].push(searchItem)
+    }
+    dispatch(updateQuery(search))
+    dispatch(fetchTracks(search))
+  }
+
   return (
     <div className='filter-items'>
-      {list.map((item: ICount) => { return <Button size='sm' className='filter-btn filter-item'> {`${item["_id"]} (${item["count"]})`}</Button> })}
+      {list.map((item: ICount) => { return <Button onClick={(e) => searchTracks(item["_id"]) } size='sm' className={`filter-btn filter-item ${search.query[type] && search.query[type].includes(item["_id"]) ? 'filter-item-active' : ''}`}> 
+        {`${item["_id"]} (${item["count"]})`}
+      </Button> })}
     </div>
 
   )
@@ -21,22 +42,23 @@ const FilterList = ({ list }: ICountProps) => {
 
 const Filters = () => {
   const { loading, genresCount, vocalsCount, themesCount, moodsCount, instrumentsCount } = useSelector((state: RootState) => state.tracks)
-  const filters = ['Vocals', 'Genres', 'Moods', 'Themes', 'Duration/Tempo', 'Instruments', 'Settings']
+  const filters = ['vocals', 'genres', 'moods', 'themes', 'duration/Tempo', 'instruments', 'settings']
   const [active, setActive] = useState('')
   const options = () => {
     switch (active) {
-      case "Vocals": return <FilterList list={vocalsCount} />;
-      case "Genres": return <FilterList list={genresCount} />;
-      case "Moods": return <FilterList list={moodsCount} />;
-      case "Themes": return <FilterList list={themesCount} />;
-      case "Duration/Tempo": return <div>Duration/Tempo</div>;
-      case "Instruments": return <FilterList list={instrumentsCount} />;
-      case "Settings": return <div>Settings</div>;
+      case "vocals": return <FilterList type={active} list={vocalsCount} />;
+      case "genres": return <FilterList type={active} list={genresCount} />;
+      case "moods": return <FilterList type={active} list={moodsCount} />;
+      case "themes": return <FilterList type={active} list={themesCount} />;
+      case "duration/Tempo": return <div>Duration/Tempo</div>;
+      case "instruments": return <FilterList type={active} list={instrumentsCount} />;
+      case "settings": return <div>Settings</div>;
     }
   }
 
   const handleActive = (filter: string) => {
     (active === filter) ? setActive('') : setActive(filter)
+    console.log("Check State: ", active)
   }
 
   return (
