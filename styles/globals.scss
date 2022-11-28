@@ -7245,11 +7245,13 @@ ul.pagination {
   letter-spacing: -.4px;
   border-radius: 0;
   text-transform: capitalize;
+
   &:hover {
     background-color: #313438;
     border-color: #313438;
     color: #fff;
   }
+
   &:active {
     background-color: $darkGrey !important;
     border-color: $darkGrey !important;
@@ -7267,11 +7269,18 @@ ul.pagination {
   background-color: $darkGrey;
   color: #fff;
   padding: 5px 10px;
-  .filter-item{
+
+  .filter-item {
     font-size: 14px;
     padding: 5px 8px;
     color: #fff;
     margin-bottom: 5px;
+
+    &:hover {
+      background-color: $green-light;
+      border-color: #313438;
+      color: #000;
+    }
+
   }
 }
-
