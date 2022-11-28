@@ -1,6 +1,6 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import { Row, Col, Form } from "react-bootstrap";
+import { Row, Col, Form, Button } from "react-bootstrap";
 import Select from "react-select";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,15 +11,17 @@ import { updatePage } from "../store/searchSlice";
 import { setLoadingStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
 import { cloneDeep } from "lodash";
-import Filters from '../components/Tracks/Filters';
+import Filters from "../components/Tracks/Filters";
+import SearchTrack from "../components/Tracks/SearchTrack";
 const Track = dynamic(() => import("../components/Tracks/Track"), {
   ssr: false,
 });
 
 const Search: NextPage = () => {
-  const dispatch = useDispatch<AppDispatch>()
-  const { loading, tracks, totalRecords, totalPages, currentPage } = useSelector((state: RootState) => state.tracks)
-  let search = cloneDeep(useSelector((state: RootState) => state.search)) 
+  const dispatch = useDispatch<AppDispatch>();
+  const { loading, tracks, totalRecords, totalPages, currentPage, limit } =
+    useSelector((state: RootState) => state.tracks);
+  let search = cloneDeep(useSelector((state: RootState) => state.search));
 
   useEffect(() => {
     if (!loading) {
@@ -29,11 +31,11 @@ const Search: NextPage = () => {
   }, []);
 
   const handlePageClick = (event: { selected: number }) => {
-    search.page = event.selected + 1
-    dispatch(setLoadingStatus(true))
-    dispatch(updatePage(search))
-    dispatch(fetchTracks(search))
-  }
+    search.page = event.selected + 1;
+    dispatch(setLoadingStatus(true));
+    dispatch(updatePage(search));
+    dispatch(fetchTracks(search));
+  };
 
   return (
     <>
@@ -45,8 +47,13 @@ const Search: NextPage = () => {
 
       <div className='generalContent'>
         <div className='fixed-container'>
+          {/* <SearchTrack /> */}
+
+          {/* <SearchTrack /> */}
+          <br />
           <Filters />
           <br />
+          <Row></Row>
           <Row>
             <Col lg={9} style={{ marginTop: "35px" }}>
               <h1>Tracks({totalRecords})</h1>
@@ -104,21 +111,35 @@ const Search: NextPage = () => {
           {tracks.map((track) => (
             <Track music={track} key={track.id} />
           ))}
-          {(totalRecords > 0) && <Row>
-            <Col lg={12}>
-              <ReactPaginate
-                nextLabel='next'
-                previousLabel='prev'
-                marginPagesDisplayed={2}
-                pageRangeDisplayed={3}
-                breakClassName={"break-me"}
-                pageCount={totalPages}
-                onPageChange={handlePageClick}
-                containerClassName={"pagination"}
-                activeClassName={"active"}
-              />
-            </Col>
-          </Row>}
+          {totalRecords > 0 && (
+            <Row>
+              <Col lg={8} className='d-flex justify-content-end'>
+                <form className='d-flex align-items-center justify-content-center'>
+                  <Form.Label className='requiredLabel px-2 mb-0'>
+                    Per Page:
+                  </Form.Label>
+                  <Select
+                    className='react-select-container '
+                    classNamePrefix='react-select'
+                    placeholder={totalPages}
+                  />
+                </form>
+              </Col>
+              <Col lg={4}>
+                <ReactPaginate
+                  nextLabel='next'
+                  previousLabel='prev'
+                  marginPagesDisplayed={2}
+                  pageRangeDisplayed={3}
+                  breakClassName={"break-me"}
+                  pageCount={totalPages}
+                  onPageChange={handlePageClick}
+                  containerClassName={"pagination"}
+                  activeClassName={"active"}
+                />
+              </Col>
+            </Row>
+          )}
         </div>
       </div>
     </>
