@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useSelector } from 'react-redux'
 import { HiChevronDown, HiChevronUp } from 'react-icons/hi'
+import { InfinitySpin } from 'react-loader-spinner'
 import { RootState } from '../../store'
 import { ICount } from '../../store/tracksSlice'
 import { Button, Col, Row } from 'react-bootstrap'
@@ -19,33 +20,36 @@ const FilterList = ({ list }: ICountProps) => {
 }
 
 const Filters = () => {
-  const { genresCount, vocalsCount, themesCount, moodsCount, instrumentsCount } = useSelector((state: RootState) => state.tracks)
+  const { loading, genresCount, vocalsCount, themesCount, moodsCount, instrumentsCount } = useSelector((state: RootState) => state.tracks)
   const filters = ['Vocals', 'Genres', 'Moods', 'Themes', 'Duration/Tempo', 'Instruments', 'Settings']
   const [active, setActive] = useState('')
   const options = () => {
-    switch(active) {
-      case "Vocals":   return <FilterList list={vocalsCount} />;
-      case "Genres":   return <FilterList list={genresCount} />;
+    switch (active) {
+      case "Vocals": return <FilterList list={vocalsCount} />;
+      case "Genres": return <FilterList list={genresCount} />;
       case "Moods": return <FilterList list={moodsCount} />;
-      case "Themes":  return <FilterList list={themesCount} />;
-      case "Duration/Tempo":   return <div>Duration/Tempo</div>;
-      case "Instruments":   return <FilterList list={instrumentsCount} />;
+      case "Themes": return <FilterList list={themesCount} />;
+      case "Duration/Tempo": return <div>Duration/Tempo</div>;
+      case "Instruments": return <FilterList list={instrumentsCount} />;
       case "Settings": return <div>Settings</div>;
     }
   }
 
   const handleActive = (filter: string) => {
-    (active === filter) ? setActive('')  : setActive(filter)
+    (active === filter) ? setActive('') : setActive(filter)
   }
 
   return (
     <div className='filterBar brandWall'>
       {filters.map((filter) => {
-        return <Button onClick={(e) => handleActive(filter) } className={`filter-btn ${(active === filter) ? 'filter-active-btn': ''}`} key={filter} >{filter} {(active === filter) ? <HiChevronUp /> : <HiChevronDown />} </Button>
+        return <Button onClick={(e) => handleActive(filter)} className={`filter-btn ${(active === filter) ? 'filter-active-btn' : ''}`} key={filter} >{filter} {(active === filter) ? <HiChevronUp /> : <HiChevronDown />} </Button>
       })}
-      
-      { options() }
-
+      { (active !== '' && loading) ? <div className='filter-items text-center'> 
+      <InfinitySpin
+        width='200'
+        color="#C1D72E"
+      />
+      </div> : options()}
 
     </div>
   )
