@@ -41,7 +41,7 @@ const Filters = () => {
   return (
     <div className='filterBar brandWall'>
       {filters.map((filter) => {
-        return <Button onClick={(e) => handleActive(filter) } className='filter-btn' key={filter} >{filter} {(active === filter) ? <HiChevronUp /> : <HiChevronDown />} </Button>
+        return <Button onClick={(e) => handleActive(filter) } className={`filter-btn ${(active === filter) ? 'filter-active-btn': ''}`} key={filter} >{filter} {(active === filter) ? <HiChevronUp /> : <HiChevronDown />} </Button>
       })}
       
       { options() }

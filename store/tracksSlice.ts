@@ -74,11 +74,11 @@ const playerSlice = createSlice({
       state.totalRecords = action.payload.totalRecords
       state.totalPages = Math.ceil(action.payload.totalRecords/26)
       state.loading = false;
-      state.genresCount = sortBy(action.payload.genresCount, genre => genre['_id'] ) 
-      state.vocalsCount = action.payload.vocalsCount
-      state.themesCount = action.payload.themesCount
-      state.moodsCount = action.payload.moodsCount
-      state.instrumentsCount = action.payload.instrumentsCount
+      state.genresCount = sortBy(action.payload.genresCount, counter => counter['_id'] ) 
+      state.vocalsCount = sortBy(action.payload.vocalsCount, counter => counter['_id'] )
+      state.themesCount = sortBy(action.payload.themesCount, counter => counter['_id'] )
+      state.moodsCount = sortBy(action.payload.moodsCount, counter => counter['_id'] )
+      state.instrumentsCount = sortBy(action.payload.instrumentsCount, counter => counter['_id'] )
     });
   },
 })

@@ -1975,7 +1975,7 @@ hr {
   }
 
   &.brandWall {
-    padding: 10px 15px;
+    padding: 0px;
   }
 }
 
@@ -7251,15 +7251,27 @@ ul.pagination {
     color: #fff;
   }
   &:active {
-    background-color: #C1D72E !important;
-    border-color: #C1D72E !important;
-    color: #000 !important;
+    background-color: $darkGrey !important;
+    border-color: $darkGrey !important;
+    color: #fff !important;
   }
 }
 
-
-.filter-item{
-  font-size: 14px;
-  padding: 5px 8px;
-
+.filter-active-btn {
+  background-color: $darkGrey !important;
+  border-color: $darkGrey !important;
+  color: #fff !important;
 }
+
+.filter-items {
+  background-color: $darkGrey;
+  color: #fff;
+  padding: 5px 10px;
+  .filter-item{
+    font-size: 14px;
+    padding: 5px 8px;
+    color: #fff;
+    margin-bottom: 5px;
+  }
+}
+

@@ -4,14 +4,14 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 export interface ISearch {
 	query: any
 	sort: any,
-  limit: number,
+	limit: number,
 	page: number
 }
 
 const initialState = {
 	query: {},
 	sort: {},
-  limit: 25,
+	limit: 25,
 	page: 1,
 } as ISearch
 
@@ -20,7 +20,7 @@ const searchSlice = createSlice({
 	initialState,
 	reducers: {
 		updatePage(state, action: PayloadAction<ISearch>) {
-      state.page = action.payload.page
+			state.page = action.payload.page
 		},
 	},
 })
