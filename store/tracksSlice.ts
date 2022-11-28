@@ -26,7 +26,7 @@ export interface ITrack {
   progress: 0
 }
 
-interface ICount {
+export interface ICount {
   _id: string,
   count: number
 }
