@@ -7273,6 +7273,16 @@ ul.pagination {
     color: #fff;
     margin-bottom: 5px;
 
+    &:hover {
+      background-color: $green-light;
+      border-color: #313438;
+      color: #000;
+    }
+  }
+  .filter-item-active{
+    background-color: $green-light;
+    border-color: #313438;
+    color: #000;
   }
 }
 

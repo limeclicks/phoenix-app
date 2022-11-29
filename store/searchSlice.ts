@@ -22,8 +22,11 @@ const searchSlice = createSlice({
 		updatePage(state, action: PayloadAction<ISearch>) {
 			state.page = action.payload.page
 		},
+    updateQuery(state, action: PayloadAction<ISearch>) {
+			state.query = action.payload.query
+		},
 	},
 })
 
-export const { updatePage } = searchSlice.actions
+export const { updatePage, updateQuery } = searchSlice.actions
 export default searchSlice.reducer
