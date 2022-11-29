@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { HiChevronDown, HiChevronUp } from 'react-icons/hi'
-import { cloneDeep, remove } from 'lodash'
+import { cloneDeep, pull } from 'lodash'
 import { InfinitySpin } from 'react-loader-spinner'
 import { RootState } from '../../store'
 import { ICount } from '../../store/tracksSlice'
@@ -21,8 +21,7 @@ const FilterList = ({ type, list }: ICountProps) => {
   const searchTracks = (searchItem: string) => {
     search.query[type] = search.query[type] || []
     if(search.query[type].includes(searchItem)) {
-      search.query[type] = remove(search.query[type], searchItem)
-      debugger
+      search.query[type] = pull(search.query[type], searchItem)
     } else {
       search.query[type].push(searchItem)
     }
