@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Row, Col } from "react-bootstrap";
+import { Row, Col, Accordion } from "react-bootstrap";
 import { RootState } from "../../store";
 import Waveform from "../AudioPlayer/Waveform";
 

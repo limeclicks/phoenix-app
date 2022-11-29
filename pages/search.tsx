@@ -13,6 +13,12 @@ import ReactPaginate from "react-paginate";
 import { cloneDeep } from "lodash";
 import Filters from "../components/Tracks/Filters";
 import SearchTrack from "../components/Tracks/SearchTrack";
+const AltVersion = dynamic(
+  () => import("../components/Tracks/AltVersionTrack"),
+  {
+    ssr: false,
+  },
+);
 const Track = dynamic(() => import("../components/Tracks/Track"), {
   ssr: false,
 });
@@ -53,7 +59,7 @@ const Search: NextPage = () => {
           <br />
           <Filters />
           <br />
-          <Row></Row>
+
           <Row>
             <Col lg={9} style={{ marginTop: "35px" }}>
               <h1>Tracks({totalRecords})</h1>
@@ -108,9 +114,13 @@ const Search: NextPage = () => {
               </div>
             </Col>
           </Row>
-          {tracks.map((track) => (
-            <Track music={track} key={track.id} />
-          ))}
+          <div>
+            {tracks.map((track) => (
+              <Track music={track} key={track.id} />
+            ))}
+
+            {/* <AltVersion /> */}
+          </div>
           {totalRecords > 0 && (
             <Row>
               <Col lg={8} className='d-flex justify-content-end'>

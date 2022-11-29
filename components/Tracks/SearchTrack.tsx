@@ -1,6 +1,5 @@
 import React from "react";
-import Creatable from "react-select/dist/declarations/src/creatable";
-import CreatableSelect from "react-select/creatable";
+
 import Select from "react-select";
 import { Form, Button } from "react-bootstrap";
 
