@@ -7,7 +7,7 @@ import { isEmpty } from 'lodash'
 import { ISearch } from '../searchSlice'
 
 export const fetchTracks = createAsyncThunk(
-  'apartments/fetchTracks',
+  'tracks/fetchTracks',
   async (search: ISearch, thunkAPI) => {
     const query = isEmpty(search.query) ? '' : `&query=${JSON.stringify(search.query)}`
     const response = await baseAxios.get(`/tracks/?page=${search.page}&limit=${search.limit}${query}`)

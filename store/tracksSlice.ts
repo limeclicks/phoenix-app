@@ -37,13 +37,7 @@ interface Tracks {
   totalPages: number,
   currentPage: number,
   limit: number,
-  loading: Boolean,
-  genresCount: Array<ICount>,
-  vocalsCount: Array<ICount>,
-  themesCount: Array<ICount>,
-  moodsCount: Array<ICount>,
-  instrumentsCount: Array<ICount>
-
+  loading: Boolean
 }
 
 const initialState = {
@@ -53,11 +47,6 @@ const initialState = {
   currentPage: 1,
   limit: 25,
   loading: false,
-  genresCount: [],
-  vocalsCount: [],
-  themesCount: [],
-  moodsCount: [],
-  instrumentsCount: []
 } as Tracks
 
 const playerSlice = createSlice({
@@ -74,11 +63,6 @@ const playerSlice = createSlice({
       state.totalRecords = action.payload.totalRecords
       state.totalPages = Math.ceil(action.payload.totalRecords/26)
       state.loading = false;
-      state.genresCount = sortBy(action.payload.genresCount, counter => counter['_id'] ) 
-      state.vocalsCount = sortBy(action.payload.vocalsCount, counter => counter['_id'] )
-      state.themesCount = sortBy(action.payload.themesCount, counter => counter['_id'] )
-      state.moodsCount = sortBy(action.payload.moodsCount, counter => counter['_id'] )
-      state.instrumentsCount = sortBy(action.payload.instrumentsCount, counter => counter['_id'] )
     });
   },
 })
