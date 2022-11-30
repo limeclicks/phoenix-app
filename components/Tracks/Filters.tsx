@@ -24,7 +24,7 @@ const FilterList = ({ type, list }: ICountProps) => {
     if (search.query[type].includes(searchItem)) {
       search.query[type] = pull(search.query[type], searchItem)
     } else {
-      search.query[type].push(searchItem)
+      search.query[type].push(searchItem);
     }
     dispatch(updateQuery(search))
     // @ts-ignore
@@ -37,9 +37,8 @@ const FilterList = ({ type, list }: ICountProps) => {
         {`${item.key} (${item.count})`}
       </Button> })}
     </div>
-
-  )
-}
+  );
+};
 
 const Filters = () => {
   const dispatch = useDispatch()
@@ -66,17 +65,26 @@ const Filters = () => {
       case "instruments": return <FilterList type={active} list={maps['instruments']} />;
       case "settings": return <div>Settings</div>;
     }
-  }
+  };
 
   const handleActive = (filter: string) => {
-    (active === filter) ? setActive('') : setActive(filter)
-    console.log("Check State: ", active)
-  }
+    active === filter ? setActive("") : setActive(filter);
+    console.log("Check State: ", active);
+  };
 
   return (
     <div className='filterBar brandWall'>
       {filters.map((filter) => {
-        return <Button onClick={(e) => handleActive(filter)} className={`filter-btn ${(active === filter) ? 'filter-active-btn' : ''}`} key={filter} >{filter} {(active === filter) ? <HiChevronUp /> : <HiChevronDown />} </Button>
+        return (
+          <Button
+            onClick={(e) => handleActive(filter)}
+            className={`filter-btn ${
+              active === filter ? "filter-active-btn" : ""
+            }`}
+            key={filter}>
+            {filter} {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
+          </Button>
+        );
       })}
       {(mappings.length === 0) ? <div className='filter-items text-center'>
         <InfinitySpin
@@ -86,7 +94,7 @@ const Filters = () => {
       </div> : options()}
 
     </div>
-  )
-}
+  );
+};
 
-export default Filters
+export default Filters;
