@@ -33,9 +33,13 @@ const FilterList = ({ type, list }: ICountProps) => {
 
   return (
     <div className='filter-items'>
-      {list.map((item: IMapping) => { return <Button onClick={(e) => searchTracks(item.value) } size='sm' className={`filter-btn filter-item ${search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`}> 
-        {`${item.key} (${item.count})`}
-      </Button> })}
+      {list.map((item: IMapping) => {
+        return <>
+          <Button onClick={(e) => searchTracks(item.value)} size='sm' className={`filter-btn filter-item ${search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`}>
+            {`${item.key} (${item.count})`}
+          </Button> 
+        </>
+      })}
     </div>
   );
 };
@@ -55,7 +59,7 @@ const Filters = () => {
   }, [])
 
   const options = () => {
-    const maps = groupBy(mappings, map => map.type)  
+    const maps = groupBy(mappings, map => map.type)
     switch (active) {
       case "vocals": return <FilterList type={active} list={maps['vocals']} />;
       case "genres": return <FilterList type={active} list={maps['genres']} />;
@@ -78,9 +82,8 @@ const Filters = () => {
         return (
           <Button
             onClick={(e) => handleActive(filter)}
-            className={`filter-btn ${
-              active === filter ? "filter-active-btn" : ""
-            }`}
+            className={`filter-btn ${active === filter ? "filter-active-btn" : ""
+              }`}
             key={filter}>
             {filter} {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
           </Button>
