@@ -5,7 +5,7 @@ import { cloneDeep, groupBy, pull } from 'lodash'
 import { InfinitySpin } from 'react-loader-spinner'
 import { RootState } from '../../store'
 import { IMapping } from '../../store/mappingSlice'
-import { Button } from 'react-bootstrap'
+import { Button, ButtonGroup, Dropdown } from 'react-bootstrap'
 import { fetchMappings } from '../../store/services/mappings'
 import { updateQuery } from '../../store/searchSlice'
 import { fetchTracks } from '../../store/services/track'
@@ -34,11 +34,20 @@ const FilterList = ({ type, list }: ICountProps) => {
   return (
     <div className='filter-items'>
       {list.map((item: IMapping) => {
-        return <>
+        return <Dropdown className='subs-dropdown' as={ButtonGroup} autoClose={false} >
           <Button onClick={(e) => searchTracks(item.value)} size='sm' className={`filter-btn filter-item ${search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`}>
             {`${item.key} (${item.count})`}
-          </Button> 
-        </>
+          </Button>
+          
+          <Dropdown.Toggle split variant="success" id="dropdown-autoclose-outside" />
+
+          <Dropdown.Menu>
+            <Dropdown.Item href="#/action-1">Action</Dropdown.Item>
+            <Dropdown.Item href="#/action-2">Another action</Dropdown.Item>
+            <Dropdown.Item href="#/action-3">Something else</Dropdown.Item>
+          </Dropdown.Menu>
+
+        </Dropdown>
       })}
     </div>
   );
