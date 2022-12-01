@@ -1,11 +1,21 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
+import { fetchMappings } from './services/mappings'
 
 export interface ISearch {
 	query: any
 	sort: any,
 	limit: number,
-	page: number
+	page: number,
+  mappings: Array<IMapping> 
+}
+
+export interface IMapping {
+  key: string,
+  value: string,
+  type: string,
+  count: number,
+  meta: Array<IMapping>
 }
 
 const initialState = {
@@ -13,6 +23,7 @@ const initialState = {
 	sort: {},
 	limit: 25,
 	page: 1,
+	mappings: []
 } as ISearch
 
 const searchSlice = createSlice({
@@ -22,10 +33,15 @@ const searchSlice = createSlice({
 		updatePage(state, action: PayloadAction<ISearch>) {
 			state.page = action.payload.page
 		},
-    updateQuery(state, action: PayloadAction<ISearch>) {
+		updateQuery(state, action: PayloadAction<ISearch>) {
 			state.query = action.payload.query
 		},
 	},
+  extraReducers: (builder) => {
+    builder.addCase(fetchMappings.fulfilled, (state, action: PayloadAction<Array<IMapping>>) => {
+      state.mappings = action.payload
+    });
+  },
 })
 
 export const { updatePage, updateQuery } = searchSlice.actions
