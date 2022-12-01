@@ -33,11 +33,11 @@ const CurrentSearch = () => {
     if (subFilters && subFilters.length > 0) {
       subsItems = filterItem.meta.map((meta) => {
         if (subFilters.includes(meta.value)) {
-          return <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{meta.key}</span></h6>
+          return <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{filterItem.key}-{meta.key}</span></h6>
         }
       })
     }
-    return uniq(subsItems) 
+    return uniq(subsItems)
   }
 
   return (
@@ -45,9 +45,9 @@ const CurrentSearch = () => {
       {
         (filters.length > 0) && <div className='brandWall'>
           {filters.map((filterItem: IMapping) => {
+            const subElements = filterFindSub(filterItem)
             return <>
-              <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{filterItem.key}</span></h6>
-              {filterFindSub(filterItem)}
+              {subElements ? subElements : <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{filterItem.key}</span></h6>}
             </>
           })}
         </div>
