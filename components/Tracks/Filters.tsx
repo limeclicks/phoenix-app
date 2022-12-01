@@ -10,27 +10,28 @@ import { fetchMappings } from '../../store/services/mappings'
 import { updateQuery } from '../../store/searchSlice'
 import { fetchTracks } from '../../store/services/track'
 import DurationTempo from './DurationTempo'
+import Settings from "./Settings";
 
 interface ICountProps {
-  type: string,
-  list: Array<IMapping>
+  type: string;
+  list: Array<IMapping>;
 }
 
 const FilterList = ({ type, list }: ICountProps) => {
-  const dispatch = useDispatch()
-  let search = cloneDeep(useSelector((state: RootState) => state.search))
+  const dispatch = useDispatch();
+  let search = cloneDeep(useSelector((state: RootState) => state.search));
 
   const searchTracks = (searchItem: string) => {
-    search.query[type] = search.query[type] || []
+    search.query[type] = search.query[type] || [];
     if (search.query[type].includes(searchItem)) {
-      search.query[type] = pull(search.query[type], searchItem)
+      search.query[type] = pull(search.query[type], searchItem);
     } else {
       search.query[type].push(searchItem);
     }
-    dispatch(updateQuery(search))
+    dispatch(updateQuery(search));
     // @ts-ignore
-    dispatch(fetchTracks(search))
-  }
+    dispatch(fetchTracks(search));
+  };
 
   const searchSubTracks = (searchItem: string, parentItem: string, parentType: string) => {
     const subType = `sub${capitalize(parentType)}`
@@ -78,21 +79,29 @@ const FilterList = ({ type, list }: ICountProps) => {
 };
 
 const Filters = () => {
-  const dispatch = useDispatch()
-  const { mappings } = useSelector((state: RootState) => state.search)
-  const { loading } = useSelector((state: RootState) => state.tracks)
-  const filters = ['vocals', 'genres', 'moods', 'themes', 'duration/Tempo', 'instruments', 'settings']
-  const [active, setActive] = useState('')
+  const dispatch = useDispatch();
+  const { mappings } = useSelector((state: RootState) => state.search);
+  const { loading } = useSelector((state: RootState) => state.tracks);
+  const filters = [
+    "vocals",
+    "genres",
+    "moods",
+    "themes",
+    "duration/Tempo",
+    "instruments",
+    "settings",
+  ];
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     if (mappings.length === 0) {
       // @ts-ignore
-      dispatch(fetchMappings({}))
+      dispatch(fetchMappings({}));
     }
-  }, [])
+  }, []);
 
   const options = () => {
-    const maps = groupBy(mappings, map => map.type)
+    const maps = groupBy(mappings, (map) => map.type);
     switch (active) {
       case "vocals": return <FilterList type={active} list={maps['vocals']} />;
       case "genres": return <FilterList type={active} list={maps['genres']} />;
@@ -100,7 +109,7 @@ const Filters = () => {
       case "themes": return <FilterList type={active} list={maps['themes']} />;
       case "duration/Tempo": return <DurationTempo />;
       case "instruments": return <FilterList type={active} list={maps['instruments']} />;
-      case "settings": return <div>Settings</div>;
+      case "settings": return <Settings />;
     }
   };
 
@@ -115,20 +124,21 @@ const Filters = () => {
         return (
           <Button
             onClick={(e) => handleActive(filter)}
-            className={`filter-btn ${active === filter ? "filter-active-btn" : ""
-              }`}
+            className={`filter-btn ${
+              active === filter ? "filter-active-btn" : ""
+            }`}
             key={filter}>
             {filter} {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
           </Button>
         );
       })}
-      {(mappings.length === 0) ? <div className='filter-items text-center'>
-        <InfinitySpin
-          width='200'
-          color="#C1D72E"
-        />
-      </div> : options()}
-
+      {mappings.length === 0 ? (
+        <div className='filter-items text-center'>
+          <InfinitySpin width='200' color='#C1D72E' />
+        </div>
+      ) : (
+        options()
+      )}
     </div>
   );
 };
