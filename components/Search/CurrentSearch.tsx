@@ -45,9 +45,9 @@ const CurrentSearch = () => {
       {
         (filters.length > 0) && <div className='brandWall'>
           {filters.map((filterItem: IMapping) => {
-            const subElements = filterFindSub(filterItem)
+            const subElements = compact(filterFindSub(filterItem))
             return <>
-              {subElements ? subElements : <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{filterItem.key}</span></h6>}
+              {subElements.length > 0 ? subElements : <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{filterItem.key}</span></h6>}
             </>
           })}
         </div>
