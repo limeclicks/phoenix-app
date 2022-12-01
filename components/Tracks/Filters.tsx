@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { HiChevronDown, HiChevronUp } from 'react-icons/hi'
-import { cloneDeep, groupBy, pull } from 'lodash'
+import { capitalize, cloneDeep, groupBy, pull } from 'lodash'
 import { InfinitySpin } from 'react-loader-spinner'
 import { RootState } from '../../store'
 import { IMapping } from '../../store/mappingSlice'
@@ -32,18 +32,20 @@ const FilterList = ({ type, list }: ICountProps) => {
     dispatch(fetchTracks(search))
   }
 
-  const searchSubTracks = (searchItem: string, parentType: string) => {
+  const searchSubTracks = (searchItem: string, parentItem: string, parentType: string) => {
+    const subType = `sub${capitalize(parentType)}`
     search.query[parentType] = search.query[parentType] || []
-    search.query[`sub${parentType}`] = search.query[`sub${parentType}`] || []
+    search.query[subType] = search.query[subType] || []
+
     if (!search.query[parentType].includes(searchItem)) {
-      search.query[parentType] = pull(search.query[parentType], searchItem)
+      search.query[parentType].push(parentItem);
     }
-    if (search.query[`sub${parentType}`].includes(searchItem)) {
+    if (search.query[subType].includes(searchItem)) {
       search.query[parentType] = pull(search.query[parentType], searchItem)
     }else {
-      search.query[`sub${parentType}`].push(searchItem);
+      search.query[subType].push(searchItem);
     }
-    debugger
+    
     dispatch(updateQuery(search))
     // @ts-ignore
     dispatch(fetchTracks(search))
@@ -60,10 +62,12 @@ const FilterList = ({ type, list }: ICountProps) => {
             <>
               <Dropdown.Toggle split variant="success" id="dropdown-autoclose-outside" />
               <Dropdown.Menu>
-                {item.meta.map((sub) => { return <Dropdown.Item onClick={(e) => searchSubTracks(sub.value, type)}
-                className={(search.query[`sub${type}`] && search.query[`sub${type}`].includes(sub.value) ) && 'sub-item-active' } >
+                {item.meta.map((sub) => {
+                  return <Dropdown.Item onClick={(e) => searchSubTracks(sub.value, item.value, type)}
+                    className={(search.query[`sub${type}`] && search.query[`sub${type}`].includes(sub.value)) && 'sub-item-active'} >
                     {sub.key} ({sub.count || 0})
-                  </Dropdown.Item> })}
+                  </Dropdown.Item>
+                })}
               </Dropdown.Menu>
             </>
           }
