@@ -162,9 +162,9 @@
 
 /****************** Playlist Banner ********************/
 .playlistBanner {
-  background: $headerColor url(../images/background.png) no-repeat;
+  background: $headerColor url(../images/homePage.png) no-repeat;
   background-size: cover;
-  min-height: 383px;
+  min-height: 403px;
   // height: 28.03vw;
   max-height: 538px;
   @include flexbox;
@@ -176,14 +176,14 @@
     max-width: 1280px;
     width: 100%;
     padding: 0 20px;
-    margin: 0 auto;
+    margin: 0 auto 30px;
     .playlistCard {
       display: inline-flex;
       gap: 30px;
       height: 260px;
       padding: 30px;
       border-radius: 20px;
-      background-color: rgba(26, 28, 29, 0.85);
+
       .imgSec {
         min-width: 200px;
         width: 200px;
@@ -241,6 +241,7 @@
           @include justify-content(center);
           @include align-items(center);
           gap: 20px;
+          margin-top: 20px;
           button {
             @include flexbox;
             @include align-items(center);
@@ -262,7 +263,7 @@
 
 .creatorKits {
   .playlistBanner {
-    background-image: none;
+    background-image: url(../images/homePage.png) no-repeat;
     background-color: #3d3d3d;
     padding-bottom: 100px;
     :global(.themeBreadcrumb) {
@@ -270,7 +271,7 @@
     }
     .playlistInfo {
       .playlistCard {
-        background-color: transparent;
+        background-color: transparent !important;
         padding-left: 0;
       }
     }
