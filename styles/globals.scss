@@ -6547,10 +6547,9 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .trackRowWrapper {
-    &:not(
-        .userListingWrapper .trackRowWrapper,
-        .trackListingBlock .trackRowWrapper
-      ) {
+
+    &:not(.userListingWrapper .trackRowWrapper,
+      .trackListingBlock .trackRowWrapper) {
       margin-inline: -20px;
       margin-block-start: 28px;
 
@@ -7302,10 +7301,12 @@ ul.pagination {
 .css-6j8wv5-Input {
   height: 46px !important;
 }
+
 .actionSpan {
   padding-left: 55px;
   color: #fff;
 }
+
 .moodOverlayText {
   position: absolute;
   top: 50%;
@@ -7351,18 +7352,20 @@ ul.pagination {
 
     .dropdown-item {
       color: $white;
-      background-color: $middleGrey;      
+      background-color: $middleGrey;
+
       &:active {
         color: $clr-black;
         background-color: $green-light;
       }
     }
-    .sub-item-active{
+
+    .sub-item-active {
       color: $clr-black;
-      background-color: $green-light;        
+      background-color: $green-light;
     }
   }
-  
+
 
 }
 
@@ -7372,6 +7375,7 @@ ul.pagination {
     border-color: #313438;
     color: #000;
   }
+
   .dropdown-toggle-split {
     background: $middleGrey !important;
   }
@@ -7379,6 +7383,7 @@ ul.pagination {
 
 .moodSliding {
   padding-block: 90px 106px;
+
   .moodSlide {
     max-width: 250px;
     width: 100%;
@@ -7400,7 +7405,7 @@ ul.pagination {
       transform: scale(0.99);
     }
 
-    & > div {
+    &>div {
       max-height: 250px;
       height: 250px;
       border-radius: 20px;
@@ -7428,6 +7433,7 @@ ul.pagination {
     }
   }
 }
+
 .featuredPlay {
   padding-bottom: 20px;
   text-align: left;
@@ -7437,9 +7443,11 @@ ul.pagination {
 .themeBreadCrumb {
   background-color: transparent;
 }
+
 .playlistCreators {
   margin-left: 90px;
   margin-top: 30px;
+
   img {
     border-radius: 30px !important;
   }
@@ -7448,42 +7456,59 @@ ul.pagination {
 .durationHead {
   background: #313438;
   display: flex;
+
   .durationContainer {
     width: 300px;
     height: 100px;
   }
+
   .durationHeading {
     color: #c1d72e;
     padding-left: 50px;
     padding-top: 10px;
     font-weight: 700;
   }
+
   .durationCon {
     margin-top: 20px;
     padding-inline-start: 16px;
     width: 280px;
   }
+
   .durationContainer2 {
     width: 300px;
     height: 100px;
   }
+
   .durationHeading2 {
-    color: #c1d72e;
+    color: $green-light;
     padding-left: 50px;
     padding-top: 10px;
     font-weight: 700;
   }
 }
+
 .settingHead {
   background: #313438;
+
   .switchText {
     color: #fff !important;
     padding-left: 5px;
     line-height: 2.4 !important;
-    &:hover {
-      background: #c1d72e;
 
-      color: #000 !important;
+    &:hover {
+      background: $green-light;
+      color: $clr-black !important;
     }
   }
+}
+
+.headding-badge-pill {
+  display: inline-block;
+  margin-right: 5px;
+  .badge-primary {
+    background-color: $green-light;
+    color: $clr-black;
+  }
+
 }

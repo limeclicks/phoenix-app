@@ -10,7 +10,8 @@ import { fetchMappings } from '../../store/services/mappings'
 import { updateQuery } from '../../store/searchSlice'
 import { fetchTracks } from '../../store/services/track'
 import DurationTempo from './DurationTempo'
-import Settings from "./Settings";
+import Settings from "./Settings"
+import CurrentSearch from '../Search/CurrentSearch'
 
 interface ICountProps {
   type: string;
@@ -43,10 +44,10 @@ const FilterList = ({ type, list }: ICountProps) => {
     }
     if (search.query[subType].includes(searchItem)) {
       search.query[subType] = pull(search.query[subType], searchItem)
-    }else {
+    } else {
       search.query[subType].push(searchItem);
     }
-    
+
     dispatch(updateQuery(search))
     // @ts-ignore
     dispatch(fetchTracks(search))
@@ -119,27 +120,30 @@ const Filters = () => {
   };
 
   return (
-    <div className='filterBar brandWall'>
-      {filters.map((filter) => {
-        return (
-          <Button
-            onClick={(e) => handleActive(filter)}
-            className={`filter-btn ${
-              active === filter ? "filter-active-btn" : ""
-            }`}
-            key={filter}>
-            {filter} {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
-          </Button>
-        );
-      })}
-      {mappings.length === 0 ? (
-        <div className='filter-items text-center'>
-          <InfinitySpin width='200' color='#C1D72E' />
-        </div>
-      ) : (
-        options()
-      )}
-    </div>
+    <>
+      <div className='filterBar brandWall'>
+        {filters.map((filter) => {
+          return (
+            <Button
+              onClick={(e) => handleActive(filter)}
+              className={`filter-btn ${active === filter ? "filter-active-btn" : ""
+                }`}
+              key={filter}>
+              {filter} {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
+            </Button>
+          );
+        })}
+        {mappings.length === 0 ? (
+          <div className='filter-items text-center'>
+            <InfinitySpin width='200' color='#C1D72E' />
+          </div>
+        ) : (
+          options()
+        )}
+      </div>
+      <br />
+      <CurrentSearch />
+    </>
   );
 };
 
