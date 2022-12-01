@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { compact, flatten } from 'lodash'
+import { capitalize, compact, flatten, uniq } from 'lodash'
 import { RootState } from '../../store'
 import { IMapping } from '../../store/searchSlice'
 
 const CurrentSearch = () => {
   const { query, mappings } = useSelector((state: RootState) => state.search)
   const filterTypes = ['vocals', 'genres', 'moods', 'themes', 'instruments']
-  const filterSubTypes = ['subGenres', 'subThemes', 'subInstruments']
+
   const [filters, setFilters] = useState([])
 
   useEffect(() => {
@@ -27,11 +27,29 @@ const CurrentSearch = () => {
     return filterMaps
   }
 
+  const filterFindSub = (filterItem: IMapping) => {
+    const subFilters = query[`sub${capitalize(filterItem.type)}`]
+    let subsItems;
+    if (subFilters && subFilters.length > 0) {
+      subsItems = filterItem.meta.map((meta) => {
+        if (subFilters.includes(meta.value)) {
+          return <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{meta.key}</span></h6>
+        }
+      })
+    }
+    return uniq(subsItems) 
+  }
+
   return (
     <>
       {
         (filters.length > 0) && <div className='brandWall'>
-          {filters.map((filterItem: IMapping) => { return <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{filterItem.key}</span></h6> })}
+          {filters.map((filterItem: IMapping) => {
+            return <>
+              <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{filterItem.key}</span></h6>
+              {filterFindSub(filterItem)}
+            </>
+          })}
         </div>
       }
 
