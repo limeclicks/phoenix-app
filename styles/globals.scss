@@ -7277,11 +7277,6 @@ ul.pagination {
     margin-bottom: 5px;
   }
 
-  .filter-item-active {
-    background-color: $green-light;
-    border-color: #313438;
-    color: #000;
-  }
 }
 
 
@@ -7337,11 +7332,29 @@ ul.pagination {
     overflow-y: auto !important;
 
     .dropdown-item {
+      color: $white;
+      background-color: $middleGrey;      
       &:active {
         color: $clr-black;
         background-color: $green-light;
       }
     }
+    .sub-item-active{
+      color: $clr-black;
+      background-color: $green-light;        
+    }
   }
+  
 
+}
+
+.filter-item-active {
+  .filter-item {
+    background-color: $green-light;
+    border-color: #313438;
+    color: #000;
+  }
+  .dropdown-toggle-split {
+    background: $middleGrey !important;
+  }
 }

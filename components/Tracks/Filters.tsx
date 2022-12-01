@@ -37,11 +37,11 @@ const FilterList = ({ type, list }: ICountProps) => {
     search.query[parentType] = search.query[parentType] || []
     search.query[subType] = search.query[subType] || []
 
-    if (!search.query[parentType].includes(searchItem)) {
+    if (!search.query[parentType].includes(parentItem)) {
       search.query[parentType].push(parentItem);
     }
     if (search.query[subType].includes(searchItem)) {
-      search.query[parentType] = pull(search.query[parentType], searchItem)
+      search.query[subType] = pull(search.query[subType], searchItem)
     }else {
       search.query[subType].push(searchItem);
     }
@@ -54,8 +54,8 @@ const FilterList = ({ type, list }: ICountProps) => {
   return (
     <div className='filter-items'>
       {list.map((item: IMapping) => {
-        return <Dropdown className='subs-dropdown' as={ButtonGroup} autoClose="outside" >
-          <Button onClick={(e) => searchTracks(item.value)} size='sm' className={`filter-btn filter-item ${search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`}>
+        return <Dropdown className={`subs-dropdown ${search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" >
+          <Button onClick={(e) => searchTracks(item.value)} size='sm' className={`filter-btn filter-item`}>
             {`${item.key} (${item.count})`}
           </Button>
           {(item.meta.length > 0) &&
@@ -64,7 +64,7 @@ const FilterList = ({ type, list }: ICountProps) => {
               <Dropdown.Menu>
                 {item.meta.map((sub) => {
                   return <Dropdown.Item onClick={(e) => searchSubTracks(sub.value, item.value, type)}
-                    className={(search.query[`sub${type}`] && search.query[`sub${type}`].includes(sub.value)) && 'sub-item-active'} >
+                    className={(search.query[`sub${capitalize(type)}`] && search.query[`sub${capitalize(type)}`].includes(sub.value)) ? 'sub-item-active' : ''} >
                     {sub.key} ({sub.count || 0})
                   </Dropdown.Item>
                 })}
