@@ -9,6 +9,7 @@ import { Button, ButtonGroup, Dropdown } from 'react-bootstrap'
 import { fetchMappings } from '../../store/services/mappings'
 import { updateQuery } from '../../store/searchSlice'
 import { fetchTracks } from '../../store/services/track'
+import DurationTempo from './DurationTempo'
 
 interface ICountProps {
   type: string,
@@ -31,22 +32,41 @@ const FilterList = ({ type, list }: ICountProps) => {
     dispatch(fetchTracks(search))
   }
 
+  const searchSubTracks = (searchItem: string, parentType: string) => {
+    search.query[parentType] = search.query[parentType] || []
+    search.query[`sub${parentType}`] = search.query[`sub${parentType}`] || []
+    if (!search.query[parentType].includes(searchItem)) {
+      search.query[parentType] = pull(search.query[parentType], searchItem)
+    }
+    if (search.query[`sub${parentType}`].includes(searchItem)) {
+      search.query[parentType] = pull(search.query[parentType], searchItem)
+    }else {
+      search.query[`sub${parentType}`].push(searchItem);
+    }
+    debugger
+    dispatch(updateQuery(search))
+    // @ts-ignore
+    dispatch(fetchTracks(search))
+  }
+
   return (
     <div className='filter-items'>
       {list.map((item: IMapping) => {
-        return <Dropdown className='subs-dropdown' as={ButtonGroup} autoClose={false} >
+        return <Dropdown className='subs-dropdown' as={ButtonGroup} autoClose="outside" >
           <Button onClick={(e) => searchTracks(item.value)} size='sm' className={`filter-btn filter-item ${search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`}>
             {`${item.key} (${item.count})`}
           </Button>
-          
-          <Dropdown.Toggle split variant="success" id="dropdown-autoclose-outside" />
-
-          <Dropdown.Menu>
-            <Dropdown.Item href="#/action-1">Action</Dropdown.Item>
-            <Dropdown.Item href="#/action-2">Another action</Dropdown.Item>
-            <Dropdown.Item href="#/action-3">Something else</Dropdown.Item>
-          </Dropdown.Menu>
-
+          {(item.meta.length > 0) &&
+            <>
+              <Dropdown.Toggle split variant="success" id="dropdown-autoclose-outside" />
+              <Dropdown.Menu>
+                {item.meta.map((sub) => { return <Dropdown.Item onClick={(e) => searchSubTracks(sub.value, type)}
+                className={(search.query[`sub${type}`] && search.query[`sub${type}`].includes(sub.value) ) && 'sub-item-active' } >
+                    {sub.key} ({sub.count || 0})
+                  </Dropdown.Item> })}
+              </Dropdown.Menu>
+            </>
+          }
         </Dropdown>
       })}
     </div>
@@ -74,7 +94,7 @@ const Filters = () => {
       case "genres": return <FilterList type={active} list={maps['genres']} />;
       case "moods": return <FilterList type={active} list={maps['moods']} />;
       case "themes": return <FilterList type={active} list={maps['themes']} />;
-      case "duration/Tempo": return <div>Duration/Tempo</div>;
+      case "duration/Tempo": return <DurationTempo />;
       case "instruments": return <FilterList type={active} list={maps['instruments']} />;
       case "settings": return <div>Settings</div>;
     }

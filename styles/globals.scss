@@ -7331,8 +7331,17 @@ ul.pagination {
     background: $middleGrey !important;
   }
 
-  .dropdown-menu{
+  .dropdown-menu {
     background-color: $white !important;
+    max-height: 180px;
+    overflow-y: auto !important;
+
+    .dropdown-item {
+      &:active {
+        color: $clr-black;
+        background-color: $green-light;
+      }
+    }
   }
 
 }
