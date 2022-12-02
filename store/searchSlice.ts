@@ -7,7 +7,7 @@ export interface ISearch {
 	sort: any,
 	limit: number,
 	page: number,
-  mappings: Array<IMapping> 
+	mappings: Array<IMapping> 
 }
 
 export interface IMapping {

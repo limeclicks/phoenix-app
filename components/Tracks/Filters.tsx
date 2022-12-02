@@ -56,7 +56,7 @@ const FilterList = ({ type, list }: ICountProps) => {
   return (
     <div className='filter-items'>
       {list.map((item: IMapping) => {
-        return <Dropdown className={`subs-dropdown ${search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" >
+        return <Dropdown className={`subs-dropdown ${search.query && search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" >
           <Button onClick={(e) => searchTracks(item.value)} size='sm' className={`filter-btn filter-item`}>
             {`${item.key} (${item.count})`}
           </Button>
@@ -66,7 +66,7 @@ const FilterList = ({ type, list }: ICountProps) => {
               <Dropdown.Menu>
                 {item.meta.map((sub) => {
                   return <Dropdown.Item onClick={(e) => searchSubTracks(sub.value, item.value, type)}
-                    className={(search.query[`sub${capitalize(type)}`] && search.query[`sub${capitalize(type)}`].includes(sub.value)) ? 'sub-item-active' : ''} >
+                    className={(search.query && search.query[`sub${capitalize(type)}`] && search.query[`sub${capitalize(type)}`].includes(sub.value)) ? 'sub-item-active' : ''} >
                     {sub.key} ({sub.count || 0})
                   </Dropdown.Item>
                 })}

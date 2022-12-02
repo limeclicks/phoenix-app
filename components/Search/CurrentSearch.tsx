@@ -1,18 +1,22 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { capitalize, compact, flatten, uniq } from 'lodash'
+import { capitalize, cloneDeep, compact, flatten, uniq } from 'lodash'
 import { RootState } from '../../store'
-import { IMapping } from '../../store/searchSlice'
+import { IMapping, ISearch } from '../../store/searchSlice'
+import { updateQuery } from '../../store/searchSlice'
+import { fetchTracks } from '../../store/services/track'
 
 const CurrentSearch = () => {
+  let search = cloneDeep(useSelector((state: RootState) => state.search));
   const { query, mappings } = useSelector((state: RootState) => state.search)
   const filterTypes = ['vocals', 'genres', 'moods', 'themes', 'instruments']
+  const dispatch = useDispatch()
 
   const [filters, setFilters] = useState([])
 
   useEffect(() => {
     const filterMaps = filterTypes.map((filterType) => {
-      if (query[filterType]) {
+      if (query && query[filterType]) {
         return filterFindMain(filterType)
       }
     })
@@ -40,16 +44,36 @@ const CurrentSearch = () => {
     return uniq(subsItems)
   }
 
+  const removeFilter = (filterItem: IMapping) => {
+
+  }
+
+  const removeSubFilter = (filterItem: IMapping) => {
+
+  }
+
+  const clearAll = () => {
+    search.query = {}
+    setFilters([])
+    // @ts-ignore
+    dispatch(updateQuery(search.query))
+    // @ts-ignore
+    dispatch(fetchTracks(search))
+  }
+
   return (
     <>
       {
-        (filters.length > 0) && <div className='brandWall'>
+        (filters.length > 0) && <div className='brandWall' style={{ position: 'relative' }}>
           {filters.map((filterItem: IMapping) => {
             const subElements = compact(filterFindSub(filterItem))
             return <>
               {subElements.length > 0 ? subElements : <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{filterItem.key}</span></h6>}
             </>
           })}
+          <div className='clear-all-filters'>
+            <h5 className='headding-badge-pill' onClick={ (e) => clearAll() } ><span className="badge badge-pill clear-all-pill">Clear All</span></h5>
+          </div>
         </div>
       }
 
