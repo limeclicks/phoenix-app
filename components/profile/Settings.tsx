@@ -1,10 +1,10 @@
-import React from "react";
-import Form from "react-bootstrap/Form";
-import OverlayTrigger from "react-bootstrap/OverlayTrigger";
-import Button from "react-bootstrap/Button";
-import Tooltip from "react-bootstrap/Tooltip";
-import user from "../../styles/User.module.scss";
-import { NoOptionsMessage } from "react-select/dist/declarations/src/components/Menu";
+import React from "react"
+import Form from "react-bootstrap/Form"
+import OverlayTrigger from "react-bootstrap/OverlayTrigger"
+import Button from "react-bootstrap/Button"
+import Tooltip from "react-bootstrap/Tooltip"
+import user from "../../styles/User.module.scss"
+import { NoOptionsMessage } from "react-select/dist/declarations/src/components/Menu"
 
 const Settings = () => {
   return (
@@ -58,7 +58,7 @@ const Settings = () => {
         </div>
       </Form>
     </div>
-  );
-};
+  )
+}
 
-export default Settings;
+export default Settings
