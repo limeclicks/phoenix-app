@@ -34,7 +34,6 @@ const searchSlice = createSlice({
 			state.page = action.payload.page
 		},
 		updateQuery(state, action: PayloadAction<ISearch>) {
-			debugger
 			state.query = action.payload.query
 		},
 	},

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { capitalize, cloneDeep, compact, flatten, uniq } from 'lodash'
+import { capitalize, cloneDeep, compact, flatten, pull, uniq } from 'lodash'
+import { IoMdCloseCircle } from 'react-icons/io'
 import { RootState } from '../../store'
 import { IMapping, ISearch } from '../../store/searchSlice'
 import { updateQuery } from '../../store/searchSlice'
@@ -20,6 +21,7 @@ const CurrentSearch = () => {
         return filterFindMain(filterType)
       }
     })
+    // @ts-ignore
     setFilters(flatten(compact(filterMaps)))
   }, [query])
 
@@ -45,7 +47,14 @@ const CurrentSearch = () => {
   }
 
   const removeFilter = (filterItem: IMapping) => {
-
+    const type = filterItem.type
+    const searchItem = filterItem.value
+    if (search.query[type].includes(searchItem)) {
+      search.query[type] = pull(search.query[type], searchItem);
+    }
+    dispatch(updateQuery(search));
+    // @ts-ignore
+    dispatch(fetchTracks(search));
   }
 
   const removeSubFilter = (filterItem: IMapping) => {
@@ -68,11 +77,18 @@ const CurrentSearch = () => {
           {filters.map((filterItem: IMapping) => {
             const subElements = compact(filterFindSub(filterItem))
             return <>
-              {subElements.length > 0 ? subElements : <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary">{filterItem.key}</span></h6>}
+              {subElements.length > 0 ? subElements : <h6 className='headding-badge-pill' >
+                <span className="badge badge-pill badge-primary" onClick={(e) => removeFilter(filterItem) } >
+                  {filterItem.key}
+                  <span className='pill-badge-close' >
+                    <IoMdCloseCircle size={20} color='#313438' />
+                  </span>
+                </span>
+              </h6>}
             </>
           })}
           <div className='clear-all-filters'>
-            <h5 className='headding-badge-pill' onClick={ (e) => clearAll() } ><span className="badge badge-pill clear-all-pill">Clear All</span></h5>
+            <h5 className='headding-badge-pill' onClick={(e) => clearAll()} ><span className="badge badge-pill clear-all-pill">Clear All</span></h5>
           </div>
         </div>
       }

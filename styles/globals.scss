@@ -7506,9 +7506,17 @@ ul.pagination {
 .headding-badge-pill {
   display: inline-block;
   margin-right: 5px;
+  position: relative;
+  font-size: 16px;
+  margin-bottom: 0px;
   .badge-primary {
     background-color: $green-light;
     color: $clr-black;
+  }
+  .pill-badge-close{
+    padding-left: 4px;
+    position: relative;
+    top: -2px;
   }
 }
 
