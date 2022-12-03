@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { HiChevronDown, HiChevronUp } from 'react-icons/hi'
 import { capitalize, cloneDeep, groupBy, pull } from 'lodash'
 import { InfinitySpin } from 'react-loader-spinner'
-import Form from 'react-bootstrap/Form';
+import ToggleFilter from '../Search/ToggleFilter'
 import { RootState } from '../../store'
 import { IMapping } from '../../store/mappingSlice'
 import { Button, ButtonGroup, Dropdown } from 'react-bootstrap'
@@ -135,12 +135,7 @@ const Filters = () => {
           );
         })}
         <span className='to-be-vocal-or-not' >
-          Vocals
-          <Form.Check
-            type="switch"
-            id="vocal-switch"
-            className="form-switch-md"
-          />
+          <ToggleFilter label='No Vocals' filter='instrumental' />
         </span>
         {mappings.length === 0 ? (
           <div className='filter-items text-center'>

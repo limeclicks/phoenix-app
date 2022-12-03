@@ -3,21 +3,31 @@ import { Form } from "react-bootstrap";
 
 const Settings = () => {
   return (
-    <div className='settingHead'>
-      <div className='settingFilterWrapper'>
-        <Form>
-          <div className='toogleSwitch settings-toggle'>
-            <input type='checkbox' id='excludeExplicit' />
-            <Form.Label htmlFor='excludeExplicit'>&nbsp;</Form.Label>
-            <span className='switchText'>Exclude Explicit</span>
-          </div>
-          <div className='toogleSwitch settings-toggle'>
-            <input type='checkbox' id='youtubeContent' />
-            <Form.Label htmlFor='youtubeContent'>&nbsp;</Form.Label>
-            <span className='switchText'>YouTube ContentID Cleared</span>
-          </div>
-        </Form>
-      </div>
+    <div className='filter-items'>
+      <span className='to-be-vocal-or-not' >
+        Exclude Explicit
+        <Form.Check
+          type="switch"
+          id="vocal-switch"
+          className="form-switch-md"
+        />
+      </span>
+      <span className='to-be-vocal-or-not' >
+        YouTube ContentID Cleared
+        <Form.Check
+          type="switch"
+          id="vocal-switch"
+          className="form-switch-md"
+        />
+      </span>
+      <span className='to-be-vocal-or-not' >
+        Vocals
+        <Form.Check
+          type="switch"
+          id="vocal-switch"
+          className="form-switch-md"
+        />
+      </span>
     </div>
   );
 };
