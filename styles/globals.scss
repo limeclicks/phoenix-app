@@ -7496,10 +7496,10 @@ ul.pagination {
     padding-left: 5px;
     line-height: 2.4 !important;
 
-    &:hover {
-      background: $green-light;
-      color: $clr-black !important;
-    }
+    // &:hover {
+    //   background: $green-light;
+    //   color: $clr-black !important;
+    // }
   }
 }
 
@@ -7529,4 +7529,9 @@ ul.pagination {
     background: $middleGrey;
     color: $white;
   }
+}
+
+.settings-toggle {
+  display: inline-block;
+  padding: 5px 10px;
 }
