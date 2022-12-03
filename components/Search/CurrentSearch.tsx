@@ -56,7 +56,7 @@ const CurrentSearch = () => {
     search.query = {}
     setFilters([])
     // @ts-ignore
-    dispatch(updateQuery(search.query))
+    dispatch(updateQuery(search))
     // @ts-ignore
     dispatch(fetchTracks(search))
   }
