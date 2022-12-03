@@ -57,7 +57,7 @@ const FilterList = ({ type, list }: ICountProps) => {
   return (
     <div className='filter-items'>
       {list.map((item: IMapping) => {
-        return <Dropdown className={`subs-dropdown ${search.query && search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" >
+        return <Dropdown className={`subs-dropdown ${search.query && search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" key={item.value} >
           <Button onClick={(e) => searchTracks(item.value)} size='sm' className={`filter-btn filter-item`}>
             {`${item.key} (${item.count})`}
           </Button>
@@ -105,19 +105,18 @@ const Filters = () => {
   const options = () => {
     const maps = groupBy(mappings, (map) => map.type);
     switch (active) {
-      case "vocals": return <FilterList type={active} list={maps['vocals']} />;
-      case "genres": return <FilterList type={active} list={maps['genres']} />;
-      case "moods": return <FilterList type={active} list={maps['moods']} />;
-      case "themes": return <FilterList type={active} list={maps['themes']} />;
+      case "vocals": return <FilterList type={active} list={maps['vocals']} key='vocals' />;
+      case "genres": return <FilterList type={active} list={maps['genres']} key='genres' />;
+      case "moods": return <FilterList type={active} list={maps['moods']} key='moods' />;
+      case "themes": return <FilterList type={active} list={maps['themes']} key='themes' />;
       case "duration/Tempo": return <DurationTempo />;
-      case "instruments": return <FilterList type={active} list={maps['instruments']} />;
+      case "instruments": return <FilterList type={active} list={maps['instruments']} key='instruments' />;
       case "settings": return <Settings />;
     }
   };
 
   const handleActive = (filter: string) => {
     active === filter ? setActive("") : setActive(filter);
-    console.log("Check State: ", active);
   };
 
   return (
@@ -138,7 +137,7 @@ const Filters = () => {
           <ToggleFilter label='No Vocals' filter='instrumental' />
         </span>
         {mappings.length === 0 ? (
-          <div className='filter-items text-center'>
+          <div className='filter-items text-center' >
             <InfinitySpin width='200' color='#C1D72E' />
           </div>
         ) : (

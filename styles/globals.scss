@@ -7537,16 +7537,9 @@ ul.pagination {
 }
 
 
-.to-be-vocal-or-not{
-  position: absolute;
-  right: 5px;
-  top: 12px;
-}
-
 .form-switch{
   display: inline-block;
   padding: 0px;
-  margin: 0px;
   .form-check-input{
     margin: 0px;
     margin-left: 8px;
@@ -7579,7 +7572,7 @@ ul.pagination {
 }
 
 .form-switch.form-switch-md {
-  margin-bottom: 1rem; /* JUST FOR STYLING PURPOSE */
+  margin: 0.5rem 0.5rem 0.5rem 0rem; /* JUST FOR STYLING PURPOSE */
 }
 
 .form-switch.form-switch-md .form-check-input {
@@ -7606,4 +7599,13 @@ ul.pagination {
   height: 2.5rem;
   width: calc(4rem + 0.75rem);
   border-radius: 5rem;
+}
+
+.to-be-vocal-or-not{
+  position: absolute;
+  right: 5px;
+  top: 12px;
+  .form-switch{
+    margin: 0px;
+  }
 }

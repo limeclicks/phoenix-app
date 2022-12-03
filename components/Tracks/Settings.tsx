@@ -1,33 +1,12 @@
 import React from "react";
-import { Form } from "react-bootstrap";
+import ToggleFilter from '../Search/ToggleFilter'
 
 const Settings = () => {
   return (
     <div className='filter-items'>
-      <span className='to-be-vocal-or-not' >
-        Exclude Explicit
-        <Form.Check
-          type="switch"
-          id="vocal-switch"
-          className="form-switch-md"
-        />
-      </span>
-      <span className='to-be-vocal-or-not' >
-        YouTube ContentID Cleared
-        <Form.Check
-          type="switch"
-          id="vocal-switch"
-          className="form-switch-md"
-        />
-      </span>
-      <span className='to-be-vocal-or-not' >
-        Vocals
-        <Form.Check
-          type="switch"
-          id="vocal-switch"
-          className="form-switch-md"
-        />
-      </span>
+      <ToggleFilter label='Exclude Explicit' filter='explicit' key='explicit' />
+      <ToggleFilter label='YouTube ContentID Cleared' filter='youtubeContentStatus' key='youtubeContentStatus' />
+      <ToggleFilter label='Vocals' filter='instrumental' key='instrumental' />
     </div>
   );
 };

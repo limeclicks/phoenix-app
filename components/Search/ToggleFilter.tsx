@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Form from 'react-bootstrap/Form'
 import { cloneDeep, pull } from 'lodash'
 import { useDispatch, useSelector } from 'react-redux'
@@ -11,17 +11,23 @@ interface IToggleFilter {
   filter: string;
 }
 
-const ToggleFilter = ({label, filter}: IToggleFilter) => {
+const ToggleFilter = ({ label, filter }: IToggleFilter) => {
   const dispatch = useDispatch()
   let search = cloneDeep(useSelector((state: RootState) => state.search))
+  const [checked, setChecked] = useState(false)
+
+  useEffect(() => {
+    setChecked(search.query['switches'] && search.query['switches'].includes(filter))
+  }, [search])
+
 
   const onSwitch = (e: Event) => {
     search.query['switches'] = search.query['switches'] || []
     // @ts-ignore
     if (e.target.checked) {
-      search.query['switches'] = pull(search.query['switches'], filter)
-    } else {
       search.query['switches'].push(filter)
+    } else {
+      search.query['switches'] = pull(search.query['switches'], filter)
     }
     dispatch(updateQuery(search))
     // @ts-ignore
@@ -36,7 +42,8 @@ const ToggleFilter = ({label, filter}: IToggleFilter) => {
         type="switch"
         id="vocal-switch"
         className="form-switch-md"
-        onClick={ (e) => onSwitch(e) }
+        onChange={(e) => onSwitch(e)}
+        checked={checked}
       />
     </>
   )
