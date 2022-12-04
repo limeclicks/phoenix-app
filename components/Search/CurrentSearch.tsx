@@ -39,7 +39,8 @@ const CurrentSearch = () => {
     if (subFilters && subFilters.length > 0) {
       subsItems = filterItem.meta.map((meta) => {
         if (subFilters.includes(meta.value)) {
-          return <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary" onClick={(e) => removeSubFilter(filterItem, meta.value)} >{filterItem.key}-{meta.key}
+          return <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary" onClick={(e) => removeSubFilter(filterItem, meta.value)} key={`current-filter-{filterItem.key}-{meta.key}`}  >
+            {filterItem.key}-{meta.key}
             <span className='pill-badge-close' >
               <IoMdCloseCircle size={20} color='#313438' />
             </span>
@@ -94,7 +95,7 @@ const CurrentSearch = () => {
             const subElements = compact(filterFindSub(filterItem))
             return <>
               {subElements.length > 0 ? subElements : <h6 className='headding-badge-pill' >
-                <span className="badge badge-pill badge-primary" onClick={(e) => removeFilter(filterItem)} >
+                <span className="badge badge-pill badge-primary" onClick={(e) => removeFilter(filterItem)} key={`current-filter-${filterItem.value}`} >
                   {filterItem.key}
                   <span className='pill-badge-close' >
                     <IoMdCloseCircle size={20} color='#313438' />

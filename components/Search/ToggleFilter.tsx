@@ -42,6 +42,7 @@ const ToggleFilter = ({ label, filter }: IToggleFilter) => {
         type="switch"
         id="vocal-switch"
         className="form-switch-md"
+        // @ts-ignore
         onChange={(e) => onSwitch(e)}
         checked={checked}
       />
