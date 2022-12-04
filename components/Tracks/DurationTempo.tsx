@@ -12,13 +12,13 @@ const DurationTempo = ({ list }: Ipropos) => {
   return (
     <Row className='filter-duration-tempo' guttar={16} >
       <Col md={4} sm={12} xs={12} >
-      <h6 className='durationHeading'>Duration</h6>
+        <h6 className='durationHeading'>Duration</h6>
         <div className='durationCon'>
           <RangSlider />
         </div>
       </Col>
       <Col md={8} sm={12} xs={12} >
-      <h6 className='durationHeading2'>Tempo</h6>
+        {/* <h6 className='durationHeading2'>Tempo</h6> */}
         <FilterList type='tempo' list={list} key='tempo' />
       </Col>
     </Row>

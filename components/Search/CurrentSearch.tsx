@@ -10,7 +10,7 @@ import { fetchTracks } from '../../store/services/track'
 const CurrentSearch = () => {
   let search = cloneDeep(useSelector((state: RootState) => state.search))
   const { query, mappings } = useSelector((state: RootState) => state.search)
-  const filterTypes = ['vocals', 'genres', 'moods', 'themes', 'instruments']
+  const filterTypes = ['vocals', 'genres', 'moods', 'themes', 'instruments', 'tempo']
   const dispatch = useDispatch()
 
   const [filters, setFilters] = useState([])

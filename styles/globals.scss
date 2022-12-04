@@ -7522,7 +7522,11 @@ ul.pagination {
 
 .filter-duration-tempo{
   background-color: $darkGrey;
+  margin: 0px;
   padding: 10px;
+  h6{
+    color: $green-light;
+  }
 }
 
 .clear-all-filters{
