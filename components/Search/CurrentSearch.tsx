@@ -15,7 +15,7 @@ const CurrentSearch = () => {
 
   const [filters, setFilters] = useState([])
 
-  useEffect(() => {
+useEffect(() => {
     const filterMaps = filterTypes.map((filterType) => {
       if (query && query[filterType]) {
         return filterFindMain(filterType)
