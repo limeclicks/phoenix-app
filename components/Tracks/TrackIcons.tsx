@@ -372,7 +372,7 @@ const TrackIcons = () => {
             </svg>
           </a>
         </OverlayTrigger>
-        <Dropdown alignCenter>
+        <Dropdown>
           <OverlayTrigger overlay={<Tooltip>More</Tooltip>}>
             <Dropdown.Toggle
               variant=''

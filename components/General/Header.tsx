@@ -139,6 +139,7 @@ function Header() {
                 </NavDropdown.Item>
                 <NavDropdown.Item
                   href='/playlist/myPlaylists'
+                  // @ts-ignore
                   className={
                     router.pathname.toLowerCase().includes("/myplaylists") &&
                     "active"
@@ -166,7 +167,9 @@ function Header() {
                 <NavDropdown.Item
                   href='/login'
                   onClick={() => {
+                    // @ts-ignore
                     authActions.userDataStateChanged(null);
+                    // @ts-ignore
                     setIsLoggedIn(false);
                     router.push("/login");
                   }}>

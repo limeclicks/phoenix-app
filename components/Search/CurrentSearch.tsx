@@ -23,7 +23,7 @@ useEffect(() => {
     })
     // @ts-ignore
     setFilters(flatten(compact(filterMaps)))
-  }, [query])
+  }, [query]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const filterFindMain = (filterType: string) => {
     const filterMaps = query[filterType].map((searchItem: string) => {
@@ -39,7 +39,8 @@ useEffect(() => {
     if (subFilters && subFilters.length > 0) {
       subsItems = filterItem.meta.map((meta) => {
         if (subFilters.includes(meta.value)) {
-          return <h6 className='headding-badge-pill' ><span className="badge badge-pill badge-primary" onClick={(e) => removeSubFilter(filterItem, meta.value)} key={`current-filter-{filterItem.key}-{meta.key}`}  >
+          return <h6 className='headding-badge-pill' key={`current-filter-{filterItem.key}-{meta.key}`} >
+            <span className="badge badge-pill badge-primary" onClick={(e) => removeSubFilter(filterItem, meta.value)} >
             {filterItem.key}-{meta.key}
             <span className='pill-badge-close' >
               <IoMdCloseCircle size={20} color='#313438' />

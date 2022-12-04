@@ -32,13 +32,13 @@ const Subscription = () => {
       </div> */}
       {/* </> :
         // <> */}
-      <center>
-        <span>No Active subscription</span>
-        <br></br>
-        <Link legacyBehavior href='/user/subscription'>
-          <a className='btn btnMainLarge'>Purchase Subscription</a>
-        </Link>
-      </center>
+
+      <span>No Active subscription</span>
+      <br></br>
+      <Link legacyBehavior href='/user/subscription'>
+        <a className='btn btnMainLarge'>Purchase Subscription</a>
+      </Link>
+
       {/* // </> */}
       {/* ) : (
       <InpageLoader/>

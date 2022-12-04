@@ -36,20 +36,24 @@ const Audio = () => {
       <AudioPlayer
         autoPlay={false}
         src={`${process.env.cloudFront}/${track}`}
+        // @ts-ignore
         ref={player}
         layout='horizontal-reverse'
         showJumpControls={false}
         onLoadedMetaData={e => // @ts-ignore  
           e.target && dispatch(updateDuration(e.target.duration))
         }
-        onPlay={e => dispatch(playingStatus(true)) }
-        onPause={e => dispatch(playingStatus(false)) }
+        onPlay={e => dispatch(playingStatus(true))}
+        onPause={e => dispatch(playingStatus(false))}
         onListen={e => // @ts-ignore  
           dispatch(updateTime(e.target.currentTime))
         }
         customProgressBarSection={[
           <div className={styles.waveform} key='audio-player-waveform' >
-            {!isEmpty(track) && <Waveform duration={duration} time={currentTime} peakData={peakData} />}
+            {
+              // @ts-ignore 
+              !isEmpty(track) && <Waveform duration={duration} time={currentTime} peakData={peakData} />
+            }
           </div>,
           RHAP_UI.PROGRESS_BAR,
           RHAP_UI.CURRENT_TIME,

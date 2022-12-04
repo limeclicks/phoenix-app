@@ -77,6 +77,7 @@ const Track = ({ music }: ITrackProps) => {
               <Waveform
                 trackId={music.id}
                 duration={music.duration}
+                // @ts-ignore
                 time={music.id == id ? currentTime : 0}
                 track={music.opusFile}
                 peakData={music.peakDataFile}

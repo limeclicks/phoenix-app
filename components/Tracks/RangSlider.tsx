@@ -7,7 +7,7 @@ const RangSlider = () => {
   const [value, setValue] = useState([0, 0]);
   const [start1, setStart1] = useState("");
   const [end, setEnd] = useState("");
-
+  // @ts-ignore
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };

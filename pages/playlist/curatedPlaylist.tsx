@@ -56,10 +56,10 @@ const curatedPlaylist: NextPage = () => {
           <div className='testimonialContainer'>
             <h3 className='featuredPlay'>Featured Playlists</h3>
             <Slider {...settings3}>
-              {imagess.map((imgs) => (
-                <Link href='/' key={imgs}>
+              {imagess.map((imgs, index) => (
+                <Link href='/' key={`slider3-image-${index}`}>
                   <div className='moodSlide'>
-                    <div>{imgs && <Image src={imgs} alt={imgs} />}</div>
+                    <div>{imgs && <Image src={imgs} alt={`slider3-image-${index}`} />}</div>
                     <span className='moodOverlayText'>love note</span>
                   </div>
                 </Link>

@@ -49,6 +49,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/router";
 import { useContext, useEffect, useState, useRef, SetStateAction } from "react";
+import { random } from "lodash";
 
 const imagess = [Sample1, Sample2, Sample3, mood1, mood2, mood4];
 const images = [
@@ -1088,8 +1089,8 @@ const Home: NextPage = () => {
             </div>
           </div>
           <Slider {...settings3}>
-            {imagess.map((imgs) => (
-              <Link href='/' key={imgs}>
+            {imagess.map((imgs, index) => (
+              <Link href='/' key={`slider3-image-${index}`}>
                 <div className='moodSlide'>
                   <div>{imgs && <Image src={imgs} alt={imgs} />}</div>
                   <span className='moodOverlayText'>love note</span>

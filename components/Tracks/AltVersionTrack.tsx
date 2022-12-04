@@ -12,8 +12,8 @@ const AltVersionTrack = () => {
     <>
       <div className='altVersions'>
         <Accordion>
-          <Accordion.Button eventKey='1' onClick={(e) => e}>
-            <Accordion.Body eventKey='1'>
+          <Accordion.Button onClick={(e) => e}>
+            <Accordion.Body>
               <Row>
                 <div className='trackRowWrapper'>
                   <div className='trackRow'>
