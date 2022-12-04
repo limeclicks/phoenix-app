@@ -1,84 +1,18 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { Button } from 'react-bootstrap'
 import { HiChevronDown, HiChevronUp } from 'react-icons/hi'
-import { capitalize, cloneDeep, groupBy, pull } from 'lodash'
+import { groupBy } from 'lodash'
 import { InfinitySpin } from 'react-loader-spinner'
 import ToggleFilter from '../Search/ToggleFilter'
 import { RootState } from '../../store'
-import { IMapping } from '../../store/mappingSlice'
-import { Button, ButtonGroup, Dropdown } from 'react-bootstrap'
+import FilterList from '../Search/FilterList'
 import { fetchMappings } from '../../store/services/mappings'
-import { updateQuery } from '../../store/searchSlice'
-import { fetchTracks } from '../../store/services/track'
 import DurationTempo from './DurationTempo'
 import Settings from "./Settings"
 import CurrentSearch from '../Search/CurrentSearch'
 
-interface ICountProps {
-  type: string;
-  list: Array<IMapping>;
-}
 
-const FilterList = ({ type, list }: ICountProps) => {
-  const dispatch = useDispatch();
-  let search = cloneDeep(useSelector((state: RootState) => state.search));
-
-  const searchTracks = (searchItem: string) => {
-    search.query[type] = search.query[type] || [];
-    if (search.query[type].includes(searchItem)) {
-      search.query[type] = pull(search.query[type], searchItem);
-    } else {
-      search.query[type].push(searchItem);
-    }
-    dispatch(updateQuery(search));
-    // @ts-ignore
-    dispatch(fetchTracks(search));
-  };
-
-  const searchSubTracks = (searchItem: string, parentItem: string, parentType: string) => {
-    const subType = `sub${capitalize(parentType)}`
-    search.query[parentType] = search.query[parentType] || []
-    search.query[subType] = search.query[subType] || []
-
-    if (!search.query[parentType].includes(parentItem)) {
-      search.query[parentType].push(parentItem);
-    }
-    if (search.query[subType].includes(searchItem)) {
-      search.query[subType] = pull(search.query[subType], searchItem)
-    } else {
-      search.query[subType].push(searchItem);
-    }
-
-    dispatch(updateQuery(search))
-    // @ts-ignore
-    dispatch(fetchTracks(search))
-  }
-
-  return (
-    <div className='filter-items'>
-      {list.map((item: IMapping) => {
-        return <Dropdown className={`subs-dropdown ${search.query && search.query[type] && search.query[type].includes(item.value) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" key={item.value} >
-          <Button onClick={(e) => searchTracks(item.value)} size='sm' className={`filter-btn filter-item`}>
-            {`${item.key} (${item.count})`}
-          </Button>
-          {(item.meta.length > 0) &&
-            <>
-              <Dropdown.Toggle split variant="success" id="dropdown-autoclose-outside" />
-              <Dropdown.Menu>
-                {item.meta.map((sub) => {
-                  return <Dropdown.Item onClick={(e) => searchSubTracks(sub.value, item.value, type)}
-                    className={(search.query && search.query[`sub${capitalize(type)}`] && search.query[`sub${capitalize(type)}`].includes(sub.value)) ? 'sub-item-active' : ''} >
-                    {sub.key} ({sub.count || 0})
-                  </Dropdown.Item>
-                })}
-              </Dropdown.Menu>
-            </>
-          }
-        </Dropdown>
-      })}
-    </div>
-  );
-};
 
 const Filters = () => {
   const dispatch = useDispatch();
@@ -109,7 +43,7 @@ const Filters = () => {
       case "genres": return <FilterList type={active} list={maps['genres']} key='genres' />;
       case "moods": return <FilterList type={active} list={maps['moods']} key='moods' />;
       case "themes": return <FilterList type={active} list={maps['themes']} key='themes' />;
-      case "duration/Tempo": return <DurationTempo />;
+      case "duration/Tempo": return <DurationTempo list={maps['tempo']} />;
       case "instruments": return <FilterList type={active} list={maps['instruments']} key='instruments' />;
       case "settings": return <Settings />;
     }
