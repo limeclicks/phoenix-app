@@ -11,6 +11,7 @@ import { fetchMappings } from '../../store/services/mappings'
 import DurationTempo from './DurationTempo'
 import Settings from "./Settings"
 import CurrentSearch from '../Search/CurrentSearch'
+import AutoSuggest from '../Search/AutoSuggest'
 
 
 
@@ -55,6 +56,7 @@ const Filters = () => {
 
   return (
     <>
+      <AutoSuggest />
       <div className='filterBar brandWall'>
         {filters.map((filter) => {
           return (

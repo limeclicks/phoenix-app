@@ -7509,31 +7509,35 @@ ul.pagination {
   position: relative;
   font-size: 16px;
   margin-bottom: 0px;
+
   .badge-primary {
     background-color: $green-light;
     color: $clr-black;
   }
-  .pill-badge-close{
+
+  .pill-badge-close {
     padding-left: 4px;
     position: relative;
     top: -2px;
   }
 }
 
-.filter-duration-tempo{
+.filter-duration-tempo {
   background-color: $darkGrey;
   margin: 0px;
   padding: 10px;
-  h6{
+
+  h6 {
     color: $green-light;
   }
 }
 
-.clear-all-filters{
+.clear-all-filters {
   position: absolute;
   top: -10px;
   right: 10px;
-  .clear-all-pill{
+
+  .clear-all-pill {
     cursor: pointer;
     background: $middleGrey;
     color: $white;
@@ -7546,18 +7550,21 @@ ul.pagination {
 }
 
 
-.form-switch{
+.form-switch {
   display: inline-block;
   padding: 0px;
-  .form-check-input{
+
+  .form-check-input {
     margin: 0px;
     margin-left: 8px;
-    &:focus{
+
+    &:focus {
       border-color: $green-light;
       box-shadow: 0 0 0 0.25rem rgb(193 215 46 / 25%);
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23C1D72E'/%3e%3c/svg%3e");
     }
-    &:checked{
+
+    &:checked {
       background-color: $headerColor;
       border-color: $green-light;
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23C1D72E'/%3e%3c/svg%3e");
@@ -7571,7 +7578,8 @@ ul.pagination {
 }
 
 .form-switch.form-switch-sm {
-  margin-bottom: 0.5rem; /* JUST FOR STYLING PURPOSE */
+  margin-bottom: 0.5rem;
+  /* JUST FOR STYLING PURPOSE */
 }
 
 .form-switch.form-switch-sm .form-check-input {
@@ -7581,7 +7589,8 @@ ul.pagination {
 }
 
 .form-switch.form-switch-md {
-  margin: 0.5rem 0.5rem 0.5rem 0rem; /* JUST FOR STYLING PURPOSE */
+  margin: 0.5rem 0.5rem 0.5rem 0rem;
+  /* JUST FOR STYLING PURPOSE */
 }
 
 .form-switch.form-switch-md .form-check-input {
@@ -7591,7 +7600,8 @@ ul.pagination {
 }
 
 .form-switch.form-switch-lg {
-  margin-bottom: 1.5rem; /* JUST FOR STYLING PURPOSE */
+  margin-bottom: 1.5rem;
+  /* JUST FOR STYLING PURPOSE */
 }
 
 .form-switch.form-switch-lg .form-check-input {
@@ -7601,7 +7611,8 @@ ul.pagination {
 }
 
 .form-switch.form-switch-xl {
-  margin-bottom: 2rem; /* JUST FOR STYLING PURPOSE */
+  margin-bottom: 2rem;
+  /* JUST FOR STYLING PURPOSE */
 }
 
 .form-switch.form-switch-xl .form-check-input {
@@ -7610,11 +7621,64 @@ ul.pagination {
   border-radius: 5rem;
 }
 
-.to-be-vocal-or-not{
+.to-be-vocal-or-not {
   position: absolute;
   right: 5px;
   top: 12px;
-  .form-switch{
+
+  .form-switch {
     margin: 0px;
+  }
+}
+
+
+.auto-suggest-drop-down {
+
+  .suggestions {
+    border: 1px solid $nav-link;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+    margin: 0px 18px;    
+  }
+
+  .suggestion-input {
+    font-size: 16px;
+    width: 100%;
+    height: 35px;
+    padding: 5px;
+    border-radius: 30px;
+    height: 45px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.19;
+    letter-spacing: -.4px;
+    color: $middleGrey;
+    padding-inline: 20px 118px;
+    padding-block: 13px 10px;
+    border: 1px solid $middleGrey;
+    &:focus {
+      border: 1px solid $green-light !important;
+      box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
+    }
+    &:focus-visible {
+      border: 1px solid $green-light !important;
+      box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
+    }
+  }
+  
+
+  .row {
+    margin: 0px;
+    border-bottom: 1px solid $nav-link;
+  }
+
+  .filter-title {
+    color: $middleGrey;
+    background-color: $extraLightGrey;
+    padding: 5px;
+    font-weight: 400;
+  }
+
+  .filter-suggestion {
+    padding: 5px;
   }
 }

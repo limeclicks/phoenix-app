@@ -7,6 +7,7 @@ export interface ISearch {
 	sort: any,
 	limit: number,
 	page: number,
+	suggesstion: Array<IMapping>,
 	mappings: Array<IMapping> 
 }
 
@@ -23,6 +24,7 @@ const initialState = {
 	sort: {},
 	limit: 25,
 	page: 1,
+	suggesstion: [],
 	mappings: []
 } as ISearch
 
