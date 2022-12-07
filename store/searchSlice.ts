@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { fetchMappings } from './services/mappings'
+import { fetchMappings, fetchExtraMappings } from './services/mappings'
 
 export interface ISearch {
 	query: any
@@ -46,6 +46,9 @@ const searchSlice = createSlice({
 	},
 	extraReducers: (builder) => {
 		builder.addCase(fetchMappings.fulfilled, (state, action: PayloadAction<Array<IMapping>>) => {
+			state.mappings = action.payload
+		});
+		builder.addCase(fetchExtraMappings.fulfilled, (state, action: PayloadAction<Array<IMapping>>) => {
 			state.mappings = action.payload
 			state.loading = false
 		});

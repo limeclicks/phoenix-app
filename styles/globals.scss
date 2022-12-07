@@ -7633,11 +7633,15 @@ ul.pagination {
 
 
 .auto-suggest-drop-down {
+  position: relative;
+  margin-bottom: 20px;
 
   .suggestions {
+    position: absolute;
+    width: 100%;
+    z-index: 99999;
     border: 1px solid $nav-link;
     box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
-    margin: 0px 18px;    
   }
 
   .suggestion-input {
@@ -7652,7 +7656,7 @@ ul.pagination {
     line-height: 1.19;
     letter-spacing: -.4px;
     color: $middleGrey;
-    padding-inline: 20px 118px;
+    padding-inline: 20px 50px;
     padding-block: 13px 10px;
     border: 1px solid $middleGrey;
     &:focus {
@@ -7665,6 +7669,11 @@ ul.pagination {
     }
   }
   
+  .suggestion-loader{
+    position: absolute;
+    top: 5px;
+    right: 10px;
+  }
 
   .row {
     margin: 0px;
@@ -7680,5 +7689,6 @@ ul.pagination {
 
   .filter-suggestion {
     padding: 5px;
+    background-color: $headerColor;
   }
 }
