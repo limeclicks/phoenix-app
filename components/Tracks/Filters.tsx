@@ -7,6 +7,7 @@ import { InfinitySpin } from 'react-loader-spinner'
 import ToggleFilter from '../Search/ToggleFilter'
 import { RootState } from '../../store'
 import FilterList from '../Search/FilterList'
+import { setLoadingStatus } from '../../store/searchSlice'
 import { fetchMappings } from '../../store/services/mappings'
 import DurationTempo from './DurationTempo'
 import Settings from "./Settings"

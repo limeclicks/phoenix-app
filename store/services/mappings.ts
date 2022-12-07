@@ -7,7 +7,7 @@ import { isEmpty } from 'lodash'
 
 export const fetchMappings = createAsyncThunk(
   'search/fetchMappings',
-  async (search: Object, thunkAPI) => {
+  async (search: String, thunkAPI) => {
     const query = isEmpty(search) ? '' : `?query=${JSON.stringify(search)}`
     const response = await baseAxios.get(`/mappings/${query}`)
     return response.data

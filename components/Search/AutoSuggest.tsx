@@ -6,7 +6,7 @@ import { RootState } from '../../store';
 import FilterList from './FilterList';
 
 const AutoSuggest = () => {
-  const { mappings } = useSelector((state: RootState) => state.search);
+  const { suggesstion, loading } = useSelector((state: RootState) => state.search);
 
   return (
     <div className='auto-suggest-drop-down'>
