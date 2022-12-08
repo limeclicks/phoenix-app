@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { capitalize, cloneDeep, compact, intersectionWith, flatten, pull, uniq, findIndex } from 'lodash'
+import { cloneDeep, findIndex } from 'lodash'
 import { IoMdCloseCircle } from 'react-icons/io'
 import { RootState } from '../../store'
 import { IMapping, ISearch } from '../../store/searchSlice'
