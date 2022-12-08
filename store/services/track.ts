@@ -3,13 +3,21 @@ import {
   createAsyncThunk,
 } from '@reduxjs/toolkit';
 
-import { isEmpty } from 'lodash'
+import { groupBy, isEmpty } from 'lodash'
 import { ISearch } from '../searchSlice'
 
 export const fetchTracks = createAsyncThunk(
   'tracks/fetchTracks',
   async (search: ISearch, thunkAPI) => {
-    const query = isEmpty(search.query) ? '' : `&query=${JSON.stringify(search.query)}`
+    let query = ''
+    let resconstructQuery = {}
+    if (search.query.length > 0) {
+      const maps = groupBy(search.query, (map) => map.type)
+      for( const filterKey of Object.keys(maps)) {
+        resconstructQuery[filterKey] = maps[filterKey].map( (filterValue) => { return filterValue.value })
+      }
+      query = `&query=${JSON.stringify(resconstructQuery)}`
+    }
     const response = await baseAxios.get(`/tracks/?page=${search.page}&limit=${search.limit}${query}`)
     return response.data
   }

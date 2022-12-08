@@ -3,24 +3,26 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 import { fetchExtraMappings } from './services/mappings'
 
 export interface ISearch {
-	query: any
-	sort: any,
-	limit: number,
-	page: number,
-	loading: Boolean,
-	suggestions: Array<IMapping>,
+	query: Array<IMapping>;
+	sort: any;
+	limit: number;
+	page: number;
+	loading: Boolean;
+	suggestions: Array<IMapping>;
 }
 
 export interface IMapping {
-	key: string,
-	value: string,
-	type: string,
-	count: number,
-	meta: Array<IMapping>
+	key: string;
+	value: string;
+	type: string;
+	count: number;
+	parent?: string,
+	parentType?: string,
+	meta: Array<IMapping>;
 }
 
 const initialState = {
-	query: {},
+	query: [],
 	sort: {},
 	limit: 25,
 	page: 1,
