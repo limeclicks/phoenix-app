@@ -3,20 +3,31 @@ import {
   createAsyncThunk,
 } from '@reduxjs/toolkit';
 
-import { groupBy, isEmpty } from 'lodash'
+import { groupBy, cloneDeep, compact, uniq } from 'lodash'
 import { ISearch } from '../searchSlice'
 
 export const fetchTracks = createAsyncThunk(
   'tracks/fetchTracks',
   async (search: ISearch, thunkAPI) => {
     let query = ''
-    let resconstructQuery = {}
+    let reconstructQuery = {}
     if (search.query.length > 0) {
-      const maps = groupBy(search.query, (map) => map.type)
-      for( const filterKey of Object.keys(maps)) {
-        resconstructQuery[filterKey] = maps[filterKey].map( (filterValue) => { return filterValue.value })
+      let queryObj = cloneDeep(search.query)
+      let parentMissingOnjs = compact(queryObj.map((queryParentItem) => {
+        if (queryParentItem.parent) {
+          return {
+            key: queryParentItem.parent,
+            value: queryParentItem.parent,
+            type: queryParentItem.parentType
+          }
+        }
+      }))
+      queryObj = queryObj.concat(parentMissingOnjs)
+      const maps = groupBy(queryObj, (map) => map.type)
+      for (const filterKey of Object.keys(maps)) {
+        reconstructQuery[filterKey] = uniq(maps[filterKey].map((filterValue) => { return filterValue.value })) 
       }
-      query = `&query=${JSON.stringify(resconstructQuery)}`
+      query = `&query=${JSON.stringify(reconstructQuery)}`
     }
     const response = await baseAxios.get(`/tracks/?page=${search.page}&limit=${search.limit}${query}`)
     return response.data
