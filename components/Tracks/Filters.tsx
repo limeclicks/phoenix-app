@@ -7,7 +7,6 @@ import { InfinitySpin } from 'react-loader-spinner'
 import ToggleFilter from '../Search/ToggleFilter'
 import { RootState } from '../../store'
 import FilterList from '../Search/FilterList'
-import { setLoadingStatus } from '../../store/searchSlice'
 import { fetchMappings } from '../../store/services/mappings'
 import DurationTempo from './DurationTempo'
 import Settings from "./Settings"
@@ -18,7 +17,7 @@ import AutoSuggest from '../Search/AutoSuggest'
 
 const Filters = () => {
   const dispatch = useDispatch();
-  const { mappings } = useSelector((state: RootState) => state.search);
+  const { mappings } = useSelector((state: RootState) => state.mappings);
   const { loading } = useSelector((state: RootState) => state.tracks);
   const filters = [
     "vocals",

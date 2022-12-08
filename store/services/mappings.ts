@@ -15,8 +15,8 @@ export const fetchMappings = createAsyncThunk(
 
 export const fetchExtraMappings = createAsyncThunk(
   'search/fetchExtraMappings',
-  async (search: String, thunkAPI) => {
-    const query = isEmpty(search) ? '' : `?query=${JSON.stringify(search)}`
+  async (search: String, thunkAPI) => {    
+    const query = isEmpty(search) ? '' : `?query=${search}`
     const response = await baseAxios.get(`/mappings/${query}`)
     return response.data
   }

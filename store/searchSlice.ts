@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { fetchMappings, fetchExtraMappings } from './services/mappings'
+import { fetchExtraMappings } from './services/mappings'
 
 export interface ISearch {
 	query: any
@@ -8,8 +8,7 @@ export interface ISearch {
 	limit: number,
 	page: number,
 	loading: Boolean,
-	suggesstion: Array<IMapping>,
-	mappings: Array<IMapping>
+	suggestions: Array<IMapping>,
 }
 
 export interface IMapping {
@@ -26,8 +25,7 @@ const initialState = {
 	limit: 25,
 	page: 1,
 	loading: false,
-	suggesstion: [],
-	mappings: []
+	suggestions: [],
 } as ISearch
 
 const searchSlice = createSlice({
@@ -43,17 +41,17 @@ const searchSlice = createSlice({
 		setLoadingStatus(state, action: PayloadAction<Boolean>) {
 			state.loading = action.payload
 		},
+		emptySuggestions(state, action: PayloadAction<Boolean>) {
+			state.suggestions = []
+		},
 	},
 	extraReducers: (builder) => {
-		builder.addCase(fetchMappings.fulfilled, (state, action: PayloadAction<Array<IMapping>>) => {
-			state.mappings = action.payload
-		});
 		builder.addCase(fetchExtraMappings.fulfilled, (state, action: PayloadAction<Array<IMapping>>) => {
-			state.mappings = action.payload
+			state.suggestions = action.payload
 			state.loading = false
 		});
 	},
 })
 
-export const { updatePage, updateQuery, setLoadingStatus } = searchSlice.actions
+export const { updatePage, updateQuery, setLoadingStatus, emptySuggestions } = searchSlice.actions
 export default searchSlice.reducer

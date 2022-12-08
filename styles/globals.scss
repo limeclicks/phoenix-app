@@ -7346,7 +7346,7 @@ ul.pagination {
   }
 
   .dropdown-menu {
-    background-color: $white !important;
+    background-color: $middleGrey;
     max-height: 180px;
     overflow-y: auto !important;
 
@@ -7377,7 +7377,7 @@ ul.pagination {
   }
 
   .dropdown-toggle-split {
-    background: $middleGrey !important;
+    background: $green-light !important;
   }
 }
 
@@ -7638,10 +7638,11 @@ ul.pagination {
 
   .suggestions {
     position: absolute;
-    width: 100%;
-    z-index: 99999;
     border: 1px solid $nav-link;
     box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+    width: 97%;
+    margin-left: 1.5%;
+    z-index: 10;
   }
 
   .suggestion-input {
@@ -7683,12 +7684,14 @@ ul.pagination {
   .filter-title {
     color: $middleGrey;
     background-color: $extraLightGrey;
-    padding: 5px;
-    font-weight: 400;
+    padding: 15px 0px;
+    font-weight: 500;
+    text-transform: capitalize;
+    text-align: center;
   }
 
   .filter-suggestion {
     padding: 5px;
-    background-color: $headerColor;
+    background-color: $darkGrey;
   }
 }

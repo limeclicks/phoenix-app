@@ -1,17 +1,40 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Audio } from 'react-loader-spinner';
 import { useSelector, useDispatch } from 'react-redux';
 import { Row, Col } from 'react-bootstrap'
 import { DebounceInput } from 'react-debounce-input';
-import { RootState } from '../../store';
+import { MdCancel } from 'react-icons/md'
+import { AppDispatch, RootState } from '../../store';
 import FilterList from './FilterList';
-import { text } from 'aws-sdk/clients/customerprofiles';
+import { setLoadingStatus, emptySuggestions } from '../../store/searchSlice';
+import { groupBy, isEmpty } from 'lodash';
+import { fetchExtraMappings } from '../../store/services/mappings';
 
 const AutoSuggest = () => {
-  const { suggesstion, loading } = useSelector((state: RootState) => state.search);
+  const dispatch = useDispatch<AppDispatch>()
+  const { suggestions, loading } = useSelector((state: RootState) => state.search);
+  const [filters, setFilters] = useState([])
 
-  const triggerSearch = (search: text) => {
+  useEffect(() => {
+    if (!isEmpty(suggestions)) {
+      const maps = groupBy(suggestions, (map) => map.type)
+      setFilters(Object.entries(maps))
+    }
+  }, [suggestions])
 
+  const triggerSearch = (search: string) => {
+    if (search !== '') {
+      dispatch(setLoadingStatus(true))
+      dispatch(fetchExtraMappings(search))
+    } else {
+      removeSuggestion()
+    }
+  }
+
+  const removeSuggestion = () => {
+    dispatch(setLoadingStatus(false))
+    dispatch(emptySuggestions(true))      
+    setFilters([])
   }
 
   return (
@@ -19,7 +42,7 @@ const AutoSuggest = () => {
       <DebounceInput
         minLength={2}
         debounceTimeout={300}
-        onChange={(event) => console.log(event)}
+        onChange={(event) => triggerSearch(event.target.value)}
         className='suggestion-input'
         placeholder='Enter a keyword, YouTube link, or Spotify song link…'
       />
@@ -31,25 +54,22 @@ const AutoSuggest = () => {
           ariaLabel="audio-loading"
           wrapperStyle={{}}
           wrapperClass="wrapper-class"
-          visible={true}
+          visible={loading}
         />
+        { (!loading && suggestions.length > 0)  && <MdCancel onClick={removeSuggestion} size={32} /> }
       </div>
-      <div className='suggestions'>
-        <Row>
-          <Col sm={1} xs={3} className='filter-title' >Vocals</Col>
-          <Col className='filter-suggestion' >
-
-          </Col>
-        </Row>
-        <Row>
-          <Col sm={1} xs={3} className='filter-title' >Keywords</Col>
-          <Col className='filter-suggestion' >
-            <h6 className='headding-badge-pill' > <span className="badge badge-pill badge-primary" > Love </span></h6>
-            <h6 className='headding-badge-pill' >  <span className="badge badge-pill badge-primary" > Romance </span></h6>
-            <h6 className='headding-badge-pill' > <span className="badge badge-pill badge-primary" > Masso </span></h6>
-          </Col>
-        </Row>
-      </div>
+      {(suggestions.length > 0) && <div className='suggestions'>
+        {filters.map((filter) => {
+          return (
+            <Row>
+              <Col sm={1} xs={3} className='filter-title' >{filter[0]}</Col>
+              <Col className='filter-suggestion' >
+                <FilterList type={filter[0]} list={filter[1]} key={filter[0]} />
+              </Col>
+            </Row>
+          );
+        })}
+      </div>}
       <br />
     </div>
   )

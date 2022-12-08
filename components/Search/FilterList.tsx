@@ -55,7 +55,7 @@ const FilterList = ({ type, list }: ICountProps) => {
           </Button>
           {(item.meta.length > 0) &&
             <>
-              <Dropdown.Toggle split variant="success" id="dropdown-autoclose-outside" />
+              <Dropdown.Toggle split variant="default" id="dropdown-autoclose-outside" />
               <Dropdown.Menu>
                 {item.meta.map((sub) => {
                   return <Dropdown.Item onClick={(e) => searchSubTracks(sub.value, item.value, type)} key={`${sub.key}-${sub.key}`}
