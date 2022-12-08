@@ -15,10 +15,10 @@ export interface IMapping {
 	key: string;
 	value: string;
 	type: string;
-	count: number;
+	count?: number;
 	parent?: string,
 	parentType?: string,
-	meta: Array<IMapping>;
+	meta?: Array<IMapping>;
 }
 
 const initialState = {

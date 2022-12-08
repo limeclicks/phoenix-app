@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Form from 'react-bootstrap/Form'
-import { cloneDeep, pull } from 'lodash'
+import { cloneDeep, findIndex, pull } from 'lodash'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import { updateQuery } from '../../store/searchSlice'
@@ -17,22 +17,31 @@ const ToggleFilter = ({ label, filter }: IToggleFilter) => {
   const [checked, setChecked] = useState(false)
 
   useEffect(() => {
-    setChecked(search.query['switches'] && search.query['switches'].includes(filter))
+    const index = findToggleIndex()
+    setChecked(index >= 0)
+
   }, [search])
 
 
   const onSwitch = (e: Event) => {
-    search.query['switches'] = search.query['switches'] || []
+    const index = findToggleIndex()
     // @ts-ignore
     if (e.target.checked) {
-      search.query['switches'].push(filter)
+      search.query.push({
+        key: label,
+        value: filter,
+        type: 'switches'
+      })
     } else {
-      search.query['switches'] = pull(search.query['switches'], filter)
+      search.query.splice(index, 1)
     }
     dispatch(updateQuery(search))
     // @ts-ignore
     dispatch(fetchTracks(search))
+  }
 
+  const findToggleIndex = () => {
+    return findIndex(search.query, (filterItem) => { return (filterItem.type === 'switches') && (filterItem.value === filter) })
   }
 
   return (
