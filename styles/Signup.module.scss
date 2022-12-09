@@ -1,0 +1,625 @@
+@import './variables-mixins.scss';
+
+/************** Steps and Heading Component ***********/
+.signupHeading {
+  text-align: center;
+  margin-bottom: 0px;
+
+  h1 {
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 18px;
+    color: $headerColor;
+    letter-spacing: -0.45px;
+
+    a {
+      padding: 0px 5px;
+      border-radius: 100px;
+      font-size: 18px;
+      font-weight: normal;
+      color: $headerColor;
+      color: $clr-green-bright;
+      text-decoration: underline;
+
+      &:hover {
+        color: $green-light;
+      }
+    }
+  }
+}
+
+.steps {
+  ul {
+    padding: 5px 0 30px;
+    margin: 0;
+    @include flexbox;
+    justify-content: space-between;
+
+    li {
+      font-size: 16px;
+      font-weight: 500;
+      color: #6e7377;
+      display: flex;
+      align-items: center;
+
+      span {
+        width: 30px;
+        height: 30px;
+        background-color: #dcdfe2;
+        border-radius: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 10px;
+      }
+
+      &.active {
+        color: $headerColor;
+
+        span {
+          background-color: $green-light;
+        }
+      }
+
+      &:after {
+        content: '';
+        background: url(../images/rightChevron.svg) no-repeat right center;
+        background-size: 8px;
+        display: inline-block;
+        width: 9px;
+        height: 20px;
+        margin-left: 15px;
+      }
+      &:last-child {
+        &:after {
+          content: none;
+        }
+      }
+    }
+  }
+}
+
+.or {
+  position: relative;
+  margin-bottom: 20px;
+  text-align: center;
+  z-index: 0;
+
+  span {
+    background-color: white;
+    color: $headerColor;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -0.45px;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  &::after {
+    width: 100%;
+    height: 1px;
+    background-color: #dcdfe2;
+    position: absolute;
+    content: '';
+    left: 0;
+    transform: translateY(-50%);
+    top: 50%;
+  }
+}
+
+.signupWrapper,
+.sidebarDeviseForm {
+  max-width: 597px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 15px 70px;
+
+  [class*="loginSeprator"] {
+    border-left: 1px solid $border-clr;
+  }
+
+  .formwrapper {
+    padding: 24px 27px 20px 30px;
+    border-radius: 30px;
+    box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.16);
+    border: solid 1px #979da2;
+    background-color: white;
+  }
+
+  h2 {
+    font-size: 22px;
+    text-align: center;
+    font-weight: normal;
+    color: $heading-clr;
+    padding: 0px 0 15px 0;
+    border-bottom: 1px solid #dcdfe2;
+    margin-bottom: 20px;
+  }
+
+  .signupBtn {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    height: 45px;
+    white-space: nowrap;
+    display: block;
+    width: 100%;
+    letter-spacing: -0.4px;
+    border-radius: 0;
+    @include flexbox;
+    @include justify-content(center);
+    @include align-items(center);
+  }
+
+  .existingAccount {
+    text-align: center;
+
+    .socialBtn {
+      max-width: 270px;
+      width: 100%;
+      margin: 0 auto;
+      @include flexbox;
+      @include align-items(center);
+      @include flex-direction(column);
+
+      span {
+        min-width: 174px;
+        text-align: left;
+      }
+
+      .facebook {
+        border-color: #2d88ff;
+        color: #2d88ff;
+        background-color: $white;
+        text-align: left;
+        border: solid 1px #2d88ff;
+        border-radius: 100px;
+        margin-bottom: 10px;
+
+        div {
+          display: grid;
+          grid-template-columns: 20px 1fr;
+          grid-gap: 10px;
+          @include align-items(center);
+
+          .icon {
+            background: url('../images/iconFacebook.svg') no-repeat center;
+            height: 20px;
+            width: 20px;
+          }
+        }
+
+        &:hover {
+          background-color: #2d88ff;
+          color: $white;
+
+          .icon {
+            background: url('../images/iconFacebookhover.svg') no-repeat center;
+          }
+        }
+      }
+
+      .google {
+        border-color: $headerColor;
+        color: $headerColor;
+        background-color: transparent;
+        text-align: left;
+        border: solid 1px $headerColor;
+        border-radius: 100px;
+        margin-bottom: 10px;
+        text-decoration: none;
+
+        div {
+          display: grid;
+          grid-template-columns: 20px 1fr;
+          grid-gap: 10px;
+          @include align-items(center);
+
+          .icon {
+            background: url('../images/iconGoogle.svg') no-repeat center;
+            height: 20px;
+            width: 20px;
+          }
+        }
+
+        &:hover {
+          background-color: #DB4437;
+          border-color: #DB4437;
+          color: $white;
+        }
+      }
+
+      .apple {
+        border: 1px solid $headerColor;
+        ;
+        color: $headerColor;
+        ;
+        background-color: transparent;
+        text-align: left;
+        border-radius: 100px;
+
+        div {
+          display: grid;
+          grid-template-columns: 20px 1fr;
+          grid-gap: 10px;
+          @include align-items(center);
+
+          .icon {
+            background: url('../images/apple-logo-black.svg') no-repeat center;
+            height: 20px;
+            width: 20px;
+            background-size: contain;
+          }
+        }
+
+        &:hover {
+          background-color: $headerColor;
+          color: $white;
+
+          .icon {
+            background: url('../images/apple-logo-hover.svg') no-repeat center;
+            background-size: contain;
+          }
+        }
+      }
+    }
+  }
+
+  .useEmail {
+    .wrapper {
+      width: 100%;
+      margin: 0 auto;
+
+      .fieldControl {
+        margin-bottom: 20px;
+
+        .forgotPassword {
+          text-align: right;
+          margin-top: 3px;
+
+          a {
+            font-size: 13px;
+            color: $headerColor;
+            font-weight: 500;
+            margin-top: 10px;
+            @include flexbox;
+            @include justify-content(right);
+            text-decoration: underline;
+
+            &:hover {
+              cursor: pointer;
+              text-decoration: underline;
+            }
+          }
+        }
+      }
+    }
+
+    .fieldControl {
+      color: $muted-text;
+
+      label {
+        font-size: 14px;
+      }
+
+      small {
+        margin-left: 20px;
+        font-size: 11.5px;
+        padding-bottom: 20px;
+      }
+    }
+
+    .submit {
+      color: $headerColor;
+      border-radius: 100px;
+      border: 0;
+      @include flexbox;
+      @include justify-content(center);
+      @include align-items(center);
+      margin: 6px auto 20px auto;
+      width: auto;
+      background: url('../images/icon-right-arrow.svg') no-repeat 104px 18px $clr-green-bright;
+      padding: 0 45px 0 30px;
+
+      &:hover {
+        background-color: $clr-green-hover;
+        color: $headerColor;
+      }
+
+      &:focus {
+        box-shadow: unset;
+      }
+    }
+  }
+
+  .privacy {
+    padding-top: 32px;
+    font-size: 13px;
+    line-height: 1.62;
+    letter-spacing: -0.33px;
+    text-align: center;
+
+    a {
+      text-decoration: underline;
+      color: $headerColor;
+    }
+  }
+}
+
+/************************ Signup Step 2 & 3 *************************/
+.signupHeaderWrapper {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.stepWrapper {
+  .signUpInner {
+    padding: 36px 0 30px;
+  }
+  :global(.form-group) {
+    margin-bottom: 20px;
+  }
+  &.stepTwoWrapper {
+    :global(.billingFrequency) {
+      text-align: center;
+      margin-bottom: 23px;
+      span {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.19;
+        letter-spacing: -0.4px;
+        display: block;
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      em {
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.23;
+        letter-spacing: -0.33px;
+        display: block;
+      }
+    }
+
+    .plansHeading {
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.23;
+      text-align: center;
+      margin-bottom: 0;
+      text-transform: capitalize;
+    }
+
+    .planWrapper {
+      @include flexbox;
+      @include justify-content(flex-start);
+      flex-wrap: wrap;
+      gap: 48px;
+
+      :global(.boxWithOutShadow) {
+        @include flex(1);
+      }
+    }
+
+    .fullWidthPlans {
+      flex: 1 1 100%;
+      text-align: center;
+      margin-block: 10px;
+
+      h2 {
+        margin-bottom: 20px;
+      }
+
+      .plansContent {
+        max-width: 800px;
+        width: 100%;
+        margin: 0 auto;
+
+        p {
+          font-size: 16px;
+          font-weight: 400;
+          line-height: 1.25;
+          letter-spacing: -0.4px;
+          margin-bottom: 20px;
+        }
+      }
+
+      .plansBtnWrapper {
+        padding-top: 10px;
+      }
+    }
+
+    .planFeatures {
+      max-width: 325px;
+      width: 100%;
+      margin: 20px auto 30px;
+
+      li {
+        @include flexbox;
+        @include justify-content(flex-start);
+        @include align-items(baseline);
+        padding-block: 6px;
+
+        span {
+          font-size: 14px;
+          font-weight: normal;
+          font-stretch: normal;
+          font-style: normal;
+          line-height: 1.29;
+          letter-spacing: -0.35px;
+          text-align: left;
+          @include flex(1);
+        }
+
+        &:before {
+          content: '';
+          background: url(../images/tick.svg) no-repeat center;
+          display: inline-block;
+          background-size: 13px;
+          width: 30px;
+          height: 15px;
+          transform: translateY(2px);
+        }
+
+        &.notAvailable {
+          span {
+            color: $textClr;
+          }
+
+          &:before {
+            content: '';
+            background: url(../images/featureCross.svg) no-repeat center;
+            display: inline-block;
+            background-size: 12px;
+            width: 30px;
+            height: 15px;
+            transform: translateY(2px);
+          }
+        }
+      }
+    }
+
+    .plansBtnWrapper {
+      text-align: center;
+      @include flexbox;
+      @include justify-content(center);
+      @include align-items(center);
+      gap: 30px;
+
+      a {
+        font-weight: 400;
+
+        .btnCategory {
+          margin-right: 13px;
+        }
+      }
+    }
+  }
+  &.stepThreeWrapper {
+    .signUpInner { 
+      padding-block: 36px 60px;
+    }
+    .stepHeading {
+      text-align: center;
+      margin-block: 30px 20px;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.23;
+      letter-spacing: -0.55px;
+      text-transform: capitalize;
+    }
+    .signupBodyWrapper {
+      max-width: 567px;
+      width: 100%;
+      margin: 0 auto;
+      :global(.boxWithShadow) {
+        :global(.boxHeading) {
+          @include flexbox;
+          @include justify-content(space-between);
+          @include align-items(center);
+        }
+      }
+    }
+    .payWithPaypal {
+      @include flexbox;
+      @include justify-content(space-between);
+      @include align-items(center);
+      padding-bottom: 20px;
+      border-bottom: 1px solid $nav-link;
+      margin-bottom: 20px;
+      span {
+        flex: 1 1 50%;
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 1.23;
+        letter-spacing: -0.55px;
+      }
+      a {
+        flex: 1 1 50%;
+        @include flexbox;
+        @include justify-content(center);
+        @include align-items(center);
+        background-color: $nav-link;
+      }
+    }
+    .discountCoupon {
+      label {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.19;
+        letter-spacing: -0.4px;
+        margin-bottom: 20px;
+      }
+    }
+    .btnWrapper {
+      text-align: center;
+      padding-top: 30px;
+      a {
+        padding-inline: 55px;
+        text-transform: capitalize;
+      }
+    }
+  }
+}
+
+:global(.offcanvas) {
+  :global(.offcanvas-body) {
+    .sidebarDeviseForm {
+      padding-inline: 0;
+      :global(.offcanvasHeading) {
+        padding: 0;
+        border: 0;
+        margin-bottom: 10px;
+        color: $headerColor;
+      }
+      :global(.offcanvasDesc) {
+        margin-bottom: 20px;
+      }
+      .or {
+        margin-block: 50px;
+      }
+    }
+  }
+}
+
+@media #{$phone-portrait} {
+  .signUpInner {
+      :global(.pricingwrapperGlobal) {
+        :global(.pricingContentGlobal) {
+        padding-inline: 20px;
+      }
+    }
+  }
+  
+  .signupWrapper {
+    .formwrapper {
+      padding-inline: 15px;
+    } 
+  }
+  .steps {
+    ul {
+      @include flex-direction(column);
+      gap: 7px;
+      li {
+        background-color: $grey;
+        flex: 1 1 100%;
+        padding: 18px 40px 15px 15px;
+        height: auto;
+        line-height: normal;
+        font-weight: 600;
+        text-align: left;
+        &:after {
+          content: none
+        }
+      }
+    }
+  }
+}

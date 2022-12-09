@@ -123,3 +123,4 @@ const individualLicense:NextPage = ()=>{
 }
 
 export default individualLicense;
+
