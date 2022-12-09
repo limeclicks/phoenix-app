@@ -13,6 +13,8 @@ import ReactPaginate from "react-paginate";
 import { cloneDeep } from "lodash";
 import Filters from "../components/Tracks/Filters";
 import SearchTrack from "../components/Tracks/SearchTrack";
+import SortBy from "../components/Search/SortBy";
+
 const AltVersion = dynamic(
   () => import("../components/Tracks/AltVersionTrack"),
   {
@@ -28,7 +30,7 @@ const Search: NextPage = () => {
   const { loading, tracks, totalRecords, totalPages, currentPage, limit } =
     useSelector((state: RootState) => state.tracks);
   let search = cloneDeep(useSelector((state: RootState) => state.search));
-
+  
   useEffect(() => {
     if (!loading) {
       dispatch(setLoadingStatus(true));
@@ -60,31 +62,12 @@ const Search: NextPage = () => {
           <Filters />
           <br />
 
-          <Row>
-            <Col lg={9} style={{ marginTop: "35px" }}>
+          <Row style={{ marginBottom: "25px" }} >
+            <Col lg={9}>
               <h1>Tracks({totalRecords})</h1>
             </Col>
-            <Col lg={3} style={{ marginBottom: "50px" }}>
-              <form>
-                <Form.Label className='required'>Sort By:</Form.Label>
-                <Select
-                  className='react-select-container'
-                  classNamePrefix='react-select'
-                  placeholder='Featured'
-                  // options={options}
-                  // onChange={(e) => handleFilterDropdown(e)}
-                  defaultValue='Featured'
-                  isSearchable={false}
-                  theme={(theme) => ({
-                    ...theme,
-                    colors: {
-                      ...theme.colors,
-                      primary: "#c0d72d",
-                    },
-                    height: 43,
-                  })}
-                />
-              </form>
+            <Col lg={3}>
+              <SortBy />
             </Col>
           </Row>
           <Row>

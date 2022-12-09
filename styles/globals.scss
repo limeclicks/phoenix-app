@@ -909,15 +909,15 @@ footer {
   }
 
   .react-select__control {
-    min-height: 43px;
+    height: 50px;
     border-radius: 100px;
     border: solid 1px $headerColor;
     background-color: white;
     padding: 0px 23px;
     font-size: 16px;
-    // &.react-select__control--is-focused {
-    //   border-color: $green-light;
-    // }
+    &.react-select__control--is-focused {
+      border-color: $green-light;
+    }
     box-shadow: none;
 
     .react-select__value-container {
