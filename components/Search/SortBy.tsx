@@ -1,25 +1,96 @@
+import { cloneDeep } from 'lodash';
 import React from 'react'
+import { useDispatch, useSelector } from 'react-redux';
 import Select from "react-select"
+import { AppDispatch, RootState } from '../../store';
+import { updateQuery } from '../../store/searchSlice';
+import { fetchTracks } from '../../store/services/track';
 
 const SortBy = () => {
+  const dispatch = useDispatch<AppDispatch>()
+  const { loading } = useSelector((state: RootState) => state.tracks)
+  let search = cloneDeep(useSelector((state: RootState) => state.search))
+
+  const options = [
+    {
+      label: 'Featured',
+      value: {
+        featured: 1
+      },
+    },
+    {
+      label: 'By Date Added',
+      value: {
+        createdAt: -1
+      },
+    },
+    {
+      label: 'Duration Short to Long',
+      value: {
+        duration: 1
+      },
+    },
+    {
+      label: 'Duration Long to Short',
+      value: {
+        duration: -1
+      },
+    },
+    {
+      label: 'Artist A-Z',
+      value: {
+        artist: 1
+      },
+    },
+    {
+      label: 'Artist Z-A',
+      value: {
+        artist: -1
+      },
+    },
+    {
+      label: 'Title A-Z',
+      value: {
+        title: 1
+      },
+    },
+    {
+      label: 'Title Z-A',
+      value: {
+        title: -1
+      },
+    },
+  ]
+
+  const sortTracks = (sortItem: any) => {
+    search.sort = sortItem.value
+    dispatch(updateQuery(search))
+    dispatch(fetchTracks(search))
+  };
+
   return (
-    <Select
-      className='react-select-container'
-      classNamePrefix='react-select'
-      placeholder='Featured'
-      // options={options}
-      // onChange={(e) => handleFilterDropdown(e)}
-      defaultValue='Featured'
-      isSearchable={false}
-      theme={(theme: { colors: any }) => ({
-        ...theme,
-        colors: {
-          ...theme.colors,
-          primary: "#c0d72d",
-        },
-        height: 43,
-      })}
-    />
+    <>
+      <label>Sort By:</label>
+      <Select
+        className='react-select-container'
+        classNamePrefix='react-select'
+        placeholder='Featured'
+        options={options}
+        onChange={(e) => sortTracks(e)}
+        defaultValue='Featured'
+        isSearchable={false}
+        isDisabled={loading}
+        theme={(theme: { colors: any }) => ({
+          ...theme,
+          colors: {
+            ...theme.colors,
+            primary: "#c0d72d",
+          },
+          height: 50,
+        })}
+      />
+    </>
+
   )
 }
 

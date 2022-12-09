@@ -29,7 +29,8 @@ export const fetchTracks = createAsyncThunk(
       }
       query = `&query=${JSON.stringify(reconstructQuery)}`
     }
-    const response = await baseAxios.get(`/tracks/?page=${search.page}&limit=${search.limit}${query}`)
+
+    const response = await baseAxios.get(`/tracks/?page=${search.page}&limit=${search.limit}&sort=${JSON.stringify(search.sort)}${query}`)
     return response.data
   }
 )
