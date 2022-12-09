@@ -57,7 +57,7 @@ const Track = ({ music }: ITrackProps) => {
                           title: music.title,
                           track: music.opusFile,
                           peakData: music.peakDataFile,
-                          performedBy: music.performedBy,
+                          artist: music.artist,
                         }),
                       )
                     }
@@ -68,7 +68,7 @@ const Track = ({ music }: ITrackProps) => {
                   <span className='PlayTitle'>{music.title}</span>
                   <a className='fire'></a>
                   <p>
-                    <a className='playArtist'>{music.performedBy}</a>
+                    <a className='playArtist'>{music.artist}</a>
                   </p>
                 </div>
               </div>

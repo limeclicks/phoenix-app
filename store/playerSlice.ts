@@ -11,7 +11,7 @@ interface Player {
   track: string,
   title?: string,
   peakData?: string,
-  performedBy?: string,
+  artist?: string,
   currentTime?: number,
   duration?: number,
   seekTo?: number,
@@ -24,7 +24,7 @@ const initialState = {
   track: '',
   title: '',
   peakData: '',
-  performedBy: '',
+  artist: '',
   currentTime: 0,
   duration: 0,
   seekTo:0,
@@ -41,7 +41,7 @@ const playerSlice = createSlice({
       state.track = action.payload.track
       state.title = action.payload.title
       state.peakData = action.payload.peakData
-      state.performedBy = action.payload.performedBy
+      state.artist = action.payload.artist
       state.isPlaying = true
     },
     playingStatus(state, action: PayloadAction<Boolean>) {

@@ -15,6 +15,7 @@ export interface ITrack {
   instruments: Array<string>,
   language: string,
   moods: Array<string>,
+  artist: string,
   performedBy: string,
   subGenres: Array<string>,
   subInstruments: Array<string>,
