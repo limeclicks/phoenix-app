@@ -7,6 +7,7 @@ import Image from "next/image";
 import logo from "../../images/logoAudiosocket.svg";
 import SignUp from "../../pages/signup";
 import { useRouter } from "next/router";
+import AuthPopUp from "../Auth/AuthPopUp";
 
 function Header() {
   const router = useRouter();
@@ -81,14 +82,7 @@ function Header() {
                 }>
                 Sign in
               </Nav.Link>
-              <Nav.Link
-                href='/signup'
-               
-                className={`headerAccount btn btnMainSmall sign-up-btn ${
-                  router.pathname.toLowerCase() === "/signup"  && <SignUp />
-                }`}>
-                Sign up
-              </Nav.Link>
+              <AuthPopUp type='signup' />  
               {/* {!isLoggedIn
                 ? */}
               <>

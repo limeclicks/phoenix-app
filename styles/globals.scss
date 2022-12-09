@@ -905,6 +905,7 @@ footer {
 
 .react-select-container {
   width: 80%;
+
   input {
     box-shadow: none;
   }
@@ -916,9 +917,11 @@ footer {
     background-color: white;
     padding: 0px 23px;
     font-size: 16px;
+
     &.react-select__control--is-focused {
       border-color: $green-light;
     }
+
     box-shadow: none;
 
     .react-select__value-container {
@@ -7632,6 +7635,7 @@ ul.pagination {
   }
 }
 
+
 .auto-suggest-drop-down {
   position: relative;
   margin-bottom: 20px;
@@ -7660,17 +7664,19 @@ ul.pagination {
     padding-inline: 20px 50px;
     padding-block: 13px 10px;
     border: 1px solid $middleGrey;
+
     &:focus {
       border: 1px solid $green-light !important;
       box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
     }
+
     &:focus-visible {
       border: 1px solid $green-light !important;
       box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
     }
   }
-  
-  .suggestion-loader{
+
+  .suggestion-loader {
     position: absolute;
     top: 5px;
     right: 10px;
@@ -7693,75 +7699,84 @@ ul.pagination {
   .filter-suggestion {
     padding: 5px;
     background-color: $darkGrey;
+  }
+
+}
+
 .modal {
   --bs-modal-width: 800px !important;
 }
-.modal-content{
-  width:650px;
- 
-   max-height: 100%;
+
+.modal-content {
+  width: 650px;
+
+  max-height: 100%;
   background-color: transparent !important;
-  border:none !important;
+  border: none !important;
 
   border-radius: 0;
 }
-.modal-header{
+
+.modal-header {
   border-bottom: 1px solid #ccc;
   flex-direction: column-reverse;
   height: 100px;
-  margin-bottom:20px;
+  margin-bottom: 20px;
 }
+
 .modal.show .modal-dialog {
   transform: translate3d(47px, 69px, 10px);
 
 }
 
-@media #{$phone-landscape}{
-  .modal-content{
-    width:550px;
+@media #{$phone-landscape} {
+  .modal-content {
+    width: 550px;
   }
-  .modal{
-    --bs-modal-width:600px !important;
+
+  .modal {
+    --bs-modal-width: 600px !important;
   }
 }
 
 
 
-@media #{$phone-portrait-new}{
-  .modal-content{
-    width:550px;
-    
-  
+@media #{$phone-portrait-new} {
+  .modal-content {
+    width: 550px;
+
+
   }
-  
+
   .modal.show .modal-dialog {
     transform: translate3d(20px, 69px, 10px);
-  
+
   }
 }
 
 
-@media #{$phone-landscape}{
-  .modal-content{
-    width:550px;
+@media #{$phone-landscape} {
+  .modal-content {
+    width: 550px;
   }
-  .modal{
-    --bs-modal-width:600px !important;
+
+  .modal {
+    --bs-modal-width: 600px !important;
   }
 }
 
 
 
-@media #{$phone-portrait-mid}{
-  .modal-content{
-    width:500px;
-    max-width:100%;
-    
-  
+@media #{$phone-portrait-mid} {
+  .modal-content {
+    width: 500px;
+    max-width: 100%;
+
+
   }
-  
+
   .modal.show .modal-dialog {
     transform: translate3d(0px, 69px, 10px);
-  
+
   }
 }

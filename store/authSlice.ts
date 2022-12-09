@@ -15,7 +15,7 @@ const authSlice = createSlice({
   name: 'search',
   initialState,
   reducers: {
-    setStatus(state, action: PayloadAction<Boolean>) {
+    setStatus(state, action: PayloadAction<string>) {
 			state.status = action.payload
 		},
     setLoadingStatus(state, action: PayloadAction<Boolean>) {
