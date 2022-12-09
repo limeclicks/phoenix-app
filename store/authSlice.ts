@@ -2,21 +2,21 @@ import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 
 interface IAuth {
-  state: string,
+  status: string,
   loading: Boolean
 } 
 
 const initialState = {
-  state: '',
+  status: '',
   loading: false
 } as IAuth
 
-const mappingSlice = createSlice({
+const authSlice = createSlice({
   name: 'search',
   initialState,
   reducers: {
-    setStateStatus(state, action: PayloadAction<Boolean>) {
-			state.loading = action.payload
+    setStatus(state, action: PayloadAction<Boolean>) {
+			state.status = action.payload
 		},
     setLoadingStatus(state, action: PayloadAction<Boolean>) {
 			state.loading = action.payload
@@ -25,5 +25,5 @@ const mappingSlice = createSlice({
 
 })
 
-export const { setStateStatus, setLoadingStatus} = mappingSlice.actions
-export default mappingSlice.reducer
+export const { setStatus, setLoadingStatus} = authSlice.actions
+export default authSlice.reducer

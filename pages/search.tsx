@@ -67,7 +67,7 @@ const Search: NextPage = () => {
               <h1>Tracks({totalRecords})</h1>
             </Col>
             <Col lg={3}>
-              <SortBy />
+            <SortBy />
             </Col>
           </Row>
           <Row>

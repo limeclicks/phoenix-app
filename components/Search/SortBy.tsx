@@ -2,6 +2,7 @@ import { cloneDeep } from 'lodash';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import Select from "react-select"
+
 import { AppDispatch, RootState } from '../../store';
 import { updateQuery } from '../../store/searchSlice';
 import { fetchTracks } from '../../store/services/track';
@@ -69,8 +70,8 @@ const SortBy = () => {
   };
 
   return (
-    <>
-      <label>Sort By:</label>
+    <div className='d-flex align-items-center justify-content-center'>
+      <label style={{ marginRight: '5px' }} >Sort By:</label>
       <Select
         className='react-select-container'
         classNamePrefix='react-select'
@@ -89,8 +90,7 @@ const SortBy = () => {
           height: 50,
         })}
       />
-    </>
-
+    </div>
   )
 }
 
