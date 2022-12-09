@@ -87,6 +87,7 @@ $footerHeightDesktop: 539px;
 
 $phone-potrait-old: "only screen and (max-width : 360px)";
 $phone-portrait: "only screen and (max-width : 576px)";
+$mid-phone-potrait: "only screen and (max-width : 480px)";
 $phone-landscape: "only screen and (max-width : 767px)";
 $iphonex-portrait: "only screen and (device-width : 375px) and (device-height : 812px) and (-webkit-device-pixel-ratio : 3) and (orientation : portrait)";
 $iphonex-landscape: "only screen and (device-width : 375px) and (device-height : 812px) and (-webkit-device-pixel-ratio : 3) and (orientation : landscape)";
@@ -99,3 +100,5 @@ $desktop-start: "only screen and (max-width : 1200px)";
 $desktop-between: "only screen and (min-width: 768px) and (max-width: 1280px)";
 $tablet-between: "only screen and (min-width: 768px) and (max-width: 992px)";
 $tablet-above: "only screen and (min-width: 768px)";
+$phone-portrait-new:"only screen and (min-width: 576px) and (max-width : 768px)";
+$phone-portrait-mid:"only screen and (min-width:360px) and (max-width:576px)";

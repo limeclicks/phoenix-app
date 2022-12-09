@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import Nav from "react-bootstrap/Nav";
 import Link from "next/link";
 import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Image from "next/image";
 import logo from "../../images/logoAudiosocket.svg";
+import SignUp from "../../pages/signup";
 import { useRouter } from "next/router";
 
 function Header() {
@@ -82,8 +83,9 @@ function Header() {
               </Nav.Link>
               <Nav.Link
                 href='/signup'
+               
                 className={`headerAccount btn btnMainSmall sign-up-btn ${
-                  router.pathname.toLowerCase() === "/signup" ? " active" : ""
+                  router.pathname.toLowerCase() === "/signup"  && <SignUp />
                 }`}>
                 Sign up
               </Nav.Link>
