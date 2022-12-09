@@ -11,6 +11,7 @@ import TrackIcons from "./TrackIcons";
 import { changeTrack, playingStatus } from "../../store/playerSlice";
 
 import { ITrack } from "../../store/tracksSlice";
+import ArtistName from "./ArtistName";
 
 interface ITrackProps {
   music: ITrack;
@@ -67,9 +68,7 @@ const Track = ({ music }: ITrackProps) => {
                 <div className='playButtonIcon'>
                   <span className='PlayTitle'>{music.title}</span>
                   <a className='fire'></a>
-                  <p>
-                    <a className='playArtist'>{music.artist}</a>
-                  </p>
+                  <ArtistName artist={music.artist} performedBy={music.performedBy} />
                 </div>
               </div>
             </Col>
