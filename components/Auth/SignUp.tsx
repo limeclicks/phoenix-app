@@ -4,7 +4,7 @@ import signup from "../../styles/Signup.module.scss";
 import Select from "react-select";
 import Link from "next/link"
 
-const SignUp = () => {
+const SignUp = ({ changeForm }) => {
   return (
     <Modal.Body>
       <div className={signup.signupWrapper}>

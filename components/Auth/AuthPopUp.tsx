@@ -5,12 +5,9 @@ import Button from "react-bootstrap/Button";
 import { AppDispatch, RootState } from '../../store';
 import { setStatus } from '../../store/authSlice';
 import SignUp from './SignUp'
+import SignIn from './SignIn'
 
-interface IAuthProps {
-  type: string;
-}
-
-const AuthPopUp = ({ type }: IAuthProps) => {
+const AuthPopUp = (props: any) => {
   const dispatch = useDispatch<AppDispatch>()
   const { status } = useSelector((state: RootState) => state.auth)
 
@@ -20,9 +17,9 @@ const AuthPopUp = ({ type }: IAuthProps) => {
 
   return (
     <>
-      <Button variant="primary" onClick={(e) => showPopUp(type)}>
-        Sign Up
-      </Button>
+      <span onClick={(e) => showPopUp(props.type)}>
+        {props.children}
+      </span>
 
       <Modal
         size="lg"
@@ -31,7 +28,8 @@ const AuthPopUp = ({ type }: IAuthProps) => {
         dialogClassName="my-modal"
         aria-labelledby="example-custom-modal-styling-title"
       >
-        <SignUp />
+        { status === 'up' && <SignUp changeForm={showPopUp} /> }
+        { status === 'in' && <SignIn changeForm={showPopUp} /> }
       </Modal>
     </>
   )

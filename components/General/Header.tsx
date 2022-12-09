@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Nav from "react-bootstrap/Nav";
 import Link from "next/link";
+import Button from "react-bootstrap/Button";
 import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Image from "next/image";
@@ -70,37 +71,28 @@ function Header() {
               <Nav.Link
                 eventKey='4'
                 href='/pricing'
-                className={`${
-                  router.pathname.toLowerCase() === "/pricing" ? " active" : ""
-                }`}>
+                className={`${router.pathname.toLowerCase() === "/pricing" ? " active" : ""
+                  }`}>
                 Pricing
               </Nav.Link>
-              <Nav.Link
-                href='/login'
-                className={
-                  router.pathname.toLowerCase() === "/login" ? "active" : ""
-                }>
-                Sign in
-              </Nav.Link>
-              <AuthPopUp type='signup' />  
+
+              <AuthPopUp type='in'>
+                <Button variant="default" className="nav-link" >
+                  Sign in
+                </Button>
+              </AuthPopUp>
+
+              <AuthPopUp type='up'>
+                <Button variant="primary" className="headerAccount btn btnMainSmall sign-up-btn" >
+                  Sign up
+                </Button>
+              </AuthPopUp>
+
+
               {/* {!isLoggedIn
                 ? */}
-              <>
-                <Nav.Link
-                  href='/login'
-                  className={
-                    router.pathname.toLowerCase() === "/login" ? "active" : ""
-                  }>
-                  Sign in
-                </Nav.Link>
-                <Nav.Link
-                  href='/signup'
-                  className={`headerAccount btn btnMainSmall sign-up-btn ${
-                    router.pathname.toLowerCase() === "/signup" ? " active" : ""
-                  }`}>
-                  Sign up
-                </Nav.Link>
-              </>
+              {/* <>
+              </> */}
               :
               <NavDropdown
                 title='Account'
@@ -177,9 +169,8 @@ function Header() {
               {isLoggedIn &&  */}
               <Nav.Link
                 href='/cart'
-                className={`cartItem${
-                  router.pathname.toLowerCase() === "/cart" ? " active" : ""
-                }`}>
+                className={`cartItem${router.pathname.toLowerCase() === "/cart" ? " active" : ""
+                  }`}>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   width='22.994'
