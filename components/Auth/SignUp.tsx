@@ -111,22 +111,21 @@ const SignUp = ({ changeForm }) => {
                 </div>
               </div>
               <div className={signup.existingAccount}>
-                <div className={signup.or}>
+                {/* <div className={signup.or}>
                   <span>OR</span>
                 </div>
                 <div className={signup.socialBtn}>
                   <a
                     href="javascript:void(0)" className={signup.google + ' ' + signup.signupBtn}
-                  //  onClick={handleGmailLogin}
                   >
                     <div>
                       <div className={signup.icon}></div>
                       <span>Continue with Google</span>
                     </div>
                   </a>
-                </div>
+                </div> */}
                 <div>
-                  <p>Already have an account?<Link href={"/login"}>Sign in</Link></p>
+                  <p>Already have an account?<a onClick={(e) => changeForm('in')} >Sign in</a></p>
                 </div>
               </div>
               <div className={signup.privacy}>

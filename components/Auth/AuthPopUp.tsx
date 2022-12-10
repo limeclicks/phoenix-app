@@ -24,7 +24,7 @@ const AuthPopUp = (props: any) => {
       <Modal
         size="lg"
         show={(status !== '')}
-        // onHide={() => setShow(false)}
+        onHide={() => dispatch(setStatus('')) }
         dialogClassName="my-modal"
         aria-labelledby="example-custom-modal-styling-title"
       >
