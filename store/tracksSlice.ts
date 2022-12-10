@@ -62,7 +62,7 @@ const playerSlice = createSlice({
     builder.addCase(fetchTracks.fulfilled, (state, action) => {
       state.tracks = action.payload.tracks
       state.totalRecords = action.payload.totalRecords
-      state.totalPages = Math.ceil(action.payload.totalRecords/26)
+      state.totalPages = Math.ceil(action.payload.totalRecords/state.limit)
       state.loading = false;
     });
   },

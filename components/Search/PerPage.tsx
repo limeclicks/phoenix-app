@@ -3,7 +3,7 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import Select from "react-select"
 import { AppDispatch, RootState } from '../../store';
-import { updateQuery } from '../../store/searchSlice';
+import { updateLimit } from '../../store/searchSlice';
 import { fetchTracks } from '../../store/services/track';
 
 const PerPage = () => {
@@ -28,7 +28,7 @@ const PerPage = () => {
 
   const changePerPage = (item: any) => {
     search.limit = item.value
-    dispatch(updateQuery(search))
+    dispatch(updateLimit(search))
     dispatch(fetchTracks(search))
   };
 

@@ -34,6 +34,9 @@ const searchSlice = createSlice({
 	name: 'search',
 	initialState,
 	reducers: {
+		updateLimit(state, action: PayloadAction<ISearch>) {
+			state.limit = action.payload.limit
+		},
 		updatePage(state, action: PayloadAction<ISearch>) {
 			state.page = action.payload.page
 		},
@@ -55,5 +58,5 @@ const searchSlice = createSlice({
 	},
 })
 
-export const { updatePage, updateQuery, setLoadingStatus, emptySuggestions } = searchSlice.actions
+export const { updatePage, updateQuery, updateLimit, setLoadingStatus, emptySuggestions } = searchSlice.actions
 export default searchSlice.reducer

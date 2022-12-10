@@ -117,7 +117,7 @@ const Search: NextPage = () => {
                   marginPagesDisplayed={2}
                   pageRangeDisplayed={3}
                   breakClassName={"break-me"}
-                  pageCount={totalPages}
+                  pageCount={Math.ceil(totalRecords/search.limit)}
                   onPageChange={handlePageClick}
                   containerClassName={"pagination"}
                   activeClassName={"active"}
