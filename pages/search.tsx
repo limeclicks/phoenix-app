@@ -14,6 +14,7 @@ import { cloneDeep } from "lodash";
 import Filters from "../components/Tracks/Filters";
 import SearchTrack from "../components/Tracks/SearchTrack";
 import SortBy from "../components/Search/SortBy";
+import PerPage from "../components/Search/PerPage";
 
 const AltVersion = dynamic(
   () => import("../components/Tracks/AltVersionTrack"),
@@ -107,16 +108,7 @@ const Search: NextPage = () => {
           {totalRecords > 0 && (
             <Row>
               <Col lg={8} className='d-flex justify-content-end'>
-                <form className='d-flex align-items-center justify-content-center'>
-                  <Form.Label className='requiredLabel px-2 mb-0'>
-                    Per Page:
-                  </Form.Label>
-                  <Select
-                    className='react-select-container '
-                    classNamePrefix='react-select'
-                    placeholder={totalPages}
-                  />
-                </form>
+                <PerPage />
               </Col>
               <Col lg={4}>
                 <ReactPaginate
