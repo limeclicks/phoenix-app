@@ -1,12 +1,14 @@
 import React, { useState, useRef } from 'react'
-import { Modal, Form, Button, Row, Col } from "react-bootstrap"
+import { Modal } from "react-bootstrap"
+import { Row, Col, Button, Form, Input, Select } from 'antd'
 import signup from "../../styles/Signup.module.scss";
-import Select from "react-select";
 import Link from "next/link"
+
+const Option = Select.Option
 
 const SignUp = ({ changeForm }) => {
   const form = useRef();
-  const [validated, setValidated] = useState(false);
+
   const contentTypeOptions = [
     { label: 'Ads', value: 'Ads' },
     { label: 'Branded Content', value: 'Branded Content' },
@@ -18,13 +20,13 @@ const SignUp = ({ changeForm }) => {
     { label: 'Student / Personal Video', value: 'Student / Personal Video' },
     { label: 'Vlog', value: 'Vlog' },
   ];
-  const handleSubmit = (event) => {
-    if (form.current.checkValidity() === false) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
 
-    setValidated(true);
+  const onFinish = (values: any) => {
+    console.log('Success:', values);
+  };
+
+  const onFinishFailed = (errorInfo: any) => {
+    console.log('Failed:', errorInfo);
   };
 
   return (
@@ -40,97 +42,117 @@ const SignUp = ({ changeForm }) => {
                   </h2>
                 </Modal.Header>
                 <div className={signup.wrapper}>
-                  <Form noValidate validated={validated} ref={form} onSubmit={handleSubmit} >
-                    <div className={signup.formWrapper}>
-                      <Row>
-                        <Col lg={6} md={12}>
-                          <Form.Group className={signup.fieldControl} controlId="formBasicEmail">
-                            <Form.Control required name="first_name" type="text" placeholder="First Name" />
-                            <Form.Control.Feedback type="invalid">
-                              First name is required!
-                            </Form.Control.Feedback>
-                          </Form.Group>
-                        </Col>
-                        <Col lg={6} md={12}>
-                          <Form.Group className={signup.fieldControl} controlId="formBasicEmail">
-                            <Form.Control required name="last_name" type="text" placeholder="Last Name" />
-                            <Form.Control.Feedback type="invalid">
-                              Last name is required!
-                            </Form.Control.Feedback>
-                          </Form.Group>
-                        </Col>
-                      </Row>
-                      <Row>
-                        <Col lg={12} md={12}>
-                          <Form.Group className={signup.fieldControl} controlId="formBasicEmail">
-                            <Form.Control required name="email" type="email" placeholder="Email" />
-                            <Form.Control.Feedback type="invalid">
-                              A valid email address is required!
-                            </Form.Control.Feedback>
-                          </Form.Group>
-                        </Col>
-                      </Row>
-                      <Row>
-                        <Col lg={6} md={12}>
-                          <Form.Group className={signup.fieldControl} controlId="formBasicPassword">
-                            <Form.Control required name="password" type="password"
-                            // className={passwordNotValid && "invalid"} placeholder="Password" onChange={handlePasswordLengthValidation} 
-                            />
-                            <Form.Control.Feedback type="invalid">
-                              Password is required!
-                            </Form.Control.Feedback>
-                            {/* {passwordNotValid && */}
-                            {/* <small className="input-error m-0">Password must contain atleast 6 characters!</small> */}
-                            {/* } */}
-                          </Form.Group>
-                        </Col>
-                        <Col lg={6} md={12}>
-                          <Form.Group className={signup.fieldControl} controlId="formBasicPassword" >
-                            <Form.Control required type='password'
-                            // className={confirmPasswordError ? "confirm_password invalid" : "confirm_password"} name="confirm_password" type="password" placeholder="Confirm Password" onChange={handleConfirmPassword} 
-                            />
-                            <Form.Control.Feedback type="invalid">
-                              Confirm Password is required!
-                            </Form.Control.Feedback>
-                            {/* {confirmPasswordError && */}
-                            {/* <small className="input-error">Password doesn&apos;t match!</small> */}
-                            {/* } */}
-                          </Form.Group>
-                        </Col>
-                      </Row>
-                      <Row>
-                        <Col lg={12} md={12}>
-                          <Form.Group>
-                            <Select
-                              isSearchable={false}
-                              placeholder="What type of content do you create?"
-                              className='react-select-container width-100'
-                              classNamePrefix="react-select"
-                              options={contentTypeOptions}
-                              // onChange={handleSelectContentType}
-                              noOptionsMessage={() => { return "No content type found" }}
-                              theme={theme => ({
-                                ...theme,
-                                colors: {
-                                  ...theme.colors,
-                                  primary: '#c0d72d',
-                                },
-                                height: 34,
-                              })}
-                            />
-                            <Form.Control.Feedback type="invalid">
-                              Type of content is required!
-                            </Form.Control.Feedback>
-                          </Form.Group>
-                        </Col>
-                      </Row>
-                    </div>
-                    <Button style={{
-                      marginTop: "25px"
-                    }} type="submit" id='sign-up-btn' className={signup.submit + ' ' + signup.signupBtn}>
-                      Continue
-                    </Button>
+                  <Form
+                    name="signup"
+                    layout="inline"
+                    onFinish={onFinish}
+                    onFinishFailed={onFinishFailed}
+                    autoComplete="off"
+                  >
+                    <Row gutter={12} className='mb-3'>
+                      <Col span={12} >
+                        <Form.Item
+                          name="firstName"
+                          rules={[{ required: true, message: 'Please enter first name!' }]}
+                        >
+                          <Input placeholder="First Name" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={12}>
+                        <Form.Item
+                          name="lastName"
+                          rules={[{ required: true, message: 'Please enter last name!' }]}
+                        >
+                          <Input placeholder="Last Name" />
+                        </Form.Item>
+                      </Col>
+                    </Row>
+
+                    <Row gutter={12} className='mb-3' >
+                      <Col span={24} >
+                        <Form.Item
+                          name='email'
+                          rules={[
+                            {
+                              type: 'email',
+                              message: 'The input is not valid E-mail!',
+                            },
+                            {
+                              required: true,
+                              message: 'Please enter E-mail!',
+                            },
+                          ]}
+                        >
+                          <Input />
+                        </Form.Item>
+                      </Col>
+                    </Row>
+
+                    <Row gutter={12} className='mb-3' >
+                      <Col span={12} >
+                        <Form.Item
+                          name="password"
+                          rules={[
+                            {
+                              required: true,
+                              message: 'Please input your password!',
+                            },
+                          ]}
+                          hasFeedback
+                        >
+                          <Input.Password />
+                        </Form.Item>
+                      </Col>
+                      <Col span={12} >
+                        <Form.Item
+                          name="confirm"
+                          dependencies={['password']}
+                          hasFeedback
+                          rules={[
+                            {
+                              required: true,
+                              message: 'Please confirm your password!',
+                            },
+                            ({ getFieldValue }) => ({
+                              validator(_, value) {
+                                if (!value || getFieldValue('password') === value) {
+                                  return Promise.resolve();
+                                }
+                                return Promise.reject(new Error('password do not match!'));
+                              },
+                            }),
+                          ]}
+                        >
+                          <Input.Password />
+                        </Form.Item>
+                      </Col>
+                    </Row>
+
+                    <Form.Item name="gender" rules={[{ required: true, message: "Please enter type of content you create?" }]}>
+                      <Select
+                        placeholder="What type of content do you create?"
+                        allowClear
+                      >
+                        {contentTypeOptions.map((option) => {
+                          return (
+                            <Option value={option.value}>{option.label}</Option>
+                          )
+                        })}
+                      </Select>
+                    </Form.Item>
+
+                    <Row gutter={12} >
+                      <Col span={24}>
+                        <Form.Item>
+                          <Button type="primary" htmlType="submit" className='pop-up-submit' >
+                            Submit
+                          </Button>
+                        </Form.Item>
+                      </Col>
+
+                    </Row>
                   </Form>
+
                 </div>
               </div>
               <div className={signup.existingAccount}>
