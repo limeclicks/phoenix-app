@@ -1,14 +1,21 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 
+interface IUser {
+  email: string;
+  firstName: string;
+  lastName: string;
+}
+
 interface IAuth {
-  status: string,
-  loading: Boolean
+  status: string;
+  loading: Boolean;
+  me?: IUser;
 } 
 
 const initialState = {
   status: '',
-  loading: false
+  loading: false,
 } as IAuth
 
 const authSlice = createSlice({

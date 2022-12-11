@@ -7718,10 +7718,8 @@ ul.pagination {
 }
 
 .modal-header {
-  border-bottom: 1px solid #ccc;
   flex-direction: column-reverse;
-  height: 100px;
-  margin-bottom: 20px;
+  border-bottom: none;
 }
 
 .modal.show .modal-dialog {
@@ -7779,4 +7777,8 @@ ul.pagination {
     transform: translate3d(0px, 69px, 10px);
 
   }
+}
+
+.width-100 {
+  width: 100% !important;
 }

@@ -1,10 +1,32 @@
-import React from 'react'
+import React, { useState, useRef } from 'react'
 import { Modal, Form, Button, Row, Col } from "react-bootstrap"
 import signup from "../../styles/Signup.module.scss";
 import Select from "react-select";
 import Link from "next/link"
 
 const SignUp = ({ changeForm }) => {
+  const form = useRef();
+  const [validated, setValidated] = useState(false);
+  const contentTypeOptions = [
+    { label: 'Ads', value: 'Ads' },
+    { label: 'Branded Content', value: 'Branded Content' },
+    { label: 'Films', value: 'Films' },
+    { label: 'Editorials / News', value: 'Editorials / News' },
+    { label: 'TV Programs Or Promos', value: 'TV Programs Or Promos' },
+    { label: 'Radio Shows / Podcast', value: 'Radio Shows / Podcast' },
+    { label: 'Wedding / Live Event Slideshow Or Video', value: 'Wedding / Live Event Slideshow Or Video' },
+    { label: 'Student / Personal Video', value: 'Student / Personal Video' },
+    { label: 'Vlog', value: 'Vlog' },
+  ];
+  const handleSubmit = (event) => {
+    if (form.current.checkValidity() === false) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    setValidated(true);
+  };
+
   return (
     <Modal.Body>
       <div className={signup.signupWrapper}>
@@ -18,9 +40,7 @@ const SignUp = ({ changeForm }) => {
                   </h2>
                 </Modal.Header>
                 <div className={signup.wrapper}>
-                  <Form
-                  // noValidate validated={validated} ref={form} onSubmit={handleSubmit}
-                  >
+                  <Form noValidate validated={validated} ref={form} onSubmit={handleSubmit} >
                     <div className={signup.formWrapper}>
                       <Row>
                         <Col lg={6} md={12}>
@@ -65,8 +85,8 @@ const SignUp = ({ changeForm }) => {
                           </Form.Group>
                         </Col>
                         <Col lg={6} md={12}>
-                          <Form.Group className={signup.fieldControl} controlId="formBasicPassword">
-                            <Form.Control required
+                          <Form.Group className={signup.fieldControl} controlId="formBasicPassword" >
+                            <Form.Control required type='password'
                             // className={confirmPasswordError ? "confirm_password invalid" : "confirm_password"} name="confirm_password" type="password" placeholder="Confirm Password" onChange={handleConfirmPassword} 
                             />
                             <Form.Control.Feedback type="invalid">
@@ -84,9 +104,9 @@ const SignUp = ({ changeForm }) => {
                             <Select
                               isSearchable={false}
                               placeholder="What type of content do you create?"
-                              className='react-select-container'
+                              className='react-select-container width-100'
                               classNamePrefix="react-select"
-                              // options={contentTypeOptions}
+                              options={contentTypeOptions}
                               // onChange={handleSelectContentType}
                               noOptionsMessage={() => { return "No content type found" }}
                               theme={theme => ({
@@ -98,6 +118,9 @@ const SignUp = ({ changeForm }) => {
                                 height: 34,
                               })}
                             />
+                            <Form.Control.Feedback type="invalid">
+                              Type of content is required!
+                            </Form.Control.Feedback>
                           </Form.Group>
                         </Col>
                       </Row>
