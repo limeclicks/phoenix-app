@@ -29,6 +29,7 @@ const AuthPopUp = (props: any) => {
         aria-labelledby="example-custom-modal-styling-title"
         backdrop='static'
       >
+        {/* @ts-ignore */}
         { status === 'up' && <SignUp changeForm={showPopUp} /> }
         { status === 'in' && <SignIn changeForm={showPopUp} /> }
       </Modal>

@@ -8,9 +8,13 @@ import { setLoadingStatus } from '../../store/authSlice';
 import { register } from '../../store/services/auth';
 import { AppDispatch, RootState } from '../../store'
 
+interface IProps {
+  changeForm(): (type: string) => void;
+}
+
 const Option = Select.Option
 
-const SignUp = ({ changeForm }) => {
+const SignUp = ({ changeForm }: IProps) => {
   const form = useRef();
   const { loading, error } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
@@ -29,6 +33,7 @@ const SignUp = ({ changeForm }) => {
 
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
+    // @ts-ignore
     dispatch(register(values))
   };
 
@@ -164,6 +169,7 @@ const SignUp = ({ changeForm }) => {
                     <Row gutter={12} >
                       <Col span={24}>
                         <Form.Item>
+                          {/* @ts-ignore */}
                           <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
                             Submit
                           </Button>
@@ -190,6 +196,7 @@ const SignUp = ({ changeForm }) => {
                   </a>
                 </div> */}
                 <div>
+                  {/* @ts-ignore */}
                   <p>Already have an account?<a onClick={(e) => changeForm('in')} >Sign in</a></p>
                 </div>
               </div>
