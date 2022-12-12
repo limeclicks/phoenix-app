@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { signIn, signUp } from './services/auth'
+import { signIn, signUp, fetchProfile } from './services/auth'
 
 interface IUser {
   email: string;
@@ -29,6 +29,7 @@ const authSlice = createSlice({
   reducers: {
     setStatus(state, action: PayloadAction<string>) {
 			state.status = action.payload
+      state.error = ''
 		},
     setLoadingStatus(state, action: PayloadAction<Boolean>) {
 			state.loading = action.payload
@@ -47,7 +48,7 @@ const authSlice = createSlice({
       state.loading = false
     });
 
-    builder.addCase(signIn.fulfilled, (state, action) => {
+    builder.addCase(signIn.fulfilled, (state, action: PayloadAction<any>) => {
       state.token = action.payload.token
       state.user = action.payload.user
       state.error = ''
@@ -55,10 +56,18 @@ const authSlice = createSlice({
       state.loading = false
     });
 
-    builder.addCase(signIn.rejected, (state, action) => {
+    builder.addCase(signIn.rejected, (state, action: PayloadAction<any>) => {
       state.error = 'Invalid Email/Password.'
       state.loading = false
     });
+
+    builder.addCase(fetchProfile.fulfilled, (state, action: PayloadAction<any>) => {
+      if (action.payload) {
+        state.user = action.payload
+      } 
+      state.loading = false
+    });
+
 
   },
 
