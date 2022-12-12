@@ -22,9 +22,11 @@ export const fetchTracks = createAsyncThunk(
           }
         }
       }))
+      // @ts-ignore
       queryObj = queryObj.concat(parentMissingOnjs)
       const maps = groupBy(queryObj, (map) => map.type)
       for (const filterKey of Object.keys(maps)) {
+        // @ts-ignore
         reconstructQuery[filterKey] = uniq(maps[filterKey].map((filterValue) => { return filterValue.value })) 
       }
       query = `&query=${JSON.stringify(reconstructQuery)}`

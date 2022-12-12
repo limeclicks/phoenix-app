@@ -2,10 +2,10 @@ import React, { useState, useRef } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import Link from "next/link"
 import { Modal } from "react-bootstrap"
-import { Row, Col, Button, Form, Input, Select } from 'antd'
+import { Alert, Row, Col, Button, Form, Input, Select } from 'antd'
 import signup from "../../styles/Signup.module.scss";
 import { setLoadingStatus } from '../../store/authSlice';
-import { register } from '../../store/services/auth';
+import { signUp } from '../../store/services/auth';
 import { AppDispatch, RootState } from '../../store'
 
 interface IProps {
@@ -15,7 +15,6 @@ interface IProps {
 const Option = Select.Option
 
 const SignUp = ({ changeForm }: IProps) => {
-  const form = useRef();
   const { loading, error } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
 
@@ -34,7 +33,7 @@ const SignUp = ({ changeForm }: IProps) => {
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
     // @ts-ignore
-    dispatch(register(values))
+    dispatch(signUp(values))
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -154,24 +153,27 @@ const SignUp = ({ changeForm }: IProps) => {
                       >
                         {contentTypeOptions.map((option) => {
                           return (
-                            <Option value={option.value}>{option.label}</Option>
+                            <Option value={option.value} key={option.value}>{option.label}</Option>
                           )
                         })}
                       </Select>
                     </Form.Item>
 
-                    {error &&
-                      <div className="alert alert-danger" role="alert" style={{ width: '100%', marginTop: '10px', marginBottom: '0px' }} >
-                        {error}
-                      </div>
-                    }
+                    {error !== '' &&
+                    <Alert
+                      message={error}
+                      type="error"
+                      style={{ width: 256, marginBottom: "20px" }}
+                      showIcon
+                    />
+                  }
 
                     <Row gutter={12} >
                       <Col span={24}>
                         <Form.Item>
                           {/* @ts-ignore */}
                           <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
-                            Submit
+                            Register
                           </Button>
                         </Form.Item>
                       </Col>

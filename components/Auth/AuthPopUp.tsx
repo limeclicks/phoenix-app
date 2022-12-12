@@ -31,6 +31,7 @@ const AuthPopUp = (props: any) => {
       >
         {/* @ts-ignore */}
         { status === 'up' && <SignUp changeForm={showPopUp} /> }
+        {/* @ts-ignore */}
         { status === 'in' && <SignIn changeForm={showPopUp} /> }
       </Modal>
     </>

@@ -76,11 +76,14 @@ const SortBy = () => {
         className='react-select-container'
         classNamePrefix='react-select'
         placeholder='Featured'
+        //@ts-ignore
         options={options}
         onChange={(e) => sortTracks(e)}
         defaultValue='Featured'
         isSearchable={false}
+        //@ts-ignore
         isDisabled={loading}
+        //@ts-ignore
         theme={(theme: { colors: any }) => ({
           ...theme,
           colors: {

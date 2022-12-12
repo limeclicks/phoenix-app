@@ -39,11 +39,14 @@ const PerPage = () => {
         className='react-select-container'
         classNamePrefix='react-select'
         placeholder='25'
+        //@ts-ignore
         options={options}
         onChange={(e) => changePerPage(e)}
         defaultValue={search.limit}
         isSearchable={false}
+        //@ts-ignore
         isDisabled={loading}
+        //@ts-ignore
         theme={(theme: { colors: any }) => ({
           ...theme,
           colors: {

@@ -1,9 +1,30 @@
 import React from 'react'
-import Link from 'next/link'
-import { Button, Row, Col, Modal, Form } from "react-bootstrap"
+import { useSelector, useDispatch } from 'react-redux'
+import { Modal } from "react-bootstrap"
+import { Alert, Row, Col, Button, Form, Input } from 'antd'
 import login from "../../styles/Login.module.scss"
+import { AppDispatch, RootState } from '../../store'
+import { signIn } from '../../store/services/auth';
+import { setLoadingStatus } from '../../store/authSlice'
 
-const SignIn = ({ changeForm }) => {
+interface IProps {
+  changeForm(): (type: string) => void;
+}
+
+const SignIn = ({ changeForm }: IProps) => {
+  const { loading, error } = useSelector((state: RootState) => state.auth)
+  const dispatch = useDispatch<AppDispatch>()
+
+  const onFinish = (values: any) => {
+    dispatch(setLoadingStatus(true))
+    //@ts-ignore
+    dispatch(signIn(values))
+  };
+
+  const onFinishFailed = (errorInfo: any) => {
+    console.log('Failed:', errorInfo);
+  };
+
   return (
     <Modal.Body>
       <div className={login.loginWrapper}>
@@ -17,33 +38,82 @@ const SignIn = ({ changeForm }) => {
               <h2>Use your email address</h2>
               <div className={login.wrapper}>
                 <Form
-                // noValidate validated={validated} ref={form} onSubmit={handleSubmit}
+                  name="signup"
+                  layout="inline"
+                  onFinish={onFinish}
+                  onFinishFailed={onFinishFailed}
+                  autoComplete="off"
                 >
-                  <Form.Group className={login.fieldControl} controlId="formBasicEmail">
-                    <Form.Control required name="email" type="email" placeholder="Email" />
-                    <Form.Control.Feedback type="invalid">
-                      A valid email address is required!
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  <Form.Group className={login.fieldControl} controlId="formBasicPassword">
-                    <Form.Control required name="password" type="password" placeholder="Password" />
-                    <Form.Control.Feedback type="invalid">
-                      Password is required!
-                    </Form.Control.Feedback>
-                    <div className={login.forgotPassword}>
-                      <Link legacyBehavior href={"/forgot_password"}><a>Forgot password?</a></Link>
 
-                    </div>
-                  </Form.Group>
-                  <Button type="submit" className={login.submit + ' ' + login.loginBtn}>
-                    Sign In
-                  </Button>
+                  <Row gutter={12} className='mb-3' >
+                    <Col span={24} >
+                      <Form.Item
+                        name='email'
+                        rules={[
+                          {
+                            type: 'email',
+                            message: 'The input is not valid E-mail!',
+                          },
+                          {
+                            required: true,
+                            message: 'Please enter E-mail!',
+                          },
+                        ]}
+                        hasFeedback
+                      >
+                        <Input placeholder="Email" />
+                      </Form.Item>
+                    </Col>
+                  </Row>
+
+                  <Row gutter={12} className='mb-3' >
+                    <Col span={24} >
+                      <Form.Item
+                        name="password"
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Please input your password!',
+                          },
+                          {
+                            min: 8,
+                            message: 'Must be minimum 8 characters.'
+                          }
+                        ]}
+                        hasFeedback
+                      >
+                        <Input.Password placeholder="Password" />
+                      </Form.Item>
+                    </Col>
+                  </Row>
+
+                  {error !== '' &&
+                    <Alert
+                      message={error}
+                      type="error"
+                      style={{ width: '100%', marginBottom: "20px" }}
+                      showIcon
+                    />
+                  }
+
+                  <Row gutter={12} >
+                    <Col span={24}>
+                      <Form.Item>
+                        {/* @ts-ignore */}
+                        <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
+                          Login
+                        </Button>
+                      </Form.Item>
+                    </Col>
+
+                  </Row>
                 </Form>
               </div>
+              {/* @ts-ignore */}
               <p>Don’t have an account yet?<a onClick={(e) => changeForm('up')} >Sign up</a></p>
             </div>
 
-            <div className={login.existingAccount}>
+            {/* <div className={login.existingAccount}>
               <div className={login.or}>
                 <span>OR</span>
               </div>
@@ -58,7 +128,7 @@ const SignIn = ({ changeForm }) => {
                   </div>
                 </a>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

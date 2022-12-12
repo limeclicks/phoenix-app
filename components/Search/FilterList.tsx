@@ -53,7 +53,7 @@ const FilterList = ({ type, list }: ICountProps) => {
           <Button onClick={(e) => searchTracks(item)} size='sm' className={`filter-btn filter-item`}>
             {`${item.key} (${item.count})`}
           </Button>
-          {(item.meta.length > 0) &&
+          {( item && item.meta && item.meta.length > 0) &&
             <>
               <Dropdown.Toggle split variant="default" id="dropdown-autoclose-outside" />
               <Dropdown.Menu>

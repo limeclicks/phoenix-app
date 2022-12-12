@@ -18,6 +18,7 @@ const AutoSuggest = () => {
   useEffect(() => {
     if (!isEmpty(suggestions)) {
       const maps = groupBy(suggestions, (map) => map.type)
+      // @ts-ignore
       setFilters(Object.entries(maps))
     }
   }, [suggestions])
@@ -33,7 +34,7 @@ const AutoSuggest = () => {
 
   const removeSuggestion = () => {
     dispatch(setLoadingStatus(false))
-    dispatch(emptySuggestions(true))      
+    dispatch(emptySuggestions(true))
     setFilters([])
   }
 
@@ -54,14 +55,15 @@ const AutoSuggest = () => {
           ariaLabel="audio-loading"
           wrapperStyle={{}}
           wrapperClass="wrapper-class"
+          // @ts-ignore
           visible={loading}
         />
-        { (!loading && suggestions.length > 0)  && <MdCancel onClick={removeSuggestion} size={32} /> }
+        {(!loading && suggestions.length > 0) && <MdCancel onClick={removeSuggestion} size={32} />}
       </div>
       {(suggestions.length > 0) && <div className='suggestions'>
         {filters.map((filter) => {
           return (
-            <Row>
+            <Row key={`autoSuggest-${filter[0]}`} >
               <Col sm={1} xs={3} className='filter-title' >{filter[0]}</Col>
               <Col className='filter-suggestion' >
                 <FilterList type={filter[0]} list={filter[1]} key={filter[0]} />

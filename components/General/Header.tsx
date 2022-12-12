@@ -6,7 +6,6 @@ import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Image from "next/image";
 import logo from "../../images/logoAudiosocket.svg";
-import SignUp from "../../pages/signup";
 import { useRouter } from "next/router";
 import AuthPopUp from "../Auth/AuthPopUp";
 
