@@ -1,13 +1,19 @@
 import React, { useState, useRef } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import Link from "next/link"
 import { Modal } from "react-bootstrap"
 import { Row, Col, Button, Form, Input, Select } from 'antd'
 import signup from "../../styles/Signup.module.scss";
-import Link from "next/link"
+import { setLoadingStatus } from '../../store/authSlice';
+import { register } from '../../store/services/auth';
+import { AppDispatch, RootState } from '../../store'
 
 const Option = Select.Option
 
 const SignUp = ({ changeForm }) => {
   const form = useRef();
+  const { loading, error } = useSelector((state: RootState) => state.auth)
+  const dispatch = useDispatch<AppDispatch>()
 
   const contentTypeOptions = [
     { label: 'Ads', value: 'Ads' },
@@ -22,7 +28,8 @@ const SignUp = ({ changeForm }) => {
   ];
 
   const onFinish = (values: any) => {
-    console.log('Success:', values);
+    dispatch(setLoadingStatus(true))
+    dispatch(register(values))
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -54,6 +61,7 @@ const SignUp = ({ changeForm }) => {
                         <Form.Item
                           name="firstName"
                           rules={[{ required: true, message: 'Please enter first name!' }]}
+                          hasFeedback
                         >
                           <Input placeholder="First Name" />
                         </Form.Item>
@@ -62,6 +70,7 @@ const SignUp = ({ changeForm }) => {
                         <Form.Item
                           name="lastName"
                           rules={[{ required: true, message: 'Please enter last name!' }]}
+                          hasFeedback
                         >
                           <Input placeholder="Last Name" />
                         </Form.Item>
@@ -82,8 +91,9 @@ const SignUp = ({ changeForm }) => {
                               message: 'Please enter E-mail!',
                             },
                           ]}
+                          hasFeedback
                         >
-                          <Input />
+                          <Input placeholder="Email" />
                         </Form.Item>
                       </Col>
                     </Row>
@@ -97,10 +107,14 @@ const SignUp = ({ changeForm }) => {
                               required: true,
                               message: 'Please input your password!',
                             },
+                            {
+                              min: 8,
+                              message: 'Must be minimum 8 characters.'
+                            }
                           ]}
                           hasFeedback
                         >
-                          <Input.Password />
+                          <Input.Password placeholder="Password" />
                         </Form.Item>
                       </Col>
                       <Col span={12} >
@@ -123,12 +137,12 @@ const SignUp = ({ changeForm }) => {
                             }),
                           ]}
                         >
-                          <Input.Password />
+                          <Input.Password placeholder="Confirm password" />
                         </Form.Item>
                       </Col>
                     </Row>
 
-                    <Form.Item name="gender" rules={[{ required: true, message: "Please enter type of content you create?" }]}>
+                    <Form.Item name="typeOfContent" rules={[{ required: true, message: "Please enter type of content you create?" }]}>
                       <Select
                         placeholder="What type of content do you create?"
                         allowClear
@@ -141,10 +155,16 @@ const SignUp = ({ changeForm }) => {
                       </Select>
                     </Form.Item>
 
+                    {error &&
+                      <div className="alert alert-danger" role="alert" style={{ width: '100%', marginTop: '10px', marginBottom: '0px' }} >
+                        {error}
+                      </div>
+                    }
+
                     <Row gutter={12} >
                       <Col span={24}>
                         <Form.Item>
-                          <Button type="primary" htmlType="submit" className='pop-up-submit' >
+                          <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
                             Submit
                           </Button>
                         </Form.Item>

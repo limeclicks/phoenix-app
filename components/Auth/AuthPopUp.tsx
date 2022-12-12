@@ -27,6 +27,7 @@ const AuthPopUp = (props: any) => {
         onHide={() => dispatch(setStatus('')) }
         dialogClassName="my-modal"
         aria-labelledby="example-custom-modal-styling-title"
+        backdrop='static'
       >
         { status === 'up' && <SignUp changeForm={showPopUp} /> }
         { status === 'in' && <SignIn changeForm={showPopUp} /> }
