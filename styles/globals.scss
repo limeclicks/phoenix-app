@@ -7827,9 +7827,15 @@ ul.pagination {
   z-index: 9999;
 }
 
-.ant-select-selector {
-  border-color: $headerColor !important;
-  border-radius: 20px !important;
-  height: 40px !important;
-  padding-top: 4px !important;
+.type-of-content-select{
+  .ant-form-item-control-input-content{
+    margin-right: 12px;
+  }
+  .ant-select-selector {
+    border-color: $headerColor !important;
+    border-radius: 20px !important;
+    height: 40px !important;
+    padding-top: 4px !important;
+  }
 }
+

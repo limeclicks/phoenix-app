@@ -146,7 +146,10 @@ const SignUp = ({ changeForm }: IProps) => {
                       </Col>
                     </Row>
 
-                    <Form.Item name="typeOfContent" rules={[{ required: true, message: "Please enter type of content you create?" }]}>
+                    <Form.Item name="typeOfContent" 
+                      rules={[{ required: true, message: "Please enter type of content you create?" }]}
+                      className='type-of-content-select'
+                    >
                       <Select
                         placeholder="What type of content do you create?"
                         allowClear
@@ -160,20 +163,23 @@ const SignUp = ({ changeForm }: IProps) => {
                     </Form.Item>
 
                     {error !== '' &&
-                    <Alert
-                      message={error}
-                      type="error"
-                      style={{ width: 256, marginBottom: "20px" }}
-                      showIcon
-                    />
-                  }
+                      <Row gutter={12} >
+                        <Col span={24}></Col>
+                        <Alert
+                          message={error}
+                          type="error"
+                          style={{ width: '100%' }}
+                          showIcon
+                        />
+                      </Row>
+                    }
 
                     <Row gutter={12} >
                       <Col span={24}>
                         <Form.Item>
                           {/* @ts-ignore */}
                           <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
-                            Register
+                            Sign Up
                           </Button>
                         </Form.Item>
                       </Col>

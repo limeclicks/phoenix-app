@@ -88,12 +88,16 @@ const SignIn = ({ changeForm }: IProps) => {
                   </Row>
 
                   {error !== '' &&
-                    <Alert
-                      message={error}
-                      type="error"
-                      style={{ width: '100%', marginBottom: "20px" }}
-                      showIcon
-                    />
+                    <Row gutter={12} >
+                      <Col span={24}>
+                        <Alert
+                          message={error}
+                          type="error"
+                          style={{ width: '100%' }}
+                          showIcon
+                        />
+                      </Col>
+                    </Row>
                   }
 
                   <Row gutter={12} >
@@ -101,7 +105,7 @@ const SignIn = ({ changeForm }: IProps) => {
                       <Form.Item>
                         {/* @ts-ignore */}
                         <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
-                          Login
+                          Sign In
                         </Button>
                       </Form.Item>
                     </Col>
