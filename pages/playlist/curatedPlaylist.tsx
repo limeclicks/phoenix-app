@@ -51,10 +51,10 @@ const curatedPlaylist: NextPage = () => {
           href='//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css'
         />
       </Head>
-      <div style={{ backgroundColor: "#1a1c1d" }}>
-        <section className='moodSliding'>
+      <div  style={{ backgroundColor: "#1a1c1d" }}>
+        <section className='moodSlider' style={{ backgroundColor: "#1a1c1d" }}>
           <div className='testimonialContainer'>
-            <h3 className='featuredPlay'>Featured Playlists</h3>
+            <h2 className='featuredPlay'>Featured Playlists</h2>
             <Slider {...settings3}>
               {imagess.map((imgs, index) => (
                 <Link href='/' key={`slider3-image-${index}`}>
@@ -70,7 +70,7 @@ const curatedPlaylist: NextPage = () => {
         <section>
           <div className='generalContainer'>
             <div className='fixed-container'>
-              <h3 className='featuredPlay'>All Playlists</h3>
+              <h2 className='featuredPlay'>All Playlists</h2>
               <Row>
                 <Col className='Playlist_creatorKitsItem__ahlOd'>
                   <Link legacyBehavior href='/'>
