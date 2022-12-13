@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Audio } from 'react-loader-spinner';
 import { useSelector, useDispatch } from 'react-redux';
 import { Row, Col } from 'react-bootstrap'
+import { Button } from 'antd'
 import { DebounceInput } from 'react-debounce-input';
 import { MdCancel } from 'react-icons/md'
 import { AppDispatch, RootState } from '../../store';
@@ -40,38 +41,50 @@ const AutoSuggest = () => {
 
   return (
     <div className='auto-suggest-drop-down'>
-      <DebounceInput
-        minLength={2}
-        debounceTimeout={300}
-        onChange={(event) => triggerSearch(event.target.value)}
-        className='suggestion-input'
-        placeholder='Enter a keyword, YouTube link, or Spotify song link…'
-      />
-      <div className='suggestion-loader'>
-        <Audio
-          height="30"
-          width="30"
-          color="#C1D72E"
-          ariaLabel="audio-loading"
-          wrapperStyle={{}}
-          wrapperClass="wrapper-class"
-          // @ts-ignore
-          visible={loading}
-        />
-        {(!loading && suggestions.length > 0) && <MdCancel onClick={removeSuggestion} size={32} />}
-      </div>
-      {(suggestions.length > 0) && <div className='suggestions'>
-        {filters.map((filter) => {
-          return (
-            <Row key={`autoSuggest-${filter[0]}`} >
-              <Col sm={1} xs={3} className='filter-title' >{filter[0]}</Col>
-              <Col className='filter-suggestion' >
-                <FilterList type={filter[0]} list={filter[1]} key={filter[0]} />
-              </Col>
-            </Row>
-          );
-        })}
-      </div>}
+      <Row>
+        <Col md={10} sm={8} xs={12} >
+          <DebounceInput
+            minLength={2}
+            debounceTimeout={300}
+            onChange={(event) => triggerSearch(event.target.value)}
+            className='suggestion-input'
+            placeholder='Enter a keyword, YouTube link, or Spotify song link…'
+          />
+          <div className='suggestion-loader'>
+            <Audio
+              height="30"
+              width="30"
+              color="#C1D72E"
+              ariaLabel="audio-loading"
+              wrapperStyle={{}}
+              wrapperClass="wrapper-class"
+              // @ts-ignore
+              visible={false}
+            />
+            {(!loading && suggestions.length > 0) && <MdCancel onClick={removeSuggestion} size={32} />}
+          </div>
+          {(suggestions.length > 0) && <div className='suggestions'>
+            {filters.map((filter) => {
+              return (
+                <Row key={`autoSuggest-${filter[0]}`} >
+                  <Col sm={2} xs={3} className='filter-title' >{filter[0]}</Col>
+                  <Col className='filter-suggestion' >
+                    <FilterList type={filter[0]} list={filter[1]} key={filter[0]} />
+                  </Col>
+                </Row>
+              );
+            })}
+          </div>}
+        </Col>
+        <Col md={1} sm={2} xs={12} >
+          <Button type='primary' >Search</Button>    
+        </Col>
+        <Col md={1} sm={2} xs={12} >
+        <Button type='primary' >Upload Track</Button>
+        </Col>
+      </Row>
+
+
       <br />
     </div>
   )

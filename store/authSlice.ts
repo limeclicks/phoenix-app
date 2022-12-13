@@ -24,7 +24,7 @@ const initialState = {
 } as IAuth
 
 const authSlice = createSlice({
-  name: 'search',
+  name: 'auth',
   initialState,
   reducers: {
     setStatus(state, action: PayloadAction<string>) {

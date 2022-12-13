@@ -7644,8 +7644,8 @@ ul.pagination {
     position: absolute;
     border: 1px solid $nav-link;
     box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
-    width: 97%;
-    margin-left: 1.5%;
+    width: 100%;
+    margin-left: -10px;
     z-index: 10;
   }
 
