@@ -1,42 +1,50 @@
 import React from "react";
-import { Dropdown, Tooltip,Row,Col } from "react-bootstrap";
+import { Dropdown, Tooltip, Row, Col } from "react-bootstrap";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import { IoIosInformationCircleOutline } from "react-icons/io";
 import Popover from "react-bootstrap/Popover";
-const TrackIcons = () => {
+import { ITrack } from "../../store/tracksSlice";
+import { capitalize } from "lodash";
+
+interface ITrackProps {
+  track: ITrack;
+}
+
+const TrackIcons = ({ track }: ITrackProps) => {
   return (
     <>
       <div className="rowParticipant controls">
         <OverlayTrigger
-         placement="bottom"
+          placement="bottom"
           overlay={
             <Popover className="poper" >
               <Popover.Body>
-                <Row>
-                  <Col lg={3} md={3} sm={3} xs={5}><span className="trackPoper">Track ID</span></Col>
-                  <Col lg={9} md={9} sm={9} xs={7}><p className="trackPara">43234</p></Col>
+                <Row style={{ width: '350px' }} >
+                  <Col xs={3}><span className="trackPoper">Track ID</span></Col>
+                  <Col xs={9}><p className="trackPara">{track.id}</p></Col>
                 </Row>
-                <Row>
-                <Col lg={3} md={3} sm={3} xs={5}><span  className="trackPoper">Artist</span></Col>
-                  <Col lg={9} md={9} sm={9} xs={7}><p className="trackPara">Jetty Rae</p></Col>
+                <Row style={{ width: '350px' }} >
+                  <Col xs={3}><span className="trackPoper">Artist</span></Col>
+                  <Col xs={9}><p className="trackPara">{track.artist}</p></Col>
                 </Row>
-                <Row>
-                <Col lg={3} md={3} sm={3} xs={5}><span  className="trackPoper">Genres</span></Col>
-                  <Col lg={9} md={9} sm={9} xs={7}><p className="trackPara">Singer SongWriter Adult Contemporary</p></Col>
-                </Row>
-                <Row>
-                <Col lg={3} md={3} sm={3} xs={5}><span  className="trackPoper">Themes</span></Col>
-                  <Col lg={9} md={9} sm={9} xs={7}><p className="trackPara">Emotion + Love Joy Happiness Life Events Death Love and Relationship-Separation</p></Col>
-                </Row>
-                <Row>
-                <Col lg={3} md={3} sm={3} xs={5}><span  className="trackPoper">Moods</span></Col>
-                  <Col lg={9} md={9} sm={9} xs={7}><p className="trackPara">Happy /Uplifting Chill /Laid Black Sentimental/ Emotion</p></Col>
-                </Row>
-              
-               
-
-                  
-          
+                {track.genres.length > 0 &&
+                  <Row style={{ width: '350px' }} >
+                    <Col xs={3}><span className="trackPoper">Genres</span></Col>
+                    <Col xs={9}><p className="trackPara">{track.genres.map((genre) => { return capitalize(genre) }).join(', ')}</p></Col>
+                  </Row>
+                }
+                {track.themes.length > 0 &&
+                  <Row style={{ width: '350px' }} >
+                    <Col xs={3}><span className="trackPoper">Themes</span></Col>
+                    <Col xs={9}><p className="trackPara">{track.themes.map((theme) => { return capitalize(theme) }).join(', ')}</p></Col>
+                  </Row>
+                }
+                {track.moods.length > 0 &&
+                  <Row style={{ width: '350px' }} >
+                    <Col xs={3}><span className="trackPoper">Moods</span></Col>
+                    <Col xs={9}><p className="trackPara">{track.moods.map((mood) => { return capitalize(mood) }).join(', ')}</p></Col>
+                  </Row>
+                }
               </Popover.Body>
             </Popover>
           }

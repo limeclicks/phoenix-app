@@ -94,7 +94,7 @@ const Track = ({ music }: ITrackProps) => {
             </Col>
 
             <Col className='TrackingIcons' lg={3} md={3} sm={12} xs={12}>
-              <TrackIcons />
+              <TrackIcons track={music} />
             </Col>
           </div>
         </div>
