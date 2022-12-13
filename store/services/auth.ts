@@ -1,4 +1,4 @@
-import baseAxios, { localStoreSave, localStoreDelete } from './baseAxios'
+import baseAxios, { localStoreSave, localStoreGet } from './baseAxios'
 import {
   createAsyncThunk,
 } from '@reduxjs/toolkit';
@@ -25,6 +25,15 @@ export const fetchProfile = createAsyncThunk(
   'user/profile',
   async (auth, thunkAPI) => {
     let response = { data: null }
+    const token = localStoreGet('audioSockettoken')
+    if(token) {
+      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    }
+    console.log("***************")
+    console.log("***************")
+    console.log(baseAxios.defaults.headers.common)
+    console.log("***************")
+    console.log("***************")
     try {
       response = await baseAxios.get('/users/profile')
     } catch (error) {

@@ -18,7 +18,10 @@ const SignIn = ({ changeForm }: IProps) => {
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
     //@ts-ignore
-    dispatch(signIn(values))
+    dispatch(signIn({
+      username: values.email,
+      password: values.password
+    }))
   };
 
   const onFinishFailed = (errorInfo: any) => {
