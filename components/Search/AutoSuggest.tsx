@@ -7,16 +7,20 @@ import { DebounceInput } from 'react-debounce-input';
 import { MdCancel } from 'react-icons/md'
 import { AppDispatch, RootState } from '../../store';
 import FilterList from './FilterList';
-import { setLoadingStatus, emptySuggestions } from '../../store/searchSlice';
-import { groupBy, isEmpty } from 'lodash';
+import { setLoadingStatus, emptySuggestions, updateQuery } from '../../store/searchSlice';
+import { setLoadStatus } from '../../store/tracksSlice';
+import { cloneDeep, groupBy, isEmpty } from 'lodash';
 import { fetchExtraMappings } from '../../store/services/mappings';
+import { fetchTracks } from '../../store/services/track';
 
 const AutoSuggest = () => {
   const dispatch = useDispatch<AppDispatch>()
   const { suggestions, loading } = useSelector((state: RootState) => state.search);
   const tLoading = useSelector((state: RootState) => state.tracks.loading);
+  const [freeSearch, setFreeSearch] = useState('')
   const [filters, setFilters] = useState([])
-
+  let search = cloneDeep(useSelector((state: RootState) => state.search));
+  
   useEffect(() => {
     if (!isEmpty(suggestions)) {
       const maps = groupBy(suggestions, (map) => map.type)
@@ -29,9 +33,25 @@ const AutoSuggest = () => {
     if (search !== '') {
       dispatch(setLoadingStatus(true))
       dispatch(fetchExtraMappings(search))
+      setFreeSearch(search)
     } else {
       removeSuggestion()
     }
+  }
+
+  const triggerFreeSearch = () => {
+    if (freeSearch !== '') {
+      dispatch(setLoadStatus(true))
+      search.query.push({
+        key: freeSearch,
+        value: freeSearch,
+        type: 'free'
+      })
+      dispatch(updateQuery(search))
+      dispatch(fetchTracks(search))
+      setFreeSearch('')
+    }
+
   }
 
   const removeSuggestion = () => {
@@ -44,13 +64,13 @@ const AutoSuggest = () => {
     <div className='auto-suggest-drop-down'>
       <Row style={{ border: 'none' }} >
         <Col md={10} sm={9} xs={12} className='p-0' >
-
           <DebounceInput
             minLength={2}
             debounceTimeout={300}
             onChange={(event) => triggerSearch(event.target.value)}
             className='suggestion-input'
             placeholder='Enter a keyword, YouTube link, or Spotify song link…'
+            value={freeSearch}
           />
           <div className='suggestion-loader'>
             <Audio
@@ -79,7 +99,7 @@ const AutoSuggest = () => {
           </div>}
         </Col>
         <Col md={2} sm={3} xs={12} className='p-0' >
-          <Button type='primary' className='txt-search-btn' loading={loading || tLoading} >Search</Button>    
+          <Button type='primary' className='txt-search-btn' onClick={(e) => triggerFreeSearch()} loading={loading || tLoading} >Search</Button>    
           <Button type='primary' className='upload-track-btn' loading={loading || tLoading} >Upload Track</Button>
         </Col>
       </Row>

@@ -54,7 +54,7 @@ const playerSlice = createSlice({
   name: 'player',
   initialState,
   reducers: {
-    setLoadingStatus(state, action: PayloadAction<Boolean>) {
+    setLoadStatus(state, action: PayloadAction<Boolean>) {
       state.loading = action.payload
     },
   },
@@ -68,5 +68,5 @@ const playerSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus } = playerSlice.actions
+export const { setLoadStatus } = playerSlice.actions
 export default playerSlice.reducer

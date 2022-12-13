@@ -8,7 +8,7 @@ import dynamic from "next/dynamic";
 import { RootState, AppDispatch } from "../store";
 import { fetchTracks } from "../store/services/track";
 import { updatePage } from "../store/searchSlice";
-import { setLoadingStatus } from "../store/tracksSlice";
+import { setLoadStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
 import { cloneDeep } from "lodash";
 import Filters from "../components/Tracks/Filters";
@@ -34,14 +34,14 @@ const Search: NextPage = () => {
   
   useEffect(() => {
     if (!loading) {
-      dispatch(setLoadingStatus(true));
+      dispatch(setLoadStatus(true));
       dispatch(fetchTracks(search));
     }
   }, []);
 
   const handlePageClick = (event: { selected: number }) => {
     search.page = event.selected + 1;
-    dispatch(setLoadingStatus(true));
+    dispatch(setLoadStatus(true));
     dispatch(updatePage(search));
     dispatch(fetchTracks(search));
   };
