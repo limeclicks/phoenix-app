@@ -34,6 +34,10 @@ const authSlice = createSlice({
     setLoadingStatus(state, action: PayloadAction<Boolean>) {
 			state.loading = action.payload
 		},
+    logout(state, action: PayloadAction<Boolean>) {
+      delete state.user
+      state.token = ''
+		},
   },
   extraReducers: (builder) => {
     builder.addCase(signUp.fulfilled, (state, action: PayloadAction<any>) => {
@@ -73,5 +77,5 @@ const authSlice = createSlice({
 
 })
 
-export const { setStatus, setLoadingStatus} = authSlice.actions
+export const { setStatus, setLoadingStatus, logout} = authSlice.actions
 export default authSlice.reducer

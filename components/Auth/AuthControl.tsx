@@ -7,7 +7,8 @@ import { useSelector, useDispatch } from 'react-redux'
 import { useRouter } from "next/router"
 import AuthPopUp from "./AuthPopUp"
 import { AppDispatch, RootState } from '../../store'
-import { setLoadingStatus } from '../../store/authSlice'
+import { setLoadingStatus, logout } from '../../store/authSlice'
+import { localStoreDelete } from '../../store/services/baseAxios'
 import { fetchProfile } from '../../store/services/auth'
 
 const AuthControl = () => {
@@ -21,6 +22,11 @@ const AuthControl = () => {
       dispatch(fetchProfile())
     }
   },[])
+
+  const signOut = () => {
+    dispatch(logout(true))
+    localStoreDelete('audioSocketToken')
+  }
 
   return (
     <>
@@ -98,14 +104,7 @@ const AuthControl = () => {
                     <span>Following</span>
                   </NavDropdown.Item>
                   <NavDropdown.Item
-                    href='/login'
-                    onClick={() => {
-                      // @ts-ignore
-                      authActions.userDataStateChanged(null);
-                      // @ts-ignore
-                      setIsLoggedIn(false);
-                      router.push("/login");
-                    }}>
+                    onClick={() => { signOut() }}>
                     <span>Sign Out</span>
                   </NavDropdown.Item>
                 </NavDropdown>

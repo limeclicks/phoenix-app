@@ -4404,7 +4404,7 @@ input[type="file"]::file-selector-button {
   padding: 12px 26px 13px;
   border-radius: 29px;
   min-width: 120px;
-  background-color: $green-light;
+  background-color: $green-light !important;
   font-size: 16px;
   font-weight: 500;
   color: $headerColor;
