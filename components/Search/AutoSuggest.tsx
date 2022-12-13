@@ -50,6 +50,7 @@ const AutoSuggest = () => {
       dispatch(updateQuery(search))
       dispatch(fetchTracks(search))
       setFreeSearch('')
+      removeSuggestion()
     }
 
   }
