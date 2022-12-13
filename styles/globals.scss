@@ -19,7 +19,7 @@ body {
 }
 
 body {
-  font-family: "apertura", sans-serif !important;
+  font-family: "apertura" !important;
   font-weight: 400;
   font-style: normal !important;
   font-size: 14px;
@@ -2377,14 +2377,15 @@ hr {
   .PlayTitle {
     font-weight: 700;
     font-size: 16px;
-    font-family: apertura,sans-serif!important;
+    font-family: apertura, sans-serif !important;
   }
 
   .duration {
     padding-inline: 24px !important;
   }
 }
-.totalTracking{
+
+.totalTracking {
   font-size: 26px;
   font-weight: 400;
   line-height: 1.23;
@@ -2392,14 +2393,16 @@ hr {
   color: #1a1c1d;
   margin-bottom: 0;
 }
-.searchedMusic{
+
+.searchedMusic {
   font-size: 36px;
-    font-weight: 400;
-    line-height: 1.19;
-    letter-spacing: normal;
-    text-align: left;
-    color: #212121;
+  font-weight: 400;
+  line-height: 1.19;
+  letter-spacing: normal;
+  text-align: left;
+  color: #212121;
 }
+
 .sortingHeading {
   @include flexbox;
 
@@ -7459,10 +7462,10 @@ ul.pagination {
   text-align: left;
   color: #fff;
   font-size: 22px;
-    font-weight: 400;
-    font-stretch: normal;
-    font-style: normal;
-    line-height: 1.18;
+  font-weight: 400;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.18;
 }
 
 .themeBreadCrumb {
@@ -7684,7 +7687,7 @@ ul.pagination {
     color: $middleGrey;
     padding-inline: 20px 50px;
     padding-block: 13px 10px;
-    border: 1px solid $middleGrey;
+    border: 1px solid $grey-border;
 
     &:focus {
       border: 1px solid $green-light !important;
@@ -7694,6 +7697,7 @@ ul.pagination {
     &:focus-visible {
       border: 1px solid $green-light !important;
       box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
+      outline: none;
     }
   }
 
@@ -7720,6 +7724,29 @@ ul.pagination {
   .filter-suggestion {
     padding: 5px;
     background-color: $darkGrey;
+  }
+
+  .ant-btn-primary {
+    position: relative;
+    font-family: "apertura" !important;
+    font-weight: 500;
+    font-style: normal !important;
+    font-size: 14px;
+    color: #1A1C1D;
+    height: 43px;
+    border-radius: 40px;
+    padding: 0px 28px;
+  }
+
+  .txt-search-btn {
+    margin-left: -103px;
+    margin-top: 1px;
+    width: 102px;
+  }
+
+  .upload-track-btn {
+    width: 90%;
+    margin-left: 10%;
   }
 
 }
@@ -7848,10 +7875,11 @@ ul.pagination {
   z-index: 9999;
 }
 
-.type-of-content-select{
-  .ant-form-item-control-input-content{
+.type-of-content-select {
+  .ant-form-item-control-input-content {
     margin-right: 12px;
   }
+
   .ant-select-selector {
     border-color: $headerColor !important;
     border-radius: 20px !important;
@@ -7860,9 +7888,10 @@ ul.pagination {
   }
 }
 
-.ant-form-item-feedback-icon-success{
+.ant-form-item-feedback-icon-success {
   color: $green-light !important;
 }
+
 .ant-select-selector {
   border-color: $headerColor !important;
   border-radius: 20px !important;
@@ -7870,18 +7899,20 @@ ul.pagination {
   padding-top: 4px !important;
 }
 
-.poper{
-  max-width:100%;
+.poper {
+  max-width: 100%;
   border-radius: 30px;
 
 }
-.trackPoper{
+
+.trackPoper {
   font-weight: 600;
-  padding-left:10px;
-  
+  padding-left: 10px;
+
 }
-.trackPara{
-  color:#6e7377;
+
+.trackPara {
+  color: #6e7377;
   padding-right: 10px;
 }
 
@@ -7892,32 +7923,37 @@ ul.pagination {
     align-items: center;
     padding-bottom: 30px;
   }
+
   .Playlist_creatorKitsItem__ahlOd1 {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding-bottom: 30px;
   }
+
   .actionSpan {
-    padding-top:20px;
+    padding-top: 20px;
     text-align: center;
-    margin-right:40px;
+    margin-right: 40px;
   }
+
   .slick-next {
     visibility: hidden;
   }
+
   .slick-prev {
     visibility: hidden;
   }
 }
-.profileInput{
-  font-size:16px;
+
+.profileInput {
+  font-size: 16px;
   font-weight: 400;
-  color:#a5a1a1;
+  color: #a5a1a1;
   padding-left: 15px;
-  font-family: apertura,sans-serif!important;
-}
-.inputProfile{
-  font-family: apertura,sans-serif!important;
+  font-family: apertura, sans-serif !important;
 }
 
+.inputProfile {
+  font-family: apertura, sans-serif !important;
+}

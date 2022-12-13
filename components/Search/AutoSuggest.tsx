@@ -14,6 +14,7 @@ import { fetchExtraMappings } from '../../store/services/mappings';
 const AutoSuggest = () => {
   const dispatch = useDispatch<AppDispatch>()
   const { suggestions, loading } = useSelector((state: RootState) => state.search);
+  const tLoading = useSelector((state: RootState) => state.tracks.loading);
   const [filters, setFilters] = useState([])
 
   useEffect(() => {
@@ -41,8 +42,9 @@ const AutoSuggest = () => {
 
   return (
     <div className='auto-suggest-drop-down'>
-      <Row>
-        <Col md={10} sm={8} xs={12} >
+      <Row style={{ border: 'none' }} >
+        <Col md={10} sm={9} xs={12} className='p-0' >
+
           <DebounceInput
             minLength={2}
             debounceTimeout={300}
@@ -67,7 +69,7 @@ const AutoSuggest = () => {
             {filters.map((filter) => {
               return (
                 <Row key={`autoSuggest-${filter[0]}`} >
-                  <Col sm={2} xs={3} className='filter-title' >{filter[0]}</Col>
+                  <Col md={1} sm={2} xs={3} className='filter-title' >{filter[0]}</Col>
                   <Col className='filter-suggestion' >
                     <FilterList type={filter[0]} list={filter[1]} key={filter[0]} />
                   </Col>
@@ -76,16 +78,11 @@ const AutoSuggest = () => {
             })}
           </div>}
         </Col>
-        <Col md={1} sm={2} xs={12} >
-          <Button type='primary' >Search</Button>    
-        </Col>
-        <Col md={1} sm={2} xs={12} >
-        <Button type='primary' >Upload Track</Button>
+        <Col md={2} sm={3} xs={12} className='p-0' >
+          <Button type='primary' className='txt-search-btn' loading={loading || tLoading} >Search</Button>    
+          <Button type='primary' className='upload-track-btn' loading={loading || tLoading} >Upload Track</Button>
         </Col>
       </Row>
-
-
-      <br />
     </div>
   )
 
