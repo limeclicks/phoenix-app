@@ -40,13 +40,16 @@ const Track = ({ music }: ITrackProps) => {
             <Col className='trackingMusicArtist' lg={2} md={4} sm={12} xs={12}>
               <div className='rowParticipant artistName'>
                 {music.id === id && isPlaying ? (
+                 
                   <Image
                     src={PauseIcon}
                     alt='pauseIcon'
-                    style={{ width: "40px" }}
+                    style={{ width: "40px"}}
                     onClick={() => dispatch(playingStatus(false))}
                   />
+              
                 ) : (
+                  
                   <Image
                     src={PlayIcon}
                     alt='playIcon'

@@ -16,7 +16,7 @@ import SearchTrack from "../components/Tracks/SearchTrack";
 import SortBy from "../components/Search/SortBy";
 import PerPage from "../components/Search/PerPage";
 
-const AltVersion = dynamic(
+const AltVersionTrack = dynamic(
   () => import("../components/Tracks/AltVersionTrack"),
   {
     ssr: false,
@@ -56,16 +56,14 @@ const Search: NextPage = () => {
 
       <div className='generalContent'>
         <div className='fixed-container'>
-          {/* <SearchTrack /> */}
-
-          {/* <SearchTrack /> */}
+          <h1 className="searchedMusic">Search Music</h1>
           <br />
           <Filters />
           <br />
 
           <Row style={{ marginBottom: "25px" }} >
             <Col lg={9}>
-              <h1>Tracks({totalRecords})</h1>
+              <h2 className="totalTracking">Tracks({totalRecords})</h2>
             </Col>
             <Col lg={3}>
             <SortBy />
@@ -100,10 +98,13 @@ const Search: NextPage = () => {
           </Row>
           <div>
             {tracks.map((track) => (
-              <Track music={track} key={track.id} />
+              <><Track music={track} key={track.id} /><div>
+
+                <AltVersionTrack />
+
+              </div></>
             ))}
 
-            {/* <AltVersion /> */}
           </div>
           {totalRecords > 0 && (
             <Row>

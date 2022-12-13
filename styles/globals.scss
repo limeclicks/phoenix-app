@@ -2377,13 +2377,29 @@ hr {
   .PlayTitle {
     font-weight: 700;
     font-size: 16px;
+    font-family: apertura,sans-serif!important;
   }
 
   .duration {
     padding-inline: 24px !important;
   }
 }
-
+.totalTracking{
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.23;
+  letter-spacing: -.65px;
+  color: #1a1c1d;
+  margin-bottom: 0;
+}
+.searchedMusic{
+  font-size: 36px;
+    font-weight: 400;
+    line-height: 1.19;
+    letter-spacing: normal;
+    text-align: left;
+    color: #212121;
+}
 .sortingHeading {
   @include flexbox;
 
@@ -2844,7 +2860,7 @@ hr {
 /****************** Playlist Tiles ****************/
 
 .tilesWrapper {
-  display: grid;
+
   grid-template-columns: repeat(4, 1fr);
   gap: clamp(15px, 2vw, 30px);
 }
@@ -7442,6 +7458,11 @@ ul.pagination {
   padding-bottom: 20px;
   text-align: left;
   color: #fff;
+  font-size: 22px;
+    font-weight: 400;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.18;
 }
 
 .themeBreadCrumb {
@@ -7842,3 +7863,61 @@ ul.pagination {
 .ant-form-item-feedback-icon-success{
   color: $green-light !important;
 }
+.ant-select-selector {
+  border-color: $headerColor !important;
+  border-radius: 20px !important;
+  height: 40px !important;
+  padding-top: 4px !important;
+}
+
+.poper{
+  max-width:100%;
+  border-radius: 30px;
+
+}
+.trackPoper{
+  font-weight: 600;
+  padding-left:10px;
+  
+}
+.trackPara{
+  color:#6e7377;
+  padding-right: 10px;
+}
+
+@media #{$phone-portrait-mid} {
+  .Playlist_creatorKitsItem__ahlOd {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 30px;
+  }
+  .Playlist_creatorKitsItem__ahlOd1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 30px;
+  }
+  .actionSpan {
+    padding-top:20px;
+    text-align: center;
+    margin-right:40px;
+  }
+  .slick-next {
+    visibility: hidden;
+  }
+  .slick-prev {
+    visibility: hidden;
+  }
+}
+.profileInput{
+  font-size:16px;
+  font-weight: 400;
+  color:#a5a1a1;
+  padding-left: 15px;
+  font-family: apertura,sans-serif!important;
+}
+.inputProfile{
+  font-family: apertura,sans-serif!important;
+}
+
