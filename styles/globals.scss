@@ -7957,3 +7957,11 @@ ul.pagination {
 .inputProfile {
   font-family: apertura, sans-serif !important;
 }
+
+.loading-tracks{
+  padding: 20px 15px;
+  .ant-skeleton-title{
+    width: 100% !important;
+  }
+
+}

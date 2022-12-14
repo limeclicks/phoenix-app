@@ -10,11 +10,12 @@ import { fetchTracks } from "../store/services/track";
 import { updatePage } from "../store/searchSlice";
 import { setLoadStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
-import { cloneDeep } from "lodash";
+import { cloneDeep, times } from "lodash";
 import Filters from "../components/Tracks/Filters";
 import SearchTrack from "../components/Tracks/SearchTrack";
 import SortBy from "../components/Search/SortBy";
 import PerPage from "../components/Search/PerPage";
+import { Skeleton } from "antd";
 
 const AltVersionTrack = dynamic(
   () => import("../components/Tracks/AltVersionTrack"),
@@ -31,7 +32,7 @@ const Search: NextPage = () => {
   const { loading, tracks, totalRecords, totalPages, currentPage, limit } =
     useSelector((state: RootState) => state.tracks);
   let search = cloneDeep(useSelector((state: RootState) => state.search));
-  
+
   useEffect(() => {
     if (!loading) {
       dispatch(setLoadStatus(true));
@@ -60,51 +61,57 @@ const Search: NextPage = () => {
           <br />
           <Filters />
           <br />
-
-          <Row style={{ marginBottom: "25px" }} >
-            <Col lg={9}>
-              <h2 className="totalTracking">Tracks({totalRecords})</h2>
-            </Col>
-            <Col lg={3}>
-            <SortBy />
-            </Col>
-          </Row>
-          <Row>
-            <Col lg={8} md={6} sm={4}>
-              <div
-                style={{ color: "#6e7377", paddingLeft: "25px" }}
-                className='sortingHeading'>
-                <div className='sortingArtistName'>Title/Artist</div>
-                {/* <div className='sortingMedium'>
+          {!loading && tracks.length !== 0 &&
+            <>
+              <Row style={{ marginBottom: "25px" }} >
+                <Col lg={9}>
+                  <h2 className="totalTracking">Tracks({totalRecords})</h2>
+                </Col>
+                <Col lg={3}>
+                  <SortBy />
+                </Col>
+              </Row>
+              <Row>
+                <Col lg={8} md={6} sm={4}>
+                  <div
+                    style={{ color: "#6e7377", paddingLeft: "25px" }}
+                    className='sortingHeading'>
+                    <div className='sortingArtistName'>Title/Artist</div>
+                    {/* <div className='sortingMedium'>
                   <a className='decending'></a>
                   <a className='ascending'></a>
                 </div> */}
-              </div>
-            </Col>
-            <Col lg={4} md={6} sm={8}>
-              <div
-                className='sortingHeadDuration'
-                style={{
-                  marginBottom: "5px",
-                  color: "#6e7377",
-                }}>
-                <div className='sortingDuration'>Duration</div>
-                {/* <div className='sortingMedium'>
+                  </div>
+                </Col>
+                <Col lg={4} md={6} sm={8}>
+                  <div
+                    className='sortingHeadDuration'
+                    style={{
+                      marginBottom: "5px",
+                      color: "#6e7377",
+                    }}>
+                    <div className='sortingDuration'>Duration</div>
+                    {/* <div className='sortingMedium'>
                   <a className='decending'></a>
                   <a className='ascending'></a>
                 </div> */}
-              </div>
-            </Col>
-          </Row>
+                  </div>
+                </Col>
+              </Row>
+            </>
+          }
           <div>
             {tracks.map((track) => (
               <><Track music={track} key={track.id} /><div>
-
                 <AltVersionTrack />
-
               </div></>
             ))}
-
+            {loading && tracks.length === 0 && <div className="loading-tracks">
+              {times(10).map((itr) => { return <Skeleton avatar paragraph={{ rows: 0 }} active key={`TSkeleton-${itr}`} /> })}
+            </div>}
+            {!loading && tracks.length === 0 &&
+              <h2>No Tracks Found</h2>
+            }
           </div>
           {totalRecords > 0 && (
             <Row>
@@ -118,7 +125,7 @@ const Search: NextPage = () => {
                   marginPagesDisplayed={2}
                   pageRangeDisplayed={3}
                   breakClassName={"break-me"}
-                  pageCount={Math.ceil(totalRecords/search.limit)}
+                  pageCount={Math.ceil(totalRecords / search.limit)}
                   onPageChange={handlePageClick}
                   containerClassName={"pagination"}
                   activeClassName={"active"}
