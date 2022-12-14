@@ -6,8 +6,6 @@ import { RootState } from '../../store'
 import { useDispatch, useSelector } from 'react-redux'
 import { playingStatus, updateTime, updateDuration, updateSeekTo } from '../../store/playerSlice'
 import { isEmpty } from 'lodash'
-import TrackInfo from '../Tracks/TrackInfo'
-import AddToFavorites from '../Tracks/AddToFavorites'
 import TrackIcons from '../Tracks/TrackIcons'
 
 

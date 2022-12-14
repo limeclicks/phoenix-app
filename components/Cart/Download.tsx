@@ -1,9 +1,65 @@
 import React from 'react'
+import { OverlayTrigger, Tooltip } from 'react-bootstrap'
+import AuthRequired from '../Auth/AuthRequired'
 
-const Download = () => {
-  return(
-    <></>
-  )    
+const Download = ({ id }: { id: number }) => {
+
+  const updateDownload = () => {
+    console.log("Add to Download")
+  }
+
+  return (
+    <AuthRequired action={updateDownload} >
+      <OverlayTrigger overlay={<Tooltip>Download Track</Tooltip>}>
+        <a>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22.743"
+            height="21.503"
+            viewBox="0 0 22.743 21.503"
+          >
+            <g
+              id="icon-download"
+              transform="translate(0.5 21.003) rotate(-90)"
+            >
+              <path
+                id="Shape_111"
+                data-name="Shape 111"
+                d="M11.589,4.254V.945A.92.92,0,0,0,10.7,0H.891A.92.92,0,0,0,0,.945V20.8a.92.92,0,0,0,.891.945H10.7a.92.92,0,0,0,.891-.945V17.489"
+                fill="#fff"
+                stroke="#6e7377"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1"
+              />
+              <path
+                id="Shape_112"
+                data-name="Shape 112"
+                d="M0,0H16.937"
+                transform="translate(3.566 10.872)"
+                fill="none"
+                stroke="#6e7377"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1"
+              />
+              <path
+                id="Shape_113"
+                data-name="Shape 113"
+                d="M4.457,0,0,4.727,4.457,9.454"
+                transform="translate(3.566 6.145)"
+                fill="none"
+                stroke="#6e7377"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1"
+              />
+            </g>
+          </svg>
+        </a>
+      </OverlayTrigger>
+    </AuthRequired>
+  )
 }
 
 export default Download
