@@ -62,6 +62,7 @@ const Track = ({ music }: ITrackProps) => {
                           track: music.opusFile,
                           peakData: music.peakDataFile,
                           artist: music.artist,
+                          item: music
                         }),
                       )
                     }

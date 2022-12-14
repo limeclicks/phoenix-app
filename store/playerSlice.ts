@@ -1,11 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 
-interface historyItem {
-  track: string, 
-  time: number
-}
-
 interface Player {
   id: number,
   track: string,
@@ -16,7 +11,8 @@ interface Player {
   duration?: number,
   seekTo?: number,
   isPlaying?: Boolean,
-  history?: Array<historyItem>
+  history?: Array<any>,
+  item?: any
 }
 
 const initialState = {
@@ -42,6 +38,8 @@ const playerSlice = createSlice({
       state.title = action.payload.title
       state.peakData = action.payload.peakData
       state.artist = action.payload.artist
+      state.item = action.payload.item
+      state.history?.push(action.payload.item)
       state.isPlaying = true
     },
     playingStatus(state, action: PayloadAction<Boolean>) {

@@ -75,6 +75,9 @@ $rhap_font-family: inherit !default;
   align-items: center;
   z-index: 9999;
   padding: 15px 0px;
+  a {
+    margin-right: 5px;
+  }
 }
 
 .rhap_progress-container {

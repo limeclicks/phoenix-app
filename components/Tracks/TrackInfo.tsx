@@ -11,7 +11,7 @@ interface ITrackProps {
 const TrackInfo = ({ track }: ITrackProps) => {
   return (
     <OverlayTrigger
-      placement="bottom"
+      placement="top"
       overlay={
         <Popover className="poper" >
           <Popover.Body>
