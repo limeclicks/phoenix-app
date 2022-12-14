@@ -6,6 +6,7 @@ import Popover from "react-bootstrap/Popover";
 import { ITrack } from "../../store/tracksSlice";
 import { capitalize } from "lodash";
 import AddToFavorites from "./AddToFavorites";
+import TrackInfo from "./TrackInfo";
 
 interface ITrackProps {
   track: ITrack;
@@ -15,46 +16,7 @@ const TrackIcons = ({ track }: ITrackProps) => {
   return (
     <>
       <div className="rowParticipant controls">
-        <OverlayTrigger
-          placement="bottom"
-          overlay={
-            <Popover className="poper" >
-              <Popover.Body>
-                <Row style={{ width: '350px' }} >
-                  <Col xs={3}><span className="trackPoper">Track ID</span></Col>
-                  <Col xs={9}><p className="trackPara">{track.id}</p></Col>
-                </Row>
-                <Row style={{ width: '350px' }} >
-                  <Col xs={3}><span className="trackPoper">Artist</span></Col>
-                  <Col xs={9}><p className="trackPara">{track.artist}</p></Col>
-                </Row>
-                {track.genres.length > 0 &&
-                  <Row style={{ width: '350px' }} >
-                    <Col xs={3}><span className="trackPoper">Genres</span></Col>
-                    <Col xs={9}><p className="trackPara">{track.genres.map((genre) => { return capitalize(genre) }).join(', ')}</p></Col>
-                  </Row>
-                }
-                {track.themes.length > 0 &&
-                  <Row style={{ width: '350px' }} >
-                    <Col xs={3}><span className="trackPoper">Themes</span></Col>
-                    <Col xs={9}><p className="trackPara">{track.themes.map((theme) => { return capitalize(theme) }).join(', ')}</p></Col>
-                  </Row>
-                }
-                {track.moods.length > 0 &&
-                  <Row style={{ width: '350px' }} >
-                    <Col xs={3}><span className="trackPoper">Moods</span></Col>
-                    <Col xs={9}><p className="trackPara">{track.moods.map((mood) => { return capitalize(mood) }).join(', ')}</p></Col>
-                  </Row>
-                }
-              </Popover.Body>
-            </Popover>
-          }
-        >
-          <a>
-            <IoIosInformationCircleOutline size={31} color="#87939c" />
-          </a>
-        </OverlayTrigger>
-
+        <TrackInfo track={track} />
         <OverlayTrigger overlay={<Tooltip>Similar Search</Tooltip>}>
           <a>
             <svg
