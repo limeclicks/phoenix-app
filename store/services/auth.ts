@@ -38,3 +38,10 @@ export const fetchProfile = createAsyncThunk(
   }
 )
 
+export const updateProfile = createAsyncThunk(
+  'user/updateProfile',
+  async (user, thunkAPI) => {
+    const response = await baseAxios.patch('/users/profile', user)
+    return response.data
+  }
+)

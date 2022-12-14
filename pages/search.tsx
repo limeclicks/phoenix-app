@@ -75,10 +75,10 @@ const Search: NextPage = () => {
                 style={{ color: "#6e7377", paddingLeft: "25px" }}
                 className='sortingHeading'>
                 <div className='sortingArtistName'>Title/Artist</div>
-                <div className='sortingMedium'>
+                {/* <div className='sortingMedium'>
                   <a className='decending'></a>
                   <a className='ascending'></a>
-                </div>
+                </div> */}
               </div>
             </Col>
             <Col lg={4} md={6} sm={8}>
@@ -89,10 +89,10 @@ const Search: NextPage = () => {
                   color: "#6e7377",
                 }}>
                 <div className='sortingDuration'>Duration</div>
-                <div className='sortingMedium'>
+                {/* <div className='sortingMedium'>
                   <a className='decending'></a>
                   <a className='ascending'></a>
-                </div>
+                </div> */}
               </div>
             </Col>
           </Row>
@@ -108,10 +108,10 @@ const Search: NextPage = () => {
           </div>
           {totalRecords > 0 && (
             <Row>
-              <Col lg={8} className='d-flex justify-content-end'>
+              <Col md={4} className='d-flex justify-content-end'>
                 <PerPage />
               </Col>
-              <Col lg={4}>
+              <Col md={4}>
                 <ReactPaginate
                   nextLabel='next'
                   previousLabel='prev'

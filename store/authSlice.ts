@@ -1,11 +1,20 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { signIn, signUp, fetchProfile } from './services/auth'
+import { signIn, signUp, fetchProfile, updateProfile } from './services/auth'
 
 interface IUser {
   email: string;
   firstName: string;
   lastName: string;
+  phone: string;
+  organization: string;
+  country: string;
+  city: string;
+  address: string;
+  postal: string;
+  youtubeUrl: string;
+  favoritesMusic: Array<number>;
+  followArtists: Array<string>;
 }
 
 interface IAuth {
@@ -72,7 +81,12 @@ const authSlice = createSlice({
       state.loading = false
     });
 
-
+    builder.addCase(updateProfile.fulfilled, (state, action: PayloadAction<any>) => {
+      if (action.payload) {
+        state.user = action.payload
+      } 
+    });
+    
   },
 
 })
