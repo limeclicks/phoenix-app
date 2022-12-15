@@ -63,7 +63,7 @@ const Audio = () => {
               </div>,
               RHAP_UI.PROGRESS_BAR,
               RHAP_UI.CURRENT_TIME,
-              <TrackIcons track={item} />
+              <TrackIcons track={item} key='audio-actions' />
             ]}
             customControlsSection={
               [

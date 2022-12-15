@@ -100,8 +100,18 @@ const AutoSuggest = () => {
           </div>}
         </Col>
         <Col md={2} sm={3} xs={12} className='p-0' >
-          <Button type='primary' className='txt-search-btn' onClick={(e) => triggerFreeSearch()} loading={loading || tLoading} >Search</Button>    
-          <Button type='primary' className='upload-track-btn' loading={loading || tLoading} >Upload Track</Button>
+          <Button type='primary' 
+            className='txt-search-btn' 
+            onClick={(e) => triggerFreeSearch()} 
+            // @ts-ignore
+            loading={loading || tLoading || false} 
+          >Search</Button>    
+          <Button 
+            type='primary' 
+            className='upload-track-btn'
+            // @ts-ignore
+            loading={loading || tLoading} 
+          >Upload Track</Button>
         </Col>
       </Row>
     </div>

@@ -32,6 +32,7 @@ const AuthControl = () => {
     <>
       {loading ?
         <InfinitySpin
+          // @ts-ignore
           height="100"
           width="100"
           color="#C1D72E"
