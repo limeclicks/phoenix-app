@@ -7958,13 +7958,42 @@ ul.pagination {
   font-family: apertura, sans-serif !important;
 }
 
-.loading-tracks{
+.loading-tracks {
   padding: 20px 15px;
-  .ant-skeleton-title{
+
+  .ant-skeleton-title {
     width: 100% !important;
   }
 }
 
-.popover, .tooltip{
+.popover,
+.tooltip {
   z-index: 99999;
+}
+
+.add-track-btn {
+  position: fixed;
+  right: 0px;
+  top: 50%;
+  color: $headerColor;
+}
+
+.bounce-in-right {
+  animation: bounce-in-right 2s ease;
+}
+@keyframes bounce-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(2000px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-30px);
+  }
+  80% { transform: translateX(10px); }
+  100% { transform: translateX(0); }
+}
+
+.ant-drawer{
+  z-index: 1050 !important;
 }

@@ -1,17 +1,12 @@
-import React, { useEffect } from "react";
-import { Row, Col, Accordion } from "react-bootstrap";
+import React from "react";
+import { Row, Col } from "react-bootstrap";
 import { RootState } from "../../store";
 import Waveform from "../AudioPlayer/Waveform";
-
 import { useDispatch, useSelector } from "react-redux";
-import Image from "next/image";
-import PlayIcon from "../../images/playIcon.svg";
-import PauseIcon from "../../images/pause.svg";
 import TrackIcons from "./TrackIcons";
-import { changeTrack, playingStatus } from "../../store/playerSlice";
-
 import { ITrack } from "../../store/tracksSlice";
-import ArtistName from "./ArtistName";
+import TrackPlay from "./TrackPlay";
+
 
 interface ITrackProps {
   music: ITrack;
@@ -38,43 +33,7 @@ const Track = ({ music }: ITrackProps) => {
         <div className='trackRowWrapper'>
           <div className='trackRow'>
             <Col className='trackingMusicArtist' lg={2} md={4} sm={12} xs={12}>
-              <div className='rowParticipant artistName'>
-                {music.id === id && isPlaying ? (
-                 
-                  <Image
-                    src={PauseIcon}
-                    alt='pauseIcon'
-                    style={{ width: "40px"}}
-                    onClick={() => dispatch(playingStatus(false))}
-                  />
-              
-                ) : (
-                  
-                  <Image
-                    src={PlayIcon}
-                    alt='playIcon'
-                    style={{ width: "40px" }}
-                    onClick={() =>
-                      dispatch(
-                        changeTrack({
-                          id: music.id,
-                          title: music.title,
-                          track: music.opusFile,
-                          peakData: music.peakDataFile,
-                          artist: music.artist,
-                          item: music
-                        }),
-                      )
-                    }
-                  />
-                )}
-
-                <div className='playButtonIcon'>
-                  <span className='PlayTitle'>{music.title}</span>
-                  <a className='fire'></a>
-                  <ArtistName artist={music.artist} performedBy={music.performedBy} />
-                </div>
-              </div>
+              <TrackPlay music={music} />
             </Col>
             <Col className='trackingWave' lg={6} md={3} sm={12} xs={12}>
               <Waveform

@@ -10,6 +10,10 @@ const AudioPlayer = dynamic(() => import("../AudioPlayer"), {
   ssr: false,
 });
 
+const PlayListDrawer = dynamic(() => import("../Playlists/PlayListDrawer"), {
+  ssr: false,
+});
+
 type Prop = {
   children: JSX.Element;
 };
@@ -34,6 +38,7 @@ const Layout = ({ children }: Prop) => {
             [children]
           )}
           <AudioPlayer />
+          <PlayListDrawer />
         </main>
       </div>
       <Footer />

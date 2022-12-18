@@ -21,9 +21,8 @@ const TrackIcons = ({ track }: ITrackProps) => {
         <SimilarSearch />
         <AddToFavorites id={track.id} />  
         <Download id={track.id} />
-        <AddToPlaylist />
+        <AddToPlaylist track={track} />
         <AddToCart />
-
         <Dropdown>
           <OverlayTrigger overlay={<Tooltip>More</Tooltip>}>
             <Dropdown.Toggle

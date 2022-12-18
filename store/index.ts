@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authSlice from './authSlice'
 import playerSlice from './playerSlice'
+import playListSlice from './playListSlice'
 import tracksSlice from './tracksSlice'
 import searchSlice from './searchSlice'
 import mappingSlice from './mappingSlice'
@@ -9,6 +10,7 @@ export const store = configureStore({
   reducer: {
     auth: authSlice,
     player: playerSlice,
+    playList: playListSlice,
     tracks: tracksSlice,
     search: searchSlice,
     mappings: mappingSlice,
