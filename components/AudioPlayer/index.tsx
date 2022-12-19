@@ -41,7 +41,7 @@ const Audio = () => {
         <div className={styles.player} >
           <AudioPlayer
             autoPlay={false}
-            src={`${process.env.cloudFront}/${track}`}
+            src={`https://audiosocket-all-tracks-staging.s3.amazonaws.com/104834020/104834020_randall-crissman_spy.opus`}
             // @ts-ignore
             ref={player}
             layout='horizontal-reverse'
