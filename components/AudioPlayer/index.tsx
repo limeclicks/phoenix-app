@@ -41,8 +41,7 @@ const Audio = () => {
         <div className={styles.player} >
           <AudioPlayer
             autoPlay={false}
-            playsinline={true}
-            src={`https://hanzluo.s3-us-west-1.amazonaws.com/music/wuyuwuqing.mp3`}
+            src={`${process.env.cloudFront}/${track}`}
             // @ts-ignore
             ref={player}
             layout='horizontal-reverse'
