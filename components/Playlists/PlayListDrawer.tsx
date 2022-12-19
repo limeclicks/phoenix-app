@@ -84,7 +84,12 @@ const PlayListDrawer = () => {
   };
 
   return (
-    <Drawer title="Add to Playlist" placement="right" onClose={onClose} open={drawer} mask={false} >
+    <Drawer title="Add to Playlist" 
+            placement="right" 
+            onClose={onClose}
+            // @ts-ignore 
+            open={drawer} 
+            mask={false} >
       <div style={{ textAlign: 'center', marginBottom: '10px' }} >
         <Radio.Group
           options={options}
