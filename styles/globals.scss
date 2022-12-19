@@ -2213,7 +2213,9 @@ hr {
     text-align: left;
     padding: 18px 15px;
     border-top: 1px solid #dcdfe2;
-
+    .ant-checkbox-wrapper{
+      margin-right: 5px;
+    }
     .altVersions {
       @include flex(1 1 100%);
       margin-top: 7px;
@@ -7996,4 +7998,9 @@ ul.pagination {
 
 .ant-drawer{
   z-index: 1050 !important;
+  .minTrackRow{
+    .playButtonIcon{
+      margin-left: 10px;
+    }
+  }
 }

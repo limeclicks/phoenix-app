@@ -1,22 +1,253 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Button, Drawer } from 'antd'
+import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form, Input, Upload } from 'antd'
+import ImgCrop from 'antd-img-crop'
+import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface'
 import { AppDispatch, RootState } from '../../store'
 import { setDrawerStatus } from '../../store/playListSlice'
-import Track from '../Tracks/Track'
+import TrackPlay from '../Tracks/TrackPlay'
+import TrackInfo from '../Tracks/TrackInfo'
 
 const PlayListDrawer = () => {
   const dispatch = useDispatch<AppDispatch>()
   const { drawer, items } = useSelector((state: RootState) => { return state.playList })
+  const options = [
+    { label: 'Add to Existing', value: 'existing' },
+    { label: 'Create New', value: 'new' },
+  ];
+  const [switcher, setSwitcher] = useState('existing')
+  const [fileThumbList, setThumbFileList] = useState<UploadFile[]>([])
+  const [fileBannerList, setBannerFileList] = useState<UploadFile[]>([])
+
+  const onThumbChange: UploadProps['onChange'] = ({ fileList: newFileList }) => {
+    setThumbFileList(newFileList);
+  }
+
+  const onThumbPreview = async (file: UploadFile) => {
+    let src = file.url as string;
+    if (!src) {
+      src = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file.originFileObj as RcFile);
+        reader.onload = () => resolve(reader.result as string);
+      });
+    }
+    const image = new Image();
+    image.src = src;
+    const imgWindow = window.open(src);
+    imgWindow?.document.write(image.outerHTML);
+  }
+
+  const onBannerChange: UploadProps['onChange'] = ({ fileList: newFileList }) => {
+    setBannerFileList(newFileList);
+  }
+
+  const onBannerPreview = async (file: UploadFile) => {
+    let src = file.url as string;
+    if (!src) {
+      src = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file.originFileObj as RcFile);
+        reader.onload = () => resolve(reader.result as string);
+      });
+    }
+    const image = new Image();
+    image.src = src;
+    const imgWindow = window.open(src);
+    imgWindow?.document.write(image.outerHTML);
+  }
+
+
 
   const onClose = () => {
     dispatch(setDrawerStatus(false))
   }
 
+  const NewOrExisting = ({ target: { value } }: RadioChangeEvent) => {
+    setSwitcher(value)
+  };
+
+  const onExistingFinish = (values: any) => {
+    console.log(`selected ${values}`);
+  };
+
+  const onExistingFinishFailed = (errorInfo: any) => {
+    console.log('Failed:', errorInfo);
+  };
+
+  const onNewFinish = (values: any) => {
+    console.log(`selected ${values}`);
+  };
+
+  const onNewFinishFailed = (errorInfo: any) => {
+    console.log('Failed:', errorInfo);
+  };
+
   return (
     <Drawer title="Add to Playlist" placement="right" onClose={onClose} open={drawer} mask={false} >
+      <div style={{ textAlign: 'center', marginBottom: '10px' }} >
+        <Radio.Group
+          options={options}
+          value={switcher}
+          onChange={NewOrExisting}
+          optionType="button"
+          buttonStyle="solid"
+          size="large"
+        />
+      </div>
+
+      {switcher === 'existing' ?
+        <>
+          <Form
+            name="existingPlaylist"
+            layout="vertical"
+            onFinish={onExistingFinish}
+            onFinishFailed={onExistingFinishFailed}
+            autoComplete="off"
+          >
+            <Form.Item
+              name='existing'
+              label="Select playlist"
+              style={{ marginTop: '0px', marginBottom: '10px' }}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please select playlist!',
+                },
+              ]}
+              hasFeedback
+            >
+              <Select
+                showSearch
+                placeholder="Select a playlist"
+                optionFilterProp="children"
+                className='w-100'
+                filterOption={(input, option) =>
+                  (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                }
+                options={[
+                  {
+                    value: 'jack',
+                    label: 'Jack',
+                  },
+                  {
+                    value: 'lucy',
+                    label: 'Lucy',
+                  },
+                  {
+                    value: 'tom',
+                    label: 'Tom',
+                  },
+                ]}
+              />
+
+            </Form.Item>
+            <Form.Item style={{ marginBottom: '0px' }} >
+              {/* @ts-ignore */}
+              <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' >
+                Add {items.length} Track(s)
+              </Button>
+            </Form.Item>
+          </Form>
+        </>
+        :
+
+        <Form
+          name="newPlaylist"
+          layout="vertical"
+          onFinish={onNewFinish}
+          onFinishFailed={onNewFinishFailed}
+          autoComplete="off"
+        >
+          <Row>
+            <Col span={24}>
+              <Form.Item
+                name="Playlist Name"
+                label="Playlist Name"
+                className='m-0'
+                rules={[{ required: true, message: 'Please enter playlist name!' }]}
+                hasFeedback
+              >
+                <Input placeholder="Enter playlist name" />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <Row>
+            <Col span={24}>
+              <Form.Item
+                name="thumbnail"
+                label="Thumbnail"
+                className='m-0 mt-2'
+                hasFeedback
+              >
+                <ImgCrop rotate>
+                  <Upload
+                    action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+                    listType="picture-card"
+                    fileList={fileThumbList}
+                    onChange={onThumbChange}
+                    onPreview={onThumbPreview}
+                  >
+                    {fileThumbList.length < 5 && '+ Upload'}
+                  </Upload>
+                </ImgCrop>
+              </Form.Item>
+
+            </Col>
+          </Row>
+
+          <Row>
+            <Col span={24}>
+              <Form.Item
+                name="banner"
+                label="Banner"
+                className='m-0 mt-2'
+                hasFeedback
+              >
+                <Upload
+                  action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+                  listType="picture-card"
+                  fileList={fileBannerList}
+                  onChange={onBannerChange}
+                  onPreview={onBannerPreview}
+                >
+                  {fileBannerList.length < 5 && '+ Upload'}
+                </Upload>
+              </Form.Item>
+
+            </Col>
+          </Row>
+
+          <Row>
+            <Col span={24}>
+
+            </Col>
+          </Row>
+
+          <Form.Item style={{ margin: '0px' }} >
+            {/* @ts-ignore */}
+            <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' >
+              Save
+            </Button>
+          </Form.Item>
+        </Form>
+      }
       {items.map((track) => (
-        <Track music={track} key={`playlist-${track.id}`} />
+        <>
+          <hr style={{ margin: '10px 0px' }} />
+          <Row className='minTrackRow' >
+            <Col span={20} >
+              <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} />
+            </Col>
+            <Col span={2} >
+              <TrackInfo track={track} />
+            </Col>
+            <Col span={2} >
+
+            </Col>
+          </Row>
+        </>
       ))}
     </Drawer>
   )

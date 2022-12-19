@@ -7,20 +7,38 @@ import PlayIcon from "../../images/playIcon.svg"
 import PauseIcon from "../../images/pause.svg"
 import { changeTrack, playingStatus } from "../../store/playerSlice"
 import { AppDispatch, RootState } from '../../store'
+import { Checkbox } from 'antd'
+import { CheckboxChangeEvent } from 'antd/es/checkbox'
+import { cloneDeep, findIndex } from 'lodash'
+import { setDrawerStatus, updateItems } from '../../store/playListSlice'
 
 interface ITrackProps {
   music: ITrack;
+  showCheckbox?: Boolean
 }
 
-const TrackPlay = ({ music }: ITrackProps) => {
-  const { id, isPlaying } = useSelector(
-    (state: RootState) => state.player,
-  );
+const TrackPlay = ({ music, showCheckbox = true }: ITrackProps) => {
+  const { id, isPlaying } = useSelector((state: RootState) => state.player)
+  const { drawer, items } = useSelector((state: RootState) => state.playList)
   const dispatch = useDispatch<AppDispatch>()
+  const exists = findIndex(items, (item) => music.id === item.id)
+
+  const updatePlayList = () => {
+    let clonedItems = cloneDeep(items)
+    if (exists >= 0) {
+      clonedItems.splice(exists, 1)
+    } else {
+      clonedItems.push(music)
+    }
+    dispatch(updateItems(clonedItems))
+    dispatch(setDrawerStatus(true))
+  }
+
+
   return (
     <div className='rowParticipant artistName'>
+      { (drawer && showCheckbox) && <Checkbox onChange={updatePlayList} checked={exists >= 0} /> }
       {music.id === id && isPlaying ? (
-
         <Image
           src={PauseIcon}
           alt='pauseIcon'
