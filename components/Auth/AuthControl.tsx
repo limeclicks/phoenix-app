@@ -70,6 +70,7 @@ const AuthControl = () => {
                   </NavDropdown.Item>
                   <NavDropdown.Item
                     href='/user/downloads'
+                    legacyBehavior
                     className={
                       router.pathname.toLowerCase() === "/user/downloads"
                         ? "downloads active"
