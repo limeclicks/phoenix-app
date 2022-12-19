@@ -41,6 +41,7 @@ const Audio = () => {
         <div className={styles.player} >
           <AudioPlayer
             autoPlay={false}
+            playsinline={true}
             src={`https://audiosocket-all-tracks-staging.s3.amazonaws.com/104834020/104834020_randall-crissman_spy.opus`}
             // @ts-ignore
             ref={player}
