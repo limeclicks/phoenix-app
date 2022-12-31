@@ -5,6 +5,7 @@ import ImgCrop from 'antd-img-crop'
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface'
 import { AppDispatch, RootState } from '../../store'
 import { setDrawerStatus } from '../../store/playListSlice'
+import { updateThumbnail } from '../../store/services/playlist'
 import TrackPlay from '../Tracks/TrackPlay'
 import TrackInfo from '../Tracks/TrackInfo'
 
@@ -19,8 +20,22 @@ const PlayListDrawer = () => {
   const [fileThumbList, setThumbFileList] = useState<UploadFile[]>([])
   const [fileBannerList, setBannerFileList] = useState<UploadFile[]>([])
 
-  const onThumbChange: UploadProps['onChange'] = ({ fileList: newFileList }) => {
+  const onThumbChange: UploadProps['onChange'] = async ({ fileList: newFileList }) => {
     setThumbFileList(newFileList);
+    const file = newFileList[0]
+    let src = file.url as string;
+    if (!src) {
+      src = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file.originFileObj as RcFile);
+        reader.onload = () => resolve(reader.result as string);
+      });
+    }
+    dispatch(updateThumbnail({
+      filename: file.name.toLocaleLowerCase().replaceAll("[^A-Za-z0-9]","").replace(/ /g,"_"),
+      type: file.type,
+      src: src
+    }))
   }
 
   const onThumbPreview = async (file: UploadFile) => {
@@ -56,8 +71,6 @@ const PlayListDrawer = () => {
     const imgWindow = window.open(src);
     imgWindow?.document.write(image.outerHTML);
   }
-
-
 
   const onClose = () => {
     dispatch(setDrawerStatus(false))
@@ -188,13 +201,12 @@ const PlayListDrawer = () => {
               >
                 <ImgCrop rotate>
                   <Upload
-                    action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
                     listType="picture-card"
                     fileList={fileThumbList}
                     onChange={onThumbChange}
                     onPreview={onThumbPreview}
                   >
-                    {fileThumbList.length < 5 && '+ Upload'}
+                    {fileThumbList.length < 1 && '+ Upload'}
                   </Upload>
                 </ImgCrop>
               </Form.Item>
