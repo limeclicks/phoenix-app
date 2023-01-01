@@ -5,6 +5,8 @@ import { updateThumbnail } from './services/playlist'
 export interface IPlayList {
   drawer: Boolean,
   loading: Boolean,
+  thumbnail: string,
+  banner: string,
   items: Array<any>
 }
 
@@ -28,11 +30,11 @@ const playListSlice = createSlice({
     },
     setDrawerStatus(state, action: PayloadAction<Boolean>) {
       state.drawer = action.payload
-    },
+    }
   },
 	extraReducers: (builder) => {
 		builder.addCase(updateThumbnail.fulfilled, (state, action: PayloadAction<string>) => {
-      debugger
+      state.thumbnail = action.payload
 		});
 	},  
 })

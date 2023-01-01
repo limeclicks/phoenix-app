@@ -1,4 +1,3 @@
-import axios from 'axios'
 import baseAxios from './baseAxios'
 import {
   createAsyncThunk,
@@ -6,12 +5,22 @@ import {
 
 export const updateThumbnail = createAsyncThunk(
   'playList/updateThumbnail',
-  async (thunkAPI, file) => {
+  async (file, thunkAPI) => {
     const response = await baseAxios.post(`/signer`, {
-      filename: file.name,
-      type: file.type
+      // @ts-ignore
+      filename: file.filename,
+      // @ts-ignore
+      filetype: file.filetype
     })
-    debugger
-    //   return response.data
+
+    const requestOptions = {
+      method: 'PUT',
+    // @ts-ignore
+      headers: { 'Content-Type': file.filetype },
+    // @ts-ignore
+      body: file.src
+    };
+    const uploadRes = await fetch(response.data.presignedURL, requestOptions)
+    return uploadRes.url.split('?')[0]
   }
 )

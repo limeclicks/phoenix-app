@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form, Input, Upload } from 'antd'
 import ImgCrop from 'antd-img-crop'
@@ -8,8 +8,11 @@ import { setDrawerStatus } from '../../store/playListSlice'
 import { updateThumbnail } from '../../store/services/playlist'
 import TrackPlay from '../Tracks/TrackPlay'
 import TrackInfo from '../Tracks/TrackInfo'
+import { localStoreGet } from '../../store/services/baseAxios'
+import { cloneDeep } from 'lodash'
 
 const PlayListDrawer = () => {
+  const token = localStoreGet('audioSocketToken')
   const dispatch = useDispatch<AppDispatch>()
   const { drawer, items } = useSelector((state: RootState) => { return state.playList })
   const options = [
@@ -21,21 +24,7 @@ const PlayListDrawer = () => {
   const [fileBannerList, setBannerFileList] = useState<UploadFile[]>([])
 
   const onThumbChange: UploadProps['onChange'] = async ({ fileList: newFileList }) => {
-    setThumbFileList(newFileList);
-    const file = newFileList[0]
-    let src = file.url as string;
-    if (!src) {
-      src = await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file.originFileObj as RcFile);
-        reader.onload = () => resolve(reader.result as string);
-      });
-    }
-    dispatch(updateThumbnail({
-      filename: file.name.toLocaleLowerCase().replaceAll("[^A-Za-z0-9]","").replace(/ /g,"_"),
-      type: file.type,
-      src: src
-    }))
+    setThumbFileList(newFileList)
   }
 
   const onThumbPreview = async (file: UploadFile) => {
@@ -51,6 +40,19 @@ const PlayListDrawer = () => {
     image.src = src;
     const imgWindow = window.open(src);
     imgWindow?.document.write(image.outerHTML);
+  }
+
+  // @ts-ignore
+  const uploadThumb = async (file, onError, onSuccess, onProgress) => {
+    const fileName = file.name.toLocaleLowerCase().replaceAll("[^A-Za-z0-9]", "").replace(/ /g, "_")
+    // @ts-ignore
+    dispatch(updateThumbnail({
+      filename: fileName,
+      filetype: file.type,
+      src: file
+    }))
+    await new Promise(r => setTimeout(r, 500));
+    onSuccess('200')
   }
 
   const onBannerChange: UploadProps['onChange'] = ({ fileList: newFileList }) => {
@@ -97,12 +99,12 @@ const PlayListDrawer = () => {
   };
 
   return (
-    <Drawer title="Add to Playlist" 
-            placement="right" 
-            onClose={onClose}
-            // @ts-ignore 
-            open={drawer} 
-            mask={false} >
+    <Drawer title="Add to Playlist"
+      placement="right"
+      onClose={onClose}
+      // @ts-ignore 
+      open={drawer}
+      mask={false} >
       <div style={{ textAlign: 'center', marginBottom: '10px' }} >
         <Radio.Group
           options={options}
@@ -202,6 +204,13 @@ const PlayListDrawer = () => {
                 <ImgCrop rotate>
                   <Upload
                     listType="picture-card"
+                    customRequest={({ file, onError, onSuccess, onProgress }) => uploadThumb(file, onError, onSuccess, onProgress)}
+                    // action={ (file) => uploadThumb(file) }
+                    // headers={{
+                    //   'Access-Control-Allow-Origin': '*',
+                    //   'Authorization': `Bearer ${token}`,
+                    //   'Content-Type': 'application/json'
+                    // }}
                     fileList={fileThumbList}
                     onChange={onThumbChange}
                     onPreview={onThumbPreview}
