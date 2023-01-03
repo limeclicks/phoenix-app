@@ -6,7 +6,7 @@ import {
 import { isEmpty } from 'lodash'
 
 export const fetchMappings = createAsyncThunk(
-  'search/fetchMappings',
+  'mappings/fetchMappings',
   async (thunkAPI) => {
     const response = await baseAxios.get(`/mappings/`)
     return response.data
@@ -14,10 +14,18 @@ export const fetchMappings = createAsyncThunk(
 )
 
 export const fetchExtraMappings = createAsyncThunk(
-  'search/fetchExtraMappings',
+  'mappings/fetchExtraMappings',
   async (search: String, thunkAPI) => {    
     const query = isEmpty(search) ? '' : `?query=${search}`
     const response = await baseAxios.get(`/mappings/${query}`)
+    return response.data
+  }
+)
+
+export const fetchPlaylistMappings = createAsyncThunk(
+  'mappings/playlists',
+  async (thunkAPI) => {
+    const response = await baseAxios.get(`/mappings/playlists`)
     return response.data
   }
 )

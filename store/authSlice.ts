@@ -7,6 +7,7 @@ interface IUser {
   firstName: string;
   lastName: string;
   phone: string;
+  role: string;
   organization: string;
   country: string;
   city: string;

@@ -1,9 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { fetchMappings } from './services/mappings'
+import { fetchMappings, fetchPlaylistMappings } from './services/mappings'
 
 export interface IMaps {
-  mappings: Array<IMapping>
+  mappings: Array<IMapping>,
+  playlists: Array<IMapping>
 }
 
 export interface IMapping {
@@ -15,7 +16,8 @@ export interface IMapping {
 }
 
 const initialState = {
-	mappings: []
+	mappings: [],
+  playlists: []
 } as IMaps
 
 const mappingSlice = createSlice({
@@ -25,6 +27,9 @@ const mappingSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(fetchMappings.fulfilled, (state, action: PayloadAction<Array<IMapping>>) => {
       state.mappings = action.payload
+    });
+    builder.addCase(fetchPlaylistMappings.fulfilled, (state, action: PayloadAction<Array<IMapping>>) => {
+      state.playlists = action.payload
     });
   },
 })

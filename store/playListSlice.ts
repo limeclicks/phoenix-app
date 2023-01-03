@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { updateThumbnail } from './services/playlist'
+import { updateThumbnail, updateBanner } from './services/playlist'
 
 export interface IPlayList {
   drawer: Boolean,
@@ -35,6 +35,9 @@ const playListSlice = createSlice({
 	extraReducers: (builder) => {
 		builder.addCase(updateThumbnail.fulfilled, (state, action: PayloadAction<string>) => {
       state.thumbnail = action.payload
+		});
+    builder.addCase(updateBanner.fulfilled, (state, action: PayloadAction<string>) => {
+      state.banner = action.payload
 		});
 	},  
 })

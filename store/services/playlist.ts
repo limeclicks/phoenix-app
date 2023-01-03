@@ -1,26 +1,22 @@
-import baseAxios from './baseAxios'
 import {
   createAsyncThunk,
 } from '@reduxjs/toolkit'
+import { uploader } from './uploader'
 
 export const updateThumbnail = createAsyncThunk(
   'playList/updateThumbnail',
   async (file, thunkAPI) => {
-    const response = await baseAxios.post(`/signer`, {
-      // @ts-ignore
-      filename: file.filename,
-      // @ts-ignore
-      filetype: file.filetype
-    })
+    // @ts-ignore
+    const upload = await uploader('thumb', file)
+    return upload
+  }
+)
 
-    const requestOptions = {
-      method: 'PUT',
+export const updateBanner = createAsyncThunk(
+  'playList/updateBanner',
+  async (file, thunkAPI) => {
     // @ts-ignore
-      headers: { 'Content-Type': file.filetype },
-    // @ts-ignore
-      body: file.src
-    };
-    const uploadRes = await fetch(response.data.presignedURL, requestOptions)
-    return uploadRes.url.split('?')[0]
+    const upload = await uploader('banner', file)
+    return upload
   }
 )

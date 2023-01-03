@@ -5,16 +5,25 @@ import ImgCrop from 'antd-img-crop'
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface'
 import { AppDispatch, RootState } from '../../store'
 import { setDrawerStatus } from '../../store/playListSlice'
-import { updateThumbnail } from '../../store/services/playlist'
+import { updateThumbnail, updateBanner } from '../../store/services/playlist'
 import TrackPlay from '../Tracks/TrackPlay'
 import TrackInfo from '../Tracks/TrackInfo'
 import { localStoreGet } from '../../store/services/baseAxios'
-import { cloneDeep } from 'lodash'
+import { fetchPlaylistMappings } from '../../store/services/mappings'
 
 const PlayListDrawer = () => {
   const token = localStoreGet('audioSocketToken')
   const dispatch = useDispatch<AppDispatch>()
   const { drawer, items } = useSelector((state: RootState) => { return state.playList })
+  const { playlists } = useSelector((state: RootState) => { return state.mappings })
+  const { user } = useSelector((state: RootState) => { return state.auth })
+
+  useEffect( () => {
+    if (user && user.role === 'curator' && playlists.length === 0) {
+      dispatch(fetchPlaylistMappings())  
+    }
+  }, [user])
+
   const options = [
     { label: 'Add to Existing', value: 'existing' },
     { label: 'Create New', value: 'new' },
@@ -49,11 +58,13 @@ const PlayListDrawer = () => {
     dispatch(updateThumbnail({
       filename: fileName,
       filetype: file.type,
-      src: file
+      src: file,
+      userId: user['_id']
     }))
     await new Promise(r => setTimeout(r, 500));
     onSuccess('200')
   }
+
 
   const onBannerChange: UploadProps['onChange'] = ({ fileList: newFileList }) => {
     setBannerFileList(newFileList);
@@ -72,6 +83,20 @@ const PlayListDrawer = () => {
     image.src = src;
     const imgWindow = window.open(src);
     imgWindow?.document.write(image.outerHTML);
+  }
+
+  // @ts-ignore
+  const uploadBanner = async (file, onError, onSuccess, onProgress) => {
+    const fileName = file.name.toLocaleLowerCase().replaceAll("[^A-Za-z0-9]", "").replace(/ /g, "_")
+    // @ts-ignore
+    dispatch(updateBanner({
+      filename: fileName,
+      filetype: file.type,
+      src: file,
+      userId: user['_id']
+    }))
+    await new Promise(r => setTimeout(r, 500));
+    onSuccess('200')
   }
 
   const onClose = () => {
@@ -194,7 +219,7 @@ const PlayListDrawer = () => {
           </Row>
 
           <Row>
-            <Col span={24}>
+            <Col span={12}>
               <Form.Item
                 name="thumbnail"
                 label="Thumbnail"
@@ -205,12 +230,6 @@ const PlayListDrawer = () => {
                   <Upload
                     listType="picture-card"
                     customRequest={({ file, onError, onSuccess, onProgress }) => uploadThumb(file, onError, onSuccess, onProgress)}
-                    // action={ (file) => uploadThumb(file) }
-                    // headers={{
-                    //   'Access-Control-Allow-Origin': '*',
-                    //   'Authorization': `Bearer ${token}`,
-                    //   'Content-Type': 'application/json'
-                    // }}
                     fileList={fileThumbList}
                     onChange={onThumbChange}
                     onPreview={onThumbPreview}
@@ -221,10 +240,7 @@ const PlayListDrawer = () => {
               </Form.Item>
 
             </Col>
-          </Row>
-
-          <Row>
-            <Col span={24}>
+            <Col span={12}>
               <Form.Item
                 name="banner"
                 label="Banner"
@@ -232,13 +248,13 @@ const PlayListDrawer = () => {
                 hasFeedback
               >
                 <Upload
-                  action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+                  customRequest={({ file, onError, onSuccess, onProgress }) => uploadBanner(file, onError, onSuccess, onProgress)}
                   listType="picture-card"
                   fileList={fileBannerList}
                   onChange={onBannerChange}
                   onPreview={onBannerPreview}
                 >
-                  {fileBannerList.length < 5 && '+ Upload'}
+                  {fileBannerList.length < 1 && '+ Upload'}
                 </Upload>
               </Form.Item>
 
@@ -247,7 +263,7 @@ const PlayListDrawer = () => {
 
           <Row>
             <Col span={24}>
-
+                
             </Col>
           </Row>
 
