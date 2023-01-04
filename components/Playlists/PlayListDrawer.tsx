@@ -14,13 +14,13 @@ import { fetchPlaylistMappings } from '../../store/services/mappings'
 const PlayListDrawer = () => {
   const token = localStoreGet('audioSocketToken')
   const dispatch = useDispatch<AppDispatch>()
-  const { drawer, items } = useSelector((state: RootState) => { return state.playList })
+  const { drawer, items, thumbnail, banner } = useSelector((state: RootState) => { return state.playList })
   const { playlists } = useSelector((state: RootState) => { return state.mappings })
   const { user } = useSelector((state: RootState) => { return state.auth })
 
-  useEffect( () => {
+  useEffect(() => {
     if (user && user.role === 'curator' && playlists.length === 0) {
-      dispatch(fetchPlaylistMappings())  
+      dispatch(fetchPlaylistMappings())
     }
   }, [user])
 
@@ -116,6 +116,13 @@ const PlayListDrawer = () => {
   };
 
   const onNewFinish = (values: any) => {
+    const payload = {
+      title: values.title,
+      banner: banner,
+      thumbnail: thumbnail,
+      trackItems: items.map((track, index) => { return { item: track.id, order: (index + 1) } })
+    }
+    debugger
     console.log(`selected ${values}`);
   };
 
@@ -207,7 +214,7 @@ const PlayListDrawer = () => {
           <Row>
             <Col span={24}>
               <Form.Item
-                name="Playlist Name"
+                name="title"
                 label="Playlist Name"
                 className='m-0'
                 rules={[{ required: true, message: 'Please enter playlist name!' }]}
@@ -263,7 +270,7 @@ const PlayListDrawer = () => {
 
           <Row>
             <Col span={24}>
-                
+
             </Col>
           </Row>
 

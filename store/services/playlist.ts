@@ -1,6 +1,7 @@
 import {
   createAsyncThunk,
 } from '@reduxjs/toolkit'
+import baseAxios from './baseAxios'
 import { uploader } from './uploader'
 
 export const updateThumbnail = createAsyncThunk(
@@ -18,5 +19,13 @@ export const updateBanner = createAsyncThunk(
     // @ts-ignore
     const upload = await uploader('banner', file)
     return upload
+  }
+)
+
+export const create = createAsyncThunk(
+  'playList/create',
+  async (playlist, thunkAPI) => {
+    const response = await baseAxios.post(`/signer`, playlist)
+    return response
   }
 )
