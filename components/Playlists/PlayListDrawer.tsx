@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form, Input, Upload } from 'antd'
+import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form, Input, Upload, Switch } from 'antd'
 import ImgCrop from 'antd-img-crop'
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface'
 import { AppDispatch, RootState } from '../../store'
 import { setDrawerStatus } from '../../store/playListSlice'
-import { updateThumbnail, updateBanner } from '../../store/services/playlist'
+import { updateThumbnail, updateBanner, create } from '../../store/services/playlist'
 import TrackPlay from '../Tracks/TrackPlay'
 import TrackInfo from '../Tracks/TrackInfo'
 import { localStoreGet } from '../../store/services/baseAxios'
 import { fetchPlaylistMappings } from '../../store/services/mappings'
+import { find } from 'lodash'
 
 const PlayListDrawer = () => {
   const token = localStoreGet('audioSocketToken')
@@ -120,10 +121,15 @@ const PlayListDrawer = () => {
       title: values.title,
       banner: banner,
       thumbnail: thumbnail,
-      trackItems: items.map((track, index) => { return { item: track.id, order: (index + 1) } })
+      trackItems: items.map((track, index) => { return { item: track.id, order: (index + 1) } }),
+      moods: values.moods,
+      genres: values.genres,
+      themes: values.themes,
+      curated: values.curated,
+      featured: values.featured,
+      showOnHomePage: values.showOnHomePage
     }
-    debugger
-    console.log(`selected ${values}`);
+    dispatch(create(payload))
   };
 
   const onNewFinishFailed = (errorInfo: any) => {
@@ -268,11 +274,114 @@ const PlayListDrawer = () => {
             </Col>
           </Row>
 
-          <Row>
-            <Col span={24}>
+          {user && user.role === 'curator' &&
+            <>
 
-            </Col>
-          </Row>
+              <Row>
+                <Col span={24}>
+                  <Form.Item
+                    name='moods'
+                    label="Select Mood"
+                    style={{ marginTop: '0px', marginBottom: '10px' }}
+                    hasFeedback
+                  >
+                    <Select
+                      showSearch
+                      placeholder="Select a mood"
+                      optionFilterProp="children"
+                      className='w-100'
+                      allowClear
+                      getPopupContainer={trigger => trigger.parentElement}
+                      options={find(playlists, (playlist) => { return playlist.value === 'playlistMoods' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+                      filterOption={(input, option) =>
+                        (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                      }
+                    />
+
+                  </Form.Item>
+                </Col>
+              </Row>
+              <Row>
+                <Col span={24}>
+                  <Form.Item
+                    name='genres'
+                    label="Select Genres"
+                    style={{ marginTop: '0px', marginBottom: '10px' }}
+                    hasFeedback
+                  >
+                    <Select
+                      showSearch
+                      placeholder="Select a mood"
+                      optionFilterProp="children"
+                      className='w-100'
+                      allowClear
+                      getPopupContainer={trigger => trigger.parentElement}
+                      options={find(playlists, (playlist) => { return playlist.value === 'playlistGenres' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+                      filterOption={(input, option) =>
+                        (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                      }
+                    />
+
+                  </Form.Item>
+                </Col>
+              </Row>
+              <Row>
+                <Col span={24}>
+                  <Form.Item
+                    name='themes'
+                    label="Select Theme"
+                    style={{ marginTop: '0px', marginBottom: '10px' }}
+                    hasFeedback
+                  >
+                    <Select
+                      showSearch
+                      placeholder="Select a mood"
+                      optionFilterProp="children"
+                      className='w-100'
+                      allowClear
+                      getPopupContainer={trigger => trigger.parentElement}
+                      options={find(playlists, (playlist) => { return playlist.value === 'playlistThemes' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+                      filterOption={(input, option) =>
+                        (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                      }
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+              <Row>
+                <Col span={8}>
+                  <Form.Item
+                    name="curated"
+                    label="Curated?"
+                    style={{ marginTop: '0px', marginBottom: '10px' }}
+                    hasFeedback
+                  >
+                    <Switch />
+                  </Form.Item>
+                </Col>
+                <Col span={8}>
+                <Form.Item
+                    name="featured"
+                    label="Featured?"
+                    style={{ marginTop: '0px', marginBottom: '10px' }}
+                    hasFeedback
+                  >
+                    <Switch />
+                  </Form.Item>
+                </Col>
+                <Col span={8}>
+                <Form.Item
+                    name="showOnHomePage"
+                    label="HomePage?"
+                    style={{ marginTop: '0px', marginBottom: '10px' }}
+                    hasFeedback
+                  >
+                    <Switch />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </>
+          }
 
           <Form.Item style={{ margin: '0px' }} >
             {/* @ts-ignore */}
