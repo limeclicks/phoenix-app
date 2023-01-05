@@ -29,3 +29,11 @@ export const create = createAsyncThunk(
     return response
   }
 )
+
+export const show = createAsyncThunk(
+  'playList/show',
+  async (playlistId, thunkAPI) => {
+    const response = await baseAxios.get(`/playlists/${playlistId}`)
+    return response.data
+  }
+)
