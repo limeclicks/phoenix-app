@@ -1,16 +1,22 @@
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
+import dynamic from "next/dynamic";
 import Head from "next/head";
 import playlist from "../../../styles/playlist.module.scss";
-import { Breadcrumb, Button } from "react-bootstrap";
-import Image from "next/image";
-import image2 from "../../../images/cinimetic.jpeg";
+import { Row, Col, Breadcrumb, Button } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
 import { useEffect } from "react";
 import { show } from "../../../store/services/playlist";
-import { fetchTracks } from "../../../store/services/track";
-
+const AltVersionTrack = dynamic(
+  () => import("../../../components/Tracks/AltVersionTrack"),
+  {
+    ssr: false,
+  },
+);
+const Track = dynamic(() => import("../../../components/Tracks/Track"), {
+  ssr: false,
+});
 const Details: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading, current } = useSelector((state: RootState) => state.playList);
@@ -18,9 +24,6 @@ const Details: NextPage = () => {
   useEffect(() => {
     if (router.query.id) {
       dispatch(show(router.query.id))
-      dispatch(fetchTracks({
-        playlist: router.query.id
-      }));
     }
   }, [router.query.id])
 
@@ -61,11 +64,12 @@ const Details: NextPage = () => {
                     <div className={playlist.aboutPlaylist}>
                       <div className={playlist.playlistOwner}>
                         <div className={playlist.PlaylistName}>
-                          { current.title }
+                          {current.title}
                         </div>
                         <div className={playlist.createdBy}>
                           Created by: <span>audiosocket</span>
                         </div>
+
                       </div>
 
                       {/* <div className={playlist.playlistStats}>
@@ -342,7 +346,32 @@ const Details: NextPage = () => {
               </div>
             </section>
             <div className='generalContent'>
-              <div className='fixed-container'></div>
+              <div className='fixed-container'>
+                <Row>
+                  <Col lg={8} md={6} sm={4}>
+                    <div
+                      style={{ color: "#6e7377", paddingLeft: "25px" }}
+                      className='sortingHeading'>
+                      <div className='sortingArtistName'>Title/Artist</div>
+                    </div>
+                  </Col>
+                  <Col lg={4} md={6} sm={8}>
+                    <div
+                      className='sortingHeadDuration'
+                      style={{
+                        marginBottom: "5px",
+                        color: "#6e7377",
+                      }}>
+                      <div className='sortingDuration'>Duration</div>
+                    </div>
+                  </Col>
+                </Row>
+                {current.trackItems.map((track) => (
+                  <><Track music={track} key={track.id} /><div>
+                    <AltVersionTrack />
+                  </div></>
+                ))}
+              </div>
             </div>
           </div>
         </>
