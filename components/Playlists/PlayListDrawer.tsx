@@ -4,13 +4,14 @@ import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form, Input,
 import ImgCrop from 'antd-img-crop'
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface'
 import { AppDispatch, RootState } from '../../store'
-import { setDrawerStatus } from '../../store/playListSlice'
+import { setDrawerStatus, updateItems } from '../../store/playListSlice'
 import { updateThumbnail, updateBanner, create } from '../../store/services/playlist'
+import { FaTrashAlt } from 'react-icons/fa';
 import TrackPlay from '../Tracks/TrackPlay'
 import TrackInfo from '../Tracks/TrackInfo'
 import { localStoreGet } from '../../store/services/baseAxios'
 import { fetchPlaylistMappings } from '../../store/services/mappings'
-import { find } from 'lodash'
+import { cloneDeep, find, findIndex } from 'lodash'
 
 const PlayListDrawer = () => {
   const token = localStoreGet('audioSocketToken')
@@ -135,6 +136,13 @@ const PlayListDrawer = () => {
   const onNewFinishFailed = (errorInfo: any) => {
     console.log('Failed:', errorInfo);
   };
+
+  const removeItem = (removeTtemId: number) => {
+    let clonedItems = cloneDeep(items)
+    const removeIndex = findIndex(clonedItems, (item) => { return item.id === removeTtemId  } )
+    clonedItems.splice(removeIndex, 1)
+    dispatch(updateItems(clonedItems))
+  }
 
   return (
     <Drawer title="Add to Playlist"
@@ -395,14 +403,14 @@ const PlayListDrawer = () => {
         <>
           <hr style={{ margin: '10px 0px' }} />
           <Row className='minTrackRow' >
-            <Col span={20} >
+            <Col span={18} >
               <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} />
             </Col>
-            <Col span={2} >
+            <Col span={3} >
               <TrackInfo track={track} />
             </Col>
-            <Col span={2} >
-
+            <Col span={3} style={{ paddingTop: '4px' }} >
+              <FaTrashAlt color='darkred' size={22} onClick={ () => removeItem(track.id)} style={{ cursor: 'pointer' }} />
             </Col>
           </Row>
         </>
