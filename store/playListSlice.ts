@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { updateThumbnail, updateBanner, create, show } from './services/playlist'
+import { updateThumbnail, updateBanner, create, show, my, curated } from './services/playlist'
 
 export interface IPlayList {
   drawer: Boolean,
@@ -8,7 +8,8 @@ export interface IPlayList {
   thumbnail: string,
   banner: string,
   items: Array<any>,
-  current: any
+  current: any,
+  playlists: Array<any>
 }
 
 const initialState = {
@@ -17,7 +18,8 @@ const initialState = {
   thumbnail: '',
   banner: '',
   items: [],
-  current: null
+  current: null,
+  playlists: []
 } as IPlayList
 
 const playListSlice = createSlice({
@@ -51,6 +53,14 @@ const playListSlice = createSlice({
     builder.addCase(show.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false
       state.current = action.payload
+    });
+    builder.addCase(my.fulfilled, (state, action: PayloadAction<any>) => {
+      state.loading = false
+      state.playlists = action.payload
+    });
+    builder.addCase(curated.fulfilled, (state, action: PayloadAction<any>) => {
+      state.loading = false
+      state.playlists = action.payload
     });
   },
 })
