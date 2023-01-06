@@ -34,7 +34,7 @@ const Footer = () => {
                       <Link href='/sfx'>All SFX</Link>
                     </li>
                     <li>
-                      <Link href='/playlist/curatedPlaylist'>
+                      <Link href='/playlists/list/all'>
                         Curated Playlists
                       </Link>
                     </li>

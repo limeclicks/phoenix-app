@@ -210,13 +210,6 @@ const AuthControl = () => {
                 </Nav.Link>
               </>
               : <>
-                <Nav.Link
-                  eventKey='4'
-                  href='/pricing'
-                  className={`${router.pathname.toLowerCase() === "/pricing" ? " active" : ""
-                    }`}>
-                  Pricing
-                </Nav.Link>
                 <AuthPopUp type='in'>
                   <Button variant="default" className="nav-link" >
                     Sign in
