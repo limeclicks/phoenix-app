@@ -2377,6 +2377,7 @@ hr {
   }
 
   .PlayTitle {
+    display: inline-block;
     font-weight: 700;
     font-size: 16px;
     font-family: apertura, sans-serif !important;
@@ -8004,4 +8005,11 @@ ul.pagination {
       margin-left: 10px;
     }
   }
+}
+
+.wrap-txt {
+  width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

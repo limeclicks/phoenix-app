@@ -30,6 +30,14 @@ export const create = createAsyncThunk(
   }
 )
 
+export const update = createAsyncThunk(
+  'playList/update',
+  async (payload, thunkAPI) => {
+    const response = await baseAxios.patch(`/playlists/${payload.id}`, payload)
+    return response
+  }
+)
+
 export const show = createAsyncThunk(
   'playList/show',
   async (playlistId, thunkAPI) => {

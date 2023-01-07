@@ -3,22 +3,21 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form, Input, Upload, Switch } from 'antd'
 import ImgCrop from 'antd-img-crop'
 import { FaTrashAlt } from 'react-icons/fa';
+import { BiMove } from 'react-icons/bi';
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface'
-import { cloneDeep, filter, find, findIndex } from 'lodash'
+import { cloneDeep, filter, find, findIndex, uniqBy, update } from 'lodash'
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { AppDispatch, RootState } from '../../store'
-import { setDrawerStatus, updateItems } from '../../store/playListSlice'
-import { updateThumbnail, updateBanner, create, my } from '../../store/services/playlist'
+import { setDrawerStatus, setLoadingStatus, updateItems } from '../../store/playListSlice'
+import { updateThumbnail, updateBanner, create, my, show } from '../../store/services/playlist'
 import TrackPlay from '../Tracks/TrackPlay'
 import TrackInfo from '../Tracks/TrackInfo'
-import { localStoreGet } from '../../store/services/baseAxios'
 import { fetchPlaylistMappings } from '../../store/services/mappings'
 
 
 const PlayListDrawer = () => {
-  const token = localStoreGet('audioSocketToken')
   const dispatch = useDispatch<AppDispatch>()
-  const { drawer, items, thumbnail, banner, playlists } = useSelector((state: RootState) => { return state.playList })
+  const { drawer, items, thumbnail, banner, playlists, current, loading } = useSelector((state: RootState) => { return state.playList })
   const mappings = useSelector((state: RootState) => { return state.mappings.playlists })
   const { user } = useSelector((state: RootState) => { return state.auth })
   const [filterPlaylists, setFilterPlaylists] = useState([]);
@@ -45,8 +44,8 @@ const PlayListDrawer = () => {
   }, [user])
 
   const options = [
-    { label: 'Add to Existing', value: 'existing' },
-    { label: 'Create New', value: 'new' },
+    { label: 'Add to Existing', value: 'existing', disabled: loading },
+    { label: 'Create New', value: 'new', disabled: loading },
   ];
   const [switcher, setSwitcher] = useState('existing')
   const [fileThumbList, setThumbFileList] = useState<UploadFile[]>([])
@@ -128,7 +127,14 @@ const PlayListDrawer = () => {
   };
 
   const onExistingFinish = (values: any) => {
-    console.log(`selected ${values}`);
+    dispatch(setLoadingStatus(true))
+    let tempItems = cloneDeep(items)
+    let existingItems = cloneDeep(current.trackItems)
+    existingItems = existingItems.concat(tempItems)
+    existingItems = uniqBy(existingItems, (item) => { return item.id })
+    existingItems = existingItems.map((track, index) => { return { item: track.id, order: (index + 1) } })
+    debugger
+    dispatch(update({ id: values.existing, trackItems: existingItems }))
   };
 
   const onExistingFinishFailed = (errorInfo: any) => {
@@ -163,6 +169,11 @@ const PlayListDrawer = () => {
     dispatch(updateItems(clonedItems))
   }
 
+  const loadPlaylist = (playlistId: string) => {
+    dispatch(setLoadingStatus(true))
+    dispatch(show(playlistId))
+  }
+
   function handleOnDragEnd(result) {
     if (result.destination) {
       const tempItems = cloneDeep(items)
@@ -171,7 +182,6 @@ const PlayListDrawer = () => {
       dispatch(updateItems(tempItems))
     }
   }
-
 
   return (
     <Drawer title="Add to Playlist"
@@ -221,11 +231,12 @@ const PlayListDrawer = () => {
                   (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                 }
                 options={filterPlaylists.map((playlist) => { return { label: playlist.title, value: playlist._id } })}
+                onChange={loadPlaylist}
               />
             </Form.Item>
             <Form.Item style={{ marginBottom: '0px' }} >
               {/* @ts-ignore */}
-              <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' >
+              <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' disabled={loading} >
                 Add {items.length} Track(s)
               </Button>
             </Form.Item>
@@ -417,15 +428,18 @@ const PlayListDrawer = () => {
       <DragDropContext onDragEnd={handleOnDragEnd}>
         <Droppable droppableId="tracks">
           {(provided) => (
-            <ul {...provided.droppableProps} ref={provided.innerRef} >
+            <ul {...provided.droppableProps} ref={provided.innerRef} className='p-0' >
               {items.map((track, index) => (
                 <Draggable key={track._id} draggableId={track._id} index={index}>
                   {(provided) => (
                     <li ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps} >
                       <hr style={{ margin: '10px 0px' }} />
                       <Row className='minTrackRow' >
-                        <Col span={18} >
-                          <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} />
+                        <Col span={2} style={{ paddingTop: '15px' }} >
+                          <BiMove size={20} />
+                        </Col>
+                        <Col span={16} >
+                          <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} wrapTitle={true} />
                         </Col>
                         <Col span={3} >
                           <TrackInfo track={track} />
@@ -442,6 +456,25 @@ const PlayListDrawer = () => {
           )}
         </Droppable>
       </DragDropContext>
+      {current && <>
+        <hr />
+        <h4>Track's ({current.trackItems.length})</h4>
+        <hr />
+        {current.trackItems.map((track) => (
+          <>
+            <Row className='minTrackRow' >
+              <Col span={20} >
+                <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} wrapTitle={true} />
+              </Col>
+              <Col span={4} >
+                <TrackInfo track={track} />
+              </Col>
+            </Row>
+            <hr />
+          </>
+        ))}
+      </>}
+
     </Drawer>
   )
 }

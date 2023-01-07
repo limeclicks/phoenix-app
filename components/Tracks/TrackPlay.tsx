@@ -14,10 +14,11 @@ import { setDrawerStatus, updateItems } from '../../store/playListSlice'
 
 interface ITrackProps {
   music: ITrack;
-  showCheckbox?: Boolean
+  showCheckbox?: Boolean,
+  wrapTitle?: Boolean,  
 }
 
-const TrackPlay = ({ music, showCheckbox = true }: ITrackProps) => {
+const TrackPlay = ({ music, showCheckbox = true, wrapTitle = false }: ITrackProps) => {
   const { id, isPlaying } = useSelector((state: RootState) => state.player)
   const { drawer, items } = useSelector((state: RootState) => state.playList)
   const dispatch = useDispatch<AppDispatch>()
@@ -68,8 +69,8 @@ const TrackPlay = ({ music, showCheckbox = true }: ITrackProps) => {
       )}
 
       <div className='playButtonIcon'>
-        <span className='PlayTitle'>{music.title}</span>
-        <a className='fire'></a>
+        <div className={`PlayTitle ${wrapTitle && 'wrap-txt'}`}>{music.title}</div>
+        { wrapTitle ? '' : <a className='fire'></a> } 
         <ArtistName artist={music.artist} performedBy={music.performedBy} />
       </div>
     </div>
