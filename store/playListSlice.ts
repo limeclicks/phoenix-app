@@ -63,9 +63,9 @@ const playListSlice = createSlice({
       state.playlists = action.payload
     });
     builder.addCase(update.fulfilled, (state, action: PayloadAction<any>) => {
-      debugger
       state.loading = false
-      state.playlists = action.payload
+      state.drawer = false
+      state.items = []
     });
   },
 })

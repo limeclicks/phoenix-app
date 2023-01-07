@@ -5,11 +5,11 @@ import ImgCrop from 'antd-img-crop'
 import { FaTrashAlt } from 'react-icons/fa';
 import { BiMove } from 'react-icons/bi';
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface'
-import { cloneDeep, filter, find, findIndex, uniqBy, update } from 'lodash'
+import { cloneDeep, filter, find, findIndex, uniqBy } from 'lodash'
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { AppDispatch, RootState } from '../../store'
 import { setDrawerStatus, setLoadingStatus, updateItems } from '../../store/playListSlice'
-import { updateThumbnail, updateBanner, create, my, show } from '../../store/services/playlist'
+import { updateThumbnail, updateBanner, create, my, show, update } from '../../store/services/playlist'
 import TrackPlay from '../Tracks/TrackPlay'
 import TrackInfo from '../Tracks/TrackInfo'
 import { fetchPlaylistMappings } from '../../store/services/mappings'
@@ -133,7 +133,6 @@ const PlayListDrawer = () => {
     existingItems = existingItems.concat(tempItems)
     existingItems = uniqBy(existingItems, (item) => { return item.id })
     existingItems = existingItems.map((track, index) => { return { item: track.id, order: (index + 1) } })
-    debugger
     dispatch(update({ id: values.existing, trackItems: existingItems }))
   };
 
