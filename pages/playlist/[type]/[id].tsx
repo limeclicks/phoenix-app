@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
@@ -6,26 +7,28 @@ import playlist from "../../../styles/playlist.module.scss";
 import { Row, Col, Breadcrumb, Button } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
-import { useEffect } from "react";
 import { show } from "../../../store/services/playlist";
-const AltVersionTrack = dynamic(
-  () => import("../../../components/Tracks/AltVersionTrack"),
-  {
-    ssr: false,
-  },
-);
+
 const Track = dynamic(() => import("../../../components/Tracks/Track"), {
   ssr: false,
 });
 const Details: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading, current } = useSelector((state: RootState) => state.playList);
+  const { user } = useSelector((state: RootState) => state.auth);
+  const [ canEdit, setCanEdit ] = useState(false)
   const router = useRouter();
   useEffect(() => {
     if (router.query.id) {
       dispatch(show(router.query.id))
     }
   }, [router.query.id])
+
+  useEffect(() => {
+    if (current && user && (current.creator === user._id) ) {
+      setCanEdit(true)
+    }
+  }, [current, user])
 
   return (
     <>
@@ -42,10 +45,17 @@ const Details: NextPage = () => {
               <div className='themeBreadcrumb'>
                 <div className='fixed-container'>
                   <Breadcrumb>
-                    <Breadcrumb.Item href='/playlist/curatedPlaylist'>
-                      Curated Playlist
+                    {router.query.type === "my" ?
+                      <Breadcrumb.Item href='/playlists/list/my'>
+                        My Playlist
+                      </Breadcrumb.Item>
+                      : <Breadcrumb.Item href='/playlist/curatedPlaylist'>
+                        Curated Playlist
+                      </Breadcrumb.Item>}
+
+                    <Breadcrumb.Item active>
+                      {current.title}
                     </Breadcrumb.Item>
-                    <Breadcrumb.Item active> </Breadcrumb.Item>
                   </Breadcrumb>
                 </div>
               </div>
@@ -167,178 +177,12 @@ const Details: NextPage = () => {
                           </svg>
                           Download
                         </Button>
-                        <Button variant='link' className='btn btnMainLarge'>
-                          {/* <svg
-                      xmlns='http://www.w3.org/2000/svg'
-                      width='17.39'
-                      height='17.39'
-                      viewBox='0 0 17.39 17.39'>
-                      <g
-                        id='Group_165'
-                        data-name='Group 165'
-                        transform='translate(0.5 0.5)'>
-                        <g id='playlist-add'>
-                        <path
-                            id='Shape_1147'
-                            data-name='Shape 1147'
-                            d='M207.831,1930.952v-7.126a.712.712,0,0,0-.713-.713h-11.4a.712.712,0,0,0-.713.713v11.4a.712.712,0,0,0,.713.712h7.126'
-                            transform='translate(-195.004 -1923.114)'
-                            fill='none'
-                            stroke='#1a1c1d'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='1'
-                          />
-                          <path
-                            id='Oval_187'
-                            data-name='Oval 187'
-                            d='M206.073,1935.251a1.069,1.069,0,1,0-1.069-1.069A1.069,1.069,0,0,0,206.073,1935.251Z'
-                            transform='translate(-197.878 -1925.988)'
-                            fill='none'
-                            stroke='#1a1c1d'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='1'
-                          />
-                          <path
-                            id='Oval_188'
-                            data-name='Oval 188'
-                            d='M199.073,1936.252a1.069,1.069,0,1,0-1.069-1.069A1.069,1.069,0,0,0,199.073,1936.252Z'
-                            transform='translate(-195.866 -1926.275)'
-                            fill='none'
-                            stroke='#1a1c1d'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='1'
-                          />
-                          <path
-                            id='Shape_1148'
-                            data-name='Shape 1148'
-                            d='M201,1933.268v-4.094a.713.713,0,0,1,.517-.685l3.563-1.018a.713.713,0,0,1,.909.686v4.4'
-                            transform='translate(-196.728 -1924.358)'
-                            fill='none'
-                            stroke='#1a1c1d'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='1'
-                            />
-                            <path
-                            id='Oval_189'
-                            data-name='Oval 189'
-                            d='M211.567,1943.24a3.563,3.563,0,1,0-3.563-3.563A3.563,3.563,0,0,0,211.567,1943.24Z'
-                            transform='translate(-198.74 -1926.85)'
-                            fill='none'
-                            stroke='#1a1c1d'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='1'
-                            />
-                          <path
-                            id='Shape_1150'
-                            data-name='Shape 1150'
-                            d='M211,1941.114h2.85'
-                            transform='translate(-199.603 -1928.287)'
-                            fill='none'
-                            stroke='#1a1c1d'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='1'
-                            />
-                            </g>
-                            </g>
-                          </svg>{" "} */}
-                          <svg
-                            xmlns='http://www.w3.org/2000/svg'
-                            width='17.39'
-                            height='17.39'
-                            viewBox='0 0 17.39 17.39'>
-                            <g
-                              id='Group_165'
-                              data-name='Group 165'
-                              transform='translate(0.5 0.5)'>
-                              <g id='playlist-add'>
-                                <path
-                                  id='Shape_1147'
-                                  data-name='Shape 1147'
-                                  d='M207.831,1930.952v-7.126a.712.712,0,0,0-.713-.713h-11.4a.712.712,0,0,0-.713.713v11.4a.712.712,0,0,0,.713.712h7.126'
-                                  transform='translate(-195.004 -1923.114)'
-                                  fill='none'
-                                  stroke='#1a1c1d'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1'
-                                />
-                                <path
-                                  id='Oval_187'
-                                  data-name='Oval 187'
-                                  d='M206.073,1935.251a1.069,1.069,0,1,0-1.069-1.069A1.069,1.069,0,0,0,206.073,1935.251Z'
-                                  transform='translate(-197.878 -1925.988)'
-                                  fill='none'
-                                  stroke='#1a1c1d'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1'
-                                />
-                                <path
-                                  id='Oval_188'
-                                  data-name='Oval 188'
-                                  d='M199.073,1936.252a1.069,1.069,0,1,0-1.069-1.069A1.069,1.069,0,0,0,199.073,1936.252Z'
-                                  transform='translate(-195.866 -1926.275)'
-                                  fill='none'
-                                  stroke='#1a1c1d'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1'
-                                />
-                                <path
-                                  id='Shape_1148'
-                                  data-name='Shape 1148'
-                                  d='M201,1933.268v-4.094a.713.713,0,0,1,.517-.685l3.563-1.018a.713.713,0,0,1,.909.686v4.4'
-                                  transform='translate(-196.728 -1924.358)'
-                                  fill='none'
-                                  stroke='#1a1c1d'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1'
-                                />
-                                <path
-                                  id='Oval_189'
-                                  data-name='Oval 189'
-                                  d='M211.567,1943.24a3.563,3.563,0,1,0-3.563-3.563A3.563,3.563,0,0,0,211.567,1943.24Z'
-                                  transform='translate(-198.74 -1926.85)'
-                                  fill='none'
-                                  stroke='#1a1c1d'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1'
-                                />
-                                <path
-                                  id='Shape_1149'
-                                  data-name='Shape 1149'
-                                  d='M213,1939.114v2.85'
-                                  transform='translate(-200.177 -1927.712)'
-                                  fill='none'
-                                  stroke='#1a1c1d'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1'
-                                />
-                                <path
-                                  id='Shape_1150'
-                                  data-name='Shape 1150'
-                                  d='M211,1941.114h2.85'
-                                  transform='translate(-199.603 -1928.287)'
-                                  fill='none'
-                                  stroke='#1a1c1d'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1'
-                                />
-                              </g>
-                            </g>
-                          </svg>
-                          Follow Kits
-                        </Button>
+                        {
+                          canEdit && <Button variant='link' className='btn btn-danger btnMainLarge'>
+                            Remove
+                          </Button>
+                        }
+
                       </div>
                     </div>
                   </div>
@@ -367,9 +211,7 @@ const Details: NextPage = () => {
                   </Col>
                 </Row>
                 {current.trackItems.map((track) => (
-                  <><Track music={track} key={track.id} /><div>
-                    <AltVersionTrack />
-                  </div></>
+                  <Track music={track} key={track.id} />
                 ))}
               </div>
             </div>
