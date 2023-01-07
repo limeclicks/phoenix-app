@@ -2,23 +2,41 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form, Input, Upload, Switch } from 'antd'
 import ImgCrop from 'antd-img-crop'
+import { FaTrashAlt } from 'react-icons/fa';
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface'
+import { cloneDeep, filter, find, findIndex } from 'lodash'
+import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { AppDispatch, RootState } from '../../store'
 import { setDrawerStatus, updateItems } from '../../store/playListSlice'
-import { updateThumbnail, updateBanner, create } from '../../store/services/playlist'
-import { FaTrashAlt } from 'react-icons/fa';
+import { updateThumbnail, updateBanner, create, my } from '../../store/services/playlist'
 import TrackPlay from '../Tracks/TrackPlay'
 import TrackInfo from '../Tracks/TrackInfo'
 import { localStoreGet } from '../../store/services/baseAxios'
 import { fetchPlaylistMappings } from '../../store/services/mappings'
-import { cloneDeep, find, findIndex } from 'lodash'
+
 
 const PlayListDrawer = () => {
   const token = localStoreGet('audioSocketToken')
   const dispatch = useDispatch<AppDispatch>()
-  const { drawer, items, thumbnail, banner } = useSelector((state: RootState) => { return state.playList })
-  const { playlists } = useSelector((state: RootState) => { return state.mappings })
+  const { drawer, items, thumbnail, banner, playlists } = useSelector((state: RootState) => { return state.playList })
+  const mappings = useSelector((state: RootState) => { return state.mappings.playlists })
   const { user } = useSelector((state: RootState) => { return state.auth })
+  const [filterPlaylists, setFilterPlaylists] = useState([]);
+
+  useEffect(() => {
+    dispatch(my())
+  }, [])
+
+  useEffect(() => {
+    if (playlists.length > 0) {
+      const tempFilterPlaylist = filter(cloneDeep(playlists), (playlist) => {
+        if (playlist.type === 'music') {
+          return playlist
+        }
+      })
+      setFilterPlaylists(tempFilterPlaylist)
+    }
+  }, [playlists])
 
   useEffect(() => {
     if (user && user.role === 'curator' && playlists.length === 0) {
@@ -128,7 +146,8 @@ const PlayListDrawer = () => {
       themes: values.themes,
       curated: values.curated,
       featured: values.featured,
-      showOnHomePage: values.showOnHomePage
+      showOnHomePage: values.showOnHomePage,
+      type: 'music'
     }
     dispatch(create(payload))
   };
@@ -139,10 +158,20 @@ const PlayListDrawer = () => {
 
   const removeItem = (removeTtemId: number) => {
     let clonedItems = cloneDeep(items)
-    const removeIndex = findIndex(clonedItems, (item) => { return item.id === removeTtemId  } )
+    const removeIndex = findIndex(clonedItems, (item) => { return item.id === removeTtemId })
     clonedItems.splice(removeIndex, 1)
     dispatch(updateItems(clonedItems))
   }
+
+  function handleOnDragEnd(result) {
+    if (result.destination) {
+      const tempItems = cloneDeep(items)
+      const swapItem = tempItems.splice(result.source.index, 1)[0]
+      tempItems.splice(result.destination.index, 0, swapItem)
+      dispatch(updateItems(tempItems))
+    }
+  }
+
 
   return (
     <Drawer title="Add to Playlist"
@@ -191,22 +220,8 @@ const PlayListDrawer = () => {
                 filterOption={(input, option) =>
                   (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                 }
-                options={[
-                  {
-                    value: 'jack',
-                    label: 'Jack',
-                  },
-                  {
-                    value: 'lucy',
-                    label: 'Lucy',
-                  },
-                  {
-                    value: 'tom',
-                    label: 'Tom',
-                  },
-                ]}
+                options={filterPlaylists.map((playlist) => { return { label: playlist.title, value: playlist._id } })}
               />
-
             </Form.Item>
             <Form.Item style={{ marginBottom: '0px' }} >
               {/* @ts-ignore */}
@@ -300,7 +315,7 @@ const PlayListDrawer = () => {
                       className='w-100'
                       allowClear
                       getPopupContainer={trigger => trigger.parentElement}
-                      options={find(playlists, (playlist) => { return playlist.value === 'playlistMoods' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+                      options={find(mappings, (playlist) => { return playlist.value === 'playlistMoods' }).meta.map((item) => { return { label: item.key, value: item.value } })}
                       filterOption={(input, option) =>
                         (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                       }
@@ -324,7 +339,7 @@ const PlayListDrawer = () => {
                       className='w-100'
                       allowClear
                       getPopupContainer={trigger => trigger.parentElement}
-                      options={find(playlists, (playlist) => { return playlist.value === 'playlistGenres' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+                      options={find(mappings, (playlist) => { return playlist.value === 'playlistGenres' }).meta.map((item) => { return { label: item.key, value: item.value } })}
                       filterOption={(input, option) =>
                         (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                       }
@@ -348,7 +363,7 @@ const PlayListDrawer = () => {
                       className='w-100'
                       allowClear
                       getPopupContainer={trigger => trigger.parentElement}
-                      options={find(playlists, (playlist) => { return playlist.value === 'playlistThemes' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+                      options={find(mappings, (playlist) => { return playlist.value === 'playlistThemes' }).meta.map((item) => { return { label: item.key, value: item.value } })}
                       filterOption={(input, option) =>
                         (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                       }
@@ -368,7 +383,7 @@ const PlayListDrawer = () => {
                   </Form.Item>
                 </Col>
                 <Col span={8}>
-                <Form.Item
+                  <Form.Item
                     name="featured"
                     label="Featured?"
                     style={{ marginTop: '0px', marginBottom: '10px' }}
@@ -378,7 +393,7 @@ const PlayListDrawer = () => {
                   </Form.Item>
                 </Col>
                 <Col span={8}>
-                <Form.Item
+                  <Form.Item
                     name="showOnHomePage"
                     label="HomePage?"
                     style={{ marginTop: '0px', marginBottom: '10px' }}
@@ -399,22 +414,34 @@ const PlayListDrawer = () => {
           </Form.Item>
         </Form>
       }
-      {items.map((track) => (
-        <>
-          <hr style={{ margin: '10px 0px' }} />
-          <Row className='minTrackRow' >
-            <Col span={18} >
-              <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} />
-            </Col>
-            <Col span={3} >
-              <TrackInfo track={track} />
-            </Col>
-            <Col span={3} style={{ paddingTop: '4px' }} >
-              <FaTrashAlt color='darkred' size={22} onClick={ () => removeItem(track.id)} style={{ cursor: 'pointer' }} />
-            </Col>
-          </Row>
-        </>
-      ))}
+      <DragDropContext onDragEnd={handleOnDragEnd}>
+        <Droppable droppableId="tracks">
+          {(provided) => (
+            <ul {...provided.droppableProps} ref={provided.innerRef} >
+              {items.map((track, index) => (
+                <Draggable key={track._id} draggableId={track._id} index={index}>
+                  {(provided) => (
+                    <li ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps} >
+                      <hr style={{ margin: '10px 0px' }} />
+                      <Row className='minTrackRow' >
+                        <Col span={18} >
+                          <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} />
+                        </Col>
+                        <Col span={3} >
+                          <TrackInfo track={track} />
+                        </Col>
+                        <Col span={3} style={{ paddingTop: '4px' }} >
+                          <FaTrashAlt color='darkred' size={22} onClick={() => removeItem(track.id)} style={{ cursor: 'pointer' }} />
+                        </Col>
+                      </Row>
+                    </li>
+                  )}
+                </Draggable>
+              ))}
+            </ul>
+          )}
+        </Droppable>
+      </DragDropContext>
     </Drawer>
   )
 }
