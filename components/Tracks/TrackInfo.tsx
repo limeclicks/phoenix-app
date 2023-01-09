@@ -12,7 +12,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
   return (
     <OverlayTrigger
       placement="top"
-      overlay={
+      overlay={ 
         <Popover className="poper" >
           <Popover.Body>
             <Row style={{ width: '350px' }} >

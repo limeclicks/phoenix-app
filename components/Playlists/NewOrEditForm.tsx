@@ -92,6 +92,7 @@ const NewOrEditForm = ({ edit = false }) => {
   }
 
   const onNewFinish = (values: any) => {
+    dispatch(setLoadingStatus(true))
     if (edit) {
       let payload = {
         id: current._id,
@@ -316,7 +317,7 @@ const NewOrEditForm = ({ edit = false }) => {
 
     <Form.Item style={{ margin: '0px' }} >
       {/* @ts-ignore */}
-      <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' >
+      <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' loading={loading} >
         Save
       </Button>
     </Form.Item>
