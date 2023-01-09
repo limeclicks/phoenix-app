@@ -5,7 +5,8 @@ import dynamic from "next/dynamic";
 import Head from "next/head";
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import playlist from "../../../styles/playlist.module.scss";
-import { Row, Col, Breadcrumb, Button } from "react-bootstrap";
+import { Row, Col, Breadcrumb } from "react-bootstrap";
+import { Button } from 'antd';
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
 import { show, update } from "../../../store/services/playlist";
@@ -87,7 +88,7 @@ const Details: NextPage = () => {
                   <div className={playlist.contentSec}>
                     <div className={playlist.aboutPlaylist}>
                       <div className={playlist.playlistOwner}>
-                        <div className={playlist.PlaylistName}>
+                        <div className={playlist.PlaylistName} >
                           {current.title}
                         </div>
                         <div className={playlist.createdBy}>
@@ -192,8 +193,8 @@ const Details: NextPage = () => {
                           Download
                         </Button>
                         {
-                          canEdit && <Button variant='link' className='btn btn-danger btnMainLarge'>
-                            Remove
+                          canEdit && <Button variant='link' className='btn btn-danger' size='large' style={{ borderRadius: '20px', padding: '20px 30px' }} >
+                              Remove
                           </Button>
                         }
 
