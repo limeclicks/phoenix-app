@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import Header from "./Header";
 import Footer from "./Footer";
 import { useRouter } from "next/router";
+import Notification from './Notification';
 import ProfileMenu from "../ProfileMenu";
 import user from "../../styles/User.module.scss";
 
@@ -21,6 +22,7 @@ const Layout = ({ children }: Prop) => {
   const router = useRouter();
   return (
     <>
+      <Notification />
       <Header />
       <div className='content-area'>
         <main className='main'>

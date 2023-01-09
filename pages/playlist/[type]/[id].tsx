@@ -4,14 +4,14 @@ import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import { cloneDeep } from "lodash";
 import playlist from "../../../styles/playlist.module.scss";
 import { Row, Col, Breadcrumb } from "react-bootstrap";
 import { Button } from 'antd';
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
-import { show, update } from "../../../store/services/playlist";
-import { cloneDeep } from "lodash";
 import { updateCurrent, updateItems } from "../../../store/playListSlice";
+import { show, update } from "../../../store/services/playlist";
 
 const Track = dynamic(() => import("../../../components/Tracks/Track"), {
   ssr: false,

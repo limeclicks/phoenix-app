@@ -61,3 +61,11 @@ export const curated = createAsyncThunk(
     return response.data
   }
 )
+
+export const remove = createAsyncThunk(
+  'playList/remove',
+  async (playlistId, thunkAPI) => {
+    const response = await baseAxios.delete(`/playlists/${playlistId}`)
+    return response.data
+  }
+)
