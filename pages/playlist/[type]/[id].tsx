@@ -10,8 +10,9 @@ import { Row, Col, Breadcrumb } from "react-bootstrap";
 import { Button } from 'antd';
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
-import { updateCurrent, updateItems } from "../../../store/playListSlice";
+import { setEditDrawerStatus, updateCurrent } from "../../../store/playListSlice";
 import { show, update } from "../../../store/services/playlist";
+import EditPlaylistDraw from "../../../components/Playlists/EditPlaylistDraw";
 
 const Track = dynamic(() => import("../../../components/Tracks/Track"), {
   ssr: false,
@@ -33,6 +34,10 @@ const Details: NextPage = () => {
       setCanEdit(true)
     }
   }, [current, user])
+
+  const openEdit = () => {
+    dispatch(setEditDrawerStatus(true))
+  }
 
   const handleOnDragEnd = (result) => {
     if (result.destination) {
@@ -193,9 +198,16 @@ const Details: NextPage = () => {
                           Download
                         </Button>
                         {
-                          canEdit && <Button variant='link' className='btn btn-danger' size='large' style={{ borderRadius: '20px', padding: '20px 30px' }} >
+                          canEdit &&
+                          <>
+                            <Button onClick={openEdit} className='btn btn-primary' size='large' style={{ borderRadius: '20px', padding: '20px 30px' }} >
+                              Edit 
+                            </Button>
+                            <Button className='btn btn-danger' size='large' style={{ borderRadius: '20px', padding: '20px 30px' }} >
                               Remove
-                          </Button>
+                            </Button>
+                          </>
+
                         }
 
                       </div>
@@ -204,6 +216,7 @@ const Details: NextPage = () => {
                 </div>
               </div>
             </section>
+            {canEdit && <EditPlaylistDraw />}
             <div className='generalContent'>
               <div className='fixed-container'>
                 <Row>

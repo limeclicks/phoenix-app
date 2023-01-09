@@ -1,21 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux'
 import ImgCrop from 'antd-img-crop'
 import { Col, Row, Select, Button, Form, Input, Upload, Switch } from 'antd'
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface'
-import { find } from 'lodash'
+import { find, pickBy, identity } from 'lodash'
 import { AppDispatch, RootState } from '../../store'
 import { setLoadingStatus } from '../../store/playListSlice'
 import { updateThumbnail, updateBanner, create, update } from '../../store/services/playlist'
+import { fetchPlaylistMappings } from '../../store/services/mappings';
 
 const NewOrEditForm = ({ edit = false }) => {
   const dispatch = useDispatch<AppDispatch>()
-  const { thumbnail, banner, current, loading, items } = useSelector((state: RootState) => { return state.playList })
+  const { thumbnail, banner, current, loading, items, playlists } = useSelector((state: RootState) => { return state.playList })
   const [form] = Form.useForm()
   const mappings = useSelector((state: RootState) => { return state.mappings.playlists })
   const { user } = useSelector((state: RootState) => { return state.auth })
   const [fileThumbList, setThumbFileList] = useState<UploadFile[]>([])
   const [fileBannerList, setBannerFileList] = useState<UploadFile[]>([])
+
+  useEffect(() => {
+    if (user && user.role === 'curator' && mappings.length === 0) {
+      dispatch(fetchPlaylistMappings())
+    }
+  }, [user])
 
   const onThumbChange: UploadProps['onChange'] = async ({ fileList: newFileList }) => {
     setThumbFileList(newFileList)
@@ -85,21 +92,38 @@ const NewOrEditForm = ({ edit = false }) => {
   }
 
   const onNewFinish = (values: any) => {
-    const payload = {
-      title: values.title,
-      banner: banner,
-      thumbnail: thumbnail,
-      trackItems: items.map((track, index) => { return { item: track.id, order: (index + 1) } }),
-      moods: values.moods,
-      genres: values.genres,
-      themes: values.themes,
-      curated: values.curated,
-      featured: values.featured,
-      showOnHomePage: values.showOnHomePage,
-      type: 'music'
+    if (edit) {
+      let payload = {
+        id: current._id,
+        title: values.title,
+        banner: banner,
+        thumbnail: thumbnail,
+        moods: values.moods,
+        genres: values.genres,
+        themes: values.themes,
+        curated: values.curated,
+        featured: values.featured,
+        showOnHomePage: values.showOnHomePage
+      }
+      payload = pickBy(payload, identity)
+      dispatch(update(payload))      
+    } else {
+      const payload = {
+        title: values.title,
+        banner: banner,
+        thumbnail: thumbnail,
+        trackItems: items.map((track, index) => { return { item: track.id, order: (index + 1) } }),
+        moods: values.moods,
+        genres: values.genres,
+        themes: values.themes,
+        curated: values.curated,
+        featured: values.featured,
+        showOnHomePage: values.showOnHomePage,
+        type: 'music'
+      }
+      form.resetFields()
+      dispatch(create(payload))
     }
-    form.resetFields()
-    dispatch(create(payload))
   };
 
   const onNewFinishFailed = (errorInfo: any) => {
@@ -114,6 +138,15 @@ const NewOrEditForm = ({ edit = false }) => {
       onFinish={onNewFinish}
       onFinishFailed={onNewFinishFailed}
       autoComplete="off"
+      initialValues={{
+        title: current?.title,
+        moods: current?.moods,
+        genres: current?.genres,
+        themes: current?.themes,
+        curated: current?.curated,
+        featured: current?.featured,
+        showOnHomePage: current?.showOnHomePage,        
+      }}
   >
     <Row>
       <Col span={24}>
@@ -172,7 +205,7 @@ const NewOrEditForm = ({ edit = false }) => {
       </Col>
     </Row>
 
-    {user && user.role === 'curator' &&
+    {user && user.role === 'curator' && mappings.length !== 0 &&
       <>
 
         <Row>

@@ -4,6 +4,7 @@ import { updateThumbnail, updateBanner, create, show, my, curated, update } from
 
 export interface IPlayList {
   drawer: Boolean,
+  editDrawer: Boolean,
   loading: Boolean,
   thumbnail: string,
   banner: string,
@@ -14,6 +15,7 @@ export interface IPlayList {
 
 const initialState = {
   drawer: false,
+  editDrawer: false,
   loading: false,
   thumbnail: '',
   banner: '',
@@ -37,6 +39,9 @@ const playListSlice = createSlice({
     },
     setDrawerStatus(state, action: PayloadAction<Boolean>) {
       state.drawer = action.payload
+    },
+    setEditDrawerStatus(state, action: PayloadAction<Boolean>) {
+      state.editDrawer = action.payload
     }
   },
   extraReducers: (builder) => {
@@ -66,12 +71,15 @@ const playListSlice = createSlice({
       state.playlists = action.payload
     });
     builder.addCase(update.fulfilled, (state, action: PayloadAction<any>) => {
+      state.current = action.payload.data
       state.loading = false
       state.drawer = false
+      state.editDrawer = false
       state.items = []
+
     });
   },
 })
 
-export const { setLoadingStatus, updateItems, setDrawerStatus, updateCurrent } = playListSlice.actions
+export const { setLoadingStatus, updateItems, setDrawerStatus, updateCurrent, setEditDrawerStatus } = playListSlice.actions
 export default playListSlice.reducer

@@ -11,8 +11,6 @@ import { my, show, update } from '../../store/services/playlist'
 import NewOrEditForm from './NewOrEditForm';
 import TrackPlay from '../Tracks/TrackPlay'
 import TrackInfo from '../Tracks/TrackInfo'
-import { fetchPlaylistMappings } from '../../store/services/mappings'
-
 
 const PlayListDrawer = () => {
   const dispatch = useDispatch<AppDispatch>()
@@ -34,12 +32,6 @@ const PlayListDrawer = () => {
       setFilterPlaylists(tempFilterPlaylist)
     }
   }, [playlists])
-
-  useEffect(() => {
-    if (user && user.role === 'curator' && playlists.length === 0) {
-      dispatch(fetchPlaylistMappings())
-    }
-  }, [user])
 
   const options = [
     { label: 'Add to Existing', value: 'existing', disabled: loading },
