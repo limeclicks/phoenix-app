@@ -3,11 +3,14 @@ import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import Head from "next/head";
+import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import playlist from "../../../styles/playlist.module.scss";
 import { Row, Col, Breadcrumb, Button } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
-import { show } from "../../../store/services/playlist";
+import { show, update } from "../../../store/services/playlist";
+import { cloneDeep } from "lodash";
+import { updateCurrent, updateItems } from "../../../store/playListSlice";
 
 const Track = dynamic(() => import("../../../components/Tracks/Track"), {
   ssr: false,
@@ -16,7 +19,7 @@ const Details: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading, current } = useSelector((state: RootState) => state.playList);
   const { user } = useSelector((state: RootState) => state.auth);
-  const [ canEdit, setCanEdit ] = useState(false)
+  const [canEdit, setCanEdit] = useState(false)
   const router = useRouter();
   useEffect(() => {
     if (router.query.id) {
@@ -25,10 +28,21 @@ const Details: NextPage = () => {
   }, [router.query.id])
 
   useEffect(() => {
-    if (current && user && (current.creator === user._id) ) {
+    if (current && user && (current.creator === user._id)) {
       setCanEdit(true)
     }
   }, [current, user])
+
+  const handleOnDragEnd = (result) => {
+    if (result.destination) {
+      const tempCurrent = cloneDeep(current)
+      const swapItem = tempCurrent.trackItems.splice(result.source.index, 1)[0]
+      tempCurrent.trackItems.splice(result.destination.index, 0, swapItem)
+      dispatch(updateCurrent(tempCurrent))
+      const updateItems = tempCurrent.trackItems.map((track, index) => { return { item: track.id, order: (index + 1) } })
+      dispatch(update({ id: tempCurrent._id, trackItems: updateItems }))
+    }
+  }
 
   return (
     <>
@@ -210,9 +224,33 @@ const Details: NextPage = () => {
                     </div>
                   </Col>
                 </Row>
-                {current.trackItems.map((track) => (
-                  <Track music={track} key={track.id} />
-                ))}
+                {canEdit ?
+                  <DragDropContext onDragEnd={handleOnDragEnd}>
+                    <Droppable droppableId="tracks">
+                      {(provided) => (
+                        <ul {...provided.droppableProps} ref={provided.innerRef} className='p-0' >
+                          {current.trackItems.map((track, index) => (
+                            <Draggable key={track._id} draggableId={track._id} index={index}>
+                              {(provided) => (
+                                <li ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps} >
+                                  <Track music={track} key={track.id} />
+                                </li>
+
+                              )}
+                            </Draggable>
+                          ))}
+                        </ul>
+                      )}
+                    </Droppable>
+                  </DragDropContext>
+                  :
+                  <>
+                    {current.trackItems.map((track) => (
+                      <Track music={track} key={track.id} />
+                    ))}
+                  </>
+                }
+
               </div>
             </div>
           </div>

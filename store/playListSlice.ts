@@ -32,6 +32,9 @@ const playListSlice = createSlice({
     updateItems(state, action: PayloadAction<any>) {
       state.items = action.payload
     },
+    updateCurrent(state, action: PayloadAction<any>) {
+      state.current = action.payload
+    },
     setDrawerStatus(state, action: PayloadAction<Boolean>) {
       state.drawer = action.payload
     }
@@ -70,5 +73,5 @@ const playListSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus, updateItems, setDrawerStatus } = playListSlice.actions
+export const { setLoadingStatus, updateItems, setDrawerStatus, updateCurrent } = playListSlice.actions
 export default playListSlice.reducer
