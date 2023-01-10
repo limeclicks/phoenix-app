@@ -6,7 +6,7 @@ import { setLoadingStatus } from '../../store/playListSlice';
 import { useRouter } from "next/router";
 import { remove } from '../../store/services/playlist';
 
-const RemovePlaylist = ({ id, title }: { id: string, title: string }) => {
+const RemovePlaylist = () => {
   const dispatch = useDispatch<AppDispatch>()
   const { loading, current, removed } = useSelector((state: RootState) => state.playList)
   const router = useRouter()
