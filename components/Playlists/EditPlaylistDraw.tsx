@@ -16,7 +16,7 @@ const NewOrEditForm = dynamic(() => import("./NewOrEditForm"), {
 
 const EditPlaylistDraw = () => {
   const dispatch = useDispatch<AppDispatch>()
-  const { editDrawer, current } = useSelector((state: RootState) => { return state.playList })
+  const { editDrawer, current, canEdit } = useSelector((state: RootState) => { return state.playList })
 
   const onClose = () => {
     dispatch(setEditDrawerStatus(false))
@@ -59,11 +59,8 @@ const EditPlaylistDraw = () => {
                     <li ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps} >
                       <hr style={{ margin: '10px 0px' }} />
                       <Row className='minTrackRow' >
-                        <Col span={2} style={{ paddingTop: '15px' }} >
-                          <BiMove size={20} />
-                        </Col>
                         <Col span={16} >
-                          <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} wrapTitle={true} />
+                          <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} wrapTitle={true} showMoveBtn={canEdit} />
                         </Col>
                         <Col span={3} >
                           <TrackInfo track={track} />

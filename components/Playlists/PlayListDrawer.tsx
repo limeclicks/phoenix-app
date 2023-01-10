@@ -158,7 +158,7 @@ const PlayListDrawer = () => {
                       <hr style={{ margin: '10px 0px' }} />
                       <Row className='minTrackRow' >
                         <Col span={18} >
-                          <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} wrapTitle={true} />
+                          <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} wrapTitle={true} showMoveBtn={true} />
                         </Col>
                         <Col span={3} >
                           <TrackInfo track={track} />

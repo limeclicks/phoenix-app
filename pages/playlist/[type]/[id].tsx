@@ -262,7 +262,7 @@ const Details: NextPage = () => {
                             <Draggable key={track._id} draggableId={track._id} index={index}>
                               {(provided) => (
                                 <li ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps} >
-                                  <Track music={track} key={track.id} />
+                                  <Track music={track} key={track.id} showMoveBtn={canEdit} />
                                 </li>
 
                               )}

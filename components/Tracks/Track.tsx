@@ -10,9 +10,10 @@ import TrackPlay from "./TrackPlay";
 
 interface ITrackProps {
   music: ITrack;
+  showMoveBtn?: Boolean;
 }
 
-const Track = ({ music }: ITrackProps) => {
+const Track = ({ music,  showMoveBtn = false }: ITrackProps) => {
   const { id, currentTime, duration, track, isPlaying } = useSelector(
     (state: RootState) => state.player,
   );
@@ -33,7 +34,7 @@ const Track = ({ music }: ITrackProps) => {
         <div className='trackRowWrapper'>
           <div className='trackRow'>
             <Col className='trackingMusicArtist' lg={2} md={4} sm={12} xs={12}>
-              <TrackPlay music={music} />
+              <TrackPlay music={music} showMoveBtn={showMoveBtn} />
             </Col>
             <Col className='trackingWave' lg={6} md={3} sm={12} xs={12}>
               <Waveform
