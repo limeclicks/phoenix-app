@@ -2878,6 +2878,7 @@ hr {
   isolation: isolate;
   overflow: hidden;
   display: inline-block;
+  width: 100%;
 
   &:before {
     content: "";
@@ -4082,7 +4083,7 @@ section {
       left: 50%;
       transform: translate(-50%, -50%);
       font-size: 18px;
-      font-weight: 500;
+      font-weight: bold;
       width: 100%;
       line-height: 1.28;
       letter-spacing: -0.45px;
@@ -7339,12 +7340,13 @@ ul.pagination {
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: 18px;
-  font-weight: 500;
+  font-weight: bold;
   width: 100%;
   line-height: 1.28;
   letter-spacing: -0.45px;
   text-align: center;
   color: $white;
+  text-shadow: 0.07em 0 black, 0 0.07em black, -0.07em 0 black, 0 -0.07em black;
 }
 
 .subs-dropdown {

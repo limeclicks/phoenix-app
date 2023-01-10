@@ -110,7 +110,7 @@ const NewOrEditForm = ({ edit = false }) => {
     payload = pickBy(payload, identity)
     if (edit) {
       payload['id'] = current._id
-      dispatch(update(payload))      
+      dispatch(update(payload))
     } else {
       form.resetFields()
       dispatch(create(payload))
@@ -129,189 +129,189 @@ const NewOrEditForm = ({ edit = false }) => {
       onFinish={onNewFinish}
       onFinishFailed={onNewFinishFailed}
       autoComplete="off"
-      initialValues={{
+      initialValues={edit ? {
         title: current?.title,
         moods: current?.moods,
         genres: current?.genres,
         themes: current?.themes,
         curated: current?.curated,
         featured: current?.featured,
-        showOnHomePage: current?.showOnHomePage,        
-      }}
-  >
-    <Row>
-      <Col span={24}>
-        <Form.Item
-          name="title"
-          label="Playlist Name"
-          className='m-0'
-          rules={[{ required: true, message: 'Please enter playlist name!' }]}
-          hasFeedback
-        >
-          <Input placeholder="Enter playlist name" />
-        </Form.Item>
-      </Col>
-    </Row>
-
-    <Row>
-      <Col span={12}>
-        <Form.Item
-          name="thumbnail"
-          label="Thumbnail"
-          className='m-0 mt-2'
-          hasFeedback
-        >
-          <ImgCrop rotate>
-            <Upload
-              listType="picture-card"
-              customRequest={({ file, onError, onSuccess, onProgress }) => uploadThumb(file, onError, onSuccess, onProgress)}
-              fileList={fileThumbList}
-              onChange={onThumbChange}
-              onPreview={onThumbPreview}
-            >
-              {fileThumbList.length < 1 && '+ Upload'}
-            </Upload>
-          </ImgCrop>
-        </Form.Item>
-
-      </Col>
-      <Col span={12}>
-        <Form.Item
-          name="banner"
-          label="Banner"
-          className='m-0 mt-2'
-          hasFeedback
-        >
-          <Upload
-            customRequest={({ file, onError, onSuccess, onProgress }) => uploadBanner(file, onError, onSuccess, onProgress)}
-            listType="picture-card"
-            fileList={fileBannerList}
-            onChange={onBannerChange}
-            onPreview={onBannerPreview}
+        showOnHomePage: current?.showOnHomePage,
+      } : {}}
+    >
+      <Row>
+        <Col span={24}>
+          <Form.Item
+            name="title"
+            label="Playlist Name"
+            className='m-0'
+            rules={[{ required: true, message: 'Please enter playlist name!' }]}
+            hasFeedback
           >
-            {fileBannerList.length < 1 && '+ Upload'}
-          </Upload>
-        </Form.Item>
+            <Input placeholder="Enter playlist name" />
+          </Form.Item>
+        </Col>
+      </Row>
 
-      </Col>
-    </Row>
+      <Row>
+        <Col span={12}>
+          <Form.Item
+            name="thumbnail"
+            label="Thumbnail"
+            className='m-0 mt-2'
+            hasFeedback
+          >
+            <ImgCrop rotate>
+              <Upload
+                listType="picture-card"
+                customRequest={({ file, onError, onSuccess, onProgress }) => uploadThumb(file, onError, onSuccess, onProgress)}
+                fileList={fileThumbList}
+                onChange={onThumbChange}
+                onPreview={onThumbPreview}
+              >
+                {fileThumbList.length < 1 && '+ Upload'}
+              </Upload>
+            </ImgCrop>
+          </Form.Item>
 
-    {user && user.role === 'curator' && mappings.length !== 0 &&
-      <>
+        </Col>
+        <Col span={12}>
+          <Form.Item
+            name="banner"
+            label="Banner"
+            className='m-0 mt-2'
+            hasFeedback
+          >
+            <Upload
+              customRequest={({ file, onError, onSuccess, onProgress }) => uploadBanner(file, onError, onSuccess, onProgress)}
+              listType="picture-card"
+              fileList={fileBannerList}
+              onChange={onBannerChange}
+              onPreview={onBannerPreview}
+            >
+              {fileBannerList.length < 1 && '+ Upload'}
+            </Upload>
+          </Form.Item>
 
-        <Row>
-          <Col span={24}>
-            <Form.Item
-              name='moods'
-              label="Select Mood"
-              style={{ marginTop: '0px', marginBottom: '10px' }}
-              hasFeedback
-            >
-              <Select
-                showSearch
-                placeholder="Select a mood"
-                optionFilterProp="children"
-                className='w-100'
-                allowClear
-                getPopupContainer={trigger => trigger.parentElement}
-                options={find(mappings, (playlist) => { return playlist.value === 'playlistMoods' }).meta.map((item) => { return { label: item.key, value: item.value } })}
-                filterOption={(input, option) =>
-                  (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
-                }
-              />
+        </Col>
+      </Row>
 
-            </Form.Item>
-          </Col>
-        </Row>
-        <Row>
-          <Col span={24}>
-            <Form.Item
-              name='genres'
-              label="Select Genres"
-              style={{ marginTop: '0px', marginBottom: '10px' }}
-              hasFeedback
-            >
-              <Select
-                showSearch
-                placeholder="Select a mood"
-                optionFilterProp="children"
-                className='w-100'
-                allowClear
-                getPopupContainer={trigger => trigger.parentElement}
-                options={find(mappings, (playlist) => { return playlist.value === 'playlistGenres' }).meta.map((item) => { return { label: item.key, value: item.value } })}
-                filterOption={(input, option) =>
-                  (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
-                }
-              />
+      {user && user.role === 'curator' && mappings.length !== 0 &&
+        <>
 
-            </Form.Item>
-          </Col>
-        </Row>
-        <Row>
-          <Col span={24}>
-            <Form.Item
-              name='themes'
-              label="Select Theme"
-              style={{ marginTop: '0px', marginBottom: '10px' }}
-              hasFeedback
-            >
-              <Select
-                showSearch
-                placeholder="Select a mood"
-                optionFilterProp="children"
-                className='w-100'
-                allowClear
-                getPopupContainer={trigger => trigger.parentElement}
-                options={find(mappings, (playlist) => { return playlist.value === 'playlistThemes' }).meta.map((item) => { return { label: item.key, value: item.value } })}
-                filterOption={(input, option) =>
-                  (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
-                }
-              />
-            </Form.Item>
-          </Col>
-        </Row>
-        <Row>
-          <Col span={8}>
-            <Form.Item
-              name="curated"
-              label="Curated?"
-              style={{ marginTop: '0px', marginBottom: '10px' }}
-              hasFeedback
-            >
-              <Switch />
-            </Form.Item>
-          </Col>
-          <Col span={8}>
-            <Form.Item
-              name="featured"
-              label="Featured?"
-              style={{ marginTop: '0px', marginBottom: '10px' }}
-              hasFeedback
-            >
-              <Switch />
-            </Form.Item>
-          </Col>
-          <Col span={8}>
-            <Form.Item
-              name="showOnHomePage"
-              label="HomePage?"
-              style={{ marginTop: '0px', marginBottom: '10px' }}
-              hasFeedback
-            >
-              <Switch />
-            </Form.Item>
-          </Col>
-        </Row>
-      </>
-    }
+          <Row>
+            <Col span={24}>
+              <Form.Item
+                name='moods'
+                label="Select Mood"
+                style={{ marginTop: '0px', marginBottom: '10px' }}
+                hasFeedback
+              >
+                <Select
+                  showSearch
+                  placeholder="Select a mood"
+                  optionFilterProp="children"
+                  className='w-100'
+                  allowClear
+                  getPopupContainer={trigger => trigger.parentElement}
+                  options={find(mappings, (playlist) => { return playlist.value === 'playlistMoods' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+                  filterOption={(input, option) =>
+                    (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                  }
+                />
 
-    <Form.Item style={{ margin: '0px' }} >
-      {/* @ts-ignore */}
-      <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' loading={loading} >
-        Save
-      </Button>
-    </Form.Item>
-  </Form>
+              </Form.Item>
+            </Col>
+          </Row>
+          <Row>
+            <Col span={24}>
+              <Form.Item
+                name='genres'
+                label="Select Genres"
+                style={{ marginTop: '0px', marginBottom: '10px' }}
+                hasFeedback
+              >
+                <Select
+                  showSearch
+                  placeholder="Select a mood"
+                  optionFilterProp="children"
+                  className='w-100'
+                  allowClear
+                  getPopupContainer={trigger => trigger.parentElement}
+                  options={find(mappings, (playlist) => { return playlist.value === 'playlistGenres' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+                  filterOption={(input, option) =>
+                    (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                  }
+                />
+
+              </Form.Item>
+            </Col>
+          </Row>
+          <Row>
+            <Col span={24}>
+              <Form.Item
+                name='themes'
+                label="Select Theme"
+                style={{ marginTop: '0px', marginBottom: '10px' }}
+                hasFeedback
+              >
+                <Select
+                  showSearch
+                  placeholder="Select a mood"
+                  optionFilterProp="children"
+                  className='w-100'
+                  allowClear
+                  getPopupContainer={trigger => trigger.parentElement}
+                  options={find(mappings, (playlist) => { return playlist.value === 'playlistThemes' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+                  filterOption={(input, option) =>
+                    (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                  }
+                />
+              </Form.Item>
+            </Col>
+          </Row>
+          <Row>
+            <Col span={8}>
+              <Form.Item
+                name="curated"
+                label="Curated?"
+                style={{ marginTop: '0px', marginBottom: '10px' }}
+                hasFeedback
+              >
+                <Switch />
+              </Form.Item>
+            </Col>
+            <Col span={8}>
+              <Form.Item
+                name="featured"
+                label="Featured?"
+                style={{ marginTop: '0px', marginBottom: '10px' }}
+                hasFeedback
+              >
+                <Switch />
+              </Form.Item>
+            </Col>
+            <Col span={8}>
+              <Form.Item
+                name="showOnHomePage"
+                label="HomePage?"
+                style={{ marginTop: '0px', marginBottom: '10px' }}
+                hasFeedback
+              >
+                <Switch />
+              </Form.Item>
+            </Col>
+          </Row>
+        </>
+      }
+
+      <Form.Item style={{ margin: '0px' }} >
+        {/* @ts-ignore */}
+        <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' loading={loading} >
+          Save
+        </Button>
+      </Form.Item>
+    </Form>
   )
 
 }

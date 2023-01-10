@@ -78,7 +78,7 @@ const playlist: NextPage = () => {
                   return (
                     <Link href={`/playlist/music/${playlist._id}`} key={`featured-${playlist._id}`}>
                       <div className='moodSlide'>
-                        <div><img src={playlist.banner} alt={playlist.title} /></div>
+                        <div><img src={playlist.thumbnail} alt={playlist.title} /></div>
                         <span className='moodOverlayText'>{playlist.title}</span>
                       </div>
                     </Link>
@@ -97,7 +97,7 @@ const playlist: NextPage = () => {
                       <Col lg={6} key={playlist._id} >
                         <Link href={`/playlist/${router.query.subtype}/${playlist._id}`} className='tileOverlay' >
                           <div>
-                            <img src={playlist.banner} alt={playlist.title} width='100%' height='385' style={{ objectFit: 'cover' }} />
+                            { playlist.thumbnail && <img src={playlist.thumbnail} alt={playlist.title} width='100%' height='385' style={{ objectFit: 'cover' }} /> }
                             <span className='moodOverlayText'>{playlist.title}</span>
                           </div>
 
