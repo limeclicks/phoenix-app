@@ -8013,3 +8013,9 @@ ul.pagination {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.btn-theme-color{
+  background-color: $green-light;
+  color: $clr-black;
+  border-color: $green-light;
+}

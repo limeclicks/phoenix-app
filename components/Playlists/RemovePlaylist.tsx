@@ -5,6 +5,7 @@ import { AppDispatch, RootState } from '../../store'
 import { setLoadingStatus } from '../../store/playListSlice';
 import { useRouter } from "next/router";
 import { remove } from '../../store/services/playlist';
+import { FaTrashAlt } from 'react-icons/fa';
 
 const RemovePlaylist = () => {
   const dispatch = useDispatch<AppDispatch>()
@@ -31,8 +32,8 @@ const RemovePlaylist = () => {
         size: 'large'
       }}
     >
-      <Button className='btn btn-danger' size='large' style={{ borderRadius: '20px', padding: '20px 30px' }} >
-        Remove
+      <Button className='btn btn-danger' size='large' style={{ borderRadius: '20px', padding: '20px' }} >
+        <FaTrashAlt /> Remove
       </Button>
     </Popconfirm>
   )

@@ -15,6 +15,8 @@ import { show, update } from "../../../store/services/playlist";
 import EditPlaylistDraw from "../../../components/Playlists/EditPlaylistDraw";
 import RemovePlaylist from "../../../components/Playlists/RemovePlaylist";
 import SharePlaylist from "../../../components/Playlists/SharePlaylist";
+import { MdEdit } from "react-icons/md";
+import { FaEdit } from "react-icons/fa";
 
 const Track = dynamic(() => import("../../../components/Tracks/Track"), {
   ssr: false,
@@ -175,8 +177,8 @@ const Details: NextPage = () => {
                         {
                           canEdit &&
                           <>
-                            <Button onClick={openEdit} className='btn btn-primary' size='large' style={{ borderRadius: '20px', padding: '20px 30px' }} >
-                              Edit
+                            <Button onClick={openEdit} className='btn btn-primary btn-theme-color' size='large' style={{ borderRadius: '20px', padding: '20px 25px' }} >
+                              <FaEdit /> Edit
                             </Button>
                             <RemovePlaylist />
                           </>

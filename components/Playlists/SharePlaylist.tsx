@@ -19,6 +19,7 @@ import {
   TwitterShareButton,
   TwitterIcon,
 } from "react-share";
+import { FaShare } from 'react-icons/fa'
 
 const SharePlaylist = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -41,7 +42,7 @@ const SharePlaylist = () => {
   return (
     <>
       <Button className='btn btnMainLarge' onClick={showModal} >
-        Share
+        <FaShare /> Share
       </Button>
       <Modal title="Share" open={isModalOpen} onCancel={handleCancel} footer={null} >
         {current && <>
