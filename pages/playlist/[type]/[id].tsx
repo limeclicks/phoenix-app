@@ -37,7 +37,7 @@ const Details: NextPage = () => {
     if (current && user && (current.creator === user._id)) {
       dispatch(setCanEdit(true))
     } else {
-      dispatch(setCanEdit(false))      
+      dispatch(setCanEdit(false))
     }
   }, [current, user])
 
@@ -74,7 +74,7 @@ const Details: NextPage = () => {
           </Head>
 
           <div className={playlist.myPlaylistShow}>
-            <section className={playlist.playlistBanner}>
+            <section className={playlist.playlistBanner} style={current.banner ? { background: `linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.30)), url(${current.banner})`, backgroundSize: 'cover' } : {}} >
               <div className='themeBreadcrumb'>
                 <div className='fixed-container'>
                   <Breadcrumb>
@@ -92,8 +92,7 @@ const Details: NextPage = () => {
                   </Breadcrumb>
                 </div>
               </div>
-
-              <div className={playlist.playlistInfo}>
+              <div className={playlist.playlistInfo} >
                 <div className={playlist.playlistCard}>
                   <div className={playlist.imgSec}>
                     <img src={current.thumbnail} style={{ width: "205px", height: "200px" }} />
