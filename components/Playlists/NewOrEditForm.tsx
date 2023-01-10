@@ -93,35 +93,25 @@ const NewOrEditForm = ({ edit = false }) => {
 
   const onNewFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
+    let updateItems = edit ? current.trackItems : items
+    let payload = {
+      id: current._id,
+      title: values.title,
+      banner: banner,
+      thumbnail: thumbnail,
+      trackItems: updateItems.map((track, index) => { return { item: track.id, order: (index + 1) } }),
+      moods: values.moods,
+      genres: values.genres,
+      themes: values.themes,
+      curated: values.curated,
+      featured: values.featured,
+      showOnHomePage: values.showOnHomePage,
+      type: 'music'
+    }
+    payload = pickBy(payload, identity)
     if (edit) {
-      let payload = {
-        id: current._id,
-        title: values.title,
-        banner: banner,
-        thumbnail: thumbnail,
-        moods: values.moods,
-        genres: values.genres,
-        themes: values.themes,
-        curated: values.curated,
-        featured: values.featured,
-        showOnHomePage: values.showOnHomePage
-      }
-      payload = pickBy(payload, identity)
       dispatch(update(payload))      
     } else {
-      const payload = {
-        title: values.title,
-        banner: banner,
-        thumbnail: thumbnail,
-        trackItems: items.map((track, index) => { return { item: track.id, order: (index + 1) } }),
-        moods: values.moods,
-        genres: values.genres,
-        themes: values.themes,
-        curated: values.curated,
-        featured: values.featured,
-        showOnHomePage: values.showOnHomePage,
-        type: 'music'
-      }
       form.resetFields()
       dispatch(create(payload))
     }
