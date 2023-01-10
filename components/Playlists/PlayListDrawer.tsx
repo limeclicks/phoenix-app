@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form } from 'antd'
 import { FaTrashAlt } from 'react-icons/fa';
-import { BiMove } from 'react-icons/bi';
 import { cloneDeep, filter, findIndex, uniqBy } from 'lodash'
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { AppDispatch, RootState } from '../../store'
@@ -14,7 +13,7 @@ import TrackInfo from '../Tracks/TrackInfo'
 
 const PlayListDrawer = () => {
   const dispatch = useDispatch<AppDispatch>()
-  const { drawer, items, thumbnail, banner, playlists, current, loading } = useSelector((state: RootState) => { return state.playList })
+  const { drawer, items, playlists, current, loading } = useSelector((state: RootState) => { return state.playList })
   const { user } = useSelector((state: RootState) => { return state.auth })
   const [filterPlaylists, setFilterPlaylists] = useState([])
 
