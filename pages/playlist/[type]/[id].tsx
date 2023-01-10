@@ -10,7 +10,7 @@ import { Row, Col, Breadcrumb } from "react-bootstrap";
 import { Button } from 'antd';
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
-import { setEditDrawerStatus, setRemovedStatus, updateCurrent } from "../../../store/playListSlice";
+import { setEditDrawerStatus, setRemovedStatus, updateCurrent, setCanEdit } from "../../../store/playListSlice";
 import { show, update } from "../../../store/services/playlist";
 import EditPlaylistDraw from "../../../components/Playlists/EditPlaylistDraw";
 import RemovePlaylist from "../../../components/Playlists/RemovePlaylist";
@@ -20,9 +20,9 @@ const Track = dynamic(() => import("../../../components/Tracks/Track"), {
 });
 const Details: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, current, removed } = useSelector((state: RootState) => state.playList);
-  const { user } = useSelector((state: RootState) => state.auth);
-  const [canEdit, setCanEdit] = useState(false)
+  const { loading, current, removed, canEdit } = useSelector((state: RootState) => state.playList);
+  const { user } = useSelector((state: RootState) => state.auth)
+
   const router = useRouter();
   useEffect(() => {
     if (router.query.id) {
@@ -32,7 +32,7 @@ const Details: NextPage = () => {
 
   useEffect(() => {
     if (current && user && (current.creator === user._id)) {
-      setCanEdit(true)
+      dispatch(setCanEdit(true))  
     }
   }, [current, user])
 

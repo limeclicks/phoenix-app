@@ -11,7 +11,8 @@ export interface IPlayList {
   items: Array<any>,
   current: any,
   playlists: Array<any>,
-  removed: Boolean
+  removed: Boolean,
+  canEdit: Boolean
 }
 
 const initialState = {
@@ -23,7 +24,8 @@ const initialState = {
   items: [],
   current: null,
   playlists: [],
-  removed: false
+  removed: false,
+  canEdit: false
 } as IPlayList
 
 const playListSlice = createSlice({
@@ -47,6 +49,9 @@ const playListSlice = createSlice({
     },
     setRemovedStatus(state, action: PayloadAction<Boolean>) {
       state.removed = action.payload
+    },
+    setCanEdit(state, action: PayloadAction<Boolean>) {
+      state.canEdit = action.payload
     },
   },
   extraReducers: (builder) => {
@@ -92,5 +97,5 @@ const playListSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus, updateItems, setDrawerStatus, updateCurrent, setEditDrawerStatus, setRemovedStatus } = playListSlice.actions
+export const { setLoadingStatus, updateItems, setDrawerStatus, updateCurrent, setEditDrawerStatus, setRemovedStatus, setCanEdit } = playListSlice.actions
 export default playListSlice.reducer

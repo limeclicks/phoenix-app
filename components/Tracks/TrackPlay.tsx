@@ -8,6 +8,7 @@ import PauseIcon from "../../images/pause.svg"
 import { changeTrack, playingStatus } from "../../store/playerSlice"
 import { AppDispatch, RootState } from '../../store'
 import { Checkbox } from 'antd'
+import { BiMove } from 'react-icons/bi'
 import { CheckboxChangeEvent } from 'antd/es/checkbox'
 import { cloneDeep, findIndex } from 'lodash'
 import { setDrawerStatus, updateItems } from '../../store/playListSlice'
@@ -20,7 +21,7 @@ interface ITrackProps {
 
 const TrackPlay = ({ music, showCheckbox = true, wrapTitle = false }: ITrackProps) => {
   const { id, isPlaying } = useSelector((state: RootState) => state.player)
-  const { drawer, items } = useSelector((state: RootState) => state.playList)
+  const { drawer, items, canEdit } = useSelector((state: RootState) => state.playList)
   const dispatch = useDispatch<AppDispatch>()
   const exists = findIndex(items, (item) => music.id === item.id)
 
@@ -39,6 +40,7 @@ const TrackPlay = ({ music, showCheckbox = true, wrapTitle = false }: ITrackProp
   return (
     <div className='rowParticipant artistName'>
       { (drawer && showCheckbox) && <Checkbox onChange={updatePlayList} checked={exists >= 0} /> }
+      { canEdit && <BiMove size={20} /> }
       {music.id === id && isPlaying ? (
         <Image
           src={PauseIcon}

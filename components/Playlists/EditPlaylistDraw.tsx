@@ -2,7 +2,7 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux'
 import { Col, Drawer, Row } from 'antd';
 import { AppDispatch, RootState } from '../../store'
-import { setDrawerStatus, updateCurrent } from '../../store/playListSlice';
+import { setDrawerStatus, setEditDrawerStatus, updateCurrent } from '../../store/playListSlice';
 import dynamic from "next/dynamic";
 import TrackPlay from '../Tracks/TrackPlay';
 import TrackInfo from '../Tracks/TrackInfo';
@@ -19,7 +19,7 @@ const EditPlaylistDraw = () => {
   const { editDrawer, current } = useSelector((state: RootState) => { return state.playList })
 
   const onClose = () => {
-    dispatch(setDrawerStatus(false))
+    dispatch(setEditDrawerStatus(false))
   }
 
   function handleOnDragEnd(result) {
