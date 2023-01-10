@@ -108,6 +108,9 @@ const PlayListDrawer = () => {
             onFinish={onExistingFinish}
             onFinishFailed={onExistingFinishFailed}
             autoComplete="off"
+            initialValues={{
+              existing: current && current._id
+            }}
           >
             <Form.Item
               name='existing'
