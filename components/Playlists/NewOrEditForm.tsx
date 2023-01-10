@@ -95,7 +95,6 @@ const NewOrEditForm = ({ edit = false }) => {
     dispatch(setLoadingStatus(true))
     let updateItems = edit ? current.trackItems : items
     let payload = {
-      id: current._id,
       title: values.title,
       banner: banner,
       thumbnail: thumbnail,
@@ -110,6 +109,7 @@ const NewOrEditForm = ({ edit = false }) => {
     }
     payload = pickBy(payload, identity)
     if (edit) {
+      payload['id'] = current._id
       dispatch(update(payload))      
     } else {
       form.resetFields()
