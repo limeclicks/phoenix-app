@@ -10,16 +10,17 @@ import { Row, Col, Breadcrumb } from "react-bootstrap";
 import { Button } from 'antd';
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
-import { setEditDrawerStatus, updateCurrent } from "../../../store/playListSlice";
+import { setEditDrawerStatus, setRemovedStatus, updateCurrent } from "../../../store/playListSlice";
 import { show, update } from "../../../store/services/playlist";
 import EditPlaylistDraw from "../../../components/Playlists/EditPlaylistDraw";
+import RemovePlaylist from "../../../components/Playlists/RemovePlaylist";
 
 const Track = dynamic(() => import("../../../components/Tracks/Track"), {
   ssr: false,
 });
 const Details: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, current } = useSelector((state: RootState) => state.playList);
+  const { loading, current, removed } = useSelector((state: RootState) => state.playList);
   const { user } = useSelector((state: RootState) => state.auth);
   const [canEdit, setCanEdit] = useState(false)
   const router = useRouter();
@@ -34,6 +35,13 @@ const Details: NextPage = () => {
       setCanEdit(true)
     }
   }, [current, user])
+
+  useEffect( () => {
+    if (removed) {
+      dispatch(setRemovedStatus(false))
+      router.push("/playlists/list/my")
+    }
+  }, [removed])
 
   const openEdit = () => {
     dispatch(setEditDrawerStatus(true))
@@ -203,9 +211,7 @@ const Details: NextPage = () => {
                             <Button onClick={openEdit} className='btn btn-primary' size='large' style={{ borderRadius: '20px', padding: '20px 30px' }} >
                               Edit 
                             </Button>
-                            <Button className='btn btn-danger' size='large' style={{ borderRadius: '20px', padding: '20px 30px' }} >
-                              Remove
-                            </Button>
+                            <RemovePlaylist />
                           </>
 
                         }

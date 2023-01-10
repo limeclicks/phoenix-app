@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { updateThumbnail, updateBanner, create, show, my, curated, update } from './services/playlist'
+import { updateThumbnail, updateBanner, create, show, my, curated, update, remove } from './services/playlist'
 
 export interface IPlayList {
   drawer: Boolean,
@@ -10,7 +10,8 @@ export interface IPlayList {
   banner: string,
   items: Array<any>,
   current: any,
-  playlists: Array<any>
+  playlists: Array<any>,
+  removed: Boolean
 }
 
 const initialState = {
@@ -21,7 +22,8 @@ const initialState = {
   banner: '',
   items: [],
   current: null,
-  playlists: []
+  playlists: [],
+  removed: false
 } as IPlayList
 
 const playListSlice = createSlice({
@@ -42,7 +44,10 @@ const playListSlice = createSlice({
     },
     setEditDrawerStatus(state, action: PayloadAction<Boolean>) {
       state.editDrawer = action.payload
-    }
+    },
+    setRemovedStatus(state, action: PayloadAction<Boolean>) {
+      state.removed = action.payload
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(updateThumbnail.fulfilled, (state, action: PayloadAction<string>) => {
@@ -78,10 +83,14 @@ const playListSlice = createSlice({
       state.drawer = false
       state.editDrawer = false
       state.items = []
-
+    });
+    builder.addCase(remove.fulfilled, (state, action: PayloadAction<any>) => {  
+      state.current = null
+      state.loading = false
+      state.removed = true
     });
   },
 })
 
-export const { setLoadingStatus, updateItems, setDrawerStatus, updateCurrent, setEditDrawerStatus } = playListSlice.actions
+export const { setLoadingStatus, updateItems, setDrawerStatus, updateCurrent, setEditDrawerStatus, setRemovedStatus } = playListSlice.actions
 export default playListSlice.reducer

@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { create } from './services/playlist'
+import { create, update, remove } from './services/playlist'
 
 interface INotification {
   message: string;
@@ -34,9 +34,19 @@ const notificationSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(create.fulfilled, (state, action: PayloadAction<any>) => {
-      state.message = 'Successfully created' 
+      state.message = 'Successfully created!' 
       state.description = `${action.payload.data.title} playlist saved!`
       state.type = 'success'
+    })
+    builder.addCase(update.fulfilled, (state, action: PayloadAction<any>) => {
+      state.message = 'Successfully updated!' 
+      state.description = `${action.payload.data.title} playlist saved!`
+      state.type = 'success'
+    })
+    builder.addCase(remove.fulfilled, (state, action: PayloadAction<any>) => {
+      state.message = 'Successfully removed!' 
+      state.description = `Playlist removed!`
+      state.type = 'warning'
     })
   }
 })
