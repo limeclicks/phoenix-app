@@ -157,10 +157,7 @@ const PlayListDrawer = () => {
                     <li ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps} >
                       <hr style={{ margin: '10px 0px' }} />
                       <Row className='minTrackRow' >
-                        <Col span={2} style={{ paddingTop: '15px' }} >
-                          <BiMove size={20} />
-                        </Col>
-                        <Col span={16} >
+                        <Col span={18} >
                           <TrackPlay music={track} key={`playlist-${track.id}`} showCheckbox={false} wrapTitle={true} />
                         </Col>
                         <Col span={3} >

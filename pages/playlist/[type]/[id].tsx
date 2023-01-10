@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
-import { cloneDeep } from "lodash";
+import { cloneDeep, sum } from "lodash";
 import playlist from "../../../styles/playlist.module.scss";
 import { Row, Col, Breadcrumb } from "react-bootstrap";
 import { Button } from 'antd';
@@ -32,11 +32,13 @@ const Details: NextPage = () => {
 
   useEffect(() => {
     if (current && user && (current.creator === user._id)) {
-      dispatch(setCanEdit(true))  
+      dispatch(setCanEdit(true))
+    } else {
+      dispatch(setCanEdit(false))      
     }
   }, [current, user])
 
-  useEffect( () => {
+  useEffect(() => {
     if (removed) {
       dispatch(setRemovedStatus(false))
       router.push("/playlists/list/my")
@@ -107,14 +109,21 @@ const Details: NextPage = () => {
                         <div className={playlist.createdBy}>
                           Created by: <span>audiosocket</span>
                         </div>
+                        <div className={playlist.createdBy}>
+
+                        </div>
 
                       </div>
 
-                      {/* <div className={playlist.playlistStats}>
-                        <div className={playlist.tracksCount}>Music</div>
-                        <div className={playlist.tracksDuration}>SFX</div>
-                        <div className={playlist.tracksDuration}>Sound Design</div>
-                      </div> */}
+                      <div className={playlist.playlistStats}>
+                        <div className={playlist.tracksCount}>
+                          Total Tracks: <span>{current.trackItems.length}</span>
+                        </div>
+                        <div className={playlist.tracksCount}>
+                          Total Duration: <span>{(sum(current.trackItems.map((track) => track.duration)) / 60).toFixed(2)}</span>
+                        </div>
+
+                      </div>
                       <div className={playlist.cardBtnWrapper}>
                         <Button variant='link' className='btn btnMainLarge'>
                           <svg
@@ -209,7 +218,7 @@ const Details: NextPage = () => {
                           canEdit &&
                           <>
                             <Button onClick={openEdit} className='btn btn-primary' size='large' style={{ borderRadius: '20px', padding: '20px 30px' }} >
-                              Edit 
+                              Edit
                             </Button>
                             <RemovePlaylist />
                           </>

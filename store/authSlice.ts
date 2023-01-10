@@ -3,6 +3,7 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 import { signIn, signUp, fetchProfile, updateProfile } from './services/auth'
 
 interface IUser {
+  _id: string,
   email: string;
   firstName: string;
   lastName: string;
