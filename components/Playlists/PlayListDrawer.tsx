@@ -175,7 +175,7 @@ const PlayListDrawer = () => {
           )}
         </Droppable>
       </DragDropContext>
-      {current && <>
+      {current && switcher === 'existing' && <>
         <hr />
         <h4>Track's ({current.trackItems.length})</h4>
         <hr />
