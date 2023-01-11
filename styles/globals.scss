@@ -19,7 +19,7 @@ body {
 }
 
 body {
-  font-family: apertura,sans-serif !important;
+  font-family: apertura, sans-serif !important;
   font-weight: 400;
   font-style: normal !important;
   font-size: 14px;
@@ -2213,9 +2213,11 @@ hr {
     text-align: left;
     padding: 18px 15px;
     border-top: 1px solid #dcdfe2;
-    .ant-checkbox-wrapper{
+
+    .ant-checkbox-wrapper {
       margin-right: 5px;
     }
+
     .altVersions {
       @include flex(1 1 100%);
       margin-top: 7px;
@@ -3997,7 +3999,7 @@ section {
 /******************** Mood Slider ********************/
 .moodSlider {
   background-color: #313438;
-  padding-block: 90px 106px;
+  padding-block: 30px 0px;
 
   .moodContent {
     @include flexbox;
@@ -7986,24 +7988,34 @@ ul.pagination {
 .bounce-in-right {
   animation: bounce-in-right 2s ease;
 }
+
 @keyframes bounce-in-right {
   0% {
     opacity: 0;
     transform: translateX(2000px);
   }
+
   60% {
     opacity: 1;
     transform: translateX(-30px);
   }
-  80% { transform: translateX(10px); }
-  100% { transform: translateX(0); }
+
+  80% {
+    transform: translateX(10px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
 }
 
-.ant-drawer{
+.ant-drawer {
   z-index: 1050 !important;
-  .minTrackRow{
+
+  .minTrackRow {
     background-color: $white;
-    .playButtonIcon{
+
+    .playButtonIcon {
       margin-left: 10px;
     }
   }
@@ -8016,8 +8028,58 @@ ul.pagination {
   text-overflow: ellipsis;
 }
 
-.btn-theme-color{
+.btn-theme-color {
   background-color: $green-light;
   color: $clr-black;
   border-color: $green-light;
+}
+
+.playlist-thumb {
+  object-fit: cover;
+  background-color: grey;
+  background-blend-mode: multiply;
+  transition: all 0.25s ease-in-out;
+
+  &:hover {
+    background-color: transparent;
+    background-blend-mode: normal;
+  }
+}
+
+.playlist-menu-container {
+  background-color: #1a1c1d;
+
+  h1 {
+    color: #fff;
+    font-weight: 400;
+    width: 100%;
+    padding-inline: 15px;
+    margin-inline: auto;
+    margin-bottom: 20px;
+  }
+
+  .filterBar {
+    background-color: #313438;
+    max-width: 576px;
+    width: 100%;
+    border-radius: 29px;
+    padding-inline: 11px;
+    height: 45px;
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+  }
+  .parents-menu-a{
+    color: $white;
+    padding: 13px 24px 11px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.19;
+    letter-spacing: -.4px;
+    text-transform: capitalize;
+    text-decoration: none;
+    &:hover {
+      color: $green-light;
+    }
+  }
 }

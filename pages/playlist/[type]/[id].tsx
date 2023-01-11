@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
@@ -15,8 +15,8 @@ import { show, update } from "../../../store/services/playlist";
 import EditPlaylistDraw from "../../../components/Playlists/EditPlaylistDraw";
 import RemovePlaylist from "../../../components/Playlists/RemovePlaylist";
 import SharePlaylist from "../../../components/Playlists/SharePlaylist";
-import { MdEdit } from "react-icons/md";
 import { FaEdit } from "react-icons/fa";
+import { ITrack } from "../../../store/tracksSlice";
 
 const Track = dynamic(() => import("../../../components/Tracks/Track"), {
   ssr: false,
@@ -111,10 +111,6 @@ const Details: NextPage = () => {
                         <div className={playlist.createdBy}>
                           Created by: <span>audiosocket</span>
                         </div>
-                        <div className={playlist.createdBy}>
-
-                        </div>
-
                       </div>
 
                       <div className={playlist.playlistStats}>
@@ -217,7 +213,7 @@ const Details: NextPage = () => {
                     <Droppable droppableId="tracks">
                       {(provided) => (
                         <ul {...provided.droppableProps} ref={provided.innerRef} className='p-0' >
-                          {current.trackItems.map((track, index) => (
+                          {current.trackItems.map((track: ITrack, index: number) => (
                             <Draggable key={track._id} draggableId={track._id} index={index}>
                               {(provided) => (
                                 <li ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps} >
@@ -233,7 +229,7 @@ const Details: NextPage = () => {
                   </DragDropContext>
                   :
                   <>
-                    {current.trackItems.map((track) => (
+                    {current.trackItems.map((track: ITrack) => (
                       <Track music={track} key={track.id} />
                     ))}
                   </>
