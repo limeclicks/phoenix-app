@@ -33,6 +33,7 @@ const EditPlaylistDraw = () => {
 
   const removeItem = (removeTtemId: number) => {
     let clonedCurrent = cloneDeep(current)
+    // @ts-ignore
     const removeIndex = findIndex(clonedCurrent.trackItems, (item) => { return item.id === removeTtemId })
     clonedCurrent.trackItems.splice(removeIndex, 1)
     dispatch(updateCurrent(clonedCurrent))
@@ -47,7 +48,7 @@ const EditPlaylistDraw = () => {
       mask={false} >
       <NewOrEditForm edit={true} />
       <hr />
-      <h4>Track's ({current.trackItems.length})</h4>
+      <h4>Track&#39;s ({current.trackItems.length})</h4>
       <hr />
       <DragDropContext onDragEnd={handleOnDragEnd}>
         <Droppable droppableId="tracks">

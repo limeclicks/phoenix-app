@@ -6,7 +6,7 @@ import { uploader } from './uploader'
 
 export const updateThumbnail = createAsyncThunk(
   'playList/updateThumbnail',
-  async (file, thunkAPI) => {
+  async (file: any, thunkAPI) => {
     // @ts-ignore
     const upload = await uploader('thumb', file)
     return upload
@@ -15,7 +15,7 @@ export const updateThumbnail = createAsyncThunk(
 
 export const updateBanner = createAsyncThunk(
   'playList/updateBanner',
-  async (file, thunkAPI) => {
+  async (file: any, thunkAPI) => {
     // @ts-ignore
     const upload = await uploader('banner', file)
     return upload
@@ -24,7 +24,7 @@ export const updateBanner = createAsyncThunk(
 
 export const create = createAsyncThunk(
   'playList/create',
-  async (payload, thunkAPI) => {
+  async (payload: any, thunkAPI) => {
     const response = await baseAxios.post(`/playlists`, payload)
     return response
   }
@@ -32,7 +32,7 @@ export const create = createAsyncThunk(
 
 export const update = createAsyncThunk(
   'playList/update',
-  async (payload, thunkAPI) => {
+  async (payload: any, thunkAPI) => {
     const response = await baseAxios.patch(`/playlists/${payload.id}`, payload)
     return response
   }
@@ -40,7 +40,7 @@ export const update = createAsyncThunk(
 
 export const show = createAsyncThunk(
   'playList/show',
-  async (playlistId, thunkAPI) => {
+  async (playlistId: any, thunkAPI) => {
     const response = await baseAxios.get(`/playlists/${playlistId}`)
     return response.data
   }

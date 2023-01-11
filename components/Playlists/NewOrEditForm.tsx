@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux'
 import ImgCrop from 'antd-img-crop'
@@ -51,7 +52,7 @@ const NewOrEditForm = ({ edit = false }) => {
       filename: fileName,
       filetype: file.type,
       src: file,
-      userId: user['_id']
+      userId: user?._id
     }))
     await new Promise(r => setTimeout(r, 500));
     onSuccess('200')
@@ -85,7 +86,7 @@ const NewOrEditForm = ({ edit = false }) => {
       filename: fileName,
       filetype: file.type,
       src: file,
-      userId: user['_id']
+      userId: user?._id
     }))
     await new Promise(r => setTimeout(r, 500));
     onSuccess('200')
@@ -107,6 +108,7 @@ const NewOrEditForm = ({ edit = false }) => {
       showOnHomePage: values.showOnHomePage,
       type: 'music'
     }
+    // @ts-ignore
     payload = pickBy(payload, identity)
     if (edit) {
       payload['id'] = current._id

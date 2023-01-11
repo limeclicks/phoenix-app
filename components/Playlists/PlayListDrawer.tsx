@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form } from 'antd'
@@ -176,7 +177,7 @@ const PlayListDrawer = () => {
       </DragDropContext>
       {current && switcher === 'existing' && <>
         <hr />
-        <h4>Track's ({current.trackItems.length})</h4>
+        <h4>Track&#39;s ({current.trackItems.length})</h4>
         <hr />
         {current.trackItems.map((track) => (
           <>
