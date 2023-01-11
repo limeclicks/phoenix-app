@@ -1,4 +1,3 @@
-// @ts-nocheck
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Col, Drawer, Row, Select, Button, Radio, RadioChangeEvent, Form } from 'antd'
@@ -6,7 +5,7 @@ import { FaTrashAlt } from 'react-icons/fa';
 import { cloneDeep, filter, findIndex, uniqBy } from 'lodash'
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { AppDispatch, RootState } from '../../store'
-import { setDrawerStatus, setLoadingStatus, updateItems } from '../../store/playListSlice'
+import { setDrawerStatus, setLoadingStatus, updateItems, updateCurrent } from '../../store/playListSlice'
 import { my, show, update } from '../../store/services/playlist'
 import NewOrEditForm from './NewOrEditForm';
 import TrackPlay from '../Tracks/TrackPlay'
@@ -15,12 +14,13 @@ import TrackInfo from '../Tracks/TrackInfo'
 const PlayListDrawer = () => {
   const dispatch = useDispatch<AppDispatch>()
   const { drawer, items, playlists, current, loading } = useSelector((state: RootState) => { return state.playList })
-  const { user } = useSelector((state: RootState) => { return state.auth })
   const [filterPlaylists, setFilterPlaylists] = useState([])
 
   useEffect(() => {
-    dispatch(my())
-  }, [])
+    if (drawer) {
+      dispatch(my())
+    }
+  }, [drawer])
 
   useEffect(() => {
     if (playlists.length > 0) {
@@ -29,6 +29,7 @@ const PlayListDrawer = () => {
           return playlist
         }
       })
+        // @ts-ignore
       setFilterPlaylists(tempFilterPlaylist)
     }
   }, [playlists])
@@ -52,6 +53,7 @@ const PlayListDrawer = () => {
     let tempItems = cloneDeep(items)
     let existingItems = cloneDeep(current.trackItems)
     existingItems = existingItems.concat(tempItems)
+    // @ts-ignore
     existingItems = uniqBy(existingItems, (item) => { return item.id })
     existingItems = existingItems.map((track, index) => { return { item: track.id, order: (index + 1) } })
     dispatch(update({ id: values.existing, trackItems: existingItems }))
@@ -91,6 +93,7 @@ const PlayListDrawer = () => {
       mask={false} >
       <div style={{ textAlign: 'center', marginBottom: '10px' }} >
         <Radio.Group
+          // @ts-ignore
           options={options}
           value={switcher}
           onChange={NewOrExisting}
@@ -132,13 +135,15 @@ const PlayListDrawer = () => {
                 filterOption={(input, option) =>
                   (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                 }
+                // @ts-ignore
                 options={filterPlaylists.map((playlist) => { return { label: playlist.title, value: playlist._id } })}
                 onChange={loadPlaylist}
+                disabled={playlists.length === 0}
               />
             </Form.Item>
             <Form.Item style={{ marginBottom: '0px' }} >
               {/* @ts-ignore */}
-              <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' disabled={loading} >
+              <Button type="primary" htmlType="submit" className='pop-up-submit' size='middle' disabled={loading || (playlists.length === 0)} >
                 Add {items.length} Track(s)
               </Button>
             </Form.Item>
