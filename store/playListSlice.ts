@@ -67,6 +67,7 @@ const playListSlice = createSlice({
       state.items = []
       state.banner = ''
       state.thumbnail = ''
+      state.playlists = []
     });
     builder.addCase(show.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false

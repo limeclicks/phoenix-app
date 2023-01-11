@@ -17,10 +17,10 @@ const PlayListDrawer = () => {
   const [filterPlaylists, setFilterPlaylists] = useState([])
 
   useEffect(() => {
-    if (drawer) {
+    if (playlists.length === 0){
       dispatch(my())
     }
-  }, [drawer])
+  }, [playlists])
 
   useEffect(() => {
     if (playlists.length > 0) {
@@ -29,7 +29,7 @@ const PlayListDrawer = () => {
           return playlist
         }
       })
-        // @ts-ignore
+      // @ts-ignore
       setFilterPlaylists(tempFilterPlaylist)
     }
   }, [playlists])

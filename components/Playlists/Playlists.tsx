@@ -69,8 +69,13 @@ const Playlists = () => {
       </Head>
       <div className="playlist-menu-container pt-5">
         <div className='testimonialContainer curatedPlaylistGlobal'>
-          <h1>{router.query.subtype === 'my' ? 'My playlists' : 'Curated playlists'}</h1>
-          <div className="filterBar">
+          {router.query.subtype === 'my' ?
+            <h1 style={{ margin: '0px', paddingBottom: '20px' }} >My Playlists</h1> :
+            <h1 style={{ margin: '0px' }} >Curated Playlists</h1>
+          }
+
+          {router.query.subtype !== 'my' && <div className="filterBar mt-4">
+            <br />
             <Link href='/playlists/list/all' className="parents-menu-a" >
               All playlists
             </Link>
@@ -83,7 +88,7 @@ const Playlists = () => {
             <Link href='/playlists/list/themes' className="parents-menu-a" >
               Themes
             </Link>
-          </div>
+          </div>}
         </div>
       </div>
 
@@ -91,9 +96,7 @@ const Playlists = () => {
         <div style={{ backgroundColor: "#1a1c1d" }}>
           {router.query.subtype !== 'my' && <section className='moodSlider' style={{ backgroundColor: "#1a1c1d" }}>
             <div className='testimonialContainer'>
-
               <h2 className='featuredPlay'>Featured Playlists</h2>
-
               <Carousel responsive={responsive}>
                 {filter(filterPlaylists, (playlist) => { return playlist.featured }).map((playlist) => {
                   return (
@@ -111,7 +114,7 @@ const Playlists = () => {
           <section>
             <div className='generalContainer'>
               <div className='fixed-container'>
-                <h2 className='featuredPlay pt-4'>All Playlists</h2>
+                {router.query.subtype !== 'my' && <h2 className='featuredPlay pt-4'>All Playlists</h2>}
                 <Row gutter={32} >
                   {filterPlaylists.map((playlist) => {
                     return (
@@ -134,7 +137,7 @@ const Playlists = () => {
         :
         <div className="playlist-menu-container">
           <div className='testimonialContainer curatedPlaylistGlobal'>
-            <h1 style={{ textAlign: 'center', padding: '100px 0px' }} >No Records Found.</h1>
+            <h1 style={{ textAlign: 'center', padding: '100px 0px', margin: '0px' }} >No Records Found.</h1>
           </div>
         </div>
       }
