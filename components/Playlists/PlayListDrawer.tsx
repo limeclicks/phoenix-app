@@ -42,6 +42,7 @@ const PlayListDrawer = () => {
 
   const onClose = () => {
     dispatch(setDrawerStatus(false))
+    dispatch(updateItems([]))
   }
 
   const NewOrExisting = ({ target: { value } }: RadioChangeEvent) => {
