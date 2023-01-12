@@ -1,7 +1,6 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import { Row, Col, Form, Button } from "react-bootstrap";
-import Select from "react-select";
+import { Row, Col } from "react-bootstrap";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import dynamic from "next/dynamic";
@@ -102,9 +101,10 @@ const Search: NextPage = () => {
           }
           <div>
             {tracks.map((track) => (
-              <><Track music={track} key={track.id} /><div>
-                <AltVersionTrack />
-              </div></>
+              <>
+                <Track music={track} key={track.id} />
+                <AltVersionTrack track={track} key={`child${track.id}`} />
+              </>
             ))}
             {loading && tracks.length === 0 && <div className="loading-tracks">
               {times(10).map((itr) => { return <Skeleton avatar paragraph={{ rows: 0 }} active key={`TSkeleton-${itr}`} /> })}

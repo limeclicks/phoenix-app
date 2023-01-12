@@ -73,7 +73,7 @@ const TrackPlay = ({ music, showCheckbox = true, wrapTitle = false, showMoveBtn 
 
       <div className='playButtonIcon'>
         <div className={`PlayTitle ${wrapTitle && 'wrap-txt'}`}>{music.title}</div>
-        { wrapTitle ? '' : <a className='fire'></a> } 
+        { wrapTitle ? '' : ( music.featured && <a className='fire'></a> ) } 
         <ArtistName artist={music.artist} performedBy={music.performedBy} />
       </div>
     </div>

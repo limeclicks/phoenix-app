@@ -1,11 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { fetchTracks } from './services/track'
-import { sortBy } from 'lodash'
 
 export interface ITrack {
   _id: string,
   id: number,
+  parentID: number,
   title: string,
   album: string,
   catalogs: Array<string>,
@@ -34,6 +34,7 @@ export interface ICount {
 
 interface Tracks {
   tracks: Array<ITrack>,
+  childTracks: Array<ITrack>,
   totalRecords: number,
   totalPages: number,
   currentPage: number,
@@ -43,6 +44,7 @@ interface Tracks {
 
 const initialState = {
   tracks: [],
+  childTracks: [],
   totalRecords: 0,
   totalPages: 0,
   currentPage: 1,
@@ -61,6 +63,7 @@ const playerSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(fetchTracks.fulfilled, (state, action) => {
       state.tracks = action.payload.tracks
+      state.childTracks = action.payload.childTracks
       state.totalRecords = action.payload.totalRecords
       state.totalPages = Math.ceil(action.payload.totalRecords/state.limit)
       state.loading = false;
