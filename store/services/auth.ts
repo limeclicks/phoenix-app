@@ -7,7 +7,10 @@ export const signUp = createAsyncThunk(
   'auth/signUp',
   async (user, thunkAPI) => {
     const response = await baseAxios.post('/register', user)
-    localStoreSave('audioSocketToken', response.data.token)
+    if(response.data.token) {
+      localStoreSave('audioSocketToken', response.data.token)
+      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+    }
     return response.data
   }
 )
@@ -16,7 +19,10 @@ export const signIn = createAsyncThunk(
   'auth/signIn',
   async (auth, thunkAPI) => {
     const response = await baseAxios.post('/login', auth)
-    localStoreSave('audioSocketToken', response.data.token)
+    if(response.data.token) {
+      localStoreSave('audioSocketToken', response.data.token)
+      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+    }
     return response.data
   }
 )
