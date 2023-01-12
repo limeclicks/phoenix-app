@@ -2,7 +2,7 @@ import { capitalize, cloneDeep, findIndex, pull } from 'lodash'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import { Button, ButtonGroup, Dropdown } from 'react-bootstrap'
-import { IMapping } from '../../store/searchSlice'
+import { emptySuggestions, IMapping } from '../../store/searchSlice'
 import { updateQuery } from '../../store/searchSlice'
 import { fetchTracks } from '../../store/services/track'
 
@@ -25,6 +25,7 @@ const FilterList = ({ type, list }: ICountProps) => {
     dispatch(updateQuery(search))
     // @ts-ignore
     dispatch(fetchTracks(search))
+    dispatch(emptySuggestions())
   };
 
   const searchSubTracks = (searchItem: IMapping, parent: IMapping) => {
