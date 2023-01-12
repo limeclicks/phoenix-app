@@ -25,7 +25,7 @@ const FilterList = ({ type, list }: ICountProps) => {
     dispatch(updateQuery(search))
     // @ts-ignore
     dispatch(fetchTracks(search))
-    dispatch(emptySuggestions())
+    dispatch(emptySuggestions(true))
   };
 
   const searchSubTracks = (searchItem: IMapping, parent: IMapping) => {
