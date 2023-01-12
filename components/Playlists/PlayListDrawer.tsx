@@ -14,13 +14,14 @@ import TrackInfo from '../Tracks/TrackInfo'
 const PlayListDrawer = () => {
   const dispatch = useDispatch<AppDispatch>()
   const { drawer, items, playlists, current, loading } = useSelector((state: RootState) => { return state.playList })
+  const { user } = useSelector((state: RootState) => { return state.auth })
   const [filterPlaylists, setFilterPlaylists] = useState([])
 
   useEffect(() => {
     if (playlists.length === 0){
       dispatch(my())
     }
-  }, [playlists])
+  }, [playlists, user])
 
   useEffect(() => {
     if (playlists.length > 0) {
