@@ -42,7 +42,6 @@ const AutoSuggest = () => {
   const triggerFreeSearch = () => {
     if (freeSearch !== '') {
       dispatch(setLoadStatus(true))
-      debugger
       if (isUrl(freeSearch)) {
         const exists = findIndex(search.query, (q) => { return q.type === 'similar' })
         if(exists >= 0){

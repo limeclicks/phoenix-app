@@ -3,7 +3,7 @@ import {
   createAsyncThunk,
 } from '@reduxjs/toolkit';
 
-import { groupBy, cloneDeep, compact, uniq } from 'lodash'
+import { groupBy, cloneDeep, compact, uniq, find } from 'lodash'
 import { ISearch } from '../searchSlice'
 
 export const fetchTracks = createAsyncThunk(
@@ -32,7 +32,14 @@ export const fetchTracks = createAsyncThunk(
       query = `&query=${JSON.stringify(reconstructQuery)}`
     }
 
-    const response = await baseAxios.get(`/tracks/?page=${search.page}&limit=${search.limit}&sort=${JSON.stringify(search.sort)}${query}`)
+    let response = await baseAxios.get(`/tracks/?page=${search.page}&limit=${search.limit}&sort=${JSON.stringify(search.sort)}${query}`)
+    if (response.data.order.length > 0) {
+      const reOrderTracks = response.data.order.map( (id) => { 
+        return find(response.data.tracks, (track) => { return track.id === parseInt(id) } )
+      })
+      response.data.tracks = compact(reOrderTracks)
+    }
+
     return response.data
   }
 )
