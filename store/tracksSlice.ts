@@ -39,7 +39,8 @@ interface Tracks {
   totalPages: number,
   currentPage: number,
   limit: number,
-  loading: Boolean
+  loading: Boolean,
+  order: Array<string>
 }
 
 const initialState = {
@@ -50,6 +51,7 @@ const initialState = {
   currentPage: 1,
   limit: 25,
   loading: false,
+  order: []
 } as Tracks
 
 const playerSlice = createSlice({
@@ -66,6 +68,7 @@ const playerSlice = createSlice({
       state.childTracks = action.payload.childTracks
       state.totalRecords = action.payload.totalRecords
       state.totalPages = Math.ceil(action.payload.totalRecords/state.limit)
+      state.order = action.payload.order
       state.loading = false;
     });
   },

@@ -1,12 +1,13 @@
 import type { NextPage } from "next";
 import Head from "next/head";
+import { useRouter } from "next/router";
 import { Row, Col } from "react-bootstrap";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import dynamic from "next/dynamic";
 import { RootState, AppDispatch } from "../store";
 import { fetchTracks } from "../store/services/track";
-import { updatePage } from "../store/searchSlice";
+import { updatePage, updateQuery } from "../store/searchSlice";
 import { setLoadStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
 import { cloneDeep, times } from "lodash";
@@ -30,14 +31,24 @@ const Search: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading, tracks, totalRecords, totalPages, currentPage, limit } =
     useSelector((state: RootState) => state.tracks);
+  const router = useRouter()  
   let search = cloneDeep(useSelector((state: RootState) => state.search));
 
   useEffect(() => {
+    const rawQuery = router.asPath.split('?query=')
+    if (rawQuery.length > 1) {
+      search.query = JSON.parse(decodeURI(router.asPath.split('?query=')[1]))
+      dispatch(updateQuery(search))
+    }
     if (!loading) {
       dispatch(setLoadStatus(true));
       dispatch(fetchTracks(search));
     }
   }, []);
+
+  useEffect(() => {
+    router.push(`?query=${JSON.stringify(search.query)}`, undefined, { shallow: true })
+  }, [search])
 
   const handlePageClick = (event: { selected: number }) => {
     search.page = event.selected + 1;
