@@ -18,7 +18,7 @@ const TrackIcons = ({ track }: ITrackProps) => {
     <>
       <div className="rowParticipant controls">
         <TrackInfo track={track} />
-        <SimilarSearch />
+        <SimilarSearch track={track} />
         <AddToFavorites id={track.id} />  
         <Download id={track.id} />
         <AddToPlaylist track={track} />

@@ -67,7 +67,7 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
   }, [track]);
 
   useEffect(() => {
-    if (waveSurf && duration !== 0) {
+    if (waveSurf && duration && duration !== 0) {
       const durationFloat = parseFloat(duration.toFixed(1))
       const progress = (time / durationFloat).toFixed(2);
       waveSurf.drawer!.progress(progress);
