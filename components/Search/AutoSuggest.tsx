@@ -9,7 +9,7 @@ import { AppDispatch, RootState } from '../../store';
 import FilterList from './FilterList';
 import { setLoadingStatus, emptySuggestions, updateQuery } from '../../store/searchSlice';
 import { setLoadStatus } from '../../store/tracksSlice';
-import { cloneDeep, groupBy, isEmpty } from 'lodash';
+import { cloneDeep, findIndex, groupBy, isEmpty } from 'lodash';
 import { fetchExtraMappings } from '../../store/services/mappings';
 import { fetchTracks } from '../../store/services/track';
 
@@ -20,7 +20,7 @@ const AutoSuggest = () => {
   const [freeSearch, setFreeSearch] = useState('')
   const [filters, setFilters] = useState([])
   let search = cloneDeep(useSelector((state: RootState) => state.search));
-  
+
   useEffect(() => {
     if (!isEmpty(suggestions)) {
       const maps = groupBy(suggestions, (map) => map.type)
@@ -42,11 +42,24 @@ const AutoSuggest = () => {
   const triggerFreeSearch = () => {
     if (freeSearch !== '') {
       dispatch(setLoadStatus(true))
-      search.query.push({
-        key: freeSearch,
-        value: freeSearch,
-        type: 'free'
-      })
+      debugger
+      if (isUrl(freeSearch)) {
+        const exists = findIndex(search.query, (q) => { return q.type === 'similar' })
+        if(exists >= 0){
+          search.query.splice(exists, 1)  
+        }
+        search.query.push({
+          key: freeSearch,
+          value: `url:${freeSearch}`,
+          type: 'similar'
+        })
+      } else {
+        search.query.push({
+          key: freeSearch,
+          value: freeSearch,
+          type: 'free'
+        })
+      }
       dispatch(updateQuery(search))
       dispatch(fetchTracks(search))
       setFreeSearch('')
@@ -60,6 +73,12 @@ const AutoSuggest = () => {
     dispatch(emptySuggestions(true))
     setFilters([])
   }
+
+  const isUrl = (s) => {
+    var regexp = /(http|https):\/\/(\w+:{0,1}\w*@)?(\S+)(:[0-9]+)?(\/|\/([\w#!:.?+=&%@!\-\/]))?/
+    return regexp.test(s);
+  }
+
 
   return (
     <div className='auto-suggest-drop-down'>
@@ -100,17 +119,17 @@ const AutoSuggest = () => {
           </div>}
         </Col>
         <Col md={2} sm={3} xs={12} className='p-0' >
-          <Button type='primary' 
-            className='txt-search-btn' 
-            onClick={(e) => triggerFreeSearch()} 
+          <Button type='primary'
+            className='txt-search-btn'
+            onClick={(e) => triggerFreeSearch()}
             // @ts-ignore
-            loading={loading || tLoading || false} 
-          >Search</Button>    
-          <Button 
-            type='primary' 
+            loading={loading || tLoading || false}
+          >Search</Button>
+          <Button
+            type='primary'
             className='upload-track-btn'
             // @ts-ignore
-            loading={loading || tLoading} 
+            loading={loading || tLoading}
           >Upload Track</Button>
         </Col>
       </Row>

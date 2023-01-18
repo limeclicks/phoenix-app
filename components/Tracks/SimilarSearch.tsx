@@ -19,7 +19,7 @@ const SimilarSearch = ({ track }: { track: ITrack }) => {
     }
     search.query.push({
       key: `Similar: ${track.title}`,
-      value: track.id.toString(),
+      value: `id:${track.id.toString()}`,
       type: 'similar'
     })
     dispatch(updateQuery(search))
