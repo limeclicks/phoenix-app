@@ -22,7 +22,7 @@ export const createDownload = createAsyncThunk(
 export const updateDownload = createAsyncThunk(
   'download/update',
   async (payload: any, thunkAPI) => {
-    const response = await baseAxios.patch(`/downloads/${payload._id}`, payload)
+    const response = await baseAxios.patch(`/downloads/${payload.id}`, payload)
     return response.data
   }
 )

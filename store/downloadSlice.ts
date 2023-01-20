@@ -11,10 +11,10 @@ export interface IDTrack {
 
 export interface IDownload {
   _id: string,
+  title: string,
   track: number,
   downloadType: string,
   createdAt: string,
-  tracks
 }
 
 export interface IDownloads {
@@ -55,5 +55,5 @@ const downloadSlice = createSlice({
   },
 })
 
-export const {} = downloadSlice.actions
+export const { setLoadingStatus } = downloadSlice.actions
 export default downloadSlice.reducer

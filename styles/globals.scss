@@ -8095,3 +8095,24 @@ ul.pagination {
   margin-top: -20px;
   margin-bottom: 5px;
 }
+
+.download-card-attr{
+  h6{
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+  margin-bottom: 12px;
+  border-bottom: 1px solid $extraLightGrey;
+}
+
+.ant-btn-primary {
+  position: relative;
+  font-family: "apertura" !important;
+  font-weight: 500;
+  font-style: normal !important;
+  font-size: 14px;
+  color: #1A1C1D;
+  height: 43px;
+  border-radius: 40px;
+  padding: 0px 28px;
+}
