@@ -26,7 +26,7 @@ const AltVersionTrack = ({ track }: ITrackProps) => {
 
   return (
     <>
-      {tracks.length > 0 && <Collapse accordion>
+      {tracks.length > 0 && <Collapse className="alt-collapse" accordion>
         <Panel header={`${tracks.length} alt. versions`} key="1">
           <div className="altVersions">
             {tracks.map((track) => (

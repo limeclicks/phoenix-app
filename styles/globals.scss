@@ -8085,9 +8085,13 @@ ul.pagination {
 }
 
 .ant-collapse-content-box{
-  top: -40px;
   .trackRow{ 
     border: none;
     padding: 0px;
   }
+}
+
+.alt-collapse{
+  margin-top: -20px;
+  margin-bottom: 5px;
 }

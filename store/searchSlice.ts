@@ -23,7 +23,7 @@ export interface IMapping {
 
 const initialState = {
 	query: [],
-	sort: { featured: 1 },
+	sort: { featured: -1 },
 	limit: 25,
 	page: 1,
 	loading: false,
