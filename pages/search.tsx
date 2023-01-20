@@ -33,6 +33,7 @@ const Search: NextPage = () => {
     useSelector((state: RootState) => state.tracks);
   const router = useRouter()  
   let search = cloneDeep(useSelector((state: RootState) => state.search));
+  const originalSearch = useSelector((state: RootState) => state.search);
 
   useEffect(() => {
     const rawQuery = router.asPath.split('?query=')
@@ -48,7 +49,7 @@ const Search: NextPage = () => {
 
   useEffect(() => {
     router.push(`?query=${JSON.stringify(search.query)}`, undefined, { shallow: true })
-  }, [search])
+  }, [originalSearch])
 
   const handlePageClick = (event: { selected: number }) => {
     search.page = event.selected + 1;
