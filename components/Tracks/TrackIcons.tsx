@@ -20,7 +20,7 @@ const TrackIcons = ({ track }: ITrackProps) => {
         <TrackInfo track={track} />
         <SimilarSearch track={track} />
         <AddToFavorites id={track.id} />  
-        <DownloadIcon id={track.id} />
+        <DownloadIcon track={track} />
         <AddToPlaylist track={track} />
         <AddToCart />
         <Dropdown>

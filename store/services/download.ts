@@ -30,7 +30,7 @@ export const updateDownload = createAsyncThunk(
 export const removeDownload = createAsyncThunk(
   'download/remove',
   async (payload: any, thunkAPI) => {
-    const response = await baseAxios.delete(`/downloads/${payload._id}`)
+    const response = await baseAxios.delete(`/downloads/${payload.id}`)
     return response.data
   }
 )

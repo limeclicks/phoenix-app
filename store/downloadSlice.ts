@@ -1,6 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { createDownload, removeDownload, updateDownload, fetchAllDownloads } from './services/download'
+import { findIndex } from 'lodash'
+import { ITrack } from './tracksSlice'
 
 export interface IDTrack {
   _id: string,
@@ -20,12 +22,15 @@ export interface IDownload {
 export interface IDownloads {
   downloads: Array<IDownload>,
   tracks: Array<IDTrack>,
+  popup: boolean,
+  track?: ITrack,
   loading: Boolean
 }
 
 const initialState = {
   downloads: [],
   tracks: [],
+  popup: false,
   loading: false
 } as IDownloads
 
@@ -35,6 +40,12 @@ const downloadSlice = createSlice({
 	reducers: {
     setLoadingStatus(state, action: PayloadAction<Boolean>) {
       state.loading = action.payload
+    },
+    setPopupStatus(state, action: PayloadAction<boolean>) {
+      state.popup = action.payload
+    },
+    setTrack(state, action: PayloadAction<ITrack>) {
+      state.track = action.payload
     }
   },
   extraReducers: (builder) => {
@@ -50,10 +61,12 @@ const downloadSlice = createSlice({
       state.loading = false
     });
     builder.addCase(removeDownload.fulfilled, (state, action: PayloadAction<any>) => {
+      // const index = findIndex( state.downloads, (download) => { return download._id === action.payload. } )
+      // state.downloads.splice(index, 1)
       state.loading = false
     });
   },
 })
 
-export const { setLoadingStatus } = downloadSlice.actions
+export const { setLoadingStatus, setPopupStatus, setTrack } = downloadSlice.actions
 export default downloadSlice.reducer

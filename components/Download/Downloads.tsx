@@ -1,7 +1,7 @@
-import { Card, Row, Col, Form, Button } from 'antd';
+import { Card, Row, Col, Form, Button, Popconfirm } from 'antd';
 import React, { useEffect } from 'react';
 import { DebounceInput } from 'react-debounce-input';
-import { fetchAllDownloads, updateDownload } from '../../store/services/download';
+import { fetchAllDownloads, removeDownload, updateDownload } from '../../store/services/download';
 import { FaTrashAlt } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../../store';
@@ -21,7 +21,7 @@ const Downloads = ({ }) => {
   }, [])
 
   const remove = (id: string) => {
-    console.log("ID here: ", id)
+    dispatch(removeDownload({ id: id }))
   }
 
   const updateTitle = (title: string, id: string) => {
@@ -62,7 +62,19 @@ const Downloads = ({ }) => {
             return (
               <Row gutter={12} >
                 <Col lg={6} md={8} sm={12} xs={24} >
-                  <Card title={`#${fetchTrackAttr(download.track, 'id')}`} hoverable extra={<FaTrashAlt onClick={() => remove('id')} color='darkred' size={22} style={{ cursor: 'pointer' }} />} className='mb-3' >
+                  <Card title={`#${fetchTrackAttr(download.track, 'id')}`} hoverable extra={
+                    <Popconfirm
+                      placement="topLeft"
+                      title="Are you sure to delete ?"
+                      description='Delete the task'
+                      onConfirm={() => remove(download._id)}
+                      okText="Remove"
+                      okButtonProps={{ danger: true }}
+                      cancelText="Cancel"
+                    >
+                      <FaTrashAlt color='darkred' size={22} style={{ cursor: 'pointer' }} />
+                    </Popconfirm>
+                  } className='mb-3' >
                     <div className="download-card-attr" >
                       <h6>Title:</h6>
                       <span>{fetchTrackAttr(download.track, 'title')}</span>

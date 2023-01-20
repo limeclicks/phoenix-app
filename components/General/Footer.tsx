@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import logo from "../../images/logoAudiosocket.svg";
 import { LoaderImage } from "./LoaderImage";
-
+import DownloadPopup  from '../Download/DownloadPopup';
 import React from "react";
 
 const Footer = () => {
@@ -366,6 +366,7 @@ const Footer = () => {
           </div>
         </div>
       </footer>
+      <DownloadPopup />
     </>
   );
 };

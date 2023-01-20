@@ -1,15 +1,22 @@
+import { Modal } from 'antd'
 import React from 'react'
 import { OverlayTrigger, Tooltip } from 'react-bootstrap'
+import { ITrack } from '../../store/tracksSlice'
 import AuthRequired from '../Auth/AuthRequired'
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '../../store';
+import { setPopupStatus, setTrack } from '../../store/downloadSlice';
 
-const DownloadIcon = ({ id }: { id: number }) => {
+const DownloadIcon = ({ track }: { track: ITrack }) => {
+  const dispatch = useDispatch<AppDispatch>()
 
-  const updateDownload = () => {
-    console.log("Add to Download")
+  const openPopup = () => {
+    dispatch(setPopupStatus(true))
+    dispatch(setTrack(track))
   }
 
   return (
-    <AuthRequired action={updateDownload} >
+    <AuthRequired action={openPopup} >
       <OverlayTrigger overlay={<Tooltip>Download Track</Tooltip>}>
         <a>
           <svg
