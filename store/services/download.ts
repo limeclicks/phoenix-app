@@ -1,0 +1,36 @@
+import baseAxios from './baseAxios'
+import {
+  createAsyncThunk,
+} from '@reduxjs/toolkit';
+
+export const fetchAllDownloads = createAsyncThunk(
+  'download/all',
+  async (thunkAPI) => {
+    const response = await baseAxios.get(`/downloads`)
+    return response.data
+  }
+)
+
+export const createDownload = createAsyncThunk(
+  'download/create',
+  async (payload: any, thunkAPI) => {
+    const response = await baseAxios.post(`/downloads`, payload)
+    return response.data
+  }
+)
+
+export const updateDownload = createAsyncThunk(
+  'download/update',
+  async (payload: any, thunkAPI) => {
+    const response = await baseAxios.patch(`/downloads/${payload._id}`, payload)
+    return response.data
+  }
+)
+
+export const removeDownload = createAsyncThunk(
+  'download/remove',
+  async (payload: any, thunkAPI) => {
+    const response = await baseAxios.delete(`/downloads/${payload._id}`)
+    return response.data
+  }
+)

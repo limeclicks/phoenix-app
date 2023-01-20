@@ -2,7 +2,7 @@ import React from 'react'
 import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 import AuthRequired from '../Auth/AuthRequired'
 
-const Download = ({ id }: { id: number }) => {
+const DownloadIcon = ({ id }: { id: number }) => {
 
   const updateDownload = () => {
     console.log("Add to Download")
@@ -62,4 +62,4 @@ const Download = ({ id }: { id: number }) => {
   )
 }
 
-export default Download
+export default DownloadIcon

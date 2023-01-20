@@ -21,7 +21,7 @@ const initialState = {
 } as IMaps
 
 const mappingSlice = createSlice({
-	name: 'search',
+	name: 'mapping',
 	initialState,
 	reducers: {},
   extraReducers: (builder) => {

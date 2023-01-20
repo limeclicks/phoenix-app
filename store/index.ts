@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authSlice from './authSlice'
+import downloadSlice from './downloadSlice'
 import playerSlice from './playerSlice'
 import playListSlice from './playListSlice'
 import tracksSlice from './tracksSlice'
@@ -10,6 +11,7 @@ import notificationSlice from './notificationSlice'
 export const store = configureStore({
   reducer: {
     auth: authSlice,
+    download: downloadSlice,
     player: playerSlice,
     playList: playListSlice,
     tracks: tracksSlice,

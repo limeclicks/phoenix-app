@@ -7,7 +7,7 @@ import TrackInfo from "./TrackInfo";
 import SimilarSearch from "./SimilarSearch";
 import AddToPlaylist from "../Playlists/AddToPlaylist";
 import AddToCart from "../Cart/AddToCart";
-import Download from "../Cart/Download";
+import DownloadIcon from "../Download/DownloadIcon";
 
 interface ITrackProps {
   track: ITrack;
@@ -20,7 +20,7 @@ const TrackIcons = ({ track }: ITrackProps) => {
         <TrackInfo track={track} />
         <SimilarSearch track={track} />
         <AddToFavorites id={track.id} />  
-        <Download id={track.id} />
+        <DownloadIcon id={track.id} />
         <AddToPlaylist track={track} />
         <AddToCart />
         <Dropdown>

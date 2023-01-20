@@ -23,7 +23,9 @@ export interface ITrack {
   subThemes: Array<string>,
   vocals: Array<string>,
   opusFile: string,
-  peakDataFile: string, 
+  peakDataFile: string,
+  mp3File?: string,
+  wavFile?: string, 
   progress: 0
 }
 
@@ -55,7 +57,7 @@ const initialState = {
 } as Tracks
 
 const playerSlice = createSlice({
-  name: 'player',
+  name: 'track',
   initialState,
   reducers: {
     setLoadStatus(state, action: PayloadAction<Boolean>) {
