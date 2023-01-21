@@ -88,10 +88,6 @@ const Search: NextPage = () => {
                     style={{ color: "#6e7377", paddingLeft: "25px" }}
                     className='sortingHeading'>
                     <div className='sortingArtistName'>Title/Artist</div>
-                    {/* <div className='sortingMedium'>
-                  <a className='decending'></a>
-                  <a className='ascending'></a>
-                </div> */}
                   </div>
                 </Col>
                 <Col lg={4} md={6} sm={8}>
@@ -102,10 +98,6 @@ const Search: NextPage = () => {
                       color: "#6e7377",
                     }}>
                     <div className='sortingDuration'>Duration</div>
-                    {/* <div className='sortingMedium'>
-                  <a className='decending'></a>
-                  <a className='ascending'></a>
-                </div> */}
                   </div>
                 </Col>
               </Row>

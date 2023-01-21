@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { signIn, signUp, fetchProfile, updateProfile } from './services/auth'
+import { signIn, signUp, fetchProfile, updateProfile, fetchFavorites } from './services/auth'
+import { ITrack } from './tracksSlice';
 
 interface IUser {
   _id: string,
@@ -24,6 +25,7 @@ interface IAuth {
   status: string;
   loading: Boolean;
   error: string;
+  favorites: Array<ITrack>;
   user?: IUser;
 } 
 
@@ -32,6 +34,7 @@ const initialState = {
   status: '',
   error: '',
   loading: false,
+  favorites: [],
 } as IAuth
 
 const authSlice = createSlice({
@@ -88,6 +91,11 @@ const authSlice = createSlice({
         state.user = action.payload
       } 
     });
+
+    builder.addCase(fetchFavorites.fulfilled, (state, action: PayloadAction<any>) => {
+      state.favorites = action.payload
+      state.loading = false
+    });    
     
   },
 

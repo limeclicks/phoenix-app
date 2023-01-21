@@ -7,7 +7,7 @@ export const signUp = createAsyncThunk(
   'auth/signUp',
   async (user, thunkAPI) => {
     const response = await baseAxios.post('/register', user)
-    if(response.data.token) {
+    if (response.data.token) {
       localStoreSave('audioSocketToken', response.data.token)
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
     }
@@ -19,7 +19,7 @@ export const signIn = createAsyncThunk(
   'auth/signIn',
   async (auth, thunkAPI) => {
     const response = await baseAxios.post('/login', auth)
-    if(response.data.token) {
+    if (response.data.token) {
       localStoreSave('audioSocketToken', response.data.token)
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
     }
@@ -32,7 +32,7 @@ export const fetchProfile = createAsyncThunk(
   async (auth, thunkAPI) => {
     let response = { data: null }
     const token = localStoreGet('audioSocketToken')
-    if(token) {
+    if (token) {
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
     }
     try {
@@ -48,6 +48,14 @@ export const updateProfile = createAsyncThunk(
   'user/updateProfile',
   async (user, thunkAPI) => {
     const response = await baseAxios.patch('/users/profile', user)
+    return response.data
+  }
+)
+
+export const fetchFavorites = createAsyncThunk(
+  'user/favorites',
+  async (auth, thunkAPI) => {
+    const response = await baseAxios.get('/tracks/user/favorites')
     return response.data
   }
 )
