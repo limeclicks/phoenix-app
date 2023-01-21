@@ -8132,23 +8132,22 @@ ul.pagination {
 
   .ant-modal-body {
     padding: 10px 20px 15px 20px;
+  }
+}
 
-    .download-track-play {
-      display: flex;
-      align-items: center;
+.download-track-play {
+  display: flex;
+  align-items: center;
 
-      [alt] {
-        margin-right: 10px;
-      }
+  [alt] {
+    margin-right: 10px;
+  }
 
-      .playButtonIcon {
-        width: 100%;
+  .playButtonIcon {
+    width: 100%;
 
-        .PlayTitle {
-          display: inline-block;
-        }
-      }
+    .PlayTitle {
+      display: inline-block;
     }
-
   }
 }

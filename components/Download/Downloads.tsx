@@ -8,6 +8,7 @@ import { AppDispatch, RootState } from '../../store';
 import { setLoadingStatus } from '../../store/downloadSlice';
 import { find } from 'lodash';
 import moment from 'moment';
+import TrackPlay from '../Tracks/TrackPlay';
 
 const Downloads = ({ }) => {
   const dispatch = useDispatch<AppDispatch>()
@@ -28,9 +29,9 @@ const Downloads = ({ }) => {
     dispatch(updateDownload({ id: id, title: title }))
   }
 
-  const fetchTrackAttr = (trackId: number, attr: string) => {
+  const fetchTrackAttr = (trackId: number) => {
     const track = find(tracks, (trac) => { return trac.id === trackId })
-    return track ? track[attr] : ''
+    return track
   }
 
   return (
@@ -58,11 +59,12 @@ const Downloads = ({ }) => {
       {!loading && downloads.length > 0 ?
         <>
           <p>If you need to License tracks that you downloaded, please add the name of your Work and click “License Track”.</p>
-          {downloads.map((download) => {
-            return (
-              <Row gutter={12} >
+          <Row gutter={12} >
+            {downloads.map((download) => {
+              return (
+
                 <Col lg={6} md={8} sm={12} xs={24} >
-                  <Card title={`#${fetchTrackAttr(download.track, 'id')}`} hoverable extra={
+                  <Card title={moment(download.createdAt).format("MMM Do, YYYY")} hoverable extra={
                     <Popconfirm
                       placement="topLeft"
                       title="Are you sure to delete ?"
@@ -75,20 +77,13 @@ const Downloads = ({ }) => {
                       <FaTrashAlt color='darkred' size={22} style={{ cursor: 'pointer' }} />
                     </Popconfirm>
                   } className='mb-3' >
-                    <div className="download-card-attr" >
-                      <h6>Title:</h6>
-                      <span>{fetchTrackAttr(download.track, 'title')}</span>
+                    <div className='download-track-play mb-3'>
+                      <TrackPlay
+                        // @ts-ignore 
+                        music={fetchTrackAttr(download.track)}
+                      />
                     </div>
 
-                    <div className="download-card-attr" >
-                      <h6>Artist:</h6>
-                      <span>{fetchTrackAttr(download.track, 'artist')}</span>
-                    </div>
-
-                    <div className="download-card-attr" >
-                      <h6>Download Date:</h6>
-                      <span>{moment(download.createdAt).format("MMMM Do, YYYY")}</span>
-                    </div>
 
                     <div className="download-card-attr" style={{ border: 'none', marginBottom: '6px' }} >
                       <div className='auto-suggest-drop-down' style={{ margin: '0px' }} >
@@ -113,10 +108,9 @@ const Downloads = ({ }) => {
 
                   </Card>
                 </Col>
-              </Row>
-            )
-          })}
-
+              )
+            })}
+          </Row>
         </>
         : <>{!loading && <h4 className='text-center' >No Downloads Avaliable! </h4>}</>
       }
