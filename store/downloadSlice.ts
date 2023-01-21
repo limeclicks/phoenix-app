@@ -22,6 +22,9 @@ export interface IDownload {
 
 export interface IDownloads {
   downloads: Array<IDownload>,
+  totalRecords: number,
+  currentPage: number,
+  limit: number,
   tracks: Array<IDTrack>,
   popup: boolean,
   track?: ITrack,
@@ -32,6 +35,9 @@ export interface IDownloads {
 
 const initialState = {
   downloads: [],
+  totalRecords: 0,
+  currentPage: 1,
+  limit: 24,
   tracks: [],
   popup: false,
   fileType: '',
@@ -66,6 +72,7 @@ const downloadSlice = createSlice({
     builder.addCase(fetchAllDownloads.fulfilled, (state, action: PayloadAction<any>) => {
       state.downloads = action.payload.downloads
       state.tracks = action.payload.tracks
+      state.totalRecords = action.payload.totalRecords
       state.loading = false
     });
     builder.addCase(createDownload.fulfilled, (state, action: PayloadAction<any>) => {

@@ -5,8 +5,8 @@ import {
 
 export const fetchAllDownloads = createAsyncThunk(
   'download/all',
-  async (thunkAPI) => {
-    const response = await baseAxios.get(`/downloads`)
+  async (payload: any, thunkAPI) => {
+    const response = await baseAxios.get(`/downloads?page=${payload.page}&limit=${payload.limit}`)
     return response.data
   }
 )

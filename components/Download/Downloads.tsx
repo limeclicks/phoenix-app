@@ -6,20 +6,35 @@ import { FaTrashAlt } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../../store';
 import { setLoadingStatus } from '../../store/downloadSlice';
+import { InfinitySpin } from 'react-loader-spinner'
 import { find } from 'lodash';
 import moment from 'moment';
 import TrackPlay from '../Tracks/TrackPlay';
+import ReactPaginate from 'react-paginate';
 
 const Downloads = ({ }) => {
   const dispatch = useDispatch<AppDispatch>()
-  const { downloads, tracks, loading } = useSelector((state: RootState) => state.download);
+  const { downloads, tracks, loading, totalRecords, currentPage, limit } = useSelector((state: RootState) => state.download);
 
   useEffect(() => {
     if (!loading) {
       dispatch(setLoadingStatus(true))
-      dispatch(fetchAllDownloads())
+      dispatch(fetchAllDownloads({
+        page: currentPage,
+        limit: limit
+      }))
     }
   }, [])
+
+  const handlePageClick = (event: { selected: number }) => {
+    if (!loading) {
+      dispatch(setLoadingStatus(true))
+      dispatch(fetchAllDownloads({
+        page: event.selected + 1,
+        limit: limit
+      }))
+    }
+  };
 
   const remove = (id: string) => {
     dispatch(removeDownload({ id: id }))
@@ -62,7 +77,6 @@ const Downloads = ({ }) => {
           <Row gutter={12} >
             {downloads.map((download) => {
               return (
-
                 <Col lg={6} md={8} sm={12} xs={24} >
                   <Card title={moment(download.createdAt).format("MMM Do, YYYY")} hoverable extra={
                     <Popconfirm
@@ -112,6 +126,24 @@ const Downloads = ({ }) => {
               )
             })}
           </Row>
+          <div className='mt-3 text-center'>
+            {loading ?
+                        <InfinitySpin width='200' color='#C1D72E' />
+            :
+              <ReactPaginate
+                nextLabel='next'
+                previousLabel='prev'
+                marginPagesDisplayed={2}
+                pageRangeDisplayed={3}
+                breakClassName={"break-me"}
+                pageCount={Math.ceil(totalRecords / limit)}
+                onPageChange={handlePageClick}
+                containerClassName={"pagination"}
+                activeClassName={"active"}
+              />
+            }
+
+          </div>
         </>
         : <>{!loading && <h4 className='text-center' >No Downloads Avaliable! </h4>}</>
       }
