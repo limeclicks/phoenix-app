@@ -8069,7 +8069,8 @@ ul.pagination {
     display: flex;
     align-items: center;
   }
-  .parents-menu-a{
+
+  .parents-menu-a {
     color: $white;
     padding: 13px 24px 11px;
     font-size: 16px;
@@ -8078,29 +8079,31 @@ ul.pagination {
     letter-spacing: -.4px;
     text-transform: capitalize;
     text-decoration: none;
+
     &:hover {
       color: $green-light;
     }
   }
 }
 
-.ant-collapse-content-box{
-  .trackRow{ 
+.ant-collapse-content-box {
+  .trackRow {
     border: none;
     padding: 0px;
   }
 }
 
-.alt-collapse{
+.alt-collapse {
   margin-top: -20px;
   margin-bottom: 5px;
 }
 
-.download-card-attr{
-  h6{
+.download-card-attr {
+  h6 {
     margin-bottom: 2px;
     font-weight: 600;
   }
+
   margin-bottom: 12px;
   border-bottom: 1px solid $extraLightGrey;
 }
@@ -8115,4 +8118,34 @@ ul.pagination {
   height: 43px;
   border-radius: 40px;
   padding: 0px 28px;
+}
+
+.download-modal-pop-up {
+  .ant-modal-content {
+    padding: 0px;
+  }
+
+  .ant-modal-title {
+    padding: 15px 20px 10px 20px;
+    border-bottom: 1px solid $grey;
+  }
+
+  .ant-modal-body {
+    padding: 10px 20px 15px 20px;
+
+    .download-track-play {
+      [alt='playIcon'] {
+        margin-right: 10px;
+      }
+
+      .playButtonIcon {
+        width: 100%;
+
+        .PlayTitle {
+          display: inline-block;
+        }
+      }
+    }
+
+  }
 }
