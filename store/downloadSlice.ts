@@ -3,6 +3,7 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 import { createDownload, removeDownload, updateDownload, fetchAllDownloads } from './services/download'
 import { findIndex } from 'lodash'
 import { ITrack } from './tracksSlice'
+import { bool } from 'aws-sdk/clients/signer'
 
 export interface IDTrack {
   _id: string,
@@ -24,21 +25,25 @@ export interface IDownloads {
   tracks: Array<IDTrack>,
   popup: boolean,
   track?: ITrack,
-  loading: Boolean
+  fileType: string,
+  downloadable: string,
+  loading: boolean
 }
 
 const initialState = {
   downloads: [],
   tracks: [],
   popup: false,
-  loading: false
+  fileType: '',
+  downloadable: '',
+  loading: false,
 } as IDownloads
 
 const downloadSlice = createSlice({
 	name: 'download',
 	initialState,
 	reducers: {
-    setLoadingStatus(state, action: PayloadAction<Boolean>) {
+    setLoadingStatus(state, action: PayloadAction<boolean>) {
       state.loading = action.payload
     },
     setPopupStatus(state, action: PayloadAction<boolean>) {
@@ -46,7 +51,16 @@ const downloadSlice = createSlice({
     },
     setTrack(state, action: PayloadAction<ITrack>) {
       state.track = action.payload
-    }
+    },
+    setFileType(state, action: PayloadAction<string>) {
+      state.fileType = action.payload
+    },
+    cleanStatus(state) {
+      state.popup =  false
+      state.fileType = ''
+      state.downloadable = ''
+      state.loading = false
+    }, 
   },
   extraReducers: (builder) => {
     builder.addCase(fetchAllDownloads.fulfilled, (state, action: PayloadAction<any>) => {
@@ -56,6 +70,7 @@ const downloadSlice = createSlice({
     });
     builder.addCase(createDownload.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false
+      state.downloadable = action.payload[`${state.fileType}Link`]
     });
     builder.addCase(updateDownload.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false
@@ -68,5 +83,5 @@ const downloadSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus, setPopupStatus, setTrack } = downloadSlice.actions
+export const { setLoadingStatus, setPopupStatus, setTrack, setFileType, cleanStatus } = downloadSlice.actions
 export default downloadSlice.reducer
