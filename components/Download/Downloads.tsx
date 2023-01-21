@@ -68,6 +68,7 @@ const Downloads = ({ }) => {
                     <Popconfirm
                       placement="topLeft"
                       title="Are you sure to delete ?"
+                      // @ts-ignore 
                       description='Delete the task'
                       onConfirm={() => remove(download._id)}
                       okText="Remove"

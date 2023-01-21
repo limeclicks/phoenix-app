@@ -76,9 +76,8 @@ const downloadSlice = createSlice({
       state.loading = false
     });
     builder.addCase(removeDownload.fulfilled, (state, action: PayloadAction<any>) => {
-      // const index = findIndex( state.downloads, (download) => { return download._id === action.payload. } )
-      // state.downloads.splice(index, 1)
-      state.loading = false
+      const index = findIndex( state.downloads, (download) => { return download._id === action.payload._id } )
+      state.downloads.splice(index, 1)
     });
   },
 })

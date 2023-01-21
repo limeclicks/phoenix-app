@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { create, update, remove } from './services/playlist'
-import { createDownload } from './services/download' 
+import { createDownload, removeDownload } from './services/download' 
 interface INotification {
   message: string;
   description: string;
@@ -52,6 +52,11 @@ const notificationSlice = createSlice({
       state.message = 'Downloading Started!' 
       state.description = `Successfully added to download list. `
       state.type = 'success'
+    })
+    builder.addCase(removeDownload.fulfilled, (state, action: PayloadAction<any>) => {
+      state.message = 'Successfully removed!' 
+      state.description = `Download removed!`
+      state.type = 'warning'
     })
   }
 })
