@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../../store';
 import { setPopupStatus } from '../../store/downloadSlice';
 import TrackPlay from '../Tracks/TrackPlay';
-
+import ShareButtons from '../General/ShareButtons';
 
 const DownloadPopup = () => {
   const dispatch = useDispatch<AppDispatch>()

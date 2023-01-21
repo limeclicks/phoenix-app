@@ -8134,6 +8134,9 @@ ul.pagination {
     padding: 10px 20px 15px 20px;
 
     .download-track-play {
+      display: flex;
+      align-items: center;
+
       [alt='playIcon'] {
         margin-right: 10px;
       }

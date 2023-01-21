@@ -9,6 +9,7 @@ interface ITrackProps {
 }
 
 const TrackInfo = ({ track }: ITrackProps) => {
+
   return (
     <OverlayTrigger
       placement="top"
