@@ -45,10 +45,10 @@ const authSlice = createSlice({
 			state.status = action.payload
       state.error = ''
 		},
-    setLoadingStatus(state, action: PayloadAction<Boolean>) {
+    setLoadingStatus(state, action: PayloadAction<boolean>) {
 			state.loading = action.payload
 		},
-    logout(state, action: PayloadAction<Boolean>) {
+    logout(state, action: PayloadAction<boolean>) {
       delete state.user
       state.token = ''
 		},
