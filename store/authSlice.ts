@@ -27,6 +27,7 @@ interface IAuth {
   error: string;
   favorites: Array<ITrack>;
   user?: IUser;
+  faliure: boolean
 } 
 
 const initialState = {
@@ -35,6 +36,7 @@ const initialState = {
   error: '',
   loading: false,
   favorites: [],
+  faliure: false
 } as IAuth
 
 const authSlice = createSlice({
@@ -51,6 +53,7 @@ const authSlice = createSlice({
     logout(state, action: PayloadAction<boolean>) {
       delete state.user
       state.token = ''
+      state.faliure = true
 		},
   },
   extraReducers: (builder) => {
@@ -82,15 +85,11 @@ const authSlice = createSlice({
     builder.addCase(fetchProfile.fulfilled, (state, action: PayloadAction<any>) => {
       if (action.payload) {
         state.user = action.payload
-      } 
+        state.faliure = false
+      } else {
+        state.faliure = true
+      }
       state.loading = false
-    });
-
-    builder.addCase(updateProfile.fulfilled, (state, action: PayloadAction<any>) => {
-      state.loading = false
-      if (action.payload) {
-        state.user = action.payload
-      } 
     });
 
     builder.addCase(fetchFavorites.fulfilled, (state, action: PayloadAction<any>) => {

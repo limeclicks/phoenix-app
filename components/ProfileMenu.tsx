@@ -1,11 +1,23 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '../store';
 import user from "../styles/User.module.scss";
+import { setStatus } from "../store/authSlice";
 
 
 const ProfileMenu = () => {
   const router = useRouter();
+  const dispatch = useDispatch<AppDispatch>()
+  const { faliure } = useSelector((state: RootState) => state.auth);
+
+  useEffect(() => {
+    if (faliure) {
+      dispatch(setStatus('in'))
+      router.push('/', undefined, { shallow: true })
+    }
+  }, [faliure])
 
   return (
     <ul className={user.userNav}>
