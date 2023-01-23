@@ -2,11 +2,21 @@ import React, { useEffect } from "react";
 import { Form, Row, Col, Input, Button } from "antd"
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../../store';
+import { setLoadingStatus } from "../../store/authSlice";
+import { updateProfile } from "../../store/services/auth";
 
 const ProfileForm = () => {
   const dispatch = useDispatch<AppDispatch>()
   const { user, loading } = useSelector((state: RootState) => state.auth);
 
+  const onFinish = (values: any) => {
+    dispatch(setLoadingStatus(true))
+    dispatch(updateProfile(values))
+  };
+
+  const onFinishFailed = (errorInfo: any) => {
+    console.log('Failed:', errorInfo);
+  };
 
   return (
     <>
@@ -14,6 +24,8 @@ const ProfileForm = () => {
         name="Profile Info"
         layout="inline"
         autoComplete="off"
+        onFinish={onFinish}
+        onFinishFailed={onFinishFailed}
         initialValues={{ ...user }}
       >
         <Row gutter={12} className='mb-3'>

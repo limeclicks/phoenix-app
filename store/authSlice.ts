@@ -87,6 +87,7 @@ const authSlice = createSlice({
     });
 
     builder.addCase(updateProfile.fulfilled, (state, action: PayloadAction<any>) => {
+      state.loading = false
       if (action.payload) {
         state.user = action.payload
       } 
