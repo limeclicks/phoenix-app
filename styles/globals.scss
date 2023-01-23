@@ -8151,3 +8151,10 @@ ul.pagination {
     }
   }
 }
+
+.download-container {
+  .ant-card-head {
+    background-color: $headerColor !important;
+    color: $green-light !important;
+  }
+}

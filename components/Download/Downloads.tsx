@@ -74,7 +74,7 @@ const Downloads = ({ }) => {
       {!loading && downloads.length > 0 ?
         <>
           <p>If you need to License tracks that you downloaded, please add the name of your Work and click “License Track”.</p>
-          <Row gutter={12} >
+          <Row gutter={12} className="download-container" >
             {downloads.map((download) => {
               return (
                 <Col lg={6} md={8} sm={12} xs={24} >
@@ -98,8 +98,6 @@ const Downloads = ({ }) => {
                         music={fetchTrackAttr(download.track)}
                       />
                     </div>
-
-
                     <div className="download-card-attr" style={{ border: 'none', marginBottom: '6px' }} >
                       <div className='auto-suggest-drop-down' style={{ margin: '0px' }} >
                         <DebounceInput
