@@ -23,7 +23,7 @@ interface IUser {
 interface IAuth {
   token: string;
   status: string;
-  loading: Boolean;
+  loading: boolean;
   error: string;
   favorites: Array<ITrack>;
   user?: IUser;
