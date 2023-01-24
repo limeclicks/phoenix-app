@@ -3,22 +3,21 @@ import { Button } from 'antd'
 import { useDispatch, useSelector } from "react-redux"
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
-import JSZipUtils from 'jszip-utils';
 import { AppDispatch, RootState } from "../../store"
 import AuthRequired from '../Auth/AuthRequired'
+import { setLoadingStatus } from '../../store/playListSlice';
 
 const DownloadPlaylist = () => {
   const { current, loading } = useSelector((state: RootState) => { return state.playList })
+  const dispatch = useDispatch<AppDispatch>();
 
   const downloadTracks = () => {
-    let filename = 'MultiFilesDownload';
-    const urls = [
-      'https://dqmxqb27skyyh.cloudfront.net/29385040/29385040_oren-hadar_take-everything.json',
-      'https://dqmxqb27skyyh.cloudfront.net/29156446/29156446_the-frozen-ocean_skeleton-key.json',
-      'https://dqmxqb27skyyh.cloudfront.net/56800852/56800852_the-kelseys_fomo.json',
-    ];
+    dispatch(setLoadingStatus(true))
+    let filename = current.title;
+    const urls = current.trackItems.map( (track) => { return `${process.env.cloudFront}/${track.opusFile}` }  )
     const zip = new JSZip();
-    const folder = zip.folder('project');
+    const folder = zip.folder(current.title)
+
     urls.forEach((url) => {
       const blobPromise = fetch(url).then(function (response) {
         console.log({ response });
@@ -36,15 +35,20 @@ const DownloadPlaylist = () => {
 
     zip
       .generateAsync({ type: 'blob' })
-      .then((blob) => saveAs(blob, filename))
-      .catch((e) => console.log(e));
+      .then((blob) => {
+        saveAs(blob, filename)
+        dispatch(setLoadingStatus(false))
+      })
+      .catch((e) => {
+        dispatch(setLoadingStatus(false))
+      })
   };
 
 
 
   return (
     <AuthRequired action={downloadTracks} >
-      <Button className='btn btnMainLarge'>
+      <Button className='btn btnMainLarge' loading={loading} >
         <svg
           xmlns='http://www.w3.org/2000/svg'
           width='14.987'

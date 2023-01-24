@@ -21,7 +21,6 @@
     "file-saver": "^2.0.5",
     "jquery": "^3.6.1",
     "jszip": "^3.10.1",
-    "jszip-utils": "^0.1.0",
     "lodash": "^4.17.21",
     "moment": "^2.29.4",
     "next": "^13.0.0",

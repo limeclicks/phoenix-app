@@ -3,16 +3,16 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 import { updateThumbnail, updateBanner, create, show, my, curated, update, remove } from './services/playlist'
 
 export interface IPlayList {
-  drawer: Boolean,
-  editDrawer: Boolean,
-  loading: Boolean,
+  drawer: boolean,
+  editDrawer: boolean,
+  loading: boolean,
   thumbnail: string,
   banner: string,
   items: Array<any>,
   current: any,
   playlists: Array<any>,
-  removed: Boolean,
-  canEdit: Boolean
+  removed: boolean,
+  canEdit: boolean
 }
 
 const initialState = {
@@ -32,7 +32,7 @@ const playListSlice = createSlice({
   name: 'playList',
   initialState,
   reducers: {
-    setLoadingStatus(state, action: PayloadAction<Boolean>) {
+    setLoadingStatus(state, action: PayloadAction<boolean>) {
       state.loading = action.payload
     },
     updateItems(state, action: PayloadAction<any>) {
@@ -41,16 +41,16 @@ const playListSlice = createSlice({
     updateCurrent(state, action: PayloadAction<any>) {
       state.current = action.payload
     },
-    setDrawerStatus(state, action: PayloadAction<Boolean>) {
+    setDrawerStatus(state, action: PayloadAction<boolean>) {
       state.drawer = action.payload
     },
-    setEditDrawerStatus(state, action: PayloadAction<Boolean>) {
+    setEditDrawerStatus(state, action: PayloadAction<boolean>) {
       state.editDrawer = action.payload
     },
-    setRemovedStatus(state, action: PayloadAction<Boolean>) {
+    setRemovedStatus(state, action: PayloadAction<boolean>) {
       state.removed = action.payload
     },
-    setCanEdit(state, action: PayloadAction<Boolean>) {
+    setCanEdit(state, action: PayloadAction<boolean>) {
       state.canEdit = action.payload
     },
   },
