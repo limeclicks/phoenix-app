@@ -6,8 +6,8 @@ interface INotification {
   message: string;
   description: string;
   type: string
-  duration: number;
-  placement: string;
+  duration?: number;
+  placement?: string;
 }
 
 const initialState = {
@@ -30,6 +30,11 @@ const notificationSlice = createSlice({
       state.message = ''
       state.description =  ''
       state.type = ''
+    },
+    setNotification(state, action: PayloadAction<INotification>) {
+      state.message = action.payload.message
+      state.description = action.payload.description
+      state.type = action.payload.type
     },
   },
   extraReducers: (builder) => {
@@ -61,5 +66,5 @@ const notificationSlice = createSlice({
   }
 })
 
-export const { displayNotification, emptyNotification } = notificationSlice.actions
+export const { displayNotification, emptyNotification, setNotification } = notificationSlice.actions
 export default notificationSlice.reducer
