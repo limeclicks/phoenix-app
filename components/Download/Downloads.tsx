@@ -77,7 +77,7 @@ const Downloads = ({ }) => {
           <Row gutter={12} className="download-container" >
             {downloads.map((download) => {
               return (
-                <Col lg={6} md={8} sm={12} xs={24} >
+                <Col lg={6} md={8} sm={12} xs={24} key={download._id} >
                   <Card title={moment(download.createdAt).format("MMM Do, YYYY")} hoverable extra={
                     <Popconfirm
                       placement="topLeft"
@@ -126,8 +126,8 @@ const Downloads = ({ }) => {
           </Row>
           <div className='mt-3 text-center'>
             {loading ?
-                        <InfinitySpin width='200' color='#C1D72E' />
-            :
+              <InfinitySpin width='200' color='#C1D72E' />
+              :
               <ReactPaginate
                 nextLabel='next'
                 previousLabel='prev'
