@@ -6,7 +6,7 @@ const FAQs: NextPage = () => {
     <>
       <Head>
         <title>Audiosocket - FAQ's</title>
-        <meta name='description' content='Audiosocket - FAQ's' />
+        <meta name='description' content="Audiosocket - FAQ's" />
         <link rel='icon' href='/favicon.ico' />
       </Head>
 
