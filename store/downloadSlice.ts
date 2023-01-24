@@ -3,7 +3,6 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 import { createDownload, removeDownload, updateDownload, fetchAllDownloads } from './services/download'
 import { findIndex } from 'lodash'
 import { ITrack } from './tracksSlice'
-import { bool } from 'aws-sdk/clients/signer'
 
 export interface IDTrack {
   _id: string,
