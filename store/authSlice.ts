@@ -92,6 +92,14 @@ const authSlice = createSlice({
       state.loading = false
     });
 
+    builder.addCase(updateProfile.fulfilled, (state, action: PayloadAction<any>) => {
+      state.loading = false
+      if (action.payload) {
+        state.user = action.payload
+      } 
+    });
+
+
     builder.addCase(fetchFavorites.fulfilled, (state, action: PayloadAction<any>) => {
       state.favorites = action.payload
       state.loading = false
