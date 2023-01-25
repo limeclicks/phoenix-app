@@ -30,7 +30,7 @@ const DownloadPlaylist = () => {
         }
       });
       const splitPartsUrl = url.split('/')
-      const name = splitPartsUrl[splitPartsUrl.length - 1]
+      const name = `Audiosocket_${splitPartsUrl[splitPartsUrl.length - 1].replace("_compressed", "")}`
       // @ts-ignore
       folder.file(name, blobPromise);
     });
