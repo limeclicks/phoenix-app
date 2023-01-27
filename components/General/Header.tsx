@@ -24,7 +24,6 @@ function Header() {
     if (!loading && !store) {
       dispatch(setLoadingStatus(true))
       dispatch(fetchStore(window.location.hostname))
-
     }
   }, [])
 
