@@ -5,10 +5,12 @@ const nextConfig = {
   env: {
     baseUrl: process.env.BASE_URL,
     cloudFront: process.env.CLOUD_FRONT,
+    assetsUrl: process.env.ASSETS_URL,
   },
   publicRuntimeConfig: {
     baseUrl: process.env.BASE_URL,
     cloudFront: process.env.CLOUD_FRONT,
+    assetsUrl: process.env.ASSETS_URL,
   },
 }
 

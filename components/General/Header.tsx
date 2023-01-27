@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Nav from "react-bootstrap/Nav";
 import Link from "next/link";
 import Navbar from "react-bootstrap/Navbar";
@@ -10,11 +10,23 @@ import logo from "../../images/logoAudiosocket.svg";
 import { useRouter } from "next/router";
 import AuthControl from "../Auth/AuthControl";
 import { setStatus } from "../../store/authSlice";
+import { setLoadingStatus } from "../../store/storesSlice";
+import { fetchStore } from "../../store/services/stores";
+import { InfinitySpin } from "react-loader-spinner";
 
 function Header() {
   const router = useRouter()
   const dispatch = useDispatch<AppDispatch>()
   const { user } = useSelector((state: RootState) => state.auth)
+  const { loading, store } = useSelector((state: RootState) => state.stores)
+
+  useEffect(() => {
+    if (!loading && !store) {
+      dispatch(setLoadingStatus(true))
+      dispatch(fetchStore(window.location.hostname))
+
+    }
+  }, [])
 
   const playlistRoutes = ["/curatedplaylist", "/myplaylists", "/creatorkit"];
   return (
@@ -26,14 +38,36 @@ function Header() {
           variant='dark'
           className='custom-nav'>
           <Navbar.Brand>
-            <Link href='/'>
-              <Image
-                src={logo}
-                unoptimized={true}
-                alt='LOGO'
-                className='logo-icon'
+            {loading ?
+              <InfinitySpin
+                // @ts-ignore
+                height="100"
+                width="100"
+                color="#C1D72E"
+                ariaLabel="audio-loading"
+                wrapperStyle={{}}
+                wrapperClass="wrapper-class"
+                visible={true}
               />
-            </Link>
+              :
+              <>
+                {store ?
+                  <Link href='/'>
+                    <img className='logo-icon' src={store.logo} alt='logo' />
+                  </Link>
+                  :
+                  <Link href='/'>
+                    <Image
+                      src={logo}
+                      unoptimized={true}
+                      alt='LOGO'
+                      className='logo-icon'
+                    />
+                  </Link>
+                }
+              </>
+
+            }
           </Navbar.Brand>
           <Navbar.Toggle aria-controls='responsive-navbar-nav' />
           <Navbar.Collapse id='responsive-navbar-nav'>

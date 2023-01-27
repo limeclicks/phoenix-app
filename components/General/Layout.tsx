@@ -1,6 +1,5 @@
 import React from "react";
 import dynamic from "next/dynamic";
-import Header from "./Header";
 import Footer from "./Footer";
 import { useRouter } from "next/router";
 import Notification from './Notification';
@@ -8,6 +7,10 @@ import ProfileMenu from "../ProfileMenu";
 import user from "../../styles/User.module.scss";
 
 const AudioPlayer = dynamic(() => import("../AudioPlayer"), {
+  ssr: false,
+});
+
+const Header = dynamic(() => import("./Header"), {
   ssr: false,
 });
 

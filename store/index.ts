@@ -7,6 +7,7 @@ import tracksSlice from './tracksSlice'
 import searchSlice from './searchSlice'
 import mappingSlice from './mappingSlice'
 import notificationSlice from './notificationSlice'
+import storesSlice from './storesSlice'
 
 export const store = configureStore({
   reducer: {
@@ -17,7 +18,8 @@ export const store = configureStore({
     tracks: tracksSlice,
     search: searchSlice,
     mappings: mappingSlice,
-    notification: notificationSlice
+    notification: notificationSlice,
+    stores: storesSlice
   },
 })
 
