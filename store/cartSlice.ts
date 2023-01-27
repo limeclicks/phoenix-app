@@ -2,19 +2,9 @@ import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 
 export interface ICartItems {
-  id: string,
-  name: string,
-  vanityUrl: string,
-  logo: string,
-  color: string,
-  collections: Array<string>,
-  internal: boolean,
-  active: boolean,
-  licensingType: boolean,
-  licenses: Array<{
-    name: string,
-    price: number
-  }>
+  workingTitle?: string,
+  id: number,
+  licenseId: string,
 }
 
 export interface ICart {
@@ -30,7 +20,7 @@ const initialState = {
   workingTitle: ''
 } as ICart
 
-const storesSlice = createSlice({
+const cartSlice = createSlice({
 	name: 'cart',
 	initialState,
 	reducers: {
@@ -52,5 +42,5 @@ const storesSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus } = storesSlice.actions
-export default storesSlice.reducer
+export const { setLoadingStatus } = cartSlice.actions
+export default cartSlice.reducer

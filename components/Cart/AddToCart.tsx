@@ -1,10 +1,23 @@
+import { cloneDeep, findIndex } from 'lodash';
 import React from 'react'
 import { OverlayTrigger, Tooltip } from 'react-bootstrap'
+import { useDispatch, useSelector } from 'react-redux'
+import { AppDispatch, RootState } from '../../store';
+import { ITrack } from '../../store/tracksSlice'
 import AuthRequired from '../Auth/AuthRequired'
 
-const AddToCart = () => {
+const AddToCart = ({track}: { track: ITrack }) => {
+  const dispatch = useDispatch<AppDispatch>()
+  const { items, loading } = useSelector((state: RootState) => state.cart)
 
-  const updateCart = () => {
+  const updateCart = ({ track }: { track: ITrack }) => {
+    const tempItems = cloneDeep(items)
+    const exists = findIndex( items, (item) => { return item.id === track.id } )
+    if (exists > -1) {
+
+    } else {
+      
+    }
     console.log("Add to cart")
   }
 

@@ -22,7 +22,7 @@ const TrackIcons = ({ track }: ITrackProps) => {
         <AddToFavorites id={track.id} />  
         <DownloadIcon track={track} />
         <AddToPlaylist track={track} />
-        <AddToCart />
+        <AddToCart track={track} />
         <Dropdown>
           <OverlayTrigger overlay={<Tooltip>More</Tooltip>}>
             <Dropdown.Toggle

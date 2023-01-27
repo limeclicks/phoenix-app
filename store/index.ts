@@ -8,10 +8,12 @@ import searchSlice from './searchSlice'
 import mappingSlice from './mappingSlice'
 import notificationSlice from './notificationSlice'
 import storesSlice from './storesSlice'
+import cartSlice from './cartSlice'
 
 export const store = configureStore({
   reducer: {
     auth: authSlice,
+    cart: cartSlice,
     download: downloadSlice,
     player: playerSlice,
     playList: playListSlice,

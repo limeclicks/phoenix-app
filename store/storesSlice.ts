@@ -42,6 +42,9 @@ const storesSlice = createSlice({
       state.loading = false;
       state.store = action.payload;
     });
+    builder.addCase(fetchStore.rejected, (state, action: PayloadAction<any>) => {
+      state.loading = false;
+    });
   },
 })
 
