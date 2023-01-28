@@ -22,3 +22,17 @@ export const uploader = async (type: string, file: iFile) => {
   const uploadRes = await fetch(response.data.presignedURL, requestOptions)
   return uploadRes.url.split('?')[0]
 }
+
+export const uploadUserSearch = async (filePath: string, file: any) => {
+   const response = await baseAxios.post(`/signer`, {
+    filename: filePath,
+    filetype: file.filetype
+  })
+  const requestOptions = {
+    method: 'PUT',
+    headers: { 'Content-Type': file.filetype },
+    body: file
+  };
+  const uploadRes = await fetch(response.data.presignedURL, requestOptions)
+  return uploadRes.url.split('?')[0]
+}

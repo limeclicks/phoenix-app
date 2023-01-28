@@ -7,7 +7,7 @@ export interface ISearch {
 	sort: any;
 	limit: number;
 	page: number;
-	loading: Boolean;
+	loading: boolean;
 	suggestions: Array<IMapping>;
 }
 
@@ -43,10 +43,10 @@ const searchSlice = createSlice({
 		updateQuery(state, action: PayloadAction<ISearch>) {
 			state.query = action.payload.query
 		},
-		setLoadingStatus(state, action: PayloadAction<Boolean>) {
+		setLoadingStatus(state, action: PayloadAction<boolean>) {
 			state.loading = action.payload
 		},
-		emptySuggestions(state, action: PayloadAction<Boolean>) {
+		emptySuggestions(state, action: PayloadAction<boolean>) {
 			state.suggestions = []
 		},
 	},

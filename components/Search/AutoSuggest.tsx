@@ -12,6 +12,7 @@ import { setLoadStatus } from '../../store/tracksSlice';
 import { cloneDeep, findIndex, groupBy, isEmpty } from 'lodash';
 import { fetchExtraMappings } from '../../store/services/mappings';
 import { fetchTracks } from '../../store/services/track';
+import UploadTrack from './UploadTrack';
 
 const AutoSuggest = () => {
   const dispatch = useDispatch<AppDispatch>()
@@ -121,15 +122,9 @@ const AutoSuggest = () => {
           <Button type='primary'
             className='txt-search-btn'
             onClick={(e) => triggerFreeSearch()}
-            // @ts-ignore
-            loading={loading || tLoading || false}
+            loading={tLoading}
           >Search</Button>
-          <Button
-            type='primary'
-            className='upload-track-btn'
-            // @ts-ignore
-            loading={loading || tLoading}
-          >Upload Track</Button>
+          <UploadTrack />
         </Col>
       </Row>
     </div>
