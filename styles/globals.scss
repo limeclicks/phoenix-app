@@ -8158,3 +8158,9 @@ ul.pagination {
     color: $green-light !important;
   }
 }
+
+.upload-track-search{
+  .ant-upload-list-item-container{
+    display: none;
+  }
+}

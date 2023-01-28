@@ -45,7 +45,7 @@ const UploadTrack = () => {
 
 
   return (
-    <Upload customRequest={({ file, onError, onSuccess, onProgress }) => uploadSearchTrack(file, onError, onSuccess, onProgress)} >
+    <Upload className='upload-track-search' customRequest={({ file, onError, onSuccess, onProgress }) => uploadSearchTrack(file, onError, onSuccess, onProgress)} >
       <Button
         type='primary'
         className='upload-track-btn'

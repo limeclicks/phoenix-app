@@ -10,7 +10,7 @@ export interface ITrack {
   album: string,
   catalogs: Array<string>,
   duration: number,
-  featured: Boolean,
+  featured: boolean,
   genres: Array<string>,
   instruments: Array<string>,
   language: string,
@@ -41,7 +41,7 @@ interface Tracks {
   totalPages: number,
   currentPage: number,
   limit: number,
-  loading: Boolean,
+  loading: boolean,
   order: Array<string>
 }
 
@@ -60,7 +60,7 @@ const playerSlice = createSlice({
   name: 'track',
   initialState,
   reducers: {
-    setLoadStatus(state, action: PayloadAction<Boolean>) {
+    setLoadStatus(state, action: PayloadAction<boolean>) {
       state.loading = action.payload
     },
   },
