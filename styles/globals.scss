@@ -1154,29 +1154,6 @@ footer {
 
       .licensePriceOption {
         @include flex(1);
-
-        form {
-          .form-check {
-            padding-left: 0;
-          }
-
-          .labelBetweenForm {
-            font-size: 16px;
-            font-weight: 500;
-            line-height: 1.31;
-            letter-spacing: -0.4px;
-            margin-block: 12px;
-          }
-        }
-
-        .quriesAddress {
-          font-size: 14px;
-          font-weight: 400;
-          line-height: 1.5;
-          letter-spacing: -0.35px;
-          padding-right: 25px;
-          margin-bottom: 0;
-        }
       }
 
     }
@@ -8147,11 +8124,13 @@ ul.pagination {
 
 .single-track-container {
   font-family: apertura, sans-serif !important;
+
   .ant-modal-header {
     padding-bottom: 10px;
     margin-bottom: 20px;
     border-bottom: 1px $extraLightGrey solid;
   }
+
   .discountOffer {
     max-width: 238px;
     width: 100%;
@@ -8176,4 +8155,47 @@ ul.pagination {
       }
     }
   }
+
+  .ant-radio-wrapper {
+    font-family: apertura, sans-serif !important;
+    display: block;
+    padding-bottom: 8px;
+    position: relative;
+    font-size: 16px;
+    line-height: normal;
+    cursor: pointer;
+    letter-spacing: -.4px;
+  }
+
+  form {
+    .form-check {
+      padding-left: 0;
+    }
+
+    .labelBetweenForm {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.31;
+      letter-spacing: -0.4px;
+      margin-block: 12px;
+    }
+  }
+
+  h5 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.31;
+    letter-spacing: -.4px;
+    margin-block: 12px;
+  }
+
+  .quriesAddress {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.35px;
+    padding-right: 25px;
+    margin-bottom: 0;
+  }
+
 }

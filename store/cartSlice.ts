@@ -1,10 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
+import { ITrack } from './tracksSlice'
+import { ILicense } from './storesSlice'
 
 export interface ICartItems {
   workingTitle?: string,
-  id: number,
-  licenseId: string,
+  track: ITrack,
+  license: ILicense
 }
 
 export interface ICart {
@@ -42,5 +44,5 @@ const cartSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus } = cartSlice.actions
+export const { setLoadingStatus, setWorkingTitle, setCartItems} = cartSlice.actions
 export default cartSlice.reducer

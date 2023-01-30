@@ -3,6 +3,12 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 import { fetchMappings, fetchPlaylistMappings } from './services/mappings'
 import { fetchStore } from './services/stores'
 
+export interface ILicense {
+  id: string,
+  name: string,
+  price: number
+}
+
 export interface IStore {
   id: string,
   name: string,
@@ -12,12 +18,8 @@ export interface IStore {
   collections: Array<string>,
   internal: boolean,
   active: boolean,
-  licensingType: boolean,
-  licenses: Array<{
-    id: string,
-    name: string,
-    price: number
-  }>
+  licensingType: string,
+  licenses: Array<ILicense>
 }
 
 export interface IStores {

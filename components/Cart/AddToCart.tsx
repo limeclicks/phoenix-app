@@ -1,9 +1,10 @@
-import { Modal, Radio } from 'antd';
-import { cloneDeep, findIndex } from 'lodash';
-import React, { useState } from 'react'
+import { Modal, Radio, Button } from 'antd';
+import { cloneDeep, find, findIndex } from 'lodash';
+import React, { useEffect, useState } from 'react'
 import { Row, Col, OverlayTrigger, Tooltip } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import { AppDispatch, RootState, store } from '../../store';
+import { setCartItems } from '../../store/cartSlice';
 import { setLoadingStatus } from '../../store/storesSlice';
 import { ITrack } from '../../store/tracksSlice'
 import AuthRequired from '../Auth/AuthRequired'
@@ -11,26 +12,54 @@ import AuthRequired from '../Auth/AuthRequired'
 const AddToCart = ({ track }: { track: ITrack }) => {
   const dispatch = useDispatch<AppDispatch>()
   const { items, loading } = useSelector((state: RootState) => state.cart)
-  const { store } = useSelector((state: RootState) => state.stores )
+  const { store } = useSelector((state: RootState) => state.stores)
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectLicense, setSelectLicense] = useState(null);
 
   const handleCancel = () => {
     setIsModalOpen(false);
   };
 
-  const updateCart = (track: ITrack) => {
+  const openSinglePopUp = () => {
+    if (store && store.licensingType === 'single') {
+      setIsModalOpen(true)
+    } else {
+      updateCart()
+    }
+  }
+
+  const updateCart = () => {
     const tempItems = cloneDeep(items)
     const exists = findIndex(items, (item) => { return item.id === track.id })
     if (exists > -1) {
-      debugger
+      tempItems.splice(exists, 1)
     } else {
-      setIsModalOpen(true)
+      selectLicense ? tempItems.push({
+        license: selectLicense,
+        track: track
+      }) : ''
     }
+    dispatch(setCartItems(tempItems))
+    setIsModalOpen(false)
+  }
+
+  const licenseSelected = (license) => {
+    if (store) {
+      const licensed = find(store.licenses, (lic) => { return lic.id === license.target.value })
+      if (licensed) {
+        // @ts-ignore
+        setSelectLicense(licensed)
+      }
+    }
+  }
+
+  const addToCart = () => {
+    debugger
   }
 
   return (
     <>
-      <AuthRequired action={() => updateCart(track)} >
+      <AuthRequired action={() => openSinglePopUp()} >
         <OverlayTrigger overlay={<Tooltip>Add to Cart</Tooltip>}>
           <a>
             <svg
@@ -130,13 +159,17 @@ const AddToCart = ({ track }: { track: ITrack }) => {
           </a>
         </OverlayTrigger>
         <Modal title={`License Track #${track.id}`} open={isModalOpen} onCancel={handleCancel} footer={false} className='single-track-container' >
+
           <Row>
             <Col span="12">
-              <Radio.Group>
-                { store?.licenses.map( (license) => {
-                  return <Radio value={license.id}>{license.name}</Radio>    
-                }) }
-              </Radio.Group>
+              {store?.licenses.map((license) => {
+                // @ts-ignore
+                return <Radio value={license.id} checked={license.id === selectLicense?.id} onClick={(lic) => licenseSelected(lic)} >
+                  {license.name} - ${license.price}
+                </Radio>
+              })}
+              <h5>Not finding the license you need?</h5>
+              <p className="quriesAddress">Have a question? Email us at info@audiosocket.com to get personal assistance.</p>
             </Col>
             <Col span="12">
               <div className="discountOffer">
@@ -147,6 +180,14 @@ const AddToCart = ({ track }: { track: ITrack }) => {
                   <a className="btn btnMainSmall">View Plans &amp; Pricing</a>
                 </div>
               </div>
+            </Col>
+          </Row>
+          <Row>
+            <Col span={24}>
+              <Button type='primary' size='large' style={{ width: '100%', marginTop: '15px' }} disabled={!selectLicense} onClick={() => updateCart()} >
+                {/* @ts-ignore */}
+                Checkout and License Track - ${selectLicense?.price}
+              </Button>
             </Col>
           </Row>
         </Modal>
