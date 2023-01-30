@@ -14,6 +14,7 @@ export interface IStore {
   active: boolean,
   licensingType: boolean,
   licenses: Array<{
+    id: string,
     name: string,
     price: number
   }>

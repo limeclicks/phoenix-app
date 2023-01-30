@@ -18,6 +18,10 @@ interface IUser {
   youtubeUrl: string;
   favoritesMusic: Array<number>;
   followArtists: Array<string>;
+  active: boolean;
+  canDownload: boolean;
+  store: string;
+  license: string;
 }
 
 interface IAuth {

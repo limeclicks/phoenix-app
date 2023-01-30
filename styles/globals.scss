@@ -1179,30 +1179,6 @@ footer {
         }
       }
 
-      .discountOffer {
-        max-width: 238px;
-        width: 100%;
-        padding: 20px 20px 22px;
-        border-radius: 20px;
-        border: 1px solid $textClr;
-        text-align: center;
-
-        h4 {
-          font-size: 18px;
-          font-weight: 500;
-          line-height: 1.28;
-          letter-spacing: -0.45px;
-        }
-
-        .discountContent {
-          p {
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 1.5;
-            letter-spacing: -0.35px;
-          }
-        }
-      }
     }
 
     .modalLicenseInfo {
@@ -7754,7 +7730,8 @@ ul.pagination {
   .upload-track-btn {
     width: 90%;
     margin-left: 10%;
-    span{
+
+    span {
       padding-right: 10px;
     }
   }
@@ -8162,8 +8139,41 @@ ul.pagination {
   }
 }
 
-.upload-track-search{
-  .ant-upload-list-item-container{
+.upload-track-search {
+  .ant-upload-list-item-container {
     display: none;
+  }
+}
+
+.single-track-container {
+  font-family: apertura, sans-serif !important;
+  .ant-modal-header {
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px $extraLightGrey solid;
+  }
+  .discountOffer {
+    max-width: 238px;
+    width: 100%;
+    padding: 20px 20px 22px;
+    border-radius: 20px;
+    border: 1px solid $textClr;
+    text-align: center;
+
+    h4 {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.45px;
+    }
+
+    .discountContent {
+      p {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: -0.35px;
+      }
+    }
   }
 }

@@ -1,29 +1,36 @@
+import { Modal, Radio } from 'antd';
 import { cloneDeep, findIndex } from 'lodash';
-import React from 'react'
-import { Modal, OverlayTrigger, Tooltip } from 'react-bootstrap'
+import React, { useState } from 'react'
+import { Row, Col, OverlayTrigger, Tooltip } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '../../store';
+import { AppDispatch, RootState, store } from '../../store';
+import { setLoadingStatus } from '../../store/storesSlice';
 import { ITrack } from '../../store/tracksSlice'
 import AuthRequired from '../Auth/AuthRequired'
 
 const AddToCart = ({ track }: { track: ITrack }) => {
   const dispatch = useDispatch<AppDispatch>()
   const { items, loading } = useSelector((state: RootState) => state.cart)
+  const { store } = useSelector((state: RootState) => state.stores )
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const updateCart = ({ track }: { track: ITrack }) => {
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
+
+  const updateCart = (track: ITrack) => {
     const tempItems = cloneDeep(items)
     const exists = findIndex(items, (item) => { return item.id === track.id })
     if (exists > -1) {
-
+      debugger
     } else {
-
+      setIsModalOpen(true)
     }
-    console.log("Add to cart")
   }
 
   return (
     <>
-      <AuthRequired action={updateCart} >
+      <AuthRequired action={() => updateCart(track)} >
         <OverlayTrigger overlay={<Tooltip>Add to Cart</Tooltip>}>
           <a>
             <svg
@@ -122,7 +129,27 @@ const AddToCart = ({ track }: { track: ITrack }) => {
             </svg>
           </a>
         </OverlayTrigger>
-        
+        <Modal title={`License Track #${track.id}`} open={isModalOpen} onCancel={handleCancel} footer={false} className='single-track-container' >
+          <Row>
+            <Col span="12">
+              <Radio.Group>
+                { store?.licenses.map( (license) => {
+                  return <Radio value={license.id}>{license.name}</Radio>    
+                }) }
+              </Radio.Group>
+            </Col>
+            <Col span="12">
+              <div className="discountOffer">
+                <h4>Save money with unlimited music licenses</h4>
+                <hr />
+                <div className="discountContent">
+                  <p>For the same price as a single track license, get an unlimited subscription.</p>
+                  <a className="btn btnMainSmall">View Plans &amp; Pricing</a>
+                </div>
+              </div>
+            </Col>
+          </Row>
+        </Modal>
       </AuthRequired>
     </>
 
