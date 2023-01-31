@@ -10,11 +10,14 @@ import { AppDispatch, RootState } from '../../store'
 import { setLoadingStatus, logout } from '../../store/authSlice'
 import { localStoreDelete } from '../../store/services/baseAxios'
 import { fetchProfile } from '../../store/services/auth'
+import { localStoreGet } from "../../store/services/baseAxios";
+import { setCartItems } from "../../store/cartSlice";
 
 const AuthControl = () => {
   const router = useRouter()
   const dispatch = useDispatch<AppDispatch>()
   const { loading, user } = useSelector((state: RootState) => state.auth)
+  const { items } = useSelector((state: RootState) => state.cart)
 
   useEffect( () => {
     if(!loading && !user) {
@@ -22,6 +25,14 @@ const AuthControl = () => {
       dispatch(fetchProfile())
     }
   },[])
+
+  useEffect(() => {
+    const cart = localStoreGet('cart')
+    if (cart) {
+      dispatch(setCartItems(JSON.parse(cart)))
+    }
+  },[])
+
 
   const signOut = () => {
     dispatch(logout(true))
@@ -206,7 +217,7 @@ const AuthControl = () => {
                       </g>
                     </g>
                   </svg>
-                  {/* {cartCount > 0 && <span className="cartBadge">{cartCount}</span>} */}
+                  {items.length > 0 && <span className="cartBadge">{items.length}</span>}
                 </Nav.Link>
               </>
               : <>

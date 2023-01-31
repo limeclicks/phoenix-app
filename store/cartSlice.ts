@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { ITrack } from './tracksSlice'
 import { ILicense } from './storesSlice'
+import { localStoreSave } from './services/baseAxios'
 
 export interface ICartItems {
   workingTitle?: string,
@@ -34,6 +35,7 @@ const cartSlice = createSlice({
     },    
     setCartItems(state, action: PayloadAction<Array<ICartItems>>) {
       state.items = action.payload
+      localStoreSave('cart', JSON.stringify(action.payload))
     },
   },
   extraReducers: (builder) => {
