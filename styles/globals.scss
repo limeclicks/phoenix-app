@@ -2326,18 +2326,6 @@ hr {
     }
   }
 
-  .playButtonIcon {
-    margin-top: 18px;
-    margin-left: 10px;
-  }
-
-  .PlayTitle {
-    display: inline-block;
-    font-weight: 700;
-    font-size: 16px;
-    font-family: apertura, sans-serif !important;
-  }
-
   .duration {
     padding-inline: 24px !important;
   }
@@ -2803,16 +2791,6 @@ hr {
         span {
           font-weight: 400;
         }
-      }
-    }
-
-    .totalPrice {
-      white-space: nowrap;
-
-      span {
-        font-size: 22px;
-        line-height: 1.23;
-        letter-spacing: -0.55px;
       }
     }
   }
@@ -8198,4 +8176,44 @@ ul.pagination {
     margin-bottom: 0;
   }
 
+}
+
+.cart-container{
+  padding-bottom: 20px;
+  .cart-table-header{
+    padding-top: 20px;
+    border-bottom: 1px $grey-border solid;
+    .ant-col{
+      color: $middleGrey;
+      font-weight: 400;
+      font-size: 16px !important;
+    }
+  }
+  .cart-item{
+    border-bottom: 1px $grey-border solid;
+  }
+  .totalPrice {
+    white-space: nowrap;
+    text-align: right;
+    span {
+      font-size: 22px;
+      line-height: 1.23;
+      letter-spacing: -0.55px;
+    }
+  }
+  .ant-card{
+    border-color: $darkGrey;
+  }
+}
+
+.playButtonIcon {
+  margin-top: 18px;
+  margin-left: 10px;
+}
+
+.PlayTitle {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 16px;
+  font-family: apertura, sans-serif !important;
 }

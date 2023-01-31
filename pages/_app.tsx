@@ -11,6 +11,7 @@ function MyApp({ Component, pageProps }: AppProps) {
       theme={{
         token: {
           colorPrimary: '#C1D72E',
+          fontFamily: 'apertura, sans-serif'
         },
       }}
     >

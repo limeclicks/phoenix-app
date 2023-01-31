@@ -37,6 +37,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   const updateCart = () => {
     const tempItems = cloneDeep(items)
+    // @ts-ignore
     const exists = findIndex(items, (item) => { return item.id === track.id })
     if (exists > -1) {
       tempItems.splice(exists, 1)
@@ -58,10 +59,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
         setSelectLicense(licensed)
       }
     }
-  }
-
-  const addToCart = () => {
-    debugger
   }
 
   return (
