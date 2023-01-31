@@ -96,7 +96,7 @@ const Cart = ({ }) => {
                 <Switch onChange={() => setworkingTitleSwtich(!workingTitleSwtich)} /> My cart has tracks for multiple videos/works
               </div>
 
-              <Button type='primary' size='large' className='w-100' >
+              <Button type='primary' size='large' className='w-100' disabled={items.length === 0} >
                 Checkout and License Tracks - ${sumBy(items, (item) => { return item.license.price })}
               </Button>
               <p className='mt-1 text-center' >
