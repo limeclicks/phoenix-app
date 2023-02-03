@@ -50,7 +50,7 @@ const Cart = ({ }) => {
         </Row>
         {items.map((item) => {
           return (
-            <Row className='cart-item' >
+            <Row className='cart-item' key={`cart-item-${item.track.id}`} >
               <Col span={8}>
                 <TrackPlay music={item.track} />
               </Col>

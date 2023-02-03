@@ -167,7 +167,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
           <Col span="12">
             {store?.licenses.map((license) => {
               // @ts-ignore
-              return <Radio value={license.id} checked={license.id === selectLicense?.id} onClick={(lic) => licenseSelected(lic)} >
+              return <Radio value={license.id} checked={license.id === selectLicense?.id} onClick={(lic) => licenseSelected(lic)} key={`license-${license.id}`} >
                 {license.name} - ${license.price}
               </Radio>
             })}
