@@ -1,17 +1,26 @@
 import { Card, Row, Col, Form, Button, Popconfirm, Input, Switch } from 'antd';
 import { cloneDeep, sumBy, findIndex, isEmpty, uniq, compact } from 'lodash';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import { FaTrashAlt } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../../store';
-import { ICartItems, setCartItems, setWorkingTitle } from '../../store/cartSlice';
+import { ICartItems, setCartItems, setLoadingStatus, setWorkingTitle } from '../../store/cartSlice';
+import { createLicense } from '../../store/services/license';
 import TrackInfo from '../Tracks/TrackInfo';
 import TrackPlay from '../Tracks/TrackPlay';
 
 const Cart = ({ }) => {
   const dispatch = useDispatch<AppDispatch>()
-  const { items, workingTitle } = useSelector((state: RootState) => state.cart)
+  const router = useRouter()
+  const { loading, items, workingTitle, redirect } = useSelector((state: RootState) => state.cart)
   const [workingTitleSwtich, setworkingTitleSwtich] = useState(true)
+
+  useEffect( () => {
+    if(redirect) {
+      router.push('/user/licenses')
+    }
+  }, [redirect])
 
   const updateCartWorkingTitle = (event: any) => {
     dispatch(setWorkingTitle(event.target.value))
@@ -48,7 +57,27 @@ const Cart = ({ }) => {
       })))
       return (checkWorkingTitles.length === 1) && checkWorkingTitles[0]
     }
-    return false
+  }
+
+  const checkOutCart = () => {
+    dispatch(setLoadingStatus(true))
+    const payload = {
+      items: items.map( (item) => {
+        return {
+          licencingInfo: item.license,
+          trackInfo: {
+            id: item.track.id,
+            title: item.track.title
+          }
+        }
+      })
+    }
+    if(workingTitleSwtich) {
+      payload['workingTitle'] = workingTitle;
+      dispatch(createLicense(payload))
+    } else {
+      dispatch(createLicense(payload))
+    }
   }
 
   return (
@@ -118,7 +147,7 @@ const Cart = ({ }) => {
                 <Switch onChange={() => setworkingTitleSwtich(!workingTitleSwtich)} /> My cart has tracks for multiple videos/works
               </div>
 
-              <Button type='primary' size='large' className='w-100' disabled={enableCheckout()}  >
+              <Button type='primary' size='large' className='w-100' disabled={enableCheckout()} onClick={ ()=> checkOutCart() } loading={loading}  >
                 Checkout and License Tracks - ${sumBy(items, (item) => { return item.license.price })}
               </Button>
               <p className='mt-1 text-center' >

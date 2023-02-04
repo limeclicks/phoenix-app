@@ -1,35 +1,18 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { fetchStore } from './services/stores'
 
-export interface IStore {
-  id: string,
-  name: string,
-  vanityUrl: string,
-  logo: string,
-  color: string,
-  collections: Array<string>,
-  internal: boolean,
-  active: boolean,
-  licensingType: boolean,
-  licenses: Array<{
-    name: string,
-    price: number
-  }>
-}
-
-export interface IStores {
-  store?: IStore,
+export interface ILicenses {
+  licenses: Array<any>,
   loading: boolean
 }
 
-
 const initialState = {
+  licenses: [],
   loading: false
-} as IStores
+} as ILicenses
 
 const storesSlice = createSlice({
-	name: 'stores',
+	name: 'licenses',
 	initialState,
 	reducers: {
     setLoadingStatus(state, action: PayloadAction<boolean>) {
@@ -37,10 +20,9 @@ const storesSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(fetchStore.fulfilled, (state, action: PayloadAction<IStore>) => {
-      state.loading = false;
-      state.store = action.payload;
-    });
+    // builder.addCase(createLicense.fulfilled, (state, action: PayloadAction<any>) => {
+    //   state.loading = false;
+    // });
   },
 })
 

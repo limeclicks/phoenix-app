@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authSlice from './authSlice'
 import downloadSlice from './downloadSlice'
+import licensesSlice from './licensesSlice'
 import playerSlice from './playerSlice'
 import playListSlice from './playListSlice'
 import tracksSlice from './tracksSlice'
@@ -15,6 +16,7 @@ export const store = configureStore({
     auth: authSlice,
     cart: cartSlice,
     download: downloadSlice,
+    licenses: licensesSlice,
     player: playerSlice,
     playList: playListSlice,
     tracks: tracksSlice,

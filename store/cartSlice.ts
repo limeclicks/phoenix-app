@@ -1,8 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
+import { createLicense } from './services/license';
 import { ITrack } from './tracksSlice'
 import { ILicense } from './storesSlice'
-import { localStoreSave } from './services/baseAxios'
+import { localStoreSave, localStoreDelete } from './services/baseAxios'
 
 export interface ICartItems {
   workingTitle?: string,
@@ -13,6 +14,7 @@ export interface ICartItems {
 export interface ICart {
   items: Array<ICartItems>
   loading: boolean,
+  redirect: boolean,
   workingTitle: string
 }
 
@@ -20,7 +22,8 @@ export interface ICart {
 const initialState = {
   items: [],
   loading: false,
-  workingTitle: ''
+  workingTitle: '',
+  redirect: false
 } as ICart
 
 const cartSlice = createSlice({
@@ -39,10 +42,13 @@ const cartSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    // builder.addCase(fetchStore.fulfilled, (state, action: PayloadAction<IStore>) => {
-    //   state.loading = false;
-    //   state.store = action.payload;
-    // });
+    builder.addCase(createLicense.fulfilled, (state, action: PayloadAction<any>) => {
+      state.loading = false
+      state.redirect = true
+      state.items = []
+      state.workingTitle = ''
+      localStoreDelete('cart')
+    });
   },
 })
 
