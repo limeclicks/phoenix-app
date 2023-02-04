@@ -1,5 +1,5 @@
 import { Card, Row, Col, Form, Button, Popconfirm, Input, Switch } from 'antd';
-import { cloneDeep, sumBy, findIndex } from 'lodash';
+import { cloneDeep, sumBy, findIndex, isEmpty, uniq, compact } from 'lodash';
 import React, { useState } from 'react';
 import { FaTrashAlt } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
@@ -10,8 +10,9 @@ import TrackPlay from '../Tracks/TrackPlay';
 
 const Cart = ({ }) => {
   const dispatch = useDispatch<AppDispatch>()
-  const { items } = useSelector((state: RootState) => state.cart)
+  const { items, workingTitle } = useSelector((state: RootState) => state.cart)
   const [workingTitleSwtich, setworkingTitleSwtich] = useState(true)
+
   const updateCartWorkingTitle = (event: any) => {
     dispatch(setWorkingTitle(event.target.value))
   }
@@ -21,7 +22,7 @@ const Cart = ({ }) => {
     updateItem.workingTitle = event.target.value
     const tempItems = cloneDeep(items)
     // @ts-ignore
-    const index = findIndex(items, (cartItem) => { return cartItem.id === updateItem.id })
+    const index = findIndex(items, (cartItem) => { return cartItem.track.id === updateItem.track.id })
     tempItems[index] = updateItem
     dispatch(setCartItems(tempItems))
   }
@@ -32,7 +33,23 @@ const Cart = ({ }) => {
     const index = findIndex(items, (cartItem) => { return cartItem.id === item.id })
     tempItems.splice(index, 1)
     dispatch(setCartItems(tempItems))
-  } 
+  }
+
+  const enableCheckout = () => {
+    if (items.length === 0)
+      return true
+    if (workingTitleSwtich) {
+      return isEmpty(workingTitle)
+    } else {
+      const checkWorkingTitles = compact(uniq(items.map((item) => {
+        if (isEmpty(item.workingTitle)) {
+          return true
+        }
+      })))
+      return (checkWorkingTitles.length === 1) && checkWorkingTitles[0]
+    }
+    return false
+  }
 
   return (
     <div className='fixed-container cart-container'>
@@ -68,7 +85,7 @@ const Cart = ({ }) => {
                 <Popconfirm
                   placement="top"
                   title={`Are you sure you want to permanently remove ?`}
-                  onConfirm={ () => removeItem(item)}
+                  onConfirm={() => removeItem(item)}
                   okText="Yes"
                   okButtonProps={{
                     danger: true,
@@ -90,13 +107,18 @@ const Cart = ({ }) => {
         <Row className='mt-4' >
           <Col span='12' >
             <Card hoverable >
-              <p>Please add your Video or Work Title to your License</p>
-              <Input placeholder='Enter work title…' onChange={updateCartWorkingTitle}  />
+              {workingTitleSwtich ?
+                <>
+                  <p>Please add your Video or Work Title to your License</p>
+                  <Input placeholder='Enter work title…' onChange={updateCartWorkingTitle} />
+                </> :
+                ''
+              }
               <div className='mt-3 mb-3' >
                 <Switch onChange={() => setworkingTitleSwtich(!workingTitleSwtich)} /> My cart has tracks for multiple videos/works
               </div>
 
-              <Button type='primary' size='large' className='w-100' disabled={items.length === 0} >
+              <Button type='primary' size='large' className='w-100' disabled={enableCheckout()}  >
                 Checkout and License Tracks - ${sumBy(items, (item) => { return item.license.price })}
               </Button>
               <p className='mt-1 text-center' >

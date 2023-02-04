@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { fetchMappings, fetchPlaylistMappings } from './services/mappings'
 import { fetchStore } from './services/stores'
 
 export interface IStore {
