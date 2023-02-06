@@ -7,6 +7,7 @@ import { BsDownload } from 'react-icons/bs';
 import { AppDispatch, RootState } from '../../store';
 import { setLoadingStatus } from '../../store/licensesSlice';
 import { fetchAllLicenses } from '../../store/services/license';
+import AgreementPopup from './AgreementPopup';
 
 const LicenseList = () => {
   const dispatch = useDispatch<AppDispatch>()
@@ -67,7 +68,7 @@ const LicenseList = () => {
               </> : license.workingTitle}</Td>
               <Td>
                 {license.multiple ?
-                  <a>License Agreement</a>
+                  <AgreementPopup license={license} />
                   : <a href={license.pdf} target='_blank' >License Agreement</a>}
               </Td>
               <Td>
