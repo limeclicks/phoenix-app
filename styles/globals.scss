@@ -8008,6 +8008,7 @@ ul.pagination {
   .parents-menu-a {
     color: $white;
     padding: 13px 24px 11px;
+    padding-right: 0px;
     font-size: 16px;
     font-weight: 400;
     line-height: 1.19;
@@ -8019,6 +8020,13 @@ ul.pagination {
       color: $green-light;
     }
   }
+
+  .dropdown{
+    button{
+      padding-left: 8px !important;
+    }
+  }
+
 }
 
 .ant-collapse-content-box {

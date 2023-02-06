@@ -9,13 +9,18 @@ import "react-multi-carousel/lib/styles.css";
 import { Row, Col } from "antd";
 import Link from "next/link";
 import { curated, my } from "../../store/services/playlist";
-import { filter } from "lodash";
+import { filter, isEmpty } from "lodash";
+import { Button, Dropdown } from "react-bootstrap";
 
 const Playlists = () => {
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const { loading, playlists } = useSelector((state: RootState) => state.playList);
   const [filterPlaylists, setFilterPlaylists] = useState([]);
+
+  const [moodItems, setMoodItems] = useState([]);
+  const [genresItems, setGenresItems] = useState([]);
+  const [themesItems, setThemesItems] = useState([]);
 
   const responsive = {
     superLargeDesktop: {
@@ -57,7 +62,23 @@ const Playlists = () => {
     } else if (playlists.length > 0) {
       setFilterPlaylists(playlists)
     }
+
+    if (playlists.length > 0) {
+      const moods = filter(playlists, (playlist) => {
+        return playlist.curated && !isEmpty(playlist.moods)
+      })
+      const genres = filter(playlists, (playlist) => {
+        return playlist.curated && !isEmpty(playlist.genres)
+      })
+      const themes = filter(playlists, (playlist) => {
+        return playlist.curated && !isEmpty(playlist.themes)
+      })
+      setMoodItems(moods)
+      setGenresItems(genres)
+      setThemesItems(themes)
+    }
   }, [playlists])
+
 
   return (
     <>
@@ -82,12 +103,66 @@ const Playlists = () => {
             <Link href='/playlists/list/moods' className="parents-menu-a" >
               Moods
             </Link>
+            <Dropdown>
+              <>
+                <Dropdown.Toggle split variant="default" id="dropdown-autoclose-outside" />
+                <Dropdown.Menu>
+                  <div className="filterWrapper">
+                    {moodItems.map((playlist) => {
+                      return <div className="filterSelf" key={`mood${playlist._id}`}>
+                        <Dropdown.Item>
+                          <Link href={`/playlist/music/${playlist._id}`}>
+                            {playlist.title}
+                          </Link>
+                        </Dropdown.Item>
+                      </div>
+                    })}
+                  </div>
+                </Dropdown.Menu>
+              </>
+            </Dropdown>
             <Link href='/playlists/list/genres' className="parents-menu-a" >
               Genres
             </Link>
+            <Dropdown>
+              <>
+                <Dropdown.Toggle split variant="default" id="dropdown-autoclose-outside" />
+                <Dropdown.Menu>
+                  <div className="filterWrapper">
+                    {genresItems.map((playlist) => {
+                      return <div className="filterSelf" key={`mood${playlist._id}`}>
+                        <Dropdown.Item>
+                          <Link href={`/playlist/music/${playlist._id}`}>
+                            {playlist.title}
+                          </Link>
+                        </Dropdown.Item>
+                      </div>
+                    })}
+                  </div>
+                </Dropdown.Menu>
+              </>
+            </Dropdown>
             <Link href='/playlists/list/themes' className="parents-menu-a" >
               Themes
             </Link>
+            <Dropdown>
+              <>
+                <Dropdown.Toggle split variant="default" id="dropdown-autoclose-outside" />
+                <Dropdown.Menu>
+                  <div className="filterWrapper">
+                    {themesItems.map((playlist) => {
+                      return <div className="filterSelf" key={`mood${playlist._id}`}>
+                        <Dropdown.Item>
+                          <Link href={`/playlist/music/${playlist._id}`}>
+                            {playlist.title}
+                          </Link>
+                        </Dropdown.Item>
+                      </div>
+                    })}
+                  </div>
+                </Dropdown.Menu>
+              </>
+            </Dropdown>
           </div>}
         </div>
       </div>
