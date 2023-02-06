@@ -1,0 +1,87 @@
+import moment from 'moment';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Table, Thead, Tbody, Tr, Th, Td } from 'react-super-responsive-table';
+import 'react-super-responsive-table/dist/SuperResponsiveTableStyle.css';
+import { BsDownload } from 'react-icons/bs';
+import { AppDispatch, RootState } from '../../store';
+import { setLoadingStatus } from '../../store/licensesSlice';
+import { fetchAllLicenses } from '../../store/services/license';
+
+const LicenseList = () => {
+  const dispatch = useDispatch<AppDispatch>()
+  const { user } = useSelector((state: RootState) => state.auth);
+  const { licenses, loading, totalRecords, currentPage, limit } = useSelector((state: RootState) => state.licenses);
+
+  useEffect(() => {
+    if (!loading && user) {
+      dispatch(setLoadingStatus(true))
+      dispatch(fetchAllLicenses({
+        page: currentPage,
+        limit: limit
+      }))
+    }
+  }, [user])
+
+  const handlePageClick = (event: { selected: number }) => {
+    if (!loading) {
+      dispatch(setLoadingStatus(true))
+      dispatch(fetchAllLicenses({
+        page: event.selected + 1,
+        limit: limit
+      }))
+    }
+  };
+
+  return (<>
+    <Table>
+      <Thead>
+        <Tr className='licenseTableHead' >
+          <Th>Title</Th>
+          <Th>Work Title</Th>
+          <Th>License Agreement</Th>
+          {/* <Th>Purchase Receipt</Th> */}
+          <Th>Purchase Date</Th>
+          <Th>Download</Th>
+        </Tr>
+      </Thead>
+      <Tbody>
+        {licenses.map((license) => {
+          return (
+            <Tr className='license-row' >
+              <Td>
+                {license.items.map((item) => {
+                  return <>
+                    {item.trackInfo.title}
+                    <br />
+                  </>
+                })}
+              </Td>
+              <Td>{license.multiple ? <>
+                {license.items.map((item) => {
+                  return <>
+                    {item.workingTitle}
+                    <br />
+                  </>
+                })}
+              </> : license.workingTitle}</Td>
+              <Td>
+                {license.multiple ?
+                  <a>License Agreement</a>
+                  : <a href={license.pdf} target='_blank' >License Agreement</a>}
+              </Td>
+              <Td>
+                {moment(license.createdAt).format("MMM Do, YYYY")}
+              </Td>
+              <Td>
+                <BsDownload />
+              </Td>
+            </Tr>
+          )
+        })}
+      </Tbody>
+    </Table>
+  </>)
+}
+
+export default LicenseList

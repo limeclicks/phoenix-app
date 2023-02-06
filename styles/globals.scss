@@ -8217,3 +8217,18 @@ ul.pagination {
   font-size: 16px;
   font-family: apertura, sans-serif !important;
 }
+
+.licenseTableHead{
+  color: $middleGrey;
+  border-bottom: 1px solid $nav-link;
+  th{
+    padding: 10px 0px;
+  }
+}
+
+.license-row{
+  border-bottom: 1px solid $nav-link;  
+  td{
+    padding: 10px 0px;
+  }
+}

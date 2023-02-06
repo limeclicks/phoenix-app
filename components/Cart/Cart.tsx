@@ -63,15 +63,20 @@ const Cart = ({ }) => {
     dispatch(setLoadingStatus(true))
     const payload = {
       items: items.map( (item) => {
-        return {
+        let payloadItem = {
           licencingInfo: item.license,
           trackInfo: {
             id: item.track.id,
             title: item.track.title
           }
         }
+        if(!workingTitleSwtich) {
+          payloadItem['workingTitle'] = item.workingTitle
+        }
+        return payloadItem
       })
     }
+
     if(workingTitleSwtich) {
       payload['workingTitle'] = workingTitle;
       dispatch(createLicense(payload))

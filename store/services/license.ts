@@ -4,9 +4,17 @@ import {
 } from '@reduxjs/toolkit';
 
 export const createLicense = createAsyncThunk(
-  'license/create',
+  'licenses/create',
   async (payload: any, thunkAPI) => {
     const response = await baseAxios.post(`/licenses`, payload)
+    return response.data
+  }
+)
+
+export const fetchAllLicenses = createAsyncThunk(
+  'licenses/all',
+  async (payload: any, thunkAPI) => {
+    const response = await baseAxios.get(`/licenses?page=${payload.page}&limit=${payload.limit}`)
     return response.data
   }
 )
