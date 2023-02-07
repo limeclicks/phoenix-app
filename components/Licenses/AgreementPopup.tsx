@@ -29,11 +29,11 @@ const AgreementPopup = ({ license }: { license: any }) => {
           </Thead>
           <Tbody>
             {license.items.map((item) => {
-              return <Tr className='license-row' >
+              return <Tr className='license-row' key={`AgreementPopup${item.trackInfo.id}}`} >
                 <Td>{`${item.trackInfo.title} (#${item.trackInfo.id})`}</Td>
                 <Td>{item.workingTitle}</Td>
                 <Td>
-                  <a href={item.pdf} target='_blank' >License Agreement</a>
+                  <a href={item.pdf} target='_blank' rel="noreferrer" >License Agreement</a>
                 </Td>
               </Tr>
             })}

@@ -49,7 +49,7 @@ const LicenseList = () => {
       <Tbody>
         {licenses.map((license) => {
           return (
-            <Tr className='license-row' >
+            <Tr className='license-row' key={license._id} >
               <Td>
                 {license.items.map((item) => {
                   return <>
@@ -69,7 +69,7 @@ const LicenseList = () => {
               <Td>
                 {license.multiple ?
                   <AgreementPopup license={license} />
-                  : <a href={license.pdf} target='_blank' >License Agreement</a>}
+                  : <a href={license.pdf} target='_blank' rel="noreferrer" >License Agreement</a>}
               </Td>
               <Td>
                 {moment(license.createdAt).format("MMM Do, YYYY")}
