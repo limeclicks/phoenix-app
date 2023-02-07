@@ -46,15 +46,3 @@ const AgreementPopup = ({ license }: { license: any }) => {
 }
 
 export default AgreementPopup
-
-
-
-{/* <Row>
-            <Col className='download-track-play' span={12} >
-              {item.}
-            </Col>
-            <Col span={12} style={{ textAlign: 'right' }} >
-              {track?.mp3File && <Button onClick={() => downloadRequest('mp3')} type='primary' className='mb-3' loading={loading} >Download MP3</Button>}
-          {track?.wavFile && <Button onClick={() => downloadRequest('wav')} type='primary' loading={loading} >Download Wav</Button>}
-            </Col>
-          </Row> */}
