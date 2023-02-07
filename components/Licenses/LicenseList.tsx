@@ -67,9 +67,18 @@ const LicenseList = () => {
                 })}
               </> : license.workingTitle}</Td>
               <Td>
-                {license.multiple ?
-                  <AgreementPopup license={license} />
-                  : <a href={license.pdf} target='_blank' rel="noreferrer" >License Agreement</a>}
+                {
+                  license.processing ?
+                    <>Processing...</>
+                    :
+                    <>
+                      {license.multiple ?
+                        <AgreementPopup license={license} />
+                        : <a href={license.pdf} target='_blank' rel="noreferrer" >License Agreement</a>}
+                    </>
+                }
+
+
               </Td>
               <Td>
                 {moment(license.createdAt).format("MMM Do, YYYY")}
