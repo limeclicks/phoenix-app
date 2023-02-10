@@ -7,15 +7,14 @@ import TrackIcons from "./TrackIcons";
 import { ITrack } from "../../store/tracksSlice";
 import TrackPlay from "./TrackPlay";
 
-
 interface ITrackProps {
   music: ITrack;
   showMoveBtn?: Boolean;
 }
 
-const Track = ({ music,  showMoveBtn = false }: ITrackProps) => {
+const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
   const { id, currentTime, duration, track, isPlaying } = useSelector(
-    (state: RootState) => state.player,
+    (state: RootState) => state.player
   );
   const dispatch = useDispatch();
   const convertSecInToMin = (duration: number) => {
@@ -30,13 +29,13 @@ const Track = ({ music,  showMoveBtn = false }: ITrackProps) => {
   };
   return (
     <>
-      <Row className='trackingRow'>
-        <div className='trackRowWrapper'>
-          <div className='trackRow'>
-            <Col className='trackingMusicArtist' lg={2} md={4} sm={12} xs={12}>
+      <Row className="trackingRow">
+        <div className="trackRowWrapper">
+          <div className="trackRow">
+            <Col className="trackingMusicArtist" lg={2} md={3} sm={12} xs={12}>
               <TrackPlay music={music} showMoveBtn={showMoveBtn} />
             </Col>
-            <Col className='trackingWave' lg={6} md={3} sm={12} xs={12}>
+            <Col className="trackingWave" lg={6} md={3} sm={12} xs={12}>
               <Waveform
                 trackId={music.id}
                 duration={music.duration}
@@ -47,14 +46,14 @@ const Track = ({ music,  showMoveBtn = false }: ITrackProps) => {
               />
             </Col>
             <Col lg={1} md={2} sm={12} xs={12}>
-              <div className='rowParticipant duration'>
+              <div className="rowParticipant duration">
                 <div style={{ display: "flex", alignItems: "center" }}>
                   {convertSecInToMin(music.duration)}
                 </div>
               </div>
             </Col>
 
-            <Col className='TrackingIcons' lg={3} md={3} sm={12} xs={12}>
+            <Col className="TrackingIcons" lg={3} md={4} sm={12} xs={12}>
               <TrackIcons track={music} />
             </Col>
           </div>

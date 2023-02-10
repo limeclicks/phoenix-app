@@ -156,7 +156,7 @@ const Home: NextPage = () => {
 
   const NextArrow = ({ onClick }: CustomArrowProps): JSX.Element => {
     return (
-      <div className='arrow next' onClick={onClick}>
+      <div className="arrow next" onClick={onClick}>
         <FaArrowRight />
       </div>
     );
@@ -164,7 +164,7 @@ const Home: NextPage = () => {
 
   const PrevArrow = ({ onClick }: CustomArrowProps): JSX.Element => {
     return (
-      <div className='arrow prev' onClick={onClick}>
+      <div className="arrow prev" onClick={onClick}>
         <FaArrowLeft />
       </div>
     );
@@ -231,25 +231,26 @@ const Home: NextPage = () => {
     <>
       <Head>
         <title>Audiosocket</title>
-        <meta name='description' content='Audiosocket - Home' />
-        <link rel='icon' href='/favicon.ico' />
+        <meta name="description" content="Audiosocket - Home" />
+        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <link rel="icon" href="/favicon.ico" />
 
         <link
-          rel='stylesheet'
-          type='text/css'
-          href='//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css'
+          rel="stylesheet"
+          type="text/css"
+          href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"
         />
 
         <link
-          rel='stylesheet'
-          type='text/css'
-          href='//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css'
+          rel="stylesheet"
+          type="text/css"
+          href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"
         />
       </Head>
 
-      <section className='heroSection'>
-        <div className='heroContent'>
-          <div className='fixed-container'>
+      <section className="heroSection">
+        <div className="heroContent">
+          <div className="fixed-container">
             <h1>A Musical Journey Awaits.</h1>
             <p>
               Audiosocket makes finding and licensing great music simple. Use
@@ -257,139 +258,144 @@ const Home: NextPage = () => {
               inspire.
             </p>
             <Form
-              className='stickySearch heroForm'
+              className="stickySearch heroForm"
               onSubmit={(e) => {
                 e.preventDefault();
-              }}>
+              }}
+            >
               <Form.Control
-                type='text'
-                placeholder='Enter a keyword, YouTube link, or Spotify song link…'
+                type="text"
+                placeholder="Enter a keyword, YouTube link, or Spotify song link…"
               />
               <Button
-                variant='default'
-                type='submit'
-                className='btnMainLarge stickyBtn'>
+                variant="default"
+                type="submit"
+                className="btnMainLarge stickyBtn"
+              >
                 Search
               </Button>
             </Form>
-            <div className='brandsStrip'>
+            <div className="brandsStrip">
               <h2>Built for creators, trusted by world-class brands.</h2>
-              <Image src={amazon} alt='Amazon' className='heroBrand' />
+              <Image src={amazon} alt="Amazon" className="heroBrand" />
               <Image
                 src={mailchimp}
-                alt='Mailchimp'
-                className='heroBrand mailChimp'
+                alt="Mailchimp"
+                className="heroBrand mailChimp"
               />
-              <Image src={disnep} alt='Disnep' className='heroBrand' />
-              <Image src={hbo} alt='HBO' className='heroBrand' />
-              <Image src={netflix} alt='NETFLIX' className='heroBrand' />
-              <Image src={nbc} alt='NBC' className='heroBrand' />
-              <Image src={vice} alt='VICE' className='heroBrand' />
+              <Image src={disnep} alt="Disnep" className="heroBrand" />
+              <Image src={hbo} alt="HBO" className="heroBrand" />
+              <Image src={netflix} alt="NETFLIX" className="heroBrand" />
+              <Image src={nbc} alt="NBC" className="heroBrand" />
+              <Image src={vice} alt="VICE" className="heroBrand" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className='howToUse'>
-        <div className='fixed-container'>
+      <section className="howToUse">
+        <div className="fixed-container">
           <h2>Learn how to use our search tools to find tracks quickly.</h2>
-          <div className='tabsContainer'>
-            <div className='tabs'>
-              <div className='tab tabSelected' onClick={toggleClass}>
-                <div className='tabImg'>
+          <div className="tabsContainer">
+            <div className="tabs">
+              <div className="tab tabSelected" onClick={toggleClass}>
+                <div className="tabImg">
                   <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    width='37.035'
-                    height='38.927'
-                    viewBox='0 0 37.035 38.927'>
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="37.035"
+                    height="38.927"
+                    viewBox="0 0 37.035 38.927"
+                  >
                     <g
-                      id='Group_212'
-                      data-name='Group 212'
-                      transform='translate(1.035 1)'>
-                      <g id='filter-text'>
+                      id="Group_212"
+                      data-name="Group 212"
+                      transform="translate(1.035 1)"
+                    >
+                      <g id="filter-text">
                         <path
-                          id='Shape_1080'
-                          data-name='Shape 1080'
-                          d='M525.059,2008.776a1.594,1.594,0,0,0-1.2-2.645H503.793a1.593,1.593,0,0,0-1.2,2.645l8.844,10.1v8.972a1.593,1.593,0,0,0,2.478,1.326l1.593-1.063a1.593,1.593,0,0,0,.709-1.326v-7.909Z'
-                          transform='translate(-502.2 -2006.131)'
-                          fill='none'
-                          stroke='#fff'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_1080"
+                          data-name="Shape 1080"
+                          d="M525.059,2008.776a1.594,1.594,0,0,0-1.2-2.645H503.793a1.593,1.593,0,0,0-1.2,2.645l8.844,10.1v8.972a1.593,1.593,0,0,0,2.478,1.326l1.593-1.063a1.593,1.593,0,0,0,.709-1.326v-7.909Z"
+                          transform="translate(-502.2 -2006.131)"
+                          fill="none"
+                          stroke="#fff"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_1081'
-                          data-name='Shape 1081'
-                          d='M533.8,2034.131h6.373'
-                          transform='translate(-508.36 -2011.654)'
-                          fill='none'
-                          stroke='#fff'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_1081"
+                          data-name="Shape 1081"
+                          d="M533.8,2034.131h6.373"
+                          transform="translate(-508.36 -2011.654)"
+                          fill="none"
+                          stroke="#fff"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_1082'
-                          data-name='Shape 1082'
-                          d='M529.8,2040.131h9.56'
-                          transform='translate(-507.546 -2012.837)'
-                          fill='none'
-                          stroke='#fff'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_1082"
+                          data-name="Shape 1082"
+                          d="M529.8,2040.131h9.56"
+                          transform="translate(-507.546 -2012.837)"
+                          fill="none"
+                          stroke="#fff"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_1083'
-                          data-name='Shape 1083'
-                          d='M529.8,2046.131h9.56'
-                          transform='translate(-507.546 -2013.984)'
-                          fill='none'
-                          stroke='#fff'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_1083"
+                          data-name="Shape 1083"
+                          d="M529.8,2046.131h9.56"
+                          transform="translate(-507.546 -2013.984)"
+                          fill="none"
+                          stroke="#fff"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_1084'
-                          data-name='Shape 1084'
-                          d='M525.8,2029.724a1.593,1.593,0,0,1,1.593-1.593H540.14a1.593,1.593,0,0,1,1.593,1.593v15.933a1.593,1.593,0,0,1-1.593,1.593H527.393a1.593,1.593,0,0,1-1.593-1.593Z'
-                          transform='translate(-506.733 -2010.324)'
-                          fill='none'
-                          stroke='#fff'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_1084"
+                          data-name="Shape 1084"
+                          d="M525.8,2029.724a1.593,1.593,0,0,1,1.593-1.593H540.14a1.593,1.593,0,0,1,1.593,1.593v15.933a1.593,1.593,0,0,1-1.593,1.593H527.393a1.593,1.593,0,0,1-1.593-1.593Z"
+                          transform="translate(-506.733 -2010.324)"
+                          fill="none"
+                          stroke="#fff"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                       </g>
                     </g>
                   </svg>
                 </div>
-                <div className='tabHeading'>
+                <div className="tabHeading">
                   <h3>Filters &amp; keywords.</h3>
                   <p>Genre, Mood, BPM, Vocals, Themes, Instruments.</p>
                 </div>
               </div>
-              <div className='tabsContent'>
-                <div className='tabsInnerContent'>
-                  <div className='searchvideoSection'>
+              <div className="tabsContent">
+                <div className="tabsInnerContent">
+                  <div className="searchvideoSection">
                     <p>Watch the filters &amp; keywords guide</p>
-                    <div className='videoContainer' onClick={togglePlay}>
+                    <div className="videoContainer" onClick={togglePlay}>
                       <span></span>
-                      <video poster='./searchFilters.png' controls>
-                        <source src='./searchFilters.mp4' type='video/mp4' />
+                      <video poster="./searchFilters.png" controls>
+                        <source src="./searchFilters.mp4" type="video/mp4" />
                       </video>
                     </div>
                     <div
-                      className='catalogBtn-block'
-                      onClick={handleSearchCatalog}>
-                      <button className='btn btnMainLarge'>
+                      className="catalogBtn-block"
+                      onClick={handleSearchCatalog}
+                    >
+                      <button className="btn btnMainLarge">
                         Search the catalog
                       </button>
                     </div>
                   </div>
-                  <div className='outOfScenario'>
+                  <div className="outOfScenario">
                     <h5>Try out this scenario.</h5>
                     <p>
                       You’re looking for an electronic track with male vocals
@@ -397,16 +403,16 @@ const Home: NextPage = () => {
                       love.
                     </p>
                   </div>
-                  <div className='stepsWrapper'>
-                    <div className='stepSection'>
+                  <div className="stepsWrapper">
+                    <div className="stepSection">
                       <h5>Step 1 :</h5>
                     </div>
-                    <div className='stepContent selectOption'>
+                    <div className="stepContent selectOption">
                       <Form>
-                        <Form.Label className='stepsLabel'>
+                        <Form.Label className="stepsLabel">
                           Select Genre : <span>{step1}</span>
                         </Form.Label>
-                        <div className='roundedForm'>
+                        <div className="roundedForm">
                           {/* <select
                             aria-label='Default select example'
                             className='form-control circularInput'
@@ -419,47 +425,49 @@ const Home: NextPage = () => {
                             ))} 
                           </select> */}
 
-                          <div className='circularBtn'>
+                          <div className="circularBtn">
                             <svg
-                              xmlns='http://www.w3.org/2000/svg'
-                              width='13.328'
-                              height='16.414'
-                              viewBox='0 0 13.328 16.414'>
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="13.328"
+                              height="16.414"
+                              viewBox="0 0 13.328 16.414"
+                            >
                               <g
-                                id='icon-arrow-down'
-                                transform='translate(1.414 1)'>
+                                id="icon-arrow-down"
+                                transform="translate(1.414 1)"
+                              >
                                 <path
-                                  id='Shape_1938'
-                                  data-name='Shape 1938'
-                                  d='M334.432,2393.5v14'
-                                  transform='translate(-329.182 -2393.497)'
-                                  fill='none'
-                                  stroke='#313438'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='2'
+                                  id="Shape_1938"
+                                  data-name="Shape 1938"
+                                  d="M334.432,2393.5v14"
+                                  transform="translate(-329.182 -2393.497)"
+                                  fill="none"
+                                  stroke="#313438"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="2"
                                 />
                                 <path
-                                  id='Shape_1939'
-                                  data-name='Shape 1939'
-                                  d='M337.432,2402.5l-5.25-5.25'
-                                  transform='translate(-332.182 -2388.497)'
-                                  fill='none'
-                                  stroke='#313438'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='2'
+                                  id="Shape_1939"
+                                  data-name="Shape 1939"
+                                  d="M337.432,2402.5l-5.25-5.25"
+                                  transform="translate(-332.182 -2388.497)"
+                                  fill="none"
+                                  stroke="#313438"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="2"
                                 />
                                 <path
-                                  id='Shape_1940'
-                                  data-name='Shape 1940'
-                                  d='M334.432,2402.5l5.25-5.25'
-                                  transform='translate(-329.182 -2388.497)'
-                                  fill='none'
-                                  stroke='#313438'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='2'
+                                  id="Shape_1940"
+                                  data-name="Shape 1940"
+                                  d="M334.432,2402.5l5.25-5.25"
+                                  transform="translate(-329.182 -2388.497)"
+                                  fill="none"
+                                  stroke="#313438"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="2"
                                 />
                               </g>
                             </svg>
@@ -468,13 +476,13 @@ const Home: NextPage = () => {
                       </Form>
                     </div>
                   </div>
-                  <div className='stepsWrapper'>
-                    <div className='stepSection'>
+                  <div className="stepsWrapper">
+                    <div className="stepSection">
                       <h5>Step 2 :</h5>
                     </div>
-                    <div className='stepContent'>
-                      <Form className='newThemeRadio'>
-                        <Form.Label className='stepsLabel'>
+                    <div className="stepContent">
+                      <Form className="newThemeRadio">
+                        <Form.Label className="stepsLabel">
                           Select Vocals : <span>{step2}</span>
                         </Form.Label>
                         {/* {["radio"].map((type) => (
@@ -495,19 +503,20 @@ const Home: NextPage = () => {
                       </Form>
                     </div>
                   </div>
-                  <div className='stepsWrapper'>
-                    <div className='stepSection'>
+                  <div className="stepsWrapper">
+                    <div className="stepSection">
                       <h5>Step 3 :</h5>
                     </div>
-                    <div className='stepContent'>
+                    <div className="stepContent">
                       <Form
                         onSubmit={(e) => {
                           e.preventDefault();
-                        }}>
-                        <Form.Label className='stepsLabel'>
+                        }}
+                      >
+                        <Form.Label className="stepsLabel">
                           Add “David Guetta”” in keyword search.
                         </Form.Label>
-                        <div className='roundedForm'>
+                        <div className="roundedForm">
                           {/* <Form.Control
                             type='text'
                             className='circularInput'
@@ -572,81 +581,83 @@ const Home: NextPage = () => {
               </div>
             </div>
 
-            <div className='tabs'>
-              <div className='tab' onClick={toggleClass}>
-                <div className='tabImg'>
+            <div className="tabs">
+              <div className="tab" onClick={toggleClass}>
+                <div className="tabImg">
                   <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    width='37'
-                    height='37'
-                    viewBox='0 0 37 37'>
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="37"
+                    height="37"
+                    viewBox="0 0 37 37"
+                  >
                     <g
-                      id='Icon_-_Playlist'
-                      data-name='Icon - Playlist'
-                      transform='translate(1 1)'>
-                      <g id='Group_166' data-name='Group 166'>
-                        <g id='playlist-album'>
+                      id="Icon_-_Playlist"
+                      data-name="Icon - Playlist"
+                      transform="translate(1 1)"
+                    >
+                      <g id="Group_166" data-name="Group 166">
+                        <g id="playlist-album">
                           <path
-                            id='Rectangle-path_80'
-                            data-name='Rectangle-path 80'
-                            d='M231.5,1913.132a1.518,1.518,0,0,1,1.518-1.518h27.325a1.518,1.518,0,0,1,1.518,1.518v27.325a1.519,1.519,0,0,1-1.518,1.518H233.022a1.518,1.518,0,0,1-1.518-1.518Z'
-                            transform='translate(-231.504 -1911.614)'
-                            fill='none'
-                            stroke='#c1d72e'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='2'
+                            id="Rectangle-path_80"
+                            data-name="Rectangle-path 80"
+                            d="M231.5,1913.132a1.518,1.518,0,0,1,1.518-1.518h27.325a1.518,1.518,0,0,1,1.518,1.518v27.325a1.519,1.519,0,0,1-1.518,1.518H233.022a1.518,1.518,0,0,1-1.518-1.518Z"
+                            transform="translate(-231.504 -1911.614)"
+                            fill="none"
+                            stroke="#c1d72e"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
                           />
                           <path
-                            id='Shape_1151'
-                            data-name='Shape 1151'
-                            d='M237.5,1946.457a1.518,1.518,0,0,0,1.518,1.518h27.325a1.519,1.519,0,0,0,1.518-1.518v-27.325a1.518,1.518,0,0,0-1.518-1.518'
-                            transform='translate(-232.865 -1912.975)'
-                            fill='none'
-                            stroke='#c1d72e'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='2'
+                            id="Shape_1151"
+                            data-name="Shape 1151"
+                            d="M237.5,1946.457a1.518,1.518,0,0,0,1.518,1.518h27.325a1.519,1.519,0,0,0,1.518-1.518v-27.325a1.518,1.518,0,0,0-1.518-1.518"
+                            transform="translate(-232.865 -1912.975)"
+                            fill="none"
+                            stroke="#c1d72e"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
                           />
                           <path
-                            id='Oval_190'
-                            data-name='Oval 190'
-                            d='M255.823,1938.253a2.319,2.319,0,1,0-2.319-2.319A2.32,2.32,0,0,0,255.823,1938.253Z'
-                            transform='translate(-236.805 -1916.915)'
-                            fill='none'
-                            stroke='#c1d72e'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='2'
+                            id="Oval_190"
+                            data-name="Oval 190"
+                            d="M255.823,1938.253a2.319,2.319,0,1,0-2.319-2.319A2.32,2.32,0,0,0,255.823,1938.253Z"
+                            transform="translate(-236.805 -1916.915)"
+                            fill="none"
+                            stroke="#c1d72e"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
                           />
                           <path
-                            id='Oval_191'
-                            data-name='Oval 191'
-                            d='M241.823,1940.253a2.319,2.319,0,1,0-2.319-2.319A2.319,2.319,0,0,0,241.823,1940.253Z'
-                            transform='translate(-233.432 -1917.397)'
-                            fill='none'
-                            stroke='#c1d72e'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='2'
+                            id="Oval_191"
+                            data-name="Oval 191"
+                            d="M241.823,1940.253a2.319,2.319,0,1,0-2.319-2.319A2.319,2.319,0,0,0,241.823,1940.253Z"
+                            transform="translate(-233.432 -1917.397)"
+                            fill="none"
+                            stroke="#c1d72e"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
                           />
                           <path
-                            id='Shape_1152'
-                            data-name='Shape 1152'
-                            d='M245.5,1934.913v-8.885a1.545,1.545,0,0,1,1.121-1.486l7.731-2.21a1.546,1.546,0,0,1,1.971,1.488v9.546'
-                            transform='translate(-234.927 -1914.235)'
-                            fill='none'
-                            stroke='#c1d72e'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='2'
+                            id="Shape_1152"
+                            data-name="Shape 1152"
+                            d="M245.5,1934.913v-8.885a1.545,1.545,0,0,1,1.121-1.486l7.731-2.21a1.546,1.546,0,0,1,1.971,1.488v9.546"
+                            transform="translate(-234.927 -1914.235)"
+                            fill="none"
+                            stroke="#c1d72e"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
                           />
                         </g>
                       </g>
                     </g>
                   </svg>
                 </div>
-                <div className='tabHeading'>
+                <div className="tabHeading">
                   <h3>Curated Playlists &amp; Creator Kits.</h3>
                   <p>
                     Find inspiration using our professionally curated playlists
@@ -654,18 +665,18 @@ const Home: NextPage = () => {
                   </p>
                 </div>
               </div>
-              <div className='tabsContent'>
-                <div className='tabsInnerContent'>
-                  <div className='searchvideoSection'>
+              <div className="tabsContent">
+                <div className="tabsInnerContent">
+                  <div className="searchvideoSection">
                     <p>Watch the curated playlists &amp; creator kits guide.</p>
-                    <div className='videoContainer' onClick={togglePlay}>
+                    <div className="videoContainer" onClick={togglePlay}>
                       <span></span>
-                      <video poster='./creatorKits.png' controls>
-                        <source src='./creatorKits.mp4' type='video/mp4' />
+                      <video poster="./creatorKits.png" controls>
+                        <source src="./creatorKits.mp4" type="video/mp4" />
                       </video>
                     </div>
                   </div>
-                  <div className='outOfScenario'>
+                  <div className="outOfScenario">
                     <h5>Curated Playlists</h5>
                     <p>
                       Use our curated playlists to find the perfect track for
@@ -673,14 +684,15 @@ const Home: NextPage = () => {
                       the type of project you’re working on.
                     </p>
                     <div
-                      className='catalogBtn-block text-center mt-5'
-                      onClick={handleSearchPlaylists}>
-                      <button className='btn btnMainLarge'>
+                      className="catalogBtn-block text-center mt-5"
+                      onClick={handleSearchPlaylists}
+                    >
+                      <button className="btn btnMainLarge">
                         Go to Playlists
                       </button>
                     </div>
                   </div>
-                  <div className='outOfScenario'>
+                  <div className="outOfScenario">
                     <h5>Creator Kits</h5>
                     <p>
                       Creator Kits include everything you need to add audio to
@@ -689,9 +701,10 @@ const Home: NextPage = () => {
                       kit to fit your needs.
                     </p>
                     <div
-                      className='catalogBtn-block text-center mt-5'
-                      onClick={handleCreatorKits}>
-                      <button className='btn btnMainLarge'>
+                      className="catalogBtn-block text-center mt-5"
+                      onClick={handleCreatorKits}
+                    >
+                      <button className="btn btnMainLarge">
                         Go to Creator Kits
                       </button>
                     </div>
@@ -700,128 +713,132 @@ const Home: NextPage = () => {
               </div>
             </div>
 
-            <div className='tabs'>
-              <div className='tab' onClick={toggleClass}>
-                <div className='tabImg'>
+            <div className="tabs">
+              <div className="tab" onClick={toggleClass}>
+                <div className="tabImg">
                   <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    width='37.003'
-                    height='37.003'
-                    viewBox='0 0 37.003 37.003'>
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="37.003"
+                    height="37.003"
+                    viewBox="0 0 37.003 37.003"
+                  >
                     <g
-                      id='Group_153'
-                      data-name='Group 153'
-                      transform='translate(1 1)'>
-                      <g id='video-file-upload'>
+                      id="Group_153"
+                      data-name="Group 153"
+                      transform="translate(1 1)"
+                    >
+                      <g id="video-file-upload">
                         <path
-                          id='Shape_813'
-                          data-name='Shape 813'
-                          d='M228.748,1307.9H216.594a1.521,1.521,0,0,1-1.519-1.522v-31.959a1.521,1.521,0,0,1,1.519-1.522h20.2a1.514,1.514,0,0,1,1.074.446l5.632,5.642a1.519,1.519,0,0,1,.445,1.076v5.011'
-                          transform='translate(-215.075 -1272.897)'
-                          fill='none'
-                          stroke='#c1d72e'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_813"
+                          data-name="Shape 813"
+                          d="M228.748,1307.9H216.594a1.521,1.521,0,0,1-1.519-1.522v-31.959a1.521,1.521,0,0,1,1.519-1.522h20.2a1.514,1.514,0,0,1,1.074.446l5.632,5.642a1.519,1.519,0,0,1,.445,1.076v5.011"
+                          transform="translate(-215.075 -1272.897)"
+                          fill="none"
+                          stroke="#c1d72e"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_814'
-                          data-name='Shape 814'
-                          d='M236.445,1292.391l-7.627-4.106a1.172,1.172,0,0,0-1.743,1.025v8.8a1.173,1.173,0,0,0,1.743,1.025l3.337-2.053'
-                          transform='translate(-217.971 -1276.584)'
-                          fill='none'
-                          stroke='#c1d72e'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_814"
+                          data-name="Shape 814"
+                          d="M236.445,1292.391l-7.627-4.106a1.172,1.172,0,0,0-1.743,1.025v8.8a1.173,1.173,0,0,0,1.743,1.025l3.337-2.053"
+                          transform="translate(-217.971 -1276.584)"
+                          fill="none"
+                          stroke="#c1d72e"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Oval_80'
-                          data-name='Oval 80'
-                          d='M246.281,1313.309a9.206,9.206,0,1,0-9.206-9.206A9.206,9.206,0,0,0,246.281,1313.309Z'
-                          transform='translate(-220.484 -1278.307)'
-                          fill='none'
-                          stroke='#c1d72e'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Oval_80"
+                          data-name="Oval 80"
+                          d="M246.281,1313.309a9.206,9.206,0,1,0-9.206-9.206A9.206,9.206,0,0,0,246.281,1313.309Z"
+                          transform="translate(-220.484 -1278.307)"
+                          fill="none"
+                          stroke="#c1d72e"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_815'
-                          data-name='Shape 815'
-                          d='M249.075,1310.1V1300.9'
-                          transform='translate(-223.203 -1279.703)'
-                          fill='none'
-                          stroke='#c1d72e'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_815"
+                          data-name="Shape 815"
+                          d="M249.075,1310.1V1300.9"
+                          transform="translate(-223.203 -1279.703)"
+                          fill="none"
+                          stroke="#c1d72e"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_816'
-                          data-name='Shape 816'
-                          d='M248.027,1300.9l-3.452,3.452'
-                          transform='translate(-222.147 -1279.61)'
-                          fill='none'
-                          stroke='#c1d72e'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_816"
+                          data-name="Shape 816"
+                          d="M248.027,1300.9l-3.452,3.452"
+                          transform="translate(-222.147 -1279.61)"
+                          fill="none"
+                          stroke="#c1d72e"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_817'
-                          data-name='Shape 817'
-                          d='M249.075,1300.9l3.452,3.452'
-                          transform='translate(-223.226 -1279.61)'
-                          fill='none'
-                          stroke='#c1d72e'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_817"
+                          data-name="Shape 817"
+                          d="M249.075,1300.9l3.452,3.452"
+                          transform="translate(-223.226 -1279.61)"
+                          fill="none"
+                          stroke="#c1d72e"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                       </g>
                     </g>
                   </svg>
                 </div>
-                <div className='tabHeading'>
+                <div className="tabHeading">
                   <h3>Upload a track for reference.</h3>
                   <p>Upload your own track to find similar tracks.</p>
                 </div>
               </div>
-              <div className='tabsContent'>
-                <div className='tabsInnerContent'>
-                  <div className='searchvideoSection'>
+              <div className="tabsContent">
+                <div className="tabsInnerContent">
+                  <div className="searchvideoSection">
                     <p>Watch the upload a track search guide.</p>
-                    <div className='videoContainer' onClick={togglePlay}>
+                    <div className="videoContainer" onClick={togglePlay}>
                       <span></span>
-                      <video poster='./uploadTrack.png' controls>
+                      <video poster="./uploadTrack.png" controls>
                         <source
-                          src='./uploadTrackLaunchVersion.mp4'
-                          type='video/mp4'
+                          src="./uploadTrackLaunchVersion.mp4"
+                          type="video/mp4"
                         />
                       </video>
                     </div>
                     <div
-                      className='catalogBtn-block'
-                      onClick={handleSearchCatalog}>
-                      <button className='btn btnMainLarge'>
+                      className="catalogBtn-block"
+                      onClick={handleSearchCatalog}
+                    >
+                      <button className="btn btnMainLarge">
                         Search catalog
                       </button>
                     </div>
                   </div>
-                  <div className='outOfScenario'>
+                  <div className="outOfScenario">
                     <h5>Upload a reference track</h5>
                     <p>
                       If you have a track that sounds about right but isn’t
                       royalty-free, we can find tracks for you to license based
                       on your track.
                     </p>
-                    <a href='' className='tryOut'>
+                    <a href="" className="tryOut">
                       Try it Out
                     </a>
                     <Form.Group
-                      controlId='formFile'
-                      className='uploadComponent'>
+                      controlId="formFile"
+                      className="uploadComponent"
+                    >
                       <Form.Label>
                         Chose an mp3 or WAV file from your computer to get
                         results within seconds!
@@ -836,91 +853,94 @@ const Home: NextPage = () => {
               </div>
             </div>
 
-            <div className='tabs'>
-              <div className='tab' onClick={toggleClass}>
-                <div className='tabImg'>
+            <div className="tabs">
+              <div className="tab" onClick={toggleClass}>
+                <div className="tabImg">
                   <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    width='35.915'
-                    height='39.987'
-                    viewBox='0 0 35.915 39.987'>
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="35.915"
+                    height="39.987"
+                    viewBox="0 0 35.915 39.987"
+                  >
                     <g
-                      id='Icon_-_Link'
-                      data-name='Icon - Link'
-                      transform='translate(0.993 0.993)'>
-                      <g id='Group_259' data-name='Group 259'>
-                        <g id='audio-file-upload'>
+                      id="Icon_-_Link"
+                      data-name="Icon - Link"
+                      transform="translate(0.993 0.993)"
+                    >
+                      <g id="Group_259" data-name="Group 259">
+                        <g id="audio-file-upload">
                           <path
-                            id='Shape_1576'
-                            data-name='Shape 1576'
-                            d='M245.567,2639.78H232.452a1.64,1.64,0,0,1-1.64-1.641v-34.464a1.64,1.64,0,0,1,1.64-1.641h21.792a1.638,1.638,0,0,1,1.159.481l6.077,6.084a1.645,1.645,0,0,1,.48,1.161v10.328'
-                            transform='translate(-230.812 -2602.034)'
-                            fill='none'
-                            stroke='#c1d72e'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='1.987'
+                            id="Shape_1576"
+                            data-name="Shape 1576"
+                            d="M245.567,2639.78H232.452a1.64,1.64,0,0,1-1.64-1.641v-34.464a1.64,1.64,0,0,1,1.64-1.641h21.792a1.638,1.638,0,0,1,1.159.481l6.077,6.084a1.645,1.645,0,0,1,.48,1.161v10.328"
+                            transform="translate(-230.812 -2602.034)"
+                            fill="none"
+                            stroke="#c1d72e"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1.987"
                           />
                           <path
-                            id='Shape_1577'
-                            data-name='Shape 1577'
-                            d='M247.073,2628.3c0,1.551-1.861,2.8-4.157,2.8s-4.157-1.254-4.157-2.8,1.861-2.8,4.157-2.8S247.073,2626.752,247.073,2628.3Z'
-                            transform='translate(-232.222 -2606.158)'
-                            fill='none'
-                            stroke='#c1d72e'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='1.987'
+                            id="Shape_1577"
+                            data-name="Shape 1577"
+                            d="M247.073,2628.3c0,1.551-1.861,2.8-4.157,2.8s-4.157-1.254-4.157-2.8,1.861-2.8,4.157-2.8S247.073,2626.752,247.073,2628.3Z"
+                            transform="translate(-232.222 -2606.158)"
+                            fill="none"
+                            stroke="#c1d72e"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1.987"
                           />
                           <path
-                            id='Shape_1578'
-                            data-name='Shape 1578'
-                            d='M248.693,2626.333v-11.269a1.663,1.663,0,0,1,2.494-1.444l3.326,1.9'
-                            transform='translate(-233.961 -2604.073)'
-                            fill='none'
-                            stroke='#c1d72e'
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            strokeWidth='1.987'
+                            id="Shape_1578"
+                            data-name="Shape 1578"
+                            d="M248.693,2626.333v-11.269a1.663,1.663,0,0,1,2.494-1.444l3.326,1.9"
+                            transform="translate(-233.961 -2604.073)"
+                            fill="none"
+                            stroke="#c1d72e"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1.987"
                           />
                           <g
-                            id='Programming-Apps-Websites_Apps_app-window-link'
-                            data-name='Programming-Apps-Websites / Apps / app-window-link'
-                            transform='translate(17.846 21.943)'>
-                            <g id='Group_208' data-name='Group 208'>
-                              <g id='app-window-link'>
+                            id="Programming-Apps-Websites_Apps_app-window-link"
+                            data-name="Programming-Apps-Websites / Apps / app-window-link"
+                            transform="translate(17.846 21.943)"
+                          >
+                            <g id="Group_208" data-name="Group 208">
+                              <g id="app-window-link">
                                 <path
-                                  id='Shape_1385'
-                                  data-name='Shape 1385'
-                                  d='M265.557,2638.054l3.527-3.527a3.326,3.326,0,1,0-4.7-4.705l-3.527,3.529'
-                                  transform='translate(-254.001 -2628.849)'
-                                  fill='none'
-                                  stroke='#c1d72e'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1.987'
+                                  id="Shape_1385"
+                                  data-name="Shape 1385"
+                                  d="M265.557,2638.054l3.527-3.527a3.326,3.326,0,1,0-4.7-4.705l-3.527,3.529"
+                                  transform="translate(-254.001 -2628.849)"
+                                  fill="none"
+                                  stroke="#c1d72e"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="1.987"
                                 />
                                 <path
-                                  id='Shape_1386'
-                                  data-name='Shape 1386'
-                                  d='M257.167,2637.034l-3.525,3.527a3.326,3.326,0,0,0,4.7,4.706l3.527-3.524'
-                                  transform='translate(-252.667 -2630.184)'
-                                  fill='none'
-                                  stroke='#c1d72e'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1.987'
+                                  id="Shape_1386"
+                                  data-name="Shape 1386"
+                                  d="M257.167,2637.034l-3.525,3.527a3.326,3.326,0,0,0,4.7,4.706l3.527-3.524"
+                                  transform="translate(-252.667 -2630.184)"
+                                  fill="none"
+                                  stroke="#c1d72e"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="1.987"
                                 />
                                 <path
-                                  id='Shape_1387'
-                                  data-name='Shape 1387'
-                                  d='M264.626,2634.928l-5.88,5.878'
-                                  transform='translate(-253.658 -2629.84)'
-                                  fill='none'
-                                  stroke='#c1d72e'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='1.987'
+                                  id="Shape_1387"
+                                  data-name="Shape 1387"
+                                  d="M264.626,2634.928l-5.88,5.878"
+                                  transform="translate(-253.658 -2629.84)"
+                                  fill="none"
+                                  stroke="#c1d72e"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="1.987"
                                 />
                               </g>
                             </g>
@@ -930,7 +950,7 @@ const Home: NextPage = () => {
                     </g>
                   </svg>
                 </div>
-                <div className='tabHeading'>
+                <div className="tabHeading">
                   <h3>Use A Track URL From The Web.</h3>
                   <p>
                     Use a YouTube URL or Spotify Song link to find similar
@@ -938,42 +958,44 @@ const Home: NextPage = () => {
                   </p>
                 </div>
               </div>
-              <div className='tabsContent'>
-                <div className='tabsInnerContent'>
-                  <div className='searchvideoSection'>
+              <div className="tabsContent">
+                <div className="tabsInnerContent">
+                  <div className="searchvideoSection">
                     <p>Watch the link a track search guide.</p>
-                    <div className='videoContainer' onClick={togglePlay}>
+                    <div className="videoContainer" onClick={togglePlay}>
                       <span></span>
-                      <video poster='./youtubeUrl.png' controls>
-                        <source src='./simpleSearch.mp4' type='video/mp4' />
+                      <video poster="./youtubeUrl.png" controls>
+                        <source src="./simpleSearch.mp4" type="video/mp4" />
                       </video>
                     </div>
                     <div
-                      className='catalogBtn-block'
-                      onClick={handleSearchCatalog}>
-                      <button className='btn btnMainLarge'>
+                      className="catalogBtn-block"
+                      onClick={handleSearchCatalog}
+                    >
+                      <button className="btn btnMainLarge">
                         Search catalog
                       </button>
                     </div>
                   </div>
-                  <div className='outOfScenario'>
+                  <div className="outOfScenario">
                     <h5>Link a reference track</h5>
                     <p>
                       Found a track you love but don&apos;t have a license to
                       use it? Paste the YouTube URL or Spotify Song Link into
                       the Search Bar to find songs that are similar.
                     </p>
-                    <a href='' className='tryOut'>
+                    <a href="" className="tryOut">
                       Try it Out
                     </a>
                     <Form
-                      className='stickySearch'
+                      className="stickySearch"
                       onSubmit={(e) => {
                         e.preventDefault();
-                      }}>
+                      }}
+                    >
                       <Form.Control
-                        type='text'
-                        placeholder='Paste in a YouTube link or Spotify song link'
+                        type="text"
+                        placeholder="Paste in a YouTube link or Spotify song link"
                       />
                       {/* <Button
                         variant='default'
@@ -991,95 +1013,100 @@ const Home: NextPage = () => {
         </div>
       </section>
 
-      <section className='moodSlider'>
-        <div className='testimonialContainer'>
-          <div className='moodContent'>
-            <div className='moodText'>
+      <section className="moodSlider">
+        <div className="testimonialContainer">
+          <div className="moodContent">
+            <div className="moodText">
               <h2>Curated playlists to fit your project.</h2>
               <p>
                 Flip through some of our most popular playlists to listen to the
                 high-quality tracks we offer.
               </p>
             </div>
-            <div className='moodFilters hideOntablet'>
-              <Link legacyBehavior href='/playlist/creatorKits'>
-                <a className='btn btnMainOutline'>Creator Kits</a>
+            <div className="moodFilters hideOntablet">
+              <Link legacyBehavior href="/playlist/creatorKits">
+                <a className="btn btnMainOutline">Creator Kits</a>
               </Link>
               <a
-                href='javascript:void(0)'
+                href="javascript:void(0)"
                 // onClick={() => {
                 //   handleCuratedPlaylistFilter("moods");
                 // }}
-                className='btn btnMainOutline'>
+                className="btn btnMainOutline"
+              >
                 Moods
               </a>
               <a
-                href='javascript:void(0)'
+                href="javascript:void(0)"
                 // onClick={() => {
                 //   handleCuratedPlaylistFilter("genres");
                 // }}
-                className='btn btnMainOutline'>
+                className="btn btnMainOutline"
+              >
                 Genres
               </a>
               <a
-                href='javascript:void(0)'
+                href="javascript:void(0)"
                 // onClick={() => {
                 //   handleCuratedPlaylistFilter("themes");
                 // }}
-                className='btn btnMainOutline'>
+                className="btn btnMainOutline"
+              >
                 Themes
               </a>
             </div>
-            <div className='MoodFilterDropdown ShowOntablet'>
+            <div className="MoodFilterDropdown ShowOntablet">
               <Form>
-                <div className='roundedForm'>
+                <div className="roundedForm">
                   <select
-                    aria-label='Default select example'
-                    className='form-control circularInput'>
+                    aria-label="Default select example"
+                    className="form-control circularInput"
+                  >
                     <option>Creator Kits</option>
-                    <option value='1'>Moods</option>
-                    <option value='2'>Genres</option>
-                    <option value='3'>Themes</option>
+                    <option value="1">Moods</option>
+                    <option value="2">Genres</option>
+                    <option value="3">Themes</option>
                   </select>
-                  <div className='circularBtn'>
+                  <div className="circularBtn">
                     <svg
-                      xmlns='http://www.w3.org/2000/svg'
-                      width='13.328'
-                      height='16.414'
-                      viewBox='0 0 13.328 16.414'>
-                      <g id='icon-arrow-down' transform='translate(1.414 1)'>
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="13.328"
+                      height="16.414"
+                      viewBox="0 0 13.328 16.414"
+                    >
+                      <g id="icon-arrow-down" transform="translate(1.414 1)">
                         <path
-                          id='Shape_1938'
-                          data-name='Shape 1938'
-                          d='M334.432,2393.5v14'
-                          transform='translate(-329.182 -2393.497)'
-                          fill='none'
-                          stroke='#313438'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_1938"
+                          data-name="Shape 1938"
+                          d="M334.432,2393.5v14"
+                          transform="translate(-329.182 -2393.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_1939'
-                          data-name='Shape 1939'
-                          d='M337.432,2402.5l-5.25-5.25'
-                          transform='translate(-332.182 -2388.497)'
-                          fill='none'
-                          stroke='#313438'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_1939"
+                          data-name="Shape 1939"
+                          d="M337.432,2402.5l-5.25-5.25"
+                          transform="translate(-332.182 -2388.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                         <path
-                          id='Shape_1940'
-                          data-name='Shape 1940'
-                          d='M334.432,2402.5l5.25-5.25'
-                          transform='translate(-329.182 -2388.497)'
-                          fill='none'
-                          stroke='#313438'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2'
+                          id="Shape_1940"
+                          data-name="Shape 1940"
+                          d="M334.432,2402.5l5.25-5.25"
+                          transform="translate(-329.182 -2388.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
                         />
                       </g>
                     </svg>
@@ -1090,40 +1117,40 @@ const Home: NextPage = () => {
           </div>
           <Slider {...settings3}>
             {imagess.map((imgs, index) => (
-              <Link href='/' key={`slider3-image-${index}`}>
-                <div className='moodSlide'>
+              <Link href="/" key={`slider3-image-${index}`}>
+                <div className="moodSlide">
                   <div>{imgs && <Image src={imgs} alt={imgs} />}</div>
-                  <span className='moodOverlayText'>love note</span>
+                  <span className="moodOverlayText">love note</span>
                 </div>
               </Link>
             ))}
           </Slider>
         </div>
-        <div className='ViewPlaylist'>
-          <Link legacyBehavior href='/playlist/curatedPlaylist'>
-            <a className='btn btnMainLarge'>View All Playlists</a>
+        <div className="ViewPlaylist">
+          <Link legacyBehavior href="/playlist/curatedPlaylist">
+            <a className="btn btnMainLarge">View All Playlists</a>
           </Link>
         </div>
       </section>
 
-      <section className='pricing'>
-        <div className='bgWave'>
-          <div className='pricingContainer'>
+      <section className="pricing">
+        <div className="bgWave">
+          <div className="pricingContainer">
             <h2>Priced to fit your needs.</h2>
-            <div className='pricingPlans'>
-              <div className='plan personal'>
-                <h4 className='planHeading'>personal</h4>
-                <div className='planPrice'>
-                  <p className='planPriceText'>Plans starting at</p>
-                  <p className='planPriceAmount'>
+            <div className="pricingPlans">
+              <div className="plan personal">
+                <h4 className="planHeading">personal</h4>
+                <div className="planPrice">
+                  <p className="planPriceText">Plans starting at</p>
+                  <p className="planPriceAmount">
                     <span>$10</span>&nbsp;/Month
                   </p>
                 </div>
-                <p className='planDescription'>
+                <p className="planDescription">
                   Perfect if you’re creating and publishing videos or podcasts
                   on your personal web channels. This is a single user account.
                 </p>
-                <div className='PlanBtnContainer'>
+                <div className="PlanBtnContainer">
                   <Link
                     legacyBehavior
                     href={{
@@ -1131,29 +1158,30 @@ const Home: NextPage = () => {
                       query: {
                         personal: true,
                       },
-                    }}>
-                    <a className='btn btnMainLarge'>Learn More</a>
+                    }}
+                  >
+                    <a className="btn btnMainLarge">Learn More</a>
                   </Link>
                 </div>
               </div>
 
-              <div className='plan commercial'>
-                <h4 className='planHeading'>commercial</h4>
-                <div className='planPrice'>
-                  <p className='planPriceText'>Plans starting at</p>
-                  <p className='planPriceAmount'>
+              <div className="plan commercial">
+                <h4 className="planHeading">commercial</h4>
+                <div className="planPrice">
+                  <p className="planPriceText">Plans starting at</p>
+                  <p className="planPriceAmount">
                     <span>
-                      $33<small className='index-very-small-amount'>.25</small>
+                      $33<small className="index-very-small-amount">.25</small>
                     </span>
                     &nbsp;/Month
                   </p>
                 </div>
-                <p className='planDescription'>
+                <p className="planDescription">
                   Perfect for the freelancer or business with up to 50 employees
                   creating web media for commercial purposes. This is a single
                   user account.
                 </p>
-                <div className='PlanBtnContainer'>
+                <div className="PlanBtnContainer">
                   <Link
                     legacyBehavior
                     href={{
@@ -1161,26 +1189,27 @@ const Home: NextPage = () => {
                       query: {
                         commercial: true,
                       },
-                    }}>
-                    <a className='btn btnMainLarge'>Learn More</a>
+                    }}
+                  >
+                    <a className="btn btnMainLarge">Learn More</a>
                   </Link>
                 </div>
               </div>
 
-              <div className='plan enterprises'>
-                <h4 className='planHeading'>enterprises</h4>
-                <div className='planPrice'>
-                  <p className='planPriceText'>
+              <div className="plan enterprises">
+                <h4 className="planHeading">enterprises</h4>
+                <div className="planPrice">
+                  <p className="planPriceText">
                     Customized quote to meet your needs.
                   </p>
                 </div>
-                <p className='planDescription'>
+                <p className="planDescription">
                   Need a plan for a large business (more than 50 employees), a
                   team account with multiple seats, or TV, Film, Radio, VOD or
                   expanded media rights? Let us customize a license or a plan
                   just for you!
                 </p>
-                <div className='PlanBtnContainer'>
+                <div className="PlanBtnContainer">
                   <Link
                     legacyBehavior
                     href={{
@@ -1188,27 +1217,28 @@ const Home: NextPage = () => {
                       query: {
                         enterprise: true,
                       },
-                    }}>
-                    <a className='btn btnMainLarge'>Request a custom quote</a>
+                    }}
+                  >
+                    <a className="btn btnMainLarge">Request a custom quote</a>
                   </Link>
                 </div>
               </div>
             </div>
           </div>
-          <div className='singleLicenseOffer homeColorTrend'>
-            <div className='fixed-container'>
-              <div className='licenseHeading'>
+          <div className="singleLicenseOffer homeColorTrend">
+            <div className="fixed-container">
+              <div className="licenseHeading">
                 <h3>We also offer single-use licenses.</h3>
               </div>
               <Collapse in={open}>
-                <div id='example-collapse-text'>
-                  <p className='singleTrackDesc'>
+                <div id="example-collapse-text">
+                  <p className="singleTrackDesc">
                     When browsing for tracks, click the Add To Cart button and
                     select a single license from the pop-up.
                   </p>
-                  <div className='licenseTypeWrapper'>
-                    <div className='licenseType'>
-                      <span className='licenseName'>
+                  <div className="licenseTypeWrapper">
+                    <div className="licenseType">
+                      <span className="licenseName">
                         Individual
                         <OverlayTrigger
                           overlay={
@@ -1220,14 +1250,15 @@ const Home: NextPage = () => {
                               Monetization via Adsense/AdShare on 3rd party
                               platforms is permitted.
                             </Tooltip>
-                          }>
-                          <a className='info'></a>
+                          }
+                        >
+                          <a className="info"></a>
                         </OverlayTrigger>
                       </span>
-                      <p className='licenseAmount'>$15</p>
+                      <p className="licenseAmount">$15</p>
                     </div>
-                    <div className='licenseType'>
-                      <span className='licenseName'>
+                    <div className="licenseType">
+                      <span className="licenseName">
                         Small Business
                         <OverlayTrigger
                           overlay={
@@ -1236,14 +1267,15 @@ const Home: NextPage = () => {
                               or freelancers creating content for businesses
                               with 50 or fewer employees.
                             </Tooltip>
-                          }>
-                          <a className='info'></a>
+                          }
+                        >
+                          <a className="info"></a>
                         </OverlayTrigger>
                       </span>
-                      <p className='licenseAmount'>$99</p>
+                      <p className="licenseAmount">$99</p>
                     </div>
-                    <div className='licenseType'>
-                      <span className='licenseName'>
+                    <div className="licenseType">
+                      <span className="licenseName">
                         Indie Film
                         <OverlayTrigger
                           overlay={
@@ -1253,14 +1285,15 @@ const Home: NextPage = () => {
                               $1 Million USD. Films may be distributed on the
                               Web and submitted to film festivals. 
                             </Tooltip>
-                          }>
-                          <a className='info'></a>
+                          }
+                        >
+                          <a className="info"></a>
                         </OverlayTrigger>
                       </span>
-                      <p className='licenseAmount'>$129</p>
+                      <p className="licenseAmount">$129</p>
                     </div>
-                    <div className='licenseType'>
-                      <span className='licenseName'>
+                    <div className="licenseType">
+                      <span className="licenseName">
                         Large Business
                         <OverlayTrigger
                           overlay={
@@ -1269,28 +1302,30 @@ const Home: NextPage = () => {
                               freelancers creating content for businesses with
                               51 or more employees.
                             </Tooltip>
-                          }>
-                          <a className='info'></a>
+                          }
+                        >
+                          <a className="info"></a>
                         </OverlayTrigger>
                       </span>
-                      <p className='licenseAmount'>$995</p>
+                      <p className="licenseAmount">$995</p>
                     </div>
-                    <div className='licenseType'>
-                      <span className='licenseName'>Custom License</span>
-                      <Link legacyBehavior href='/pricing?enterprise=true'>
-                        <a className='contactSale'>Contact Sales</a>
+                    <div className="licenseType">
+                      <span className="licenseName">Custom License</span>
+                      <Link legacyBehavior href="/pricing?enterprise=true">
+                        <a className="contactSale">Contact Sales</a>
                       </Link>
                     </div>
                   </div>
                 </div>
               </Collapse>
-              <div className='text-center mt-5'>
+              <div className="text-center mt-5">
                 <Button
-                  variant='link'
+                  variant="link"
                   onClick={() => setOpen(!open)}
-                  aria-controls='example-collapse-text'
+                  aria-controls="example-collapse-text"
                   aria-expanded={open}
-                  className='btnMainLarge'>
+                  className="btnMainLarge"
+                >
                   See {open ? "Less" : "More"}
                 </Button>
               </div>
@@ -1299,9 +1334,9 @@ const Home: NextPage = () => {
         </div>
       </section>
 
-      <section className='slickSlider'>
-        <div className='testimonialContainer'>
-          <div className='slickContent'>
+      <section className="slickSlider">
+        <div className="testimonialContainer">
+          <div className="slickContent">
             <h2>Built for creators, blockbuster approved.</h2>
             <p>
               A strong storyline and script can move us, but the soundtrack
@@ -1314,8 +1349,9 @@ const Home: NextPage = () => {
             {images.map((img: StaticImageData, idx) => (
               <div
                 className={idx === imageIndex ? "slide activeSlide" : "slide"}
-                key={idx}>
-                <div className='slickSlides'>
+                key={idx}
+              >
+                <div className="slickSlides">
                   <Image src={img} alt={img} />
                 </div>
               </div>

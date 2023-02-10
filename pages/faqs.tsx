@@ -6,13 +6,14 @@ const FAQs: NextPage = () => {
     <>
       <Head>
         <title>Audiosocket - FAQs</title>
-        <meta name='description' content="Audiosocket - FAQ's" />
-        <link rel='icon' href='/favicon.ico' />
+        <meta name="description" content="Audiosocket - FAQ's" />
+        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className='generalContent'>
-        <div className='fixed-container'>
-          <h1 className='gCHeading'>FAQ&apos;s</h1>
+      <div className="generalContent">
+        <div className="fixed-container">
+          <h1 className="gCHeading">FAQ&apos;s</h1>
           <h5>What is an Audiosocket Subscription?</h5>
           <p>
             An Audiosocket Subscription offers you unlimited licenses during
