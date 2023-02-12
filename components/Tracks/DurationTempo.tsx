@@ -9,6 +9,7 @@ interface Ipropos {
 }
 
 const DurationTempo = ({ list }: Ipropos) => {
+
   return (
     <>
       <Row className='filter-duration-tempo' guttar={16} >
