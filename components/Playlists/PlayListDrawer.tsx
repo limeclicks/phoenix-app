@@ -18,10 +18,8 @@ const PlayListDrawer = () => {
   const [filterPlaylists, setFilterPlaylists] = useState([])
 
   useEffect(() => {
-    if (playlists.length === 0){
       dispatch(my())
-    }
-  }, [playlists, user])
+  }, [])
 
   useEffect(() => {
     if (playlists.length > 0) {
