@@ -32,7 +32,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     } else {
       dispatch(setStatus('in'))
     }
-
   }
 
   const updateCart = () => {
