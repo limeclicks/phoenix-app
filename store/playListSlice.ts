@@ -12,7 +12,8 @@ export interface IPlayList {
   current: any,
   playlists: Array<any>,
   removed: boolean,
-  canEdit: boolean
+  canEdit: boolean,
+  refresh: boolean
 }
 
 const initialState = {
@@ -25,7 +26,8 @@ const initialState = {
   current: null,
   playlists: [],
   removed: false,
-  canEdit: false
+  canEdit: false,
+  refresh: true,
 } as IPlayList
 
 const playListSlice = createSlice({
@@ -63,6 +65,7 @@ const playListSlice = createSlice({
     });
     builder.addCase(create.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false
+      state.refresh = true
       state.drawer = false
       state.items = []
       state.banner = ''
@@ -75,6 +78,7 @@ const playListSlice = createSlice({
     });
     builder.addCase(my.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false
+      state.refresh = false
       state.playlists = action.payload
     });
     builder.addCase(curated.fulfilled, (state, action: PayloadAction<any>) => {
