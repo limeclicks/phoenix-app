@@ -1,22 +1,33 @@
-import { Modal } from 'antd'
+import { notification } from 'antd'
 import React from 'react'
 import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 import { ITrack } from '../../store/tracksSlice'
 import AuthRequired from '../Auth/AuthRequired'
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '../../store';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '../../store';
 import { setPopupStatus, setTrack } from '../../store/downloadSlice';
 
 const DownloadIcon = ({ track }: { track: ITrack }) => {
   const dispatch = useDispatch<AppDispatch>()
+  const { user } = useSelector((state: RootState) => { return state.auth })
+  const [api, contextHolder] = notification.useNotification();
 
   const openPopup = () => {
-    dispatch(setPopupStatus(true))
-    dispatch(setTrack(track))
+    if(user && user.canDownload){
+      dispatch(setPopupStatus(true))
+      dispatch(setTrack(track))
+    } else {
+      api['error']({
+        message: "Not Allowed!",
+        description:
+          'You are not allowed to download content.',
+      });
+    }
   }
 
   return (
     <AuthRequired action={openPopup} >
+      {contextHolder}
       <OverlayTrigger overlay={<Tooltip>Download Track</Tooltip>}>
         <a>
           <svg
