@@ -14,17 +14,18 @@ import ReactPaginate from 'react-paginate';
 
 const Downloads = ({ }) => {
   const dispatch = useDispatch<AppDispatch>()
+  const { user } = useSelector((state: RootState) => state.auth);
   const { downloads, tracks, loading, totalRecords, currentPage, limit } = useSelector((state: RootState) => state.download);
 
   useEffect(() => {
-    if (!loading) {
+    if (!loading && user) {
       dispatch(setLoadingStatus(true))
       dispatch(fetchAllDownloads({
         page: currentPage,
         limit: limit
       }))
     }
-  }, [])
+  }, [user])
 
   const handlePageClick = (event: { selected: number }) => {
     if (!loading) {
