@@ -38,7 +38,7 @@ interface Tracks {
   tracks: Array<ITrack>,
   childTracks: Array<ITrack>,
   totalRecords: number,
-  childTracksRecords: number,
+  tracksRecords: number,
   totalPages: number,
   currentPage: number,
   limit: number,
@@ -50,7 +50,7 @@ const initialState = {
   tracks: [],
   childTracks: [],
   totalRecords: 0,
-  childTracksRecords: 0,
+  tracksRecords: 0,
   totalPages: 0,
   currentPage: 1,
   limit: 25,
@@ -71,7 +71,7 @@ const playerSlice = createSlice({
       state.tracks = action.payload.tracks
       state.childTracks = action.payload.childTracks
       state.totalRecords = action.payload.totalRecords
-      state.childTracksRecords = action.payload.childTracksRecords
+      state.tracksRecords = action.payload.tracksRecords
       state.totalPages = Math.ceil(action.payload.totalRecords/state.limit)
       state.order = action.payload.order
       state.loading = false;

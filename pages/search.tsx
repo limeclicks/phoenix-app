@@ -29,7 +29,7 @@ const Track = dynamic(() => import("../components/Tracks/Track"), {
 
 const Search: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, tracks, totalRecords, totalPages, currentPage, limit, childTracksRecords } =
+  const { loading, tracks, totalRecords, totalPages, currentPage, limit, tracksRecords } =
     useSelector((state: RootState) => state.tracks);
   const router = useRouter()  
   let search = cloneDeep(useSelector((state: RootState) => state.search));
@@ -76,7 +76,7 @@ const Search: NextPage = () => {
             <>
               <Row style={{ marginBottom: "25px" }} >
                 <Col lg={9}>
-                  <h2 className="totalTracking">Tracks({totalRecords + childTracksRecords})</h2>
+                  <h2 className="totalTracking">Tracks({tracksRecords})</h2>
                 </Col>
                 <Col lg={3}>
                   <SortBy />
