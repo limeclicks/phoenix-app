@@ -78,16 +78,24 @@ function Header() {
                 aria-controls="responsive-navbar-nav"
                 className="closeConditional"
               />
-              <Nav.Item className="reponsive-navbar-nav">
-                <Link href="/search" className="nav-link">
-                  Music
-                </Link>
-              </Nav.Item>
-              <Nav.Item>
-                <Link href="/sfx" className="nav-link">
-                  SFX
-                </Link>
-              </Nav.Item>
+              <Nav.Link
+                eventKey="1"
+                href="/search"
+                className={`${
+                  router.pathname.toLowerCase() === "/search" ? " active" : ""
+                }`}
+              >
+                Music
+              </Nav.Link>
+              <Nav.Link
+                eventKey="2"
+                href="/sfx"
+                className={`${
+                  router.pathname.toLowerCase() === "/sfx" ? " active" : ""
+                }`}
+              >
+                SFX
+              </Nav.Link>
               <NavDropdown
                 title="Playlists"
                 id="collasible-nav-dropdown"
@@ -106,12 +114,19 @@ function Header() {
                 </NavDropdown.Item>
                 <NavDropdown.Item>
                   {user ? (
-                    <Link href="/playlists/list/my">
-                      <span>My Playlists</span>
+                    <Link
+                      href="/playlists/list/my"
+                      className={`${
+                        router.pathname.toLowerCase() === "/playlists/list/my"
+                          ? " active"
+                          : ""
+                      }`}
+                    >
+                      My Playlists
                     </Link>
                   ) : (
                     <a onClick={() => dispatch(setStatus("in"))}>
-                      <span>My Playlists</span>
+                      My Playlists
                     </a>
                   )}
                 </NavDropdown.Item>

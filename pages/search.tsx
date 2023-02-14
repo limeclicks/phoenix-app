@@ -142,10 +142,10 @@ const Search: NextPage = () => {
           </div>
           {totalRecords > 0 && (
             <Row>
-              <Col md={4} className="d-flex justify-content-end">
+              <Col md={4} className="d-flex pageColumn justify-content-end">
                 <PerPage />
               </Col>
-              <Col md={4}>
+              <Col md={6} className="paginateColumn">
                 <ReactPaginate
                   nextLabel="next"
                   previousLabel="prev"

@@ -7742,6 +7742,14 @@ ul.pagination {
   .alt-collapse {
     margin-top: 5px !important;
   }
+  .w-100 > span {
+    font-size: 12px;
+  }
+}
+@media #{$phone-port-mid} {
+  .w-100 > span {
+    font-size: 11px;
+  }
 }
 
 @media #{$phone-landscape} {
@@ -7821,6 +7829,16 @@ ul.pagination {
   }
   .totalPrice {
     display: flex;
+  }
+  .cart-table-header {
+    display: none;
+  }
+  .pageColumn {
+    margin: 15px 0 15px;
+  }
+  .pagination {
+    gap: 5px !important;
+    margin-right: 30px;
   }
 }
 @media #{$phone-portrait-tab} {
