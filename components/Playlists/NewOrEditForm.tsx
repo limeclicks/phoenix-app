@@ -95,22 +95,25 @@ const NewOrEditForm = ({ edit = false }) => {
   const onNewFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
     let updateItems = edit ? current.trackItems : items
-    debugger
     let payload = {
       title: values.title,
-      banner: banner,
-      thumbnail: thumbnail,
       trackItems: updateItems.map((track, index) => { return { item: track.id, order: (index + 1) } }),
-      moods: values.moods,
-      genres: values.genres,
-      themes: values.themes,
+      moods: (values.moods ? values.moods : ''),
+      genres: (values.genres ? values.genres : ''),
+      themes: (values.themes ? values.themes : ''),
       curated: values.curated,
       featured: values.featured,
       showOnHomePage: values.showOnHomePage,
       type: 'music'
     }
+    if(banner) {
+      payload['banner'] = banner
+    }
+    if(thumbnail) {
+      payload['thumbnail'] = thumbnail
+    }
     // @ts-ignore
-    payload = pickBy(payload, identity)
+    debugger
     if (edit) {
       payload['id'] = current._id
       dispatch(update(payload))
