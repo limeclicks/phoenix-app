@@ -47,8 +47,8 @@ const Cart = ({}) => {
 
   const removeItem = (item: ICartItems) => {
     const tempItems = cloneDeep(items);
-    // @ts-ignore
     const index = findIndex(items, (cartItem) => {
+      // @ts-ignore
       return cartItem.id === item.id;
     });
     tempItems.splice(index, 1);
