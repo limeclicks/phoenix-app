@@ -1,6 +1,6 @@
 /**************** Colors Variables ***************/
-$headerColor: #1A1C1D;
-$hero-dark: #1B1D1D;
+$headerColor: #1a1c1d;
+$hero-dark: #1b1d1d;
 $textClr: #979da2;
 $hoverBG: #282b2e;
 $middleGrey: #6e7377;
@@ -11,13 +11,13 @@ $white: #ffffff;
 $clr-black: #000000;
 $heading-clr: #212121;
 $footer-clr: #252525;
-$green-light: #C1D72E;
-$grey: #F0F2F4;
+$green-light: #c1d72e;
+$grey: #f0f2f4;
 $border-clr: #bbbbbb;
 $anchor-clr: #b7b7b7;
 $anchor-hover: #636363;
 $muted-text: #6f6f6f;
-$danger: #A73C1C;
+$danger: #a73c1c;
 $red: #dc3545;
 $green: #28a745;
 $clr-green-bright: hsl(68deg, 80%, 55%);
@@ -40,33 +40,33 @@ $footerHeightDesktop: 539px;
 
 @mixin justify-content($justify) {
   -webkit-justify-content: $justify;
-     -moz-justify-content: $justify;
-      -ms-justify-content: $justify;
-          justify-content: $justify;
-            -ms-flex-pack: $justify;
+  -moz-justify-content: $justify;
+  -ms-justify-content: $justify;
+  justify-content: $justify;
+  -ms-flex-pack: $justify;
 }
 
 @mixin align-items($align) {
   -webkit-align-items: $align;
-     -moz-align-items: $align;
-      -ms-align-items: $align;
-       -ms-flex-align: $align;
-          align-items: $align;
+  -moz-align-items: $align;
+  -ms-align-items: $align;
+  -ms-flex-align: $align;
+  align-items: $align;
 }
 
 @mixin flex-direction($direction) {
   -webkit-flex-direction: $direction;
-     -moz-flex-direction: $direction;
-      -ms-flex-direction: $direction;
-          flex-direction: $direction;
+  -moz-flex-direction: $direction;
+  -ms-flex-direction: $direction;
+  flex-direction: $direction;
 }
 
 @mixin flex($values) {
   -webkit-box-flex: $values;
-     -moz-box-flex: $values;
-      -webkit-flex: $values;
-          -ms-flex: $values;
-              flex: $values;
+  -moz-box-flex: $values;
+  -webkit-flex: $values;
+  -ms-flex: $values;
+  flex: $values;
 }
 
 @mixin transition($args...) {
@@ -99,6 +99,10 @@ $tab-landscape: "only screen and (max-width : 1024px)";
 $desktop-start: "only screen and (max-width : 1200px)";
 $desktop-between: "only screen and (min-width: 768px) and (max-width: 1280px)";
 $tablet-between: "only screen and (min-width: 768px) and (max-width: 992px)";
+$tablet-mid-between: "only screen and (min-width: 280px) and (max-width: 992px)";
 $tablet-above: "only screen and (min-width: 768px)";
-$phone-portrait-new:"only screen and (min-width: 576px) and (max-width : 768px)";
-$phone-portrait-mid:"only screen and (min-width:360px) and (max-width:576px)";
+$phone-portrait-new: "only screen and (min-width: 576px) and (max-width : 768px)";
+$phone-portrait-mid: "only screen and (min-width: 280px) and (max-width: 575px)";
+$phone-portrait-tab: "only screen and (min-width:768px) and (max-width : 957px)";
+$phone-tab-mid: "only screen and (min-width: 576px) and (max-width : 651px)";
+$phone-port-mid: "only screen and (min-width: 280px) and (max-width: 360px)";

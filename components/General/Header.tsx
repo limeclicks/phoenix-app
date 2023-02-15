@@ -1,7 +1,8 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Nav from "react-bootstrap/Nav";
 import Link from "next/link";
 import Navbar from "react-bootstrap/Navbar";
+
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
@@ -15,29 +16,31 @@ import { fetchStore } from "../../store/services/stores";
 import { InfinitySpin } from "react-loader-spinner";
 
 function Header() {
-  const router = useRouter()
-  const dispatch = useDispatch<AppDispatch>()
-  const { user } = useSelector((state: RootState) => state.auth)
-  const { loading, store } = useSelector((state: RootState) => state.stores)
+  // const { isOpen, setIsOpen } = useState(false);
+  const router = useRouter();
+  const dispatch = useDispatch<AppDispatch>();
+  const { user } = useSelector((state: RootState) => state.auth);
+  const { loading, store } = useSelector((state: RootState) => state.stores);
 
   useEffect(() => {
     if (!loading && !store) {
-      dispatch(setLoadingStatus(true))
-      dispatch(fetchStore(window.location.hostname))
+      dispatch(setLoadingStatus(true));
+      dispatch(fetchStore(window.location.hostname));
     }
-  }, [])
+  }, []);
 
   const playlistRoutes = ["/curatedplaylist", "/myplaylists", "/creatorkit"];
   return (
-    <header className='fixed-top'>
-      <div className='fixed-container'>
+    <header className="fixed-top">
+      <div className="fixed-container">
         <Navbar
           collapseOnSelect
-          expand='md'
-          variant='dark'
-          className='custom-nav'>
+          expand="md"
+          variant="dark"
+          className="custom-nav"
+        >
           <Navbar.Brand>
-            {loading ?
+            {loading ? (
               <InfinitySpin
                 // @ts-ignore
                 height="100"
@@ -48,87 +51,105 @@ function Header() {
                 wrapperClass="wrapper-class"
                 visible={true}
               />
-              :
+            ) : (
               <>
-                {store ?
-                  <Link href='/'>
-                    <img className='logo-icon' src={store.logo} alt='logo' />
+                {store ? (
+                  <Link href="/">
+                    <img className="logo-icon" src={store.logo} alt="logo" />
                   </Link>
-                  :
-                  <Link href='/'>
+                ) : (
+                  <Link href="/">
                     <Image
                       src={logo}
                       unoptimized={true}
-                      alt='LOGO'
-                      className='logo-icon'
+                      alt="LOGO"
+                      className="logo-icon"
                     />
                   </Link>
-                }
+                )}
               </>
-
-            }
+            )}
           </Navbar.Brand>
-          <Navbar.Toggle aria-controls='responsive-navbar-nav' />
-          <Navbar.Collapse id='responsive-navbar-nav'>
-            <Nav className='mr-auto'></Nav>
+          <Navbar.Toggle aria-controls="responsive-navbar-nav" />
+          <Navbar.Collapse id="responsive-navbar-nav">
+            <Nav className="mr-auto"></Nav>
             <Nav>
               <Navbar.Toggle
-                aria-controls='responsive-navbar-nav'
-                className='closeConditional'
+                aria-controls="responsive-navbar-nav"
+                className="closeConditional"
               />
-              <Nav.Item>
-                <Link href='/search' className="nav-link" >
-                  Music
-                </Link>
-              </Nav.Item>
-              <Nav.Item>
-                <Link href='/sfx' className="nav-link" >
-                  SFX
-                </Link>
-              </Nav.Item>
+              <Nav.Link
+                eventKey="1"
+                href="/search"
+                className={`${
+                  router.pathname.toLowerCase() === "/search" ? " active" : ""
+                }`}
+              >
+                Music
+              </Nav.Link>
+              <Nav.Link
+                eventKey="2"
+                href="/sfx"
+                className={`${
+                  router.pathname.toLowerCase() === "/sfx" ? " active" : ""
+                }`}
+              >
+                SFX
+              </Nav.Link>
               <NavDropdown
-                title='Playlists'
-                id='collasible-nav-dropdown'
+                title="Playlists"
+                id="collasible-nav-dropdown"
                 className={
                   playlistRoutes.some((route) =>
-                    router.pathname.toLowerCase().includes(route),
+                    router.pathname.toLowerCase().includes(route)
                   )
                     ? "menuDrop active"
                     : "menuDrop"
-                }>
+                }
+              >
                 <NavDropdown.Item>
-                  <Link href='/playlists/list/all' >
+                  <Link href="/playlists/list/all">
                     <span>Curated Playlists</span>
                   </Link>
                 </NavDropdown.Item>
                 <NavDropdown.Item>
-                  {user ? <Link href='/playlists/list/my' >
-                    <span>My Playlists</span>
-                  </Link> :
-                    <a onClick={() => dispatch(setStatus('in'))} >
-                      <span>My Playlists</span>
+                  {user ? (
+                    <Link
+                      href="/playlists/list/my"
+                      className={`${
+                        router.pathname.toLowerCase() === "/playlists/list/my"
+                          ? " active"
+                          : ""
+                      }`}
+                    >
+                      My Playlists
+                    </Link>
+                  ) : (
+                    <a onClick={() => dispatch(setStatus("in"))}>
+                      My Playlists
                     </a>
-                  }
+                  )}
                 </NavDropdown.Item>
                 {/* <NavDropdown.Item href='/playlist/creatorKits'>
                   <span>Creator Kits</span>
-                </NavDropdown.Item> */}
-                {/* {isLoggedIn &&
+                </NavDropdown.Item>
+        {/* {isLoggedIn &&
                     <NavDropdown.Item href="/playlist/myPlaylists" className={router.pathname.toLowerCase().includes("/myplaylists") && "active"}>
                       <span>My Playlists</span>
                     </NavDropdown.Item>
                   } */}
               </NavDropdown>
               <Nav.Link
-                eventKey='4'
-                href='/pricing'
-                className={`${router.pathname.toLowerCase() === "/pricing" ? " active" : ""
-                  }`}>
+                eventKey="4"
+                href="/pricing"
+                className={`${
+                  router.pathname.toLowerCase() === "/pricing" ? " active" : ""
+                }`}
+              >
                 Pricing
               </Nav.Link>
 
               <AuthControl />
-
             </Nav>
           </Navbar.Collapse>
         </Navbar>

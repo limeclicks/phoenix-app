@@ -1,19 +1,17 @@
-import React, { useState, useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { Button } from 'react-bootstrap'
-import { HiChevronDown, HiChevronUp } from 'react-icons/hi'
-import { groupBy } from 'lodash'
-import { InfinitySpin } from 'react-loader-spinner'
-import ToggleFilter from '../Search/ToggleFilter'
-import { RootState } from '../../store'
-import FilterList from '../Search/FilterList'
-import { fetchMappings } from '../../store/services/mappings'
-import DurationTempo from './DurationTempo'
-import Settings from "./Settings"
-import CurrentSearch from '../Search/CurrentSearch'
-import AutoSuggest from '../Search/AutoSuggest'
-
-
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Button } from "react-bootstrap";
+import { HiChevronDown, HiChevronUp } from "react-icons/hi";
+import { groupBy } from "lodash";
+import { InfinitySpin } from "react-loader-spinner";
+import ToggleFilter from "../Search/ToggleFilter";
+import { RootState } from "../../store";
+import FilterList from "../Search/FilterList";
+import { fetchMappings } from "../../store/services/mappings";
+import DurationTempo from "./DurationTempo";
+import Settings from "./Settings";
+import CurrentSearch from "../Search/CurrentSearch";
+import AutoSuggest from "../Search/AutoSuggest";
 
 const Filters = () => {
   const dispatch = useDispatch();
@@ -40,13 +38,26 @@ const Filters = () => {
   const options = () => {
     const maps = groupBy(mappings, (map) => map.type);
     switch (active) {
-      case "vocals": return <FilterList type={active} list={maps['vocals']} key='vocals' />;
-      case "genres": return <FilterList type={active} list={maps['genres']} key='genres' />;
-      case "moods": return <FilterList type={active} list={maps['moods']} key='moods' />;
-      case "themes": return <FilterList type={active} list={maps['themes']} key='themes' />;
-      case "duration/Tempo": return <DurationTempo list={maps['tempo']} />;
-      case "instruments": return <FilterList type={active} list={maps['instruments']} key='instruments' />;
-      case "settings": return <Settings />;
+      case "vocals":
+        return <FilterList type={active} list={maps["vocals"]} key="vocals" />;
+      case "genres":
+        return <FilterList type={active} list={maps["genres"]} key="genres" />;
+      case "moods":
+        return <FilterList type={active} list={maps["moods"]} key="moods" />;
+      case "themes":
+        return <FilterList type={active} list={maps["themes"]} key="themes" />;
+      case "duration/Tempo":
+        return <DurationTempo list={maps["tempo"]} />;
+      case "instruments":
+        return (
+          <FilterList
+            type={active}
+            list={maps["instruments"]}
+            key="instruments"
+          />
+        );
+      case "settings":
+        return <Settings />;
     }
   };
 
@@ -57,24 +68,27 @@ const Filters = () => {
   return (
     <>
       <AutoSuggest />
-      <div className='filterBar brandWall'>
+      <div className="filterBar brandWall">
         {filters.map((filter) => {
           return (
             <Button
               onClick={(e) => handleActive(filter)}
-              className={`filter-btn ${active === filter ? "filter-active-btn" : ""
-                }`}
-              key={filter}>
+              className={`filter-btn ${
+                active === filter ? "filter-active-btn" : ""
+              }`}
+              key={filter}
+            >
               {filter} {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
             </Button>
           );
         })}
-        <span className='to-be-vocal-or-not' >
-          <ToggleFilter label='No Vocals' filter='instrumental' />
+
+        <span className="to-be-vocal-or-not">
+          <ToggleFilter label="No Vocals" filter="instrumental" />
         </span>
         {mappings.length === 0 ? (
-          <div className='filter-items text-center' >
-            <InfinitySpin width='200' color='#C1D72E' />
+          <div className="filter-items text-center">
+            <InfinitySpin width="200" color="#C1D72E" />
           </div>
         ) : (
           options()
