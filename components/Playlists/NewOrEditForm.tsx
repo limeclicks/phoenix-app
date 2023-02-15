@@ -95,6 +95,7 @@ const NewOrEditForm = ({ edit = false }) => {
   const onNewFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
     let updateItems = edit ? current.trackItems : items
+    debugger
     let payload = {
       title: values.title,
       banner: banner,
@@ -279,6 +280,7 @@ const NewOrEditForm = ({ edit = false }) => {
                 label="Curated?"
                 style={{ marginTop: '0px', marginBottom: '10px' }}
                 hasFeedback
+                valuePropName="checked"
               >
                 <Switch />
               </Form.Item>
@@ -289,6 +291,7 @@ const NewOrEditForm = ({ edit = false }) => {
                 label="Featured?"
                 style={{ marginTop: '0px', marginBottom: '10px' }}
                 hasFeedback
+                valuePropName="checked"
               >
                 <Switch />
               </Form.Item>
@@ -299,6 +302,7 @@ const NewOrEditForm = ({ edit = false }) => {
                 label="HomePage?"
                 style={{ marginTop: '0px', marginBottom: '10px' }}
                 hasFeedback
+                valuePropName="checked"
               >
                 <Switch />
               </Form.Item>

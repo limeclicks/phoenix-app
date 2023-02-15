@@ -16,6 +16,7 @@ const PlayListDrawer = () => {
   const { drawer, items, playlists, current, loading, refresh } = useSelector((state: RootState) => { return state.playList })
   const { user } = useSelector((state: RootState) => { return state.auth })
   const [filterPlaylists, setFilterPlaylists] = useState([])
+  const [switcher, setSwitcher] = useState('new')
 
   useEffect(() => {
     if(!loading && refresh){
@@ -39,7 +40,7 @@ const PlayListDrawer = () => {
     { label: 'Add to Existing', value: 'existing', disabled: loading },
     { label: 'Create New', value: 'new', disabled: loading },
   ];
-  const [switcher, setSwitcher] = useState('existing')
+
 
   const onClose = () => {
     dispatch(setDrawerStatus(false))
