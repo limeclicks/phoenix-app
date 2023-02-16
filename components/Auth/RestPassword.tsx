@@ -1,21 +1,31 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useRouter } from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
 import { Alert, Row, Col, Button, Form, Input } from 'antd'
 import login from "../../styles/Login.module.scss"
 import { AppDispatch, RootState } from '../../store'
-import { forget } from '../../store/services/auth';
-import { setLoadingStatus } from '../../store/authSlice'
+import { reset } from '../../store/services/auth';
+import { setLoadingStatus, setRedirect } from '../../store/authSlice'
 
 
 const RestPassword = () => {
-  const { loading, error } = useSelector((state: RootState) => state.auth)
+  const { loading, error, redirect } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
+  const router = useRouter()
+
+  useEffect(() => {
+    if (redirect) {
+      dispatch(setRedirect(false))
+      router.push('/', undefined, { shallow: true })
+    }
+  }, [redirect])
 
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
     //@ts-ignore
-    dispatch(forget({
-      email: values.email
+    dispatch(reset({
+      token: router.query.token,
+      password: values.password
     }))
   };
 

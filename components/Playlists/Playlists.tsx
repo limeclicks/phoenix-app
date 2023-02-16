@@ -50,7 +50,6 @@ const Playlists = () => {
       if (router.query.subtype === 'my') {
         dispatch(my())
       } else {
-        debugger
         dispatch(curated())
       }
     }

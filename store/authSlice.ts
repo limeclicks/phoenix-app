@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { signIn, signUp, forget, fetchProfile, updateProfile, fetchFavorites } from './services/auth'
+import { signIn, signUp, forget, reset, fetchProfile, updateProfile, fetchFavorites } from './services/auth'
 import { ITrack } from './tracksSlice';
 
 interface IUser {
@@ -31,7 +31,8 @@ interface IAuth {
   error: string;
   favorites: Array<ITrack>;
   user?: IUser;
-  faliure: boolean
+  faliure: boolean,
+  redirect: boolean
 } 
 
 const initialState = {
@@ -40,7 +41,8 @@ const initialState = {
   error: '',
   loading: false,
   favorites: [],
-  faliure: false
+  faliure: false,
+  redirect: false,
 } as IAuth
 
 const authSlice = createSlice({
@@ -53,6 +55,9 @@ const authSlice = createSlice({
 		},
     setLoadingStatus(state, action: PayloadAction<boolean>) {
 			state.loading = action.payload
+		},
+    setRedirect(state, action: PayloadAction<boolean>) {
+			state.redirect = action.payload
 		},
     logout(state, action: PayloadAction<boolean>) {
       delete state.user
@@ -97,6 +102,17 @@ const authSlice = createSlice({
       state.loading = false
     });
 
+    builder.addCase(reset.fulfilled, (state, action: PayloadAction<any>) => {
+      state.error = ''
+      state.redirect = true
+      state.loading = false
+    });
+
+    builder.addCase(reset.rejected, (state, action: PayloadAction<any>) => {
+      state.error = 'Invalid password reset token.'
+      state.loading = false
+    });
+
     builder.addCase(fetchProfile.fulfilled, (state, action: PayloadAction<any>) => {
       if (action.payload) {
         state.user = action.payload
@@ -124,5 +140,5 @@ const authSlice = createSlice({
 
 })
 
-export const { setStatus, setLoadingStatus, logout} = authSlice.actions
+export const { setStatus, setLoadingStatus, logout, setRedirect} = authSlice.actions
 export default authSlice.reducer

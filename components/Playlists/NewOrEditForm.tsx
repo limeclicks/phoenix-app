@@ -113,7 +113,6 @@ const NewOrEditForm = ({ edit = false }) => {
       payload['thumbnail'] = thumbnail
     }
     // @ts-ignore
-    debugger
     if (edit) {
       payload['id'] = current._id
       dispatch(update(payload))
