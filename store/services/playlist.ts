@@ -1,6 +1,7 @@
 import {
   createAsyncThunk,
 } from '@reduxjs/toolkit'
+import { cloneDeep, filter } from 'lodash'
 import baseAxios from './baseAxios'
 import { uploader } from './uploader'
 
@@ -42,7 +43,9 @@ export const show = createAsyncThunk(
   'playList/show',
   async (playlistId: any, thunkAPI) => {
     const response = await baseAxios.get(`/playlists/${playlistId}`)
-    return response.data
+    let formatResponse = cloneDeep(response.data)
+    formatResponse.trackItems = filter(formatResponse.trackItems, (track) => { return track.id })
+    return formatResponse
   }
 )
 
