@@ -59,3 +59,12 @@ export const fetchFavorites = createAsyncThunk(
     return response.data
   }
 )
+
+
+export const forget = createAsyncThunk(
+  'user/forget',
+  async (user: any, thunkAPI) => {
+    const response = await baseAxios.get(`/email/forgot-password/${user.email}`)
+    return response.data
+  }
+)

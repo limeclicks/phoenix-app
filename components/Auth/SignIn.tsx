@@ -102,6 +102,11 @@ const SignIn = ({ changeForm }: IProps) => {
                       </Col>
                     </Row>
                   }
+                  
+                  <div className="Login_forgotPassword__Gbiuz">
+                    {/* @ts-ignore */}                    
+                    <a onClick={(e) => changeForm('forget')} >Forgot password?</a>
+                  </div>
 
                   <Row gutter={12} >
                     <Col span={24}>

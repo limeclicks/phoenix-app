@@ -1,7 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 
-const FAQs: NextPage = () => {
+const ResetPassword: NextPage = () => {
   return (
     <>
       <Head>
@@ -14,7 +14,8 @@ const FAQs: NextPage = () => {
       <div className="generalContent">
         <div className="fixed-container">
           <h1 className="gCHeading">Reset Password</h1>
-          <h5>What is an Audiosocket Subscription?</h5>
+
+          
 
         </div>
       </div>
@@ -22,4 +23,4 @@ const FAQs: NextPage = () => {
   );
 };
 
-export default FAQs;
+export default ResetPassword;

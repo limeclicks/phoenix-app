@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
+import { forget } from './services/auth'
 import { create, update, remove } from './services/playlist'
 import { createDownload, removeDownload } from './services/download' 
 interface INotification {
@@ -62,6 +63,11 @@ const notificationSlice = createSlice({
       state.message = 'Successfully removed!' 
       state.description = `Download removed!`
       state.type = 'warning'
+    })
+    builder.addCase(forget.fulfilled, (state, action: PayloadAction<any>) => {
+      state.message = 'Email sent!' 
+      state.description = `Please check your email for reset email.`
+      state.type = 'success'
     })
   }
 })

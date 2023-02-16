@@ -6,6 +6,7 @@ import { AppDispatch, RootState } from '../../store';
 import { setStatus } from '../../store/authSlice';
 import SignUp from './SignUp'
 import SignIn from './SignIn'
+import Forget from './Forget'
 
 const AuthPopUp = (props: any) => {
   const dispatch = useDispatch<AppDispatch>()
@@ -33,6 +34,8 @@ const AuthPopUp = (props: any) => {
         { status === 'up' && <SignUp changeForm={showPopUp} /> }
         {/* @ts-ignore */}
         { status === 'in' && <SignIn changeForm={showPopUp} /> }
+        {/* @ts-ignore */}
+        { status === 'forget' && <Forget changeForm={showPopUp} /> }
       </Modal>
     </>
   )

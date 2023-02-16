@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { signIn, signUp, fetchProfile, updateProfile, fetchFavorites } from './services/auth'
+import { signIn, signUp, forget, fetchProfile, updateProfile, fetchFavorites } from './services/auth'
 import { ITrack } from './tracksSlice';
 
 interface IUser {
@@ -83,6 +83,17 @@ const authSlice = createSlice({
 
     builder.addCase(signIn.rejected, (state, action: PayloadAction<any>) => {
       state.error = 'Invalid Email/Password.'
+      state.loading = false
+    });
+
+    builder.addCase(forget.fulfilled, (state, action: PayloadAction<any>) => {
+      state.error = ''
+      state.status = ''
+      state.loading = false
+    });
+
+    builder.addCase(forget.rejected, (state, action: PayloadAction<any>) => {
+      state.error = 'Not able to find email.'
       state.loading = false
     });
 
