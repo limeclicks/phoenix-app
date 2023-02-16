@@ -1,6 +1,7 @@
 // @ts-nocheck
 import React, { useEffect, useState } from "react";
 import Head from "next/head";
+import { InfinitySpin } from 'react-loader-spinner';
 import { useRouter } from "next/router";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
@@ -8,6 +9,7 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import { Row, Col } from "antd";
 import Link from "next/link";
+import { setLoadingStatus } from "../../store/playListSlice";
 import { curated, my } from "../../store/services/playlist";
 import { filter, isEmpty } from "lodash";
 import { Button, Dropdown } from "react-bootstrap";
@@ -43,10 +45,14 @@ const Playlists = () => {
   };
 
   useEffect(() => {
-    if (router.query.subtype === 'my') {
-      dispatch(my())
-    } else {
-      dispatch(curated())
+    if (router.query.subtype) {
+      dispatch(setLoadingStatus(true))
+      if (router.query.subtype === 'my') {
+        dispatch(my())
+      } else {
+        debugger
+        dispatch(curated())
+      }
     }
   }, [router.query.subtype])
 
@@ -61,6 +67,8 @@ const Playlists = () => {
       setFilterPlaylists(filtered)
     } else if (playlists.length > 0) {
       setFilterPlaylists(playlists)
+    } else {
+      setFilterPlaylists([])
     }
 
     if (playlists.length > 0) {
@@ -212,7 +220,17 @@ const Playlists = () => {
         :
         <div className="playlist-menu-container">
           <div className='testimonialContainer curatedPlaylistGlobal'>
-            <h1 style={{ textAlign: 'center', padding: '100px 0px', margin: '0px' }} >No Records Found.</h1>
+            {loading ? <h1 style={{ textAlign: 'center', padding: '100px 0px', margin: '0px' }} >        
+            <InfinitySpin
+              // @ts-ignore
+              height="450"
+              width="450"
+              color="#C1D72E"
+              ariaLabel="audio-loading"
+              wrapperStyle={{}}
+              wrapperClass="wrapper-class"
+              visible={true}
+            /></h1> : <h1 style={{ textAlign: 'center', padding: '100px 0px', margin: '0px' }} >No Records Found.</h1>}
           </div>
         </div>
       }
