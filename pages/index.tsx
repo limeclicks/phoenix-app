@@ -2,7 +2,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
-
+import { filter } from 'lodash';
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import Collapse from "react-bootstrap/Collapse";
@@ -44,13 +44,14 @@ import "react-multi-carousel/lib/styles.css";
 import $ from "jquery";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 // import { getFilters } from "../redux/actions/filterActions";
-
+import { useDispatch, useSelector } from "react-redux";
+import {  AppDispatch, RootState } from "../../store";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/router";
 import { useContext, useEffect, useState, useRef, SetStateAction } from "react";
 import { random } from "lodash";
-
+import { curated } from "../store/services/playlist";
 const imagess = [Sample1, Sample2, Sample3, mood1, mood2, mood4];
 const images = [
   slick001,
@@ -101,6 +102,8 @@ function toggleClass(e: {
 }
 const Home: NextPage = () => {
   const router = useRouter();
+  const { playlists } = useSelector((state: RootState) => state.playList);
+  const dispatch = useDispatch<AppDispatch>();
 
   // let genresArray = [];
   // let vocalsArray = [];
@@ -111,6 +114,10 @@ const Home: NextPage = () => {
   const [imageIndex, setImageIndex] = useState(0);
   const [videoPlay, setVideoPlay] = useState(false);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+      dispatch(curated())
+  }, [])
 
   function togglePlay(e: {
     target: {
@@ -220,13 +227,35 @@ const Home: NextPage = () => {
   };
   const handleSearchPlaylists = async () => {
     setLoading(true);
-    router.push("/playlist/curatedPlaylist");
+    router.push("/playlists/list/all");
   };
   const handleCreatorKits = async () => {
     setLoading(true);
     router.push("/playlist/creatorKits");
   };
   const [open, setOpen] = useState(false);
+
+
+  const responsive = {
+    superLargeDesktop: {
+      // the naming can be any, depends on you.
+      breakpoint: { max: 4000, min: 3000 },
+      items: 5
+    },
+    desktop: {
+      breakpoint: { max: 3000, min: 1024 },
+      items: 3
+    },
+    tablet: {
+      breakpoint: { max: 1024, min: 464 },
+      items: 2
+    },
+    mobile: {
+      breakpoint: { max: 464, min: 0 },
+      items: 1
+    }
+  };
+
   return (
     <>
       <Head>
@@ -1027,33 +1056,15 @@ const Home: NextPage = () => {
               <Link legacyBehavior href="/playlist/creatorKits">
                 <a className="btn btnMainOutline">Creator Kits</a>
               </Link>
-              <a
-                href="javascript:void(0)"
-                // onClick={() => {
-                //   handleCuratedPlaylistFilter("moods");
-                // }}
-                className="btn btnMainOutline"
-              >
+              <Link href="/playlists/list/moods" className="btn btnMainOutline" >
                 Moods
-              </a>
-              <a
-                href="javascript:void(0)"
-                // onClick={() => {
-                //   handleCuratedPlaylistFilter("genres");
-                // }}
-                className="btn btnMainOutline"
-              >
+              </Link>
+              <Link href="/playlists/list/genres" className="btn btnMainOutline" >
                 Genres
-              </a>
-              <a
-                href="javascript:void(0)"
-                // onClick={() => {
-                //   handleCuratedPlaylistFilter("themes");
-                // }}
-                className="btn btnMainOutline"
-              >
+              </Link>
+              <Link href="/playlists/list/themes" className="btn btnMainOutline" >
                 Themes
-              </a>
+              </Link>
             </div>
             <div className="MoodFilterDropdown ShowOntablet">
               <Form>
@@ -1115,20 +1126,23 @@ const Home: NextPage = () => {
               </Form>
             </div>
           </div>
-          <Slider {...settings3}>
-            {imagess.map((imgs, index) => (
-              <Link href="/" key={`slider3-image-${index}`}>
-                <div className="moodSlide">
-                  <div>{imgs && <Image src={imgs} alt={imgs} />}</div>
-                  <span className="moodOverlayText">love note</span>
-                </div>
-              </Link>
-            ))}
-          </Slider>
+
+          <Carousel responsive={responsive}>
+            {filter(playlists, (playlist) => { return playlist.showOnHomePage }).map((playlist) => {
+              return (
+                <Link href={`/playlist/music/${playlist._id}`} key={`featured-${playlist._id}`}>
+                  <div className='moodSlide'>
+                    <div><img src={playlist.thumbnail} alt={playlist.title} /></div>
+                    <span className='moodOverlayText'>{playlist.title}</span>
+                  </div>
+                </Link>
+              )
+            })}
+          </Carousel>
         </div>
         <div className="ViewPlaylist">
-          <Link legacyBehavior href="/playlist/curatedPlaylist">
-            <a className="btn btnMainLarge">View All Playlists</a>
+          <Link href="/playlists/list/all" className="btn btnMainLarge" >
+            View All Playlists
           </Link>
         </div>
       </section>
@@ -1283,7 +1297,7 @@ const Home: NextPage = () => {
                               For use by individual videographers, or filmmakers
                               in a single film or video with a budget less than
                               $1 Million USD. Films may be distributed on the
-                              Web and submitted to film festivals. 
+                              Web and submitted to film festivals.
                             </Tooltip>
                           }
                         >

@@ -107,7 +107,7 @@ const Details: NextPage = () => {
                         My Playlist
                       </Breadcrumb.Item>
                     ) : (
-                      <Breadcrumb.Item href="/playlist/curatedPlaylist">
+                      <Breadcrumb.Item href="/playlists/list/all">
                         Curated Playlist
                       </Breadcrumb.Item>
                     )}
