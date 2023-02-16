@@ -1,5 +1,6 @@
 import type { NextPage } from "next";
 import Head from "next/head";
+import RestPassword from "../components/Auth/RestPassword";
 
 const ResetPassword: NextPage = () => {
   return (
@@ -14,9 +15,7 @@ const ResetPassword: NextPage = () => {
       <div className="generalContent">
         <div className="fixed-container">
           <h1 className="gCHeading">Reset Password</h1>
-
-          
-
+          <RestPassword />
         </div>
       </div>
     </>

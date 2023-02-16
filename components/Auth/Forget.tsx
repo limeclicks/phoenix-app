@@ -86,7 +86,7 @@ const Forget = ({ changeForm }: IProps) => {
                       <Form.Item>
                         {/* @ts-ignore */}
                         <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
-                          Sign In
+                          Send Reset Password Link
                         </Button>
                       </Form.Item>
                     </Col>
