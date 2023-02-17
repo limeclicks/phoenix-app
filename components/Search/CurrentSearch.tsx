@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { cloneDeep, findIndex } from 'lodash'
+import { capitalize, cloneDeep, findIndex } from 'lodash'
 import { IoMdCloseCircle } from 'react-icons/io'
 import { RootState } from '../../store'
 import { IMapping, ISearch } from '../../store/searchSlice'
@@ -42,7 +42,7 @@ const CurrentSearch = () => {
             return <>
               <h6 className='headding-badge-pill' >
                 <span className="badge badge-pill badge-primary" onClick={(e) => removeFilter(filterItem)} key={`current-filter-${filterItem.value}`} >
-                  {filterItem.key}
+                  {filterItem.parent ? `${capitalize(filterItem.parent)} : ${filterItem.key}` : filterItem.key}
                   <span className='pill-badge-close' >
                     <IoMdCloseCircle size={20} color='#313438' />
                   </span>
