@@ -1,4 +1,4 @@
-import { cloneDeep } from 'lodash';
+import { cloneDeep, find } from 'lodash';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import Select from "react-select"
@@ -75,11 +75,11 @@ const SortBy = () => {
       <Select
         className='react-select-container'
         classNamePrefix='react-select'
-        placeholder='Featured'
+        //@ts-ignore
+        placeholder={find(options, (option) => { return  JSON.stringify(option.value) ==  JSON.stringify(search.sort)  })['label']}
         //@ts-ignore
         options={options}
         onChange={(e) => sortTracks(e)}
-        defaultValue='Featured'
         isSearchable={false}
         //@ts-ignore
         isDisabled={loading}

@@ -36,9 +36,11 @@ const Search: NextPage = () => {
   const originalSearch = useSelector((state: RootState) => state.search);
 
   useEffect(() => {
-    const rawQuery = router.asPath.split("?query=");
-    if (rawQuery.length > 1) {
-      search.query = JSON.parse(decodeURI(router.asPath.split("?query=")[1]));
+    const tempQuery = router.asPath.split("?query=");
+    if (tempQuery.length === 2) {
+      const rawQuery = tempQuery[1].split('&sort=')
+      search.query = JSON.parse(decodeURI(rawQuery[0]));
+      search.sort = JSON.parse(decodeURI(rawQuery[1]));      
       dispatch(updateQuery(search));
     }
     if (!loading) {
@@ -48,7 +50,7 @@ const Search: NextPage = () => {
   }, []);
 
   useEffect(() => {
-    router.push(`?query=${JSON.stringify(search.query)}`, undefined, {
+    router.push(`?query=${JSON.stringify(search.query)}&sort=${JSON.stringify(search.sort)}`, undefined, {
       shallow: true,
     });
   }, [originalSearch]);

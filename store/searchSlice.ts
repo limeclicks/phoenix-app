@@ -42,6 +42,7 @@ const searchSlice = createSlice({
 		},
 		updateQuery(state, action: PayloadAction<ISearch>) {
 			state.query = action.payload.query
+			state.sort = action.payload.sort
 		},
 		setLoadingStatus(state, action: PayloadAction<boolean>) {
 			state.loading = action.payload
