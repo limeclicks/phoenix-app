@@ -54,15 +54,16 @@ const FilterList = ({ type, list }: ICountProps) => {
           <Button onClick={(e) => searchTracks(item)} size='sm' className={`filter-btn filter-item`}>
             {`${item.key} (${item.count})`}
           </Button>
-          {( item && item.meta && item.meta.length > 0) &&
+          {(item && item.meta && item.meta.length > 0) &&
             <>
               <Dropdown.Toggle split variant="default" id="dropdown-autoclose-outside" />
               <Dropdown.Menu>
                 {item.meta.map((sub) => {
-                  return <Dropdown.Item onClick={(e) => searchSubTracks(sub, item)} key={`${sub.key}-${sub.key}`}
-                    className={(search.query.length > 0 && isSubActive(sub, `sub${capitalize(item.type)}`)) ? 'sub-item-active' : ''} >
-                    {sub.key} ({sub.count || 0})
-                  </Dropdown.Item>
+                  return <>
+                    {(sub.count || 0) > 0 && <Dropdown.Item onClick={(e) => searchSubTracks(sub, item)} key={`${sub.key}-${sub.key}`}
+                      className={(search.query.length > 0 && isSubActive(sub, `sub${capitalize(item.type)}`)) ? 'sub-item-active' : ''} dangerouslySetInnerHTML={{ __html: `${sub.key} (${sub.count || 0})` }} >
+                    </Dropdown.Item>}
+                  </>
                 })}
               </Dropdown.Menu>
             </>
