@@ -17,12 +17,12 @@ const TrackIcons = ({ track }: ITrackProps) => {
   return (
     <>
       <div className="rowParticipant controls">
-        <TrackInfo track={track} />
         <SimilarSearch track={track} />
-        <AddToFavorites id={track.id} />  
         <DownloadIcon track={track} />
-        <AddToPlaylist track={track} />
         <AddToCart track={track} />
+        <AddToPlaylist track={track} />
+        <AddToFavorites id={track.id} />
+        <TrackInfo track={track} />
         <Dropdown>
           <OverlayTrigger overlay={<Tooltip>More</Tooltip>}>
             <Dropdown.Toggle

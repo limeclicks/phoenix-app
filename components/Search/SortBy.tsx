@@ -76,7 +76,7 @@ const SortBy = () => {
         className='react-select-container'
         classNamePrefix='react-select'
         //@ts-ignore
-        placeholder={find(options, (option) => { return  JSON.stringify(option.value) ==  JSON.stringify(search.sort)  })['label']}
+        placeholder={find(options, (option) => { return  JSON.stringify(option.value) ==  JSON.stringify(search.sort)  })?.label || 'Featured'}
         //@ts-ignore
         options={options}
         onChange={(e) => sortTracks(e)}
