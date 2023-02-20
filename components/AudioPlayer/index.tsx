@@ -1,17 +1,21 @@
 import React, { useEffect, useRef } from 'react'
+import { useRouter } from 'next/router'
 import AudioPlayer, { RHAP_UI } from 'react-h5-audio-player'
 import styles from './styles.module.scss'
 import Waveform from './Waveform'
 import { RootState } from '../../store'
 import { useDispatch, useSelector } from 'react-redux'
-import { playingStatus, updateTime, updateDuration, updateSeekTo } from '../../store/playerSlice'
-import { isEmpty } from 'lodash'
+import { playingStatus, updateTime, updateDuration, updateSeekTo, changeTrack } from '../../store/playerSlice'
+import { findIndex, isEmpty } from 'lodash'
 import TrackIcons from '../Tracks/TrackIcons'
 
 
 const Audio = () => {
   const dispatch = useDispatch()
+  const router = useRouter()
   const { id, title, currentTime, duration, track, isPlaying, seekTo, peakData, item } = useSelector((state: RootState) => state.player)
+  const { tracks } = useSelector((state: RootState) => state.tracks)
+  const { current } = useSelector((state: RootState) => state.playList)
   const player = useRef()
 
   useEffect(() => {
@@ -34,6 +38,25 @@ const Audio = () => {
     }
   }, [isPlaying])
 
+  const playNext = () => {
+    const currentTracks = router.pathname.includes('playlist') ? current.trackItems : tracks
+    // @ts-ignore
+    const currentTrackIndex = findIndex(currentTracks, (track) => { return track.id === id })
+    if (currentTrackIndex !== (currentTracks.length - 1)) {
+      const nextTrack = currentTracks[currentTrackIndex + 1]
+      dispatch(
+        changeTrack({
+          id: nextTrack.id,
+          title: nextTrack.title,
+          track: nextTrack.opusFile,
+          peakData: nextTrack.peakDataFile,
+          artist: nextTrack.artist,
+          item: nextTrack
+        }),
+      )
+    }
+  }
+
   return (
     <>
       {
@@ -54,6 +77,7 @@ const Audio = () => {
             onListen={e => // @ts-ignore  
               dispatch(updateTime(e.target.currentTime))
             }
+            onEnded={e => playNext()}
             customProgressBarSection={[
               <div className={styles.waveform} key='audio-player-waveform' >
                 {
