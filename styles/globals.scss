@@ -406,7 +406,6 @@ header {
           padding-block: 12px;
           min-width: 9rem;
           transform: translateY(10px);
-
           .dropdown-item {
             display: grid;
             grid-template-columns: 20px 1fr;
@@ -430,7 +429,7 @@ header {
               line-height: normal;
               letter-spacing: -0.33px;
               color: $white;
-              margin-left: 7px;
+              margin-left: 4px;
             }
 
             &.active,
@@ -1702,12 +1701,13 @@ hr {
 
     .dropdown-menu {
       background-color: $darkGrey;
-      border-radius: 0 0 12px 12px;
+      border-radius: 12px;
       top: -3px !important;
       border: 1px solid $darkGrey;
       border-top: 0;
       padding: 0;
       overflow: hidden;
+      // transform: translate(0px, 53px) !important;
 
       .filterWrapper {
         columns: 5;
@@ -1733,7 +1733,12 @@ hr {
         .filterSelf {
           @include flexbox;
           @include align-items(center);
-
+          a {
+            color: #ffff;
+            &:hover {
+              color: #313438;
+            }
+          }
           .dropdown-item {
             font-size: 14px;
             font-weight: 500;
@@ -7288,7 +7293,6 @@ ul.pagination {
   letter-spacing: -0.45px;
   text-align: center;
   color: $white;
-  text-shadow: 0.07em 0 black, 0 0.07em black, -0.07em 0 black, 0 -0.07em black;
 }
 
 .subs-dropdown {
@@ -8072,10 +8076,11 @@ ul.pagination {
     width: 100%;
     border-radius: 29px;
     padding-inline: 11px;
-    height: 45px;
+    height: 100%;
     display: -moz-box;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
   }
 
   .parents-menu-a {

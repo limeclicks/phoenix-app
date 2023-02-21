@@ -122,10 +122,15 @@ function Header() {
                           : ""
                       }`}
                     >
-                      My Playlists
+                      <p style={{ marginLeft: "16px", marginBottom: "0px" }}>
+                        My Playlists
+                      </p>
                     </Link>
                   ) : (
-                    <a onClick={() => dispatch(setStatus("in"))}>
+                    <a
+                      onClick={() => dispatch(setStatus("in"))}
+                      style={{ width: "100px", textAlign: "center" }}
+                    >
                       My Playlists
                     </a>
                   )}
