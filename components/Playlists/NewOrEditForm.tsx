@@ -44,6 +44,19 @@ const NewOrEditForm = ({ edit = false }) => {
     imgWindow?.document.write(image.outerHTML);
   }
 
+  const beforeUpload = (file: RcFile) => {
+    form.setFields([{ name: 'banner', errors: [] }])
+    const isImage = file.type.includes('image/');
+    if (!isImage) {
+      form.setFields([{ name: 'banner', errors: ['Invalid File!'] }])
+    }
+    const isLt2M = file.size / 1024 / 1024 < 2;
+    if (!isLt2M) {
+      form.setFields([{ name: 'banner', errors: ['Smaller than 2MB!'] }])
+    }
+    return isImage && isLt2M;
+  };
+
   // @ts-ignore
   const uploadThumb = async (file, onError, onSuccess, onProgress) => {
     const fileName = file.name.toLocaleLowerCase().replaceAll("[^A-Za-z0-9]", "").replace(/ /g, "_")
@@ -54,7 +67,7 @@ const NewOrEditForm = ({ edit = false }) => {
       src: file,
       userId: user?._id
     }))
-    await new Promise(r => setTimeout(r, 500));
+    await new Promise(r => setTimeout(r, 2000));
     onSuccess('200')
   }
 
@@ -88,7 +101,7 @@ const NewOrEditForm = ({ edit = false }) => {
       src: file,
       userId: user?._id
     }))
-    await new Promise(r => setTimeout(r, 500));
+    await new Promise(r => setTimeout(r, 2500));
     onSuccess('200')
   }
 
@@ -188,9 +201,11 @@ const NewOrEditForm = ({ edit = false }) => {
             hasFeedback
           >
             <Upload
+              accept='image/*'
               customRequest={({ file, onError, onSuccess, onProgress }) => uploadBanner(file, onError, onSuccess, onProgress)}
               listType="picture-card"
               fileList={fileBannerList}
+              beforeUpload={beforeUpload}
               onChange={onBannerChange}
               onPreview={onBannerPreview}
             >
