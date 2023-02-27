@@ -232,6 +232,7 @@ const Playlists = () => {
                             <img
                               src={playlist.thumbnail}
                               alt={playlist.title}
+                              style={{ width: '100%' }}
                             />
                           </div>
                           <span className="moodOverlayText">
