@@ -91,7 +91,7 @@ const Audio = () => {
             ]}
             customControlsSection={
               [
-                <div>
+                <div key={`AudioControl${item.id}`} >
                   <div>{title}</div>
                   <div>
                     <a style={{ color: '#3b5998', textDecoration: 'underline' }} className="playArtist">{item.artist}</a>
