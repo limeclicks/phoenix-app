@@ -91,7 +91,12 @@ const Audio = () => {
             ]}
             customControlsSection={
               [
-                <>{title}</>,
+                <div>
+                  <div>{title}</div>
+                  <div>
+                    <a style={{ color: '#3b5998', textDecoration: 'underline' }} className="playArtist">{item.artist}</a>
+                  </div>
+                </div>,
                 RHAP_UI.MAIN_CONTROLS,
 
               ]
