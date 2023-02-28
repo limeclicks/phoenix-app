@@ -53,7 +53,7 @@ const initialState = {
   tracksRecords: 0,
   totalPages: 0,
   currentPage: 1,
-  limit: 25,
+  limit: 50,
   loading: false,
   order: []
 } as Tracks

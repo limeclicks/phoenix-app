@@ -13,23 +13,24 @@ const PerPage = () => {
 
   const options = [
     {
-      label: 25,
-      value: 25
-    },
-    {
       label: 50,
       value: 50
     },
     {
       label: 100,
       value: 100
-    },        
+    },
+    {
+      label: 150,
+      value: 150
+    }        
   ]
 
   const changePerPage = (item: any) => {
     search.limit = item.value
     dispatch(updateLimit(search))
     dispatch(fetchTracks(search))
+    window.scrollTo(0, 0)
   };
 
   return (
@@ -38,7 +39,7 @@ const PerPage = () => {
       <Select
         className='react-select-container'
         classNamePrefix='react-select'
-        placeholder='25'
+        placeholder='50'
         //@ts-ignore
         options={options}
         onChange={(e) => changePerPage(e)}

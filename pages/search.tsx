@@ -16,6 +16,7 @@ import SearchTrack from "../components/Tracks/SearchTrack";
 import SortBy from "../components/Search/SortBy";
 import PerPage from "../components/Search/PerPage";
 import { Skeleton } from "antd";
+import { InfinitySpin } from "react-loader-spinner";
 
 const AltVersionTrack = dynamic(
   () => import("../components/Tracks/AltVersionTrack"),
@@ -31,7 +32,7 @@ const Search: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading, tracks, totalRecords, totalPages, currentPage, limit, tracksRecords } =
     useSelector((state: RootState) => state.tracks);
-  const router = useRouter()  
+  const router = useRouter()
   let search = cloneDeep(useSelector((state: RootState) => state.search));
   const originalSearch = useSelector((state: RootState) => state.search);
 
@@ -40,7 +41,7 @@ const Search: NextPage = () => {
     if (tempQuery.length === 2) {
       const rawQuery = tempQuery[1].split('&sort=')
       search.query = JSON.parse(decodeURI(rawQuery[0]));
-      search.sort = JSON.parse(decodeURI(rawQuery[1]));      
+      search.sort = JSON.parse(decodeURI(rawQuery[1]));
       dispatch(updateQuery(search));
     }
     if (!loading) {
@@ -60,6 +61,7 @@ const Search: NextPage = () => {
     dispatch(setLoadStatus(true));
     dispatch(updatePage(search));
     dispatch(fetchTracks(search));
+    window.scrollTo(0, 0)
   };
 
   return (
@@ -139,17 +141,29 @@ const Search: NextPage = () => {
                 <PerPage />
               </Col>
               <Col md={6} className="paginateColumn">
-                <ReactPaginate
-                  nextLabel="next"
-                  previousLabel="prev"
-                  marginPagesDisplayed={2}
-                  pageRangeDisplayed={3}
-                  breakClassName={"break-me"}
-                  pageCount={Math.ceil(totalRecords / search.limit)}
-                  onPageChange={handlePageClick}
-                  containerClassName={"pagination"}
-                  activeClassName={"active"}
-                />
+                {loading ?
+                  <InfinitySpin
+                    // @ts-ignore
+                    height="100"
+                    width="100"
+                    color="#C1D72E"
+                    ariaLabel="audio-loading"
+                    wrapperStyle={{}}
+                    wrapperClass="wrapper-class"
+                    visible={true}
+                  />
+                  : <ReactPaginate
+                    nextLabel="next"
+                    previousLabel="prev"
+                    marginPagesDisplayed={2}
+                    pageRangeDisplayed={3}
+                    breakClassName={"break-me"}
+                    pageCount={Math.ceil(totalRecords / search.limit)}
+                    onPageChange={handlePageClick}
+                    containerClassName={"pagination"}
+                    activeClassName={"active"}
+                  />}
+
               </Col>
             </Row>
           )}
