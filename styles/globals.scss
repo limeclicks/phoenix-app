@@ -7126,6 +7126,18 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
+.responsive-navbar-nav{
+  a {
+    color: $white;
+    &:hover{
+      color: $green-light;
+    }
+  }
+  .active{
+    color: $green-light;
+  }
+}
+
 ul.pagination {
   margin-block: 30px;
   @include flexbox;
