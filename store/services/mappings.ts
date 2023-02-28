@@ -1,4 +1,5 @@
 import baseAxios from './baseAxios'
+import { sortBy } from 'lodash';
 import {
   createAsyncThunk,
 } from '@reduxjs/toolkit';
@@ -9,7 +10,9 @@ export const fetchMappings = createAsyncThunk(
   'mappings/fetchMappings',
   async (thunkAPI) => {
     const response = await baseAxios.get(`/mappings/`)
-    return response.data
+    return sortBy( response.data, (mapping) =>{ 
+      return mapping.key
+    } ) 
   }
 )
 
