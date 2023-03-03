@@ -5,15 +5,16 @@ import styles from './styles.module.scss'
 import Waveform from './Waveform'
 import { RootState } from '../../store'
 import { useDispatch, useSelector } from 'react-redux'
-import { playingStatus, updateTime, updateDuration, updateSeekTo, changeTrack } from '../../store/playerSlice'
+import { playingStatus, updateTime, updateDuration, updateSeekTo, changeTrack, hideStatus } from '../../store/playerSlice'
 import { findIndex, isEmpty } from 'lodash'
 import TrackIcons from '../Tracks/TrackIcons'
-
+import { FloatButton } from 'antd'
+import { TbMusic } from 'react-icons/tb'
 
 const Audio = () => {
   const dispatch = useDispatch()
   const router = useRouter()
-  const { id, title, currentTime, duration, track, isPlaying, seekTo, peakData, item } = useSelector((state: RootState) => state.player)
+  const { id, title, currentTime, duration, track, isPlaying, seekTo, peakData, item, hide } = useSelector((state: RootState) => state.player)
   const { tracks } = useSelector((state: RootState) => state.tracks)
   const { current } = useSelector((state: RootState) => state.playList)
   const player = useRef()
@@ -61,48 +62,58 @@ const Audio = () => {
     <>
       {
         item &&
-        <div className={styles.player} >
-          <AudioPlayer
-            autoPlay={false}
-            src={`${process.env.cloudFront}/${track}`}
-            // @ts-ignore
-            ref={player}
-            layout='horizontal-reverse'
-            showJumpControls={false}
-            onLoadedMetaData={e => // @ts-ignore  
-              e.target && dispatch(updateDuration(e.target.duration))
-            }
-            onPlay={e => dispatch(playingStatus(true))}
-            onPause={e => dispatch(playingStatus(false))}
-            onListen={e => // @ts-ignore  
-              dispatch(updateTime(e.target.currentTime))
-            }
-            onEnded={e => playNext()}
-            customProgressBarSection={[
-              <div className={styles.waveform} key='audio-player-waveform' >
-                {
-                  // @ts-ignore 
-                  !isEmpty(track) && <Waveform duration={duration} time={currentTime} peakData={peakData} />
-                }
-              </div>,
-              RHAP_UI.PROGRESS_BAR,
-              RHAP_UI.CURRENT_TIME,
-              <TrackIcons track={item} key='audio-actions' />
-            ]}
-            customControlsSection={
-              [
-                <div key={`AudioControl${item.id}`} >
-                  <div>{title}</div>
-                  <div>
-                    <a style={{ color: '#3b5998', textDecoration: 'underline' }} className="playArtist">{item.artist}</a>
-                  </div>
+        <>
+          <div className={`${styles.player} ${hide ? styles.hide : ''}`} >
+            <AudioPlayer
+              autoPlay={false}
+              src={`${process.env.cloudFront}/${track}`}
+              // @ts-ignore
+              ref={player}
+              layout='horizontal-reverse'
+              showJumpControls={false}
+              onLoadedMetaData={e => // @ts-ignore  
+                e.target && dispatch(updateDuration(e.target.duration))
+              }
+              onPlay={e => dispatch(playingStatus(true))}
+              onPause={e => dispatch(playingStatus(false))}
+              onListen={e => // @ts-ignore  
+                dispatch(updateTime(e.target.currentTime))
+              }
+              onEnded={e => playNext()}
+              customProgressBarSection={[
+                <div className={styles.waveform} key='audio-player-waveform' >
+                  {
+                    // @ts-ignore 
+                    !isEmpty(track) && <Waveform duration={duration} time={currentTime} peakData={peakData} />
+                  }
                 </div>,
-                RHAP_UI.MAIN_CONTROLS,
-
-              ]
-            }
+                RHAP_UI.PROGRESS_BAR,
+                RHAP_UI.CURRENT_TIME,
+                <TrackIcons track={item} key='audio-actions' />
+              ]}
+              customControlsSection={
+                [
+                  <div key={`AudioControl${item.id}`} >
+                    <div>{title}</div>
+                    <div>
+                      <a style={{ color: '#3b5998', textDecoration: 'underline' }} className="playArtist">{item.artist}</a>
+                    </div>
+                  </div>,
+                  RHAP_UI.MAIN_CONTROLS,
+                ]
+              }
+            />
+          </div>
+          <FloatButton
+            shape="circle"
+            type="primary"
+            style={{ right: 40, bottom: 20, zIndex: 1050 }}
+            icon={<TbMusic />}
+            onClick={() => dispatch(hideStatus(!hide)) }
           />
-        </div>
+        </>
+
+
       }
     </>
   )
