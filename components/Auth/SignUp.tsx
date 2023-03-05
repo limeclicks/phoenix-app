@@ -147,7 +147,7 @@ const SignUp = ({ changeForm }: IProps) => {
                     </Row>
 
                     <Form.Item name="typeOfContent" 
-                      rules={[{ required: true, message: "Please enter type of content you create?" }]}
+                      // rules={[{ required: true, message: "Please enter type of content you create?" }]}
                       className='type-of-content-select'
                     >
                       <Select

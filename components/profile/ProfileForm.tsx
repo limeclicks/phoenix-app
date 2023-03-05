@@ -78,7 +78,7 @@ const ProfileForm = () => {
             <h4 className="profileInput">Organization</h4>
             <Form.Item
               name="organization"
-              rules={[{ required: true, message: 'Please enter Company name!' }]}
+              // rules={[{ required: true, message: 'Please enter Company name!' }]}
             >
               <Input className="inputProfile" placeholder="Enter company name" />
             </Form.Item>
@@ -129,7 +129,7 @@ const ProfileForm = () => {
             <h4 className="profileInput">Youtube URL</h4>
             <Form.Item
               name="youtubeUrl"
-              rules={[{ required: true, message: 'Enter your Youtube Url !' }]}
+              // rules={[{ required: true, message: 'Enter your Youtube Url !' }]}
             >
               <Input className="inputProfile" placeholder="Enter here" />
             </Form.Item>
