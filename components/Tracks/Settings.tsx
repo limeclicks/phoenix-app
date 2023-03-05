@@ -6,7 +6,7 @@ const Settings = () => {
     <div className='filter-items'>
       <ToggleFilter label='Exclude Explicit' filter='explicit' key='explicit' />
       <ToggleFilter label='YouTube ContentID Cleared' filter='youtubeContentStatus' key='youtubeContentStatus' />
-      <ToggleFilter label='Vocals' filter='instrumental' key='instrumental' />
+      {/* <ToggleFilter label='Vocals' filter='instrumental' key='instrumental' /> */}
     </div>
   );
 };

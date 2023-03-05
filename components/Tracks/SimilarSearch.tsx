@@ -25,6 +25,7 @@ const SimilarSearch = ({ track }: { track: ITrack }) => {
     dispatch(updateQuery(search))
     // @ts-ignore
     dispatch(fetchTracks(search))
+    window.scrollTo(0, 0)
   }
 
   return (
