@@ -9,7 +9,7 @@ import { playingStatus, updateTime, updateDuration, updateSeekTo, changeTrack, h
 import { findIndex, isEmpty } from 'lodash'
 import TrackIcons from '../Tracks/TrackIcons'
 import { FloatButton } from 'antd'
-import { TbMusic } from 'react-icons/tb'
+import { BsFillEyeSlashFill, BsFillEyeFill } from 'react-icons/bs'
 
 const Audio = () => {
   const dispatch = useDispatch()
@@ -107,9 +107,9 @@ const Audio = () => {
           <FloatButton
             shape="circle"
             type="primary"
-            style={{ right: 40, bottom: 20, zIndex: 1050 }}
-            icon={<TbMusic />}
-            onClick={() => dispatch(hideStatus(!hide)) }
+            className={styles.hideButton}
+            icon={<>{hide ? <BsFillEyeFill /> : <BsFillEyeSlashFill />}</>}
+            onClick={() => dispatch(hideStatus(!hide))}
           />
         </>
 
