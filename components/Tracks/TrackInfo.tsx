@@ -13,33 +13,39 @@ const TrackInfo = ({ track }: ITrackProps) => {
   return (
     <OverlayTrigger
       placement="top"
-      overlay={ 
+      overlay={
         <Popover className="poper" >
           <Popover.Body>
             <Row style={{ width: '350px' }} >
-              <Col xs={3}><span className="trackPoper">Track ID</span></Col>
-              <Col xs={9}><p className="trackPara">{track.id}</p></Col>
+              <Col xs={4}><span className="trackPoper">Track ID</span></Col>
+              <Col xs={8}><p className="trackPara">{track.id}</p></Col>
             </Row>
             <Row style={{ width: '350px' }} >
-              <Col xs={3}><span className="trackPoper">Artist</span></Col>
-              <Col xs={9}><p className="trackPara">{track.artist}</p></Col>
+              <Col xs={4}><span className="trackPoper">Artist</span></Col>
+              <Col xs={8}><p className="trackPara">{track.artist}</p></Col>
             </Row>
             {track.genres.length > 0 &&
               <Row style={{ width: '350px' }} >
-                <Col xs={3}><span className="trackPoper">Genres</span></Col>
-                <Col xs={9}><p className="trackPara">{track.genres.map((genre: string) => { return capitalize(genre) }).join(', ')}</p></Col>
+                <Col xs={4}><span className="trackPoper">Genres</span></Col>
+                <Col xs={8}><p className="trackPara">{track.genres.map((genre: string) => { return capitalize(genre) }).join(', ')}</p></Col>
               </Row>
             }
             {track.themes.length > 0 &&
               <Row style={{ width: '350px' }} >
-                <Col xs={3}><span className="trackPoper">Themes</span></Col>
-                <Col xs={9}><p className="trackPara">{track.themes.map((theme: string) => { return capitalize(theme) }).join(', ')}</p></Col>
+                <Col xs={4}><span className="trackPoper">Themes</span></Col>
+                <Col xs={8}><p className="trackPara">{track.themes.map((theme: string) => { return capitalize(theme) }).join(', ')}</p></Col>
               </Row>
             }
             {track.moods.length > 0 &&
               <Row style={{ width: '350px' }} >
-                <Col xs={3}><span className="trackPoper">Moods</span></Col>
-                <Col xs={9}><p className="trackPara">{track.moods.map((mood: string) => { return capitalize(mood) }).join(', ')}</p></Col>
+                <Col xs={4}><span className="trackPoper">Moods</span></Col>
+                <Col xs={8}><p className="trackPara">{track.moods.map((mood: string) => { return capitalize(mood) }).join(', ')}</p></Col>
+              </Row>
+            }
+            {track.instruments.length > 0 &&
+              <Row style={{ width: '350px' }} >
+                <Col xs={4}><span className="trackPoper">Instruments</span></Col>
+                <Col xs={8}><p className="trackPara">{track.instruments.map((instrument: string) => { return capitalize(instrument) }).join(', ')}</p></Col>
               </Row>
             }
           </Popover.Body>
