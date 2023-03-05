@@ -9,7 +9,7 @@ import { playingStatus, updateTime, updateDuration, updateSeekTo, changeTrack, h
 import { findIndex, isEmpty } from 'lodash'
 import TrackIcons from '../Tracks/TrackIcons'
 import { FloatButton } from 'antd'
-import { BsFillEyeSlashFill, BsFillEyeFill } from 'react-icons/bs'
+import { FaChevronDown, FaChevronUp } from 'react-icons/fa'
 
 const Audio = () => {
   const dispatch = useDispatch()
@@ -108,7 +108,7 @@ const Audio = () => {
             shape="circle"
             type="primary"
             className={styles.hideButton}
-            icon={<>{hide ? <BsFillEyeFill /> : <BsFillEyeSlashFill />}</>}
+            icon={<>{hide ? <FaChevronUp /> : <FaChevronDown />}</>}
             onClick={() => dispatch(hideStatus(!hide))}
           />
         </>
