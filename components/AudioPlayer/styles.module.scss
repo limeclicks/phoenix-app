@@ -2,7 +2,7 @@
   position: fixed;
   bottom: 0;
   width: 100%;
-  z-index: 9999;
+  z-index: 1000;
   .waveform {
     display: flex;
     flex: 1 1 auto;
@@ -26,4 +26,14 @@
     }
   }
 
+}
+
+.hide{
+  display: none;
+}
+
+.hideButton{
+  right: 40px;
+  bottom: 20px;
+  z-index: 1050;
 }

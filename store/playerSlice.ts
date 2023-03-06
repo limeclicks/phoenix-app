@@ -10,8 +10,9 @@ interface Player {
   currentTime?: number,
   duration?: number,
   seekTo?: number,
-  isPlaying?: Boolean,
+  isPlaying?: boolean,
   history?: Array<any>,
+  hide?: boolean,
   item?: any
 }
 
@@ -25,6 +26,7 @@ const initialState = {
   duration: 0,
   seekTo:0,
   isPlaying: false,
+  hide: false,
   history: []
 } as Player
 
@@ -42,7 +44,7 @@ const playerSlice = createSlice({
       state.history?.push(action.payload.item)
       state.isPlaying = true
     },
-    playingStatus(state, action: PayloadAction<Boolean>) {
+    playingStatus(state, action: PayloadAction<boolean>) {
       state.isPlaying = action.payload
     },
     updateDuration(state, action: PayloadAction<number>) {
@@ -54,8 +56,11 @@ const playerSlice = createSlice({
     updateSeekTo(state, action: PayloadAction<number>) {
       state.seekTo = action.payload
     },
+    hideStatus(state, action: PayloadAction<boolean>) {
+      state.hide = action.payload
+    },
   },
 })
 
-export const { changeTrack, playingStatus, updateDuration, updateTime, updateSeekTo } = playerSlice.actions
+export const { changeTrack, playingStatus, updateDuration, updateTime, updateSeekTo, hideStatus } = playerSlice.actions
 export default playerSlice.reducer

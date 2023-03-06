@@ -1,43 +1,46 @@
-import React, { useState, useRef } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import Link from "next/link"
-import { Modal } from "react-bootstrap"
-import { Alert, Row, Col, Button, Form, Input, Select } from 'antd'
+import React, { useState, useRef } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import Link from "next/link";
+import { Modal } from "react-bootstrap";
+import { Alert, Row, Col, Button, Form, Input, Select } from "antd";
 import signup from "../../styles/Signup.module.scss";
-import { setLoadingStatus } from '../../store/authSlice';
-import { signUp } from '../../store/services/auth';
-import { AppDispatch, RootState } from '../../store'
+import { setLoadingStatus } from "../../store/authSlice";
+import { signUp } from "../../store/services/auth";
+import { AppDispatch, RootState } from "../../store";
 
 interface IProps {
   changeForm(): (type: string) => void;
 }
 
-const Option = Select.Option
+const Option = Select.Option;
 
 const SignUp = ({ changeForm }: IProps) => {
-  const { loading, error } = useSelector((state: RootState) => state.auth)
-  const dispatch = useDispatch<AppDispatch>()
+  const { loading, error } = useSelector((state: RootState) => state.auth);
+  const dispatch = useDispatch<AppDispatch>();
 
   const contentTypeOptions = [
-    { label: 'Ads', value: 'Ads' },
-    { label: 'Branded Content', value: 'Branded Content' },
-    { label: 'Films', value: 'Films' },
-    { label: 'Editorials / News', value: 'Editorials / News' },
-    { label: 'TV Programs Or Promos', value: 'TV Programs Or Promos' },
-    { label: 'Radio Shows / Podcast', value: 'Radio Shows / Podcast' },
-    { label: 'Wedding / Live Event Slideshow Or Video', value: 'Wedding / Live Event Slideshow Or Video' },
-    { label: 'Student / Personal Video', value: 'Student / Personal Video' },
-    { label: 'Vlog', value: 'Vlog' },
+    { label: "Ads", value: "Ads" },
+    { label: "Branded Content", value: "Branded Content" },
+    { label: "Films", value: "Films" },
+    { label: "Editorials / News", value: "Editorials / News" },
+    { label: "TV Programs Or Promos", value: "TV Programs Or Promos" },
+    { label: "Radio Shows / Podcast", value: "Radio Shows / Podcast" },
+    {
+      label: "Wedding / Live Event Slideshow Or Video",
+      value: "Wedding / Live Event Slideshow Or Video",
+    },
+    { label: "Student / Personal Video", value: "Student / Personal Video" },
+    { label: "Vlog", value: "Vlog" },
   ];
 
   const onFinish = (values: any) => {
-    dispatch(setLoadingStatus(true))
+    dispatch(setLoadingStatus(true));
     // @ts-ignore
-    dispatch(signUp(values))
+    dispatch(signUp(values));
   };
 
   const onFinishFailed = (errorInfo: any) => {
-    console.log('Failed:', errorInfo);
+    console.log("Failed:", errorInfo);
   };
 
   return (
@@ -48,9 +51,7 @@ const SignUp = ({ changeForm }: IProps) => {
             <div className={signup.formwrapper}>
               <div className={signup.useEmail}>
                 <Modal.Header closeButton>
-                  <h2 style={{ borderBottom: "none" }}>
-                    Create Account
-                  </h2>
+                  <h2 style={{ borderBottom: "none" }}>Create Account</h2>
                 </Modal.Header>
                 <div className={signup.wrapper}>
                   <Form
@@ -60,11 +61,16 @@ const SignUp = ({ changeForm }: IProps) => {
                     onFinishFailed={onFinishFailed}
                     autoComplete="off"
                   >
-                    <Row gutter={12} className='mb-3'>
-                      <Col span={12} >
+                    <Row gutter={12} className="mb-3">
+                      <Col span={12}>
                         <Form.Item
                           name="firstName"
-                          rules={[{ required: true, message: 'Please enter first name!' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Please enter first name!",
+                            },
+                          ]}
                           hasFeedback
                         >
                           <Input placeholder="First Name" />
@@ -73,7 +79,12 @@ const SignUp = ({ changeForm }: IProps) => {
                       <Col span={12}>
                         <Form.Item
                           name="lastName"
-                          rules={[{ required: true, message: 'Please enter last name!' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Please enter last name!",
+                            },
+                          ]}
                           hasFeedback
                         >
                           <Input placeholder="Last Name" />
@@ -81,18 +92,18 @@ const SignUp = ({ changeForm }: IProps) => {
                       </Col>
                     </Row>
 
-                    <Row gutter={12} className='mb-3' >
-                      <Col span={24} >
+                    <Row gutter={12} className="mb-3">
+                      <Col span={24}>
                         <Form.Item
-                          name='email'
+                          name="email"
                           rules={[
                             {
-                              type: 'email',
-                              message: 'The input is not valid E-mail!',
+                              type: "email",
+                              message: "The input is not valid E-mail!",
                             },
                             {
                               required: true,
-                              message: 'Please enter E-mail!',
+                              message: "Please enter E-mail!",
                             },
                           ]}
                           hasFeedback
@@ -102,41 +113,46 @@ const SignUp = ({ changeForm }: IProps) => {
                       </Col>
                     </Row>
 
-                    <Row gutter={12} className='mb-3' >
-                      <Col span={12} >
+                    <Row gutter={12} className="mb-3">
+                      <Col span={12}>
                         <Form.Item
                           name="password"
                           rules={[
                             {
                               required: true,
-                              message: 'Please input your password!',
+                              message: "Please input your password!",
                             },
                             {
                               min: 8,
-                              message: 'Must be minimum 8 characters.'
-                            }
+                              message: "Must be minimum 8 characters.",
+                            },
                           ]}
                           hasFeedback
                         >
                           <Input.Password placeholder="Password" />
                         </Form.Item>
                       </Col>
-                      <Col span={12} >
+                      <Col span={12}>
                         <Form.Item
                           name="confirm"
-                          dependencies={['password']}
+                          dependencies={["password"]}
                           hasFeedback
                           rules={[
                             {
                               required: true,
-                              message: 'Please confirm your password!',
+                              message: "Please confirm your password!",
                             },
                             ({ getFieldValue }) => ({
                               validator(_, value) {
-                                if (!value || getFieldValue('password') === value) {
+                                if (
+                                  !value ||
+                                  getFieldValue("password") === value
+                                ) {
                                   return Promise.resolve();
                                 }
-                                return Promise.reject(new Error('password do not match!'));
+                                return Promise.reject(
+                                  new Error("password do not match!")
+                                );
                               },
                             }),
                           ]}
@@ -146,9 +162,10 @@ const SignUp = ({ changeForm }: IProps) => {
                       </Col>
                     </Row>
 
-                    <Form.Item name="typeOfContent" 
-                      rules={[{ required: true, message: "Please enter type of content you create?" }]}
-                      className='type-of-content-select'
+                    <Form.Item
+                      name="typeOfContent"
+                      // rules={[{ required: true, message: "Please enter type of content you create?" }]}
+                      className="type-of-content-select"
                     >
                       <Select
                         placeholder="What type of content do you create?"
@@ -156,37 +173,42 @@ const SignUp = ({ changeForm }: IProps) => {
                       >
                         {contentTypeOptions.map((option) => {
                           return (
-                            <Option value={option.value} key={option.value}>{option.label}</Option>
-                          )
+                            <Option value={option.value} key={option.value}>
+                              {option.label}
+                            </Option>
+                          );
                         })}
                       </Select>
                     </Form.Item>
 
-                    {error !== '' &&
-                      <Row gutter={12} >
+                    {error !== "" && (
+                      <Row gutter={12}>
                         <Col span={24}></Col>
                         <Alert
                           message={error}
                           type="error"
-                          style={{ width: '100%' }}
+                          style={{ width: "100%" }}
                           showIcon
                         />
                       </Row>
-                    }
+                    )}
 
-                    <Row gutter={12} >
+                    <Row gutter={12}>
                       <Col span={24}>
                         <Form.Item>
                           {/* @ts-ignore */}
-                          <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
+                          <Button
+                            type="primary"
+                            htmlType="submit"
+                            className="pop-up-submit"
+                            loading={loading}
+                          >
                             Sign Up
                           </Button>
                         </Form.Item>
                       </Col>
-
                     </Row>
                   </Form>
-
                 </div>
               </div>
               <div className={signup.existingAccount}>
@@ -205,18 +227,23 @@ const SignUp = ({ changeForm }: IProps) => {
                 </div> */}
                 <div>
                   {/* @ts-ignore */}
-                  <p>Already have an account?<a onClick={(e) => changeForm('in')} >Sign in</a></p>
+                  <p>
+                    Already have an account?
+                    <a onClick={(e) => changeForm("in")}>Sign in</a>
+                  </p>
                 </div>
               </div>
               <div className={signup.privacy}>
-                By creating an account you agree to Audiosocket’s <Link href={"/termsConditions"}>Terms of Use</Link> and <Link href={"/privacyPolicy"}>Privacy Policy.</Link>
+                By creating an account you agree to Audiosocket’s{" "}
+                <Link href={"/termsConditions"}>Terms of Use</Link> and{" "}
+                <Link href={"/privacyPolicy"}>Privacy Policy.</Link>
               </div>
             </div>
           </div>
         </div>
       </div>
     </Modal.Body>
-  )
-}
+  );
+};
 
-export default SignUp
+export default SignUp;
