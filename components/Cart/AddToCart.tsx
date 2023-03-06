@@ -1,20 +1,20 @@
-import { Modal, Radio, Button } from 'antd';
-import { cloneDeep, find, findIndex } from 'lodash';
-import React, { useEffect, useState } from 'react'
-import { Row, Col, OverlayTrigger, Tooltip } from 'react-bootstrap'
-import { useDispatch, useSelector } from 'react-redux'
-import { AppDispatch, RootState, store } from '../../store';
-import { setStatus } from '../../store/authSlice';
-import { setCartItems } from '../../store/cartSlice';
-import { setLoadingStatus } from '../../store/storesSlice';
-import { ITrack } from '../../store/tracksSlice'
-import AuthRequired from '../Auth/AuthRequired'
+import { Modal, Radio, Button } from "antd";
+import { cloneDeep, find, findIndex } from "lodash";
+import React, { useEffect, useState } from "react";
+import { Row, Col, OverlayTrigger, Tooltip } from "react-bootstrap";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState, store } from "../../store";
+import { setStatus } from "../../store/authSlice";
+import { setCartItems } from "../../store/cartSlice";
+import { setLoadingStatus } from "../../store/storesSlice";
+import { ITrack } from "../../store/tracksSlice";
+import AuthRequired from "../Auth/AuthRequired";
 
 const AddToCart = ({ track }: { track: ITrack }) => {
-  const dispatch = useDispatch<AppDispatch>()
-  const { user } = useSelector((state: RootState) => state.auth)
-  const { items, loading } = useSelector((state: RootState) => state.cart)
-  const { store } = useSelector((state: RootState) => state.stores)
+  const dispatch = useDispatch<AppDispatch>();
+  const { user } = useSelector((state: RootState) => state.auth);
+  const { items, loading } = useSelector((state: RootState) => state.cart);
+  const { store } = useSelector((state: RootState) => state.stores);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectLicense, setSelectLicense] = useState(null);
 
@@ -24,58 +24,61 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   const openSinglePopUp = () => {
     if (user) {
-      if (store && store.licensingType === 'single') {
-        setIsModalOpen(true)
+      if (store && store.licensingType === "single") {
+        setIsModalOpen(true);
       } else {
-        updateCart()
+        updateCart();
       }
     } else {
-      dispatch(setStatus('in'))
+      dispatch(setStatus("in"));
     }
-  }
+  };
 
   const updateCart = () => {
-    const tempItems = cloneDeep(items)
+    const tempItems = cloneDeep(items);
     // @ts-ignore
-    const exists = findIndex(items, (item) => { return item.id === track.id })
+    const exists = findIndex(items, (item) => {
+      return item.id === track.id;
+    });
     if (exists > -1) {
-      tempItems.splice(exists, 1)
+      tempItems.splice(exists, 1);
     } else {
-      selectLicense ? tempItems.push({
-        license: selectLicense,
-        track: track
-      }) : ''
+      selectLicense
+        ? tempItems.push({
+            license: selectLicense,
+            track: track,
+          })
+        : "";
     }
-    dispatch(setCartItems(tempItems))
-    setIsModalOpen(false)
-  }
+    dispatch(setCartItems(tempItems));
+    setIsModalOpen(false);
+  };
 
   const licenseSelected = (license) => {
     if (store) {
-      const licensed = find(store.licenses, (lic) => { return lic.id === license.target.value })
+      const licensed = find(store.licenses, (lic) => {
+        return lic.id === license.target.value;
+      });
       if (licensed) {
         // @ts-ignore
-        setSelectLicense(licensed)
+        setSelectLicense(licensed);
       }
     }
-  }
+  };
 
   return (
     <>
       <OverlayTrigger overlay={<Tooltip>Add to Cart</Tooltip>}>
-        <a onClick={() => openSinglePopUp()} >
+        <a onClick={() => openSinglePopUp()}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="22.994"
             height="23.024"
             viewBox="0 0 17.994 17.024"
+            style={{ position: "relative", top: "3px" }}
           >
             <g id="icon-cart" transform="translate(0.5 0.5)">
-              <g
-                id="Group_155"
-                data-name="Group 155"
-                transform="translate(0)"
-              >
+              <g id="Group_155" data-name="Group 155" transform="translate(0)">
                 <g id="shopping-cart-add">
                   <path
                     id="Oval_67"
@@ -160,25 +163,43 @@ const AddToCart = ({ track }: { track: ITrack }) => {
           </svg>
         </a>
       </OverlayTrigger>
-      <Modal title={`License Track #${track.id}`} open={isModalOpen} onCancel={handleCancel} footer={false} className='single-track-container' >
-
+      <Modal
+        title={`License Track #${track.id}`}
+        open={isModalOpen}
+        onCancel={handleCancel}
+        footer={false}
+        className="single-track-container"
+      >
         <Row>
           <Col span="12">
             {store?.licenses.map((license) => {
               // @ts-ignore
-              return <Radio value={license.id} checked={license.id === selectLicense?.id} onClick={(lic) => licenseSelected(lic)} key={`license-${license.id}`} >
-                {license.name} - ${license.price}
-              </Radio>
+              return (
+                <Radio
+                  value={license.id}
+                  checked={license.id === selectLicense?.id}
+                  onClick={(lic) => licenseSelected(lic)}
+                  key={`license-${license.id}`}
+                >
+                  {license.name} - ${license.price}
+                </Radio>
+              );
             })}
             <h5>Not finding the license you need?</h5>
-            <p className="quriesAddress">Have a question? Email us at info@audiosocket.com to get personal assistance.</p>
+            <p className="quriesAddress">
+              Have a question? Email us at info@audiosocket.com to get personal
+              assistance.
+            </p>
           </Col>
           <Col span="12">
             <div className="discountOffer">
               <h4>Save money with unlimited music licenses</h4>
               <hr />
               <div className="discountContent">
-                <p>For the same price as a single track license, get an unlimited subscription.</p>
+                <p>
+                  For the same price as a single track license, get an unlimited
+                  subscription.
+                </p>
                 <a className="btn btnMainSmall">View Plans &amp; Pricing</a>
               </div>
             </div>
@@ -186,7 +207,13 @@ const AddToCart = ({ track }: { track: ITrack }) => {
         </Row>
         <Row>
           <Col span={24}>
-            <Button type='primary' size='large' style={{ width: '100%', marginTop: '15px' }} disabled={!selectLicense} onClick={() => updateCart()} >
+            <Button
+              type="primary"
+              size="large"
+              style={{ width: "100%", marginTop: "15px" }}
+              disabled={!selectLicense}
+              onClick={() => updateCart()}
+            >
               {/* @ts-ignore */}
               Checkout and License Track - ${selectLicense?.price}
             </Button>
@@ -194,8 +221,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
         </Row>
       </Modal>
     </>
+  );
+};
 
-  )
-}
-
-export default AddToCart
+export default AddToCart;

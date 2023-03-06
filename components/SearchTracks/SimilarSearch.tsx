@@ -1,40 +1,43 @@
-import React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { OverlayTrigger, Tooltip } from 'react-bootstrap'
-import { cloneDeep, findIndex } from 'lodash';
-import { RootState } from '../../store';
-import { ITrack, setLoadStatus } from '../../store/tracksSlice';
-import { updateQuery } from '../../store/searchSlice';
-import { fetchTracks } from '../../store/services/track';
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { OverlayTrigger, Tooltip } from "react-bootstrap";
+import { cloneDeep, findIndex } from "lodash";
+import { RootState } from "../../store";
+import { ITrack, setLoadStatus } from "../../store/tracksSlice";
+import { updateQuery } from "../../store/searchSlice";
+import { fetchTracks } from "../../store/services/track";
 
 const SimilarSearch = ({ track }: { track: ITrack }) => {
   const dispatch = useDispatch();
   let search = cloneDeep(useSelector((state: RootState) => state.search));
 
   const searchSimilar = () => {
-    dispatch(setLoadStatus(true))
-    const exists = findIndex(search.query, (q) => { return q.type === 'similar' })
-    if(exists >= 0){
-      search.query.splice(exists, 1)  
+    dispatch(setLoadStatus(true));
+    const exists = findIndex(search.query, (q) => {
+      return q.type === "similar";
+    });
+    if (exists >= 0) {
+      search.query.splice(exists, 1);
     }
     search.query.push({
       key: `Similar: ${track.title}`,
       value: `id:${track.id.toString()}`,
-      type: 'similar'
-    })
-    dispatch(updateQuery(search))
+      type: "similar",
+    });
+    dispatch(updateQuery(search));
     // @ts-ignore
-    dispatch(fetchTracks(search))
-  }
+    dispatch(fetchTracks(search));
+  };
 
   return (
     <OverlayTrigger overlay={<Tooltip>Similar Search</Tooltip>}>
-      <a onClick={() => searchSimilar()} >
+      <a onClick={() => searchSimilar()}>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="26.536"
           height="26.536"
           viewBox="0 0 26.536 26.536"
+          style={{ position: "relative", top: "3px" }}
         >
           <g id="icon-like-tracks" transform="translate(0.5 0.5)">
             <path
@@ -92,7 +95,7 @@ const SimilarSearch = ({ track }: { track: ITrack }) => {
         </svg>
       </a>
     </OverlayTrigger>
-  )
-}
+  );
+};
 
-export default SimilarSearch
+export default SimilarSearch;

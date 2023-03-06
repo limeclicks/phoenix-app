@@ -1,58 +1,67 @@
-import { cloneDeep, find, uniq } from 'lodash'
-import React, { useEffect, useState } from 'react'
-import { OverlayTrigger, Tooltip } from 'react-bootstrap'
-import { useSelector, useDispatch } from 'react-redux'
-import { RiHeartsFill } from 'react-icons/ri'
-import { AppDispatch, RootState } from '../../store'
-import { updateProfile } from '../../store/services/auth'
-import AuthRequired from '../Auth/AuthRequired'
+import { cloneDeep, find, uniq } from "lodash";
+import React, { useEffect, useState } from "react";
+import { OverlayTrigger, Tooltip } from "react-bootstrap";
+import { useSelector, useDispatch } from "react-redux";
+import { RiHeartsFill } from "react-icons/ri";
+import { AppDispatch, RootState } from "../../store";
+import { updateProfile } from "../../store/services/auth";
+import AuthRequired from "../Auth/AuthRequired";
 
 interface FavoritesProps {
-  id: number
+  id: number;
 }
 
 const AddToFavorites = ({ id }: FavoritesProps) => {
-  const dispatch = useDispatch<AppDispatch>()
-  const { user } = useSelector((state: RootState) => state.auth)
-  const [exists, setExists] = useState(false)
+  const dispatch = useDispatch<AppDispatch>();
+  const { user } = useSelector((state: RootState) => state.auth);
+  const [exists, setExists] = useState(false);
 
   useEffect(() => {
     if (user) {
-      const exists = find(user.favoritesMusic, (fav) => { return fav === id })
+      const exists = find(user.favoritesMusic, (fav) => {
+        return fav === id;
+      });
       if (exists) {
-        setExists(true)
+        setExists(true);
       } else {
-        setExists(false)
+        setExists(false);
       }
     }
-  }, [user])
+  }, [user]);
 
   const updateFavorites = () => {
     if (user) {
-      let updatedUser = cloneDeep(user)
+      let updatedUser = cloneDeep(user);
       if (exists) {
-        updatedUser.favoritesMusic = updatedUser.favoritesMusic.filter((fav) => { return fav !== id })
+        updatedUser.favoritesMusic = updatedUser.favoritesMusic.filter(
+          (fav) => {
+            return fav !== id;
+          }
+        );
       } else {
-        updatedUser.favoritesMusic.push(id)
+        updatedUser.favoritesMusic.push(id);
       }
-      updatedUser.favoritesMusic = uniq(updatedUser.favoritesMusic)
+      updatedUser.favoritesMusic = uniq(updatedUser.favoritesMusic);
       // @ts-ignore
-      dispatch(updateProfile(updatedUser))
+      dispatch(updateProfile(updatedUser));
     }
-  }
+  };
   return (
-    <AuthRequired action={updateFavorites} >
-      <OverlayTrigger overlay={<Tooltip>{exists ? 'Remove' : 'Add'} to favorites</Tooltip>}>
-        {exists ?
+    <AuthRequired action={updateFavorites}>
+      <OverlayTrigger
+        overlay={<Tooltip>{exists ? "Remove" : "Add"} to favorites</Tooltip>}
+      >
+        {exists ? (
           <a>
-            <RiHeartsFill size={28} color='#C1D72E' />
+            <RiHeartsFill size={28} color="#C1D72E" />
           </a>
-          :
+        ) : (
           <a>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="22.93"
               height="20.303"
+              style={{ position: "relative", top: "3px" }}
               viewBox="0 0 22.93 20.303"
             >
               <g id="icon-add-to-favorites" transform="translate(0.619 0.513)">
@@ -103,11 +112,10 @@ const AddToFavorites = ({ id }: FavoritesProps) => {
               </g>
             </svg>
           </a>
-        }
-
+        )}
       </OverlayTrigger>
     </AuthRequired>
-  )
-}
+  );
+};
 
-export default AddToFavorites
+export default AddToFavorites;

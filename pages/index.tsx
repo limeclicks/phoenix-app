@@ -2,7 +2,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
-import { filter } from 'lodash';
+import { filter } from "lodash";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import Collapse from "react-bootstrap/Collapse";
@@ -45,7 +45,7 @@ import $ from "jquery";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 // import { getFilters } from "../redux/actions/filterActions";
 import { useDispatch, useSelector } from "react-redux";
-import {  AppDispatch, RootState } from "../../store";
+import { AppDispatch, RootState } from "../../store";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/router";
@@ -116,8 +116,8 @@ const Home: NextPage = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-      dispatch(curated())
-  }, [])
+    dispatch(curated());
+  }, []);
 
   function togglePlay(e: {
     target: {
@@ -235,25 +235,24 @@ const Home: NextPage = () => {
   };
   const [open, setOpen] = useState(false);
 
-
   const responsive = {
     superLargeDesktop: {
       // the naming can be any, depends on you.
       breakpoint: { max: 4000, min: 3000 },
-      items: 5
+      items: 5,
     },
     desktop: {
       breakpoint: { max: 3000, min: 1024 },
-      items: 3
+      items: 3,
     },
     tablet: {
       breakpoint: { max: 1024, min: 464 },
-      items: 2
+      items: 2,
     },
     mobile: {
       breakpoint: { max: 464, min: 0 },
-      items: 1
-    }
+      items: 1,
+    },
   };
 
   return (
@@ -1056,13 +1055,19 @@ const Home: NextPage = () => {
               <Link legacyBehavior href="/playlist/creatorKits">
                 <a className="btn btnMainOutline">Creator Kits</a>
               </Link>
-              <Link href="/playlists/list/moods" className="btn btnMainOutline" >
+              <Link href="/playlists/list/moods" className="btn btnMainOutline">
                 Moods
               </Link>
-              <Link href="/playlists/list/genres" className="btn btnMainOutline" >
+              <Link
+                href="/playlists/list/genres"
+                className="btn btnMainOutline"
+              >
                 Genres
               </Link>
-              <Link href="/playlists/list/themes" className="btn btnMainOutline" >
+              <Link
+                href="/playlists/list/themes"
+                className="btn btnMainOutline"
+              >
                 Themes
               </Link>
             </div>
@@ -1128,20 +1133,35 @@ const Home: NextPage = () => {
           </div>
 
           <Carousel responsive={responsive}>
-            {filter(playlists, (playlist) => { return playlist.showOnHomePage }).map((playlist) => {
+            {filter(playlists, (playlist) => {
+              return playlist.showOnHomePage;
+            }).map((playlist) => {
               return (
-                <Link href={`/playlist/music/${playlist._id}`} key={`featured-${playlist._id}`}>
-                  <div className='moodSlide'>
-                    <div><img src={playlist.thumbnail} alt={playlist.title} /></div>
-                    <span className='moodOverlayText'>{playlist.title}</span>
+                <Link
+                  href={`/playlist/music/${playlist._id}`}
+                  key={`featured-${playlist._id}`}
+                >
+                  <div className="moodSlide">
+                    <div>
+                      <img
+                        src={playlist.thumbnail}
+                        alt={playlist.title}
+                        style={{
+                          height: "275px",
+                          maxWidth: "100%",
+                          minHeight: "100%",
+                        }}
+                      />
+                    </div>
+                    <span className="moodOverlayText">{playlist.title}</span>
                   </div>
                 </Link>
-              )
+              );
             })}
           </Carousel>
         </div>
         <div className="ViewPlaylist">
-          <Link href="/playlists/list/all" className="btn btnMainLarge" >
+          <Link href="/playlists/list/all" className="btn btnMainLarge">
             View All Playlists
           </Link>
         </div>

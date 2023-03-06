@@ -24,7 +24,7 @@ import { FaEdit } from "react-icons/fa";
 import { ITrack } from "../../../store/tracksSlice";
 import DownloadPlaylist from "../../../components/Playlists/DownloadPlaylist";
 
-const Track = dynamic(() => import("../../../components/Tracks/Track"), {
+const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
 });
 const Details: NextPage = () => {

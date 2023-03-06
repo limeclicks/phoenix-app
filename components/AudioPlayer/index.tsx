@@ -1,49 +1,69 @@
-import React, { useEffect, useRef } from 'react'
-import { useRouter } from 'next/router'
-import AudioPlayer, { RHAP_UI } from 'react-h5-audio-player'
-import styles from './styles.module.scss'
-import Waveform from './Waveform'
-import { RootState } from '../../store'
-import { useDispatch, useSelector } from 'react-redux'
-import { playingStatus, updateTime, updateDuration, updateSeekTo, changeTrack } from '../../store/playerSlice'
-import { findIndex, isEmpty } from 'lodash'
-import TrackIcons from '../Tracks/TrackIcons'
-
+import React, { useEffect, useRef } from "react";
+import { useRouter } from "next/router";
+import AudioPlayer, { RHAP_UI } from "react-h5-audio-player";
+import styles from "./styles.module.scss";
+import Waveform from "./Waveform";
+import { RootState } from "../../store";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  playingStatus,
+  updateTime,
+  updateDuration,
+  updateSeekTo,
+  changeTrack,
+} from "../../store/playerSlice";
+import { findIndex, isEmpty } from "lodash";
+import TrackIcons from "../SearchTracks/TrackIcons";
 
 const Audio = () => {
-  const dispatch = useDispatch()
-  const router = useRouter()
-  const { id, title, currentTime, duration, track, isPlaying, seekTo, peakData, item } = useSelector((state: RootState) => state.player)
-  const { tracks } = useSelector((state: RootState) => state.tracks)
-  const { current } = useSelector((state: RootState) => state.playList)
-  const player = useRef()
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const {
+    id,
+    title,
+    currentTime,
+    duration,
+    track,
+    isPlaying,
+    seekTo,
+    peakData,
+    item,
+  } = useSelector((state: RootState) => state.player);
+  const { tracks } = useSelector((state: RootState) => state.tracks);
+  const { current } = useSelector((state: RootState) => state.playList);
+  const player = useRef();
 
   useEffect(() => {
     if (seekTo !== 0) {
       // @ts-ignore
-      player.current.audio.current.currentTime = (player.current.audio.current.duration * seekTo)
-      dispatch(updateSeekTo(0))
+      player.current.audio.current.currentTime =
+        player.current.audio.current.duration * seekTo;
+      dispatch(updateSeekTo(0));
     }
-  }, [seekTo])
+  }, [seekTo]);
 
   useEffect(() => {
     if (item) {
-      if ((id !== 0) && !isPlaying) {
+      if (id !== 0 && !isPlaying) {
         // @ts-ignore
-        player.current.audio.current.pause()
+        player.current.audio.current.pause();
       } else {
         // @ts-ignore
-        player.current.audio.current.play()
+        player.current.audio.current.play();
       }
     }
-  }, [isPlaying])
+  }, [isPlaying]);
 
   const playNext = () => {
-    const currentTracks = router.pathname.includes('playlist') ? current.trackItems : tracks
+    const currentTracks = router.pathname.includes("playlist")
+      ? current.trackItems
+      : tracks;
     // @ts-ignore
-    const currentTrackIndex = findIndex(currentTracks, (track) => { return track.id === id })
-    if (currentTrackIndex !== (currentTracks.length - 1)) {
-      const nextTrack = currentTracks[currentTrackIndex + 1]
+    const currentTrackIndex = findIndex(currentTracks, (track) => {
+      return track.id === id;
+    });
+    if (currentTrackIndex !== currentTracks.length - 1) {
+      const nextTrack = currentTracks[currentTrackIndex + 1];
       dispatch(
         changeTrack({
           id: nextTrack.id,
@@ -51,61 +71,68 @@ const Audio = () => {
           track: nextTrack.opusFile,
           peakData: nextTrack.peakDataFile,
           artist: nextTrack.artist,
-          item: nextTrack
-        }),
-      )
+          item: nextTrack,
+        })
+      );
     }
-  }
+  };
 
   return (
     <>
-      {
-        item &&
-        <div className={styles.player} >
+      {item && (
+        <div className={styles.player}>
           <AudioPlayer
             autoPlay={false}
             src={`${process.env.cloudFront}/${track}`}
             // @ts-ignore
             ref={player}
-            layout='horizontal-reverse'
+            layout="horizontal-reverse"
             showJumpControls={false}
-            onLoadedMetaData={e => // @ts-ignore  
-              e.target && dispatch(updateDuration(e.target.duration))
-            }
-            onPlay={e => dispatch(playingStatus(true))}
-            onPause={e => dispatch(playingStatus(false))}
-            onListen={e => // @ts-ignore  
-              dispatch(updateTime(e.target.currentTime))
-            }
-            onEnded={e => playNext()}
+            onLoadedMetaData={(
+              e // @ts-ignore
+            ) => e.target && dispatch(updateDuration(e.target.duration))}
+            onPlay={(e) => dispatch(playingStatus(true))}
+            onPause={(e) => dispatch(playingStatus(false))}
+            onListen={(
+              e // @ts-ignore
+            ) => dispatch(updateTime(e.target.currentTime))}
+            onEnded={(e) => playNext()}
             customProgressBarSection={[
-              <div className={styles.waveform} key='audio-player-waveform' >
+              <div className={styles.waveform} key="audio-player-waveform">
                 {
-                  // @ts-ignore 
-                  !isEmpty(track) && <Waveform duration={duration} time={currentTime} peakData={peakData} />
+                  // @ts-ignore
+                  !isEmpty(track) && (
+                    <Waveform
+                      duration={duration}
+                      time={currentTime}
+                      peakData={peakData}
+                    />
+                  )
                 }
               </div>,
               RHAP_UI.PROGRESS_BAR,
               RHAP_UI.CURRENT_TIME,
-              <TrackIcons track={item} key='audio-actions' />
+              <TrackIcons track={item} key="audio-actions" />,
             ]}
-            customControlsSection={
-              [
-                <div key={`AudioControl${item.id}`} >
-                  <div>{title}</div>
-                  <div>
-                    <a style={{ color: '#3b5998', textDecoration: 'underline' }} className="playArtist">{item.artist}</a>
-                  </div>
-                </div>,
-                RHAP_UI.MAIN_CONTROLS,
-
-              ]
-            }
+            customControlsSection={[
+              <div key={`AudioControl${item.id}`}>
+                <div>{title}</div>
+                <div>
+                  <a
+                    style={{ color: "#3b5998", textDecoration: "underline" }}
+                    className="playArtist"
+                  >
+                    {item.artist}
+                  </a>
+                </div>
+              </div>,
+              RHAP_UI.MAIN_CONTROLS,
+            ]}
           />
         </div>
-      }
+      )}
     </>
-  )
-}
+  );
+};
 
 export default Audio;

@@ -71,28 +71,33 @@ function Header() {
             )}
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-          <Navbar.Collapse id="responsive-navbar-nav" className="responsive-navbar-nav" >
+          <Navbar.Collapse
+            id="responsive-navbar-nav"
+            className="responsive-navbar-nav"
+          >
             <Nav className="mr-auto"></Nav>
             <Nav>
               <Navbar.Toggle
                 aria-controls="responsive-navbar-nav"
                 className="closeConditional"
               />
-              <Nav.Link
-                eventKey="1"
-              >
-                <Link href="/search"
-                  className={`${router.pathname.toLowerCase() === "/search" ? "active" : ""
-                    }`} >
+              <Nav.Link eventKey="1">
+                <Link
+                  href="/search"
+                  className={`${
+                    router.pathname.toLowerCase() === "/search" ? "active" : ""
+                  }`}
+                >
                   Music
                 </Link>
               </Nav.Link>
-              <Nav.Link
-                eventKey="2"
-              >
-                <Link href="/sfx"
-                  className={`${router.pathname.toLowerCase() === "/sfx" ? "active" : ""
-                    }`} >
+              <Nav.Link eventKey="2">
+                <Link
+                  href="/sfx"
+                  className={`${
+                    router.pathname.toLowerCase() === "/sfx" ? "active" : ""
+                  }`}
+                >
                   SFX
                 </Link>
               </Nav.Link>
@@ -116,19 +121,18 @@ function Header() {
                   {user ? (
                     <Link
                       href="/playlists/list/my"
-                      className={`${router.pathname.toLowerCase() === "/playlists/list/my"
-                        ? " active"
-                        : ""
-                        }`}
+                      className={`${
+                        router.pathname.toLowerCase() === "/playlists/list/my"
+                          ? " active"
+                          : ""
+                      }`}
                     >
-                      <p style={{ marginLeft: "16px", marginBottom: "0px" }}>
-                        My Playlists
-                      </p>
+                      <span>My Playlists</span>
                     </Link>
                   ) : (
                     <a
                       onClick={() => dispatch(setStatus("in"))}
-                      style={{ width: "100px", textAlign: "center" }}
+                      style={{ width: "100px", height: "16px" }}
                     >
                       My Playlists
                     </a>
@@ -143,12 +147,13 @@ function Header() {
                     </NavDropdown.Item>
                   } */}
               </NavDropdown>
-              <Nav.Link
-                eventKey="4"
-              >
-                <Link href="/pricing"
-                  className={`${router.pathname.toLowerCase() === "/pricing" ? "active" : ""
-                    }`} >
+              <Nav.Link eventKey="4">
+                <Link
+                  href="/pricing"
+                  className={`${
+                    router.pathname.toLowerCase() === "/pricing" ? "active" : ""
+                  }`}
+                >
                   Pricing
                 </Link>
               </Nav.Link>

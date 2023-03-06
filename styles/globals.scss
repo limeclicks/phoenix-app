@@ -429,7 +429,8 @@ header {
               line-height: normal;
               letter-spacing: -0.33px;
               color: $white;
-              margin-left: 4px;
+              position: relative !important;
+              left: 14% !important;
             }
 
             &.active,
@@ -437,9 +438,10 @@ header {
             &:focus,
             &:active {
               background-color: $green-light;
+              color: $headerColor !important;
 
               span {
-                color: $headerColor;
+                color: $white !important;
               }
 
               svg {
@@ -518,7 +520,7 @@ header {
 
           .dropdown-item {
             span {
-              color: $headerColor;
+              color: $headerColor !important;
             }
 
             &:hover,
@@ -3941,7 +3943,7 @@ section {
 /******************** Mood Slider ********************/
 .moodSlider {
   background-color: #313438;
-  padding-block: 30px 0px;
+  padding-block: 90px 106px;
 
   .moodContent {
     @include flexbox;
@@ -4079,7 +4081,9 @@ section {
 .react-multi-carousel-item {
   width: 280px !important;
 }
-
+.react-multi-carousel-list {
+  margin: 49px 0 60px !important;
+}
 /******************* Camparision Section ***************/
 .campareWithCompetitor {
   background-color: $grey;
@@ -4433,7 +4437,7 @@ input[type="file"]::file-selector-button {
 }
 
 .btnMainOutline {
-  background-color: transparent;
+  background-color: transparent !important;
   color: $textClr;
   border: 2px solid $middleGrey;
   text-transform: capitalize;
@@ -4441,8 +4445,8 @@ input[type="file"]::file-selector-button {
   &:hover,
   &.activate {
     opacity: 1;
-    border-color: $green-light;
-    background-color: $green-light;
+
+    background-color: $green-light !important;
     color: $headerColor;
   }
 }
@@ -6897,7 +6901,6 @@ input[type="number"]::-webkit-outer-spin-button {
       .moodOverlayText {
         font-size: 14px;
       }
-      
     }
   }
 
@@ -7126,14 +7129,14 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
-.responsive-navbar-nav{
+.responsive-navbar-nav {
   a {
     color: $white;
-    &:hover{
+    &:hover {
       color: $green-light;
     }
   }
-  .active{
+  .active {
     color: $green-light;
   }
 }
@@ -8327,5 +8330,12 @@ ul.pagination {
   border-bottom: 1px solid $nav-link;
   td {
     padding: 10px 0px;
+  }
+}
+
+.anticon-eye {
+  svg {
+    position: relative !important;
+    top: 5px !important;
   }
 }
