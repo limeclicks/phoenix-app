@@ -33,6 +33,12 @@ const PlayListDrawer = () => {
   const [switcher, setSwitcher] = useState('new')
 
   useEffect(() => {
+    if (!loading) {
+      dispatch(my())
+    }
+  }, [])
+
+  useEffect(() => {
     if (playlists.length > 0) {
       const tempFilterPlaylist = filter(cloneDeep(playlists), (playlist) => {
         if (playlist.type === "music") {

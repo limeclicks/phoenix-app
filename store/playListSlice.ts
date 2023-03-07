@@ -88,12 +88,15 @@ const playListSlice = createSlice({
       state.current.title = action.payload.data.title
       state.current.banner = action.payload.data.banner
       state.current.thumbnail = action.payload.data.thumbnail
+      if (action.payload.data.trackItems) {
+        state.current.trackItems = action.payload.data.trackItems
+      }
       state.loading = false
       state.drawer = false
       state.editDrawer = false
       state.items = []
     });
-    builder.addCase(remove.fulfilled, (state, action: PayloadAction<any>) => {  
+    builder.addCase(remove.fulfilled, (state, action: PayloadAction<any>) => {
       state.current = null
       state.loading = false
       state.removed = true
