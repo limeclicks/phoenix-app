@@ -42,8 +42,8 @@ const EditPlaylistDraw = () => {
 
   const removeItem = (removeTtemId: number) => {
     let clonedCurrent = cloneDeep(current);
-    // @ts-ignore
     const removeIndex = findIndex(clonedCurrent.trackItems, (item) => {
+      // @ts-ignore
       return item.id === removeTtemId;
     });
     clonedCurrent.trackItems.splice(removeIndex, 1);

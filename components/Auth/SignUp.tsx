@@ -229,7 +229,9 @@ const SignUp = ({ changeForm }: IProps) => {
                   {/* @ts-ignore */}
                   <p>
                     Already have an account?
-                    <a onClick={(e) => changeForm("in")}>Sign in</a>
+                    <a onClick={(e) =>
+                      // @ts-ignore
+                      changeForm("in")}>Sign in</a>
                   </p>
                 </div>
               </div>

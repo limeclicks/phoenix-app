@@ -36,8 +36,8 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   const updateCart = () => {
     const tempItems = cloneDeep(items);
-    // @ts-ignore
     const exists = findIndex(items, (item) => {
+      // @ts-ignore
       return item.id === track.id;
     });
     if (exists > -1) {
@@ -45,9 +45,9 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     } else {
       selectLicense
         ? tempItems.push({
-            license: selectLicense,
-            track: track,
-          })
+          license: selectLicense,
+          track: track,
+        })
         : "";
     }
     dispatch(setCartItems(tempItems));
@@ -177,6 +177,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
               return (
                 <Radio
                   value={license.id}
+                  // @ts-ignore
                   checked={license.id === selectLicense?.id}
                   onClick={(lic) => licenseSelected(lic)}
                   key={`license-${license.id}`}

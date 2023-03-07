@@ -155,8 +155,8 @@ const PlayListDrawer = () => {
                     .toLowerCase()
                     .includes(input.toLowerCase())
                 }
-                // @ts-ignore
                 options={filterPlaylists.map((playlist) => {
+                  // @ts-ignore
                   return { label: playlist.title, value: playlist._id };
                 })}
                 onChange={loadPlaylist}
