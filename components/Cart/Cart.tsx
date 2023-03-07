@@ -12,8 +12,8 @@ import {
   setWorkingTitle,
 } from "../../store/cartSlice";
 import { createLicense } from "../../store/services/license";
-import TrackInfo from "../Tracks/TrackInfo";
-import TrackPlay from "../Tracks/TrackPlay";
+import TrackInfo from "../SearchTracks/TrackInfo";
+import TrackPlay from "../SearchTracks/TrackPlay";
 
 const Cart = ({}) => {
   const dispatch = useDispatch<AppDispatch>();

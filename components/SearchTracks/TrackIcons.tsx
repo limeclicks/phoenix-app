@@ -34,6 +34,7 @@ const TrackIcons = ({ track }: ITrackProps) => {
                 width="22"
                 height="22"
                 viewBox="0 0 22 22"
+                style={{ position: "relative", top: "3px" }}
               >
                 <g id="icon-elipsis" transform="translate(-422 -334)">
                   <path

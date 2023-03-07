@@ -11,36 +11,43 @@ import { updatePage, updateQuery } from "../store/searchSlice";
 import { setLoadStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
 import { cloneDeep, times } from "lodash";
-import Filters from "../components/Tracks/Filters";
-import SearchTrack from "../components/Tracks/SearchTrack";
+import Filters from "../components/SearchTracks/Filters";
+import SearchTrack from "../components/SearchTracks/SearchTrack";
 import SortBy from "../components/Search/SortBy";
 import PerPage from "../components/Search/PerPage";
 import { Skeleton } from "antd";
 
 const AltVersionTrack = dynamic(
-  () => import("../components/Tracks/AltVersionTrack"),
+  () => import("../components/SearchTracks/AltVersionTrack"),
   {
     ssr: false,
   }
 );
-const Track = dynamic(() => import("../components/Tracks/Track"), {
+const Track = dynamic(() => import("../components/SearchTracks/Track"), {
   ssr: false,
 });
 
 const Search: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, tracks, totalRecords, totalPages, currentPage, limit, tracksRecords } =
-    useSelector((state: RootState) => state.tracks);
-  const router = useRouter()  
+  const {
+    loading,
+    tracks,
+    totalRecords,
+    totalPages,
+    currentPage,
+    limit,
+    tracksRecords,
+  } = useSelector((state: RootState) => state.tracks);
+  const router = useRouter();
   let search = cloneDeep(useSelector((state: RootState) => state.search));
   const originalSearch = useSelector((state: RootState) => state.search);
 
   useEffect(() => {
     const tempQuery = router.asPath.split("?query=");
     if (tempQuery.length === 2) {
-      const rawQuery = tempQuery[1].split('&sort=')
+      const rawQuery = tempQuery[1].split("&sort=");
       search.query = JSON.parse(decodeURI(rawQuery[0]));
-      search.sort = JSON.parse(decodeURI(rawQuery[1]));      
+      search.sort = JSON.parse(decodeURI(rawQuery[1]));
       dispatch(updateQuery(search));
     }
     if (!loading) {
@@ -50,9 +57,15 @@ const Search: NextPage = () => {
   }, []);
 
   useEffect(() => {
-    router.push(`?query=${JSON.stringify(search.query)}&sort=${JSON.stringify(search.sort)}`, undefined, {
-      shallow: true,
-    });
+    router.push(
+      `?query=${JSON.stringify(search.query)}&sort=${JSON.stringify(
+        search.sort
+      )}`,
+      undefined,
+      {
+        shallow: true,
+      }
+    );
   }, [originalSearch]);
 
   const handlePageClick = (event: { selected: number }) => {
@@ -60,7 +73,7 @@ const Search: NextPage = () => {
     dispatch(setLoadStatus(true));
     dispatch(updatePage(search));
     dispatch(fetchTracks(search));
-    window.scrollTo(0, 0)
+    window.scrollTo(0, 0);
   };
 
   return (
