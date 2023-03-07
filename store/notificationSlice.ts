@@ -42,12 +42,12 @@ const notificationSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(create.fulfilled, (state, action: PayloadAction<any>) => {
       state.message = 'Successfully created!' 
-      state.description = `${action.payload.data.title} playlist saved!`
+      state.description = `Playlist saved!`
       state.type = 'success'
     })
     builder.addCase(update.fulfilled, (state, action: PayloadAction<any>) => {
       state.message = 'Successfully updated!' 
-      state.description = `${action.payload.data.title} playlist saved!`
+      state.description = `Playlist saved!`
       state.type = 'success'
     })
     builder.addCase(remove.fulfilled, (state, action: PayloadAction<any>) => {

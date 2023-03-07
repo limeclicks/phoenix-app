@@ -13,16 +13,10 @@ import TrackInfo from '../Tracks/TrackInfo'
 
 const PlayListDrawer = () => {
   const dispatch = useDispatch<AppDispatch>()
-  const { drawer, items, playlists, current, loading, refresh } = useSelector((state: RootState) => { return state.playList })
+  const { drawer, items, playlists, current, loading } = useSelector((state: RootState) => { return state.playList })
   const { user } = useSelector((state: RootState) => { return state.auth })
   const [filterPlaylists, setFilterPlaylists] = useState([])
   const [switcher, setSwitcher] = useState('new')
-
-  useEffect(() => {
-    if(!loading && refresh){
-      dispatch(my())
-    }
-  }, [refresh])
 
   useEffect(() => {
     if (playlists.length > 0) {
