@@ -26,23 +26,17 @@ import TrackPlay from "../SearchTracks/TrackPlay";
 import TrackInfo from "../SearchTracks/TrackInfo";
 
 const PlayListDrawer = () => {
-  const dispatch = useDispatch<AppDispatch>();
-  const { drawer, items, playlists, current, loading, refresh } = useSelector(
-    (state: RootState) => {
-      return state.playList;
-    }
-  );
-  const { user } = useSelector((state: RootState) => {
-    return state.auth;
-  });
-  const [filterPlaylists, setFilterPlaylists] = useState([]);
-  const [switcher, setSwitcher] = useState("new");
+  const dispatch = useDispatch<AppDispatch>()
+  const { drawer, items, playlists, current, loading } = useSelector((state: RootState) => { return state.playList })
+  const { user } = useSelector((state: RootState) => { return state.auth })
+  const [filterPlaylists, setFilterPlaylists] = useState([])
+  const [switcher, setSwitcher] = useState('new')
 
   useEffect(() => {
-    if (!loading && refresh) {
-      dispatch(my());
+    if (!loading) {
+      dispatch(my())
     }
-  }, [refresh]);
+  }, [])
 
   useEffect(() => {
     if (playlists.length > 0) {
@@ -75,8 +69,8 @@ const PlayListDrawer = () => {
     let tempItems = cloneDeep(items);
     let existingItems = cloneDeep(current.trackItems);
     existingItems = existingItems.concat(tempItems);
-    // @ts-ignore
     existingItems = uniqBy(existingItems, (item) => {
+      // @ts-ignore
       return item.id;
     });
     existingItems = existingItems.map((track, index) => {
@@ -167,8 +161,8 @@ const PlayListDrawer = () => {
                     .toLowerCase()
                     .includes(input.toLowerCase())
                 }
-                // @ts-ignore
                 options={filterPlaylists.map((playlist) => {
+                  // @ts-ignore
                   return { label: playlist.title, value: playlist._id };
                 })}
                 onChange={loadPlaylist}

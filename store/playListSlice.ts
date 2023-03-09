@@ -13,7 +13,6 @@ export interface IPlayList {
   playlists: Array<any>,
   removed: boolean,
   canEdit: boolean,
-  refresh: boolean
 }
 
 const initialState = {
@@ -27,7 +26,6 @@ const initialState = {
   playlists: [],
   removed: false,
   canEdit: false,
-  refresh: true,
 } as IPlayList
 
 const playListSlice = createSlice({
@@ -65,12 +63,11 @@ const playListSlice = createSlice({
     });
     builder.addCase(create.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false
-      state.refresh = true
       state.drawer = false
       state.items = []
       state.banner = ''
       state.thumbnail = ''
-      state.playlists = []
+      state.playlists = action.payload
     });
     builder.addCase(show.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false
@@ -78,7 +75,6 @@ const playListSlice = createSlice({
     });
     builder.addCase(my.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false
-      state.refresh = false
       state.playlists = action.payload
     });
     builder.addCase(curated.fulfilled, (state, action: PayloadAction<any>) => {
@@ -92,12 +88,15 @@ const playListSlice = createSlice({
       state.current.title = action.payload.data.title
       state.current.banner = action.payload.data.banner
       state.current.thumbnail = action.payload.data.thumbnail
+      if (action.payload.data.trackItems) {
+        state.current.trackItems = action.payload.data.trackItems
+      }
       state.loading = false
       state.drawer = false
       state.editDrawer = false
       state.items = []
     });
-    builder.addCase(remove.fulfilled, (state, action: PayloadAction<any>) => {  
+    builder.addCase(remove.fulfilled, (state, action: PayloadAction<any>) => {
       state.current = null
       state.loading = false
       state.removed = true

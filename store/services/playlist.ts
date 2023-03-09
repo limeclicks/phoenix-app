@@ -26,8 +26,9 @@ export const updateBanner = createAsyncThunk(
 export const create = createAsyncThunk(
   'playList/create',
   async (payload: any, thunkAPI) => {
-    const response = await baseAxios.post(`/playlists`, payload)
-    return response
+    const createResponse = await baseAxios.post(`/playlists`, payload)
+    const response = await baseAxios.get(`/playlists/`)
+    return response.data
   }
 )
 

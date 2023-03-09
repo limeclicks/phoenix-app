@@ -13,7 +13,7 @@ const sfx: NextPage = () => {
       <div className="generalContent">
         <div className="fixed-container">
           <h2 style={{ textAlign: "center" }}>
-            Welcome to Audiosocket's new BETA site! This page is coming soon. In
+            Welcome to Audiosocket&#39;s new BETA site! This page is coming soon. In
             the meantime, please check back for regular updates to the site and
             let us know if you run into any issues so we can fix them. Thank
             you!

@@ -41,6 +41,7 @@ const Audio = () => {
     if (seekTo !== 0) {
       // @ts-ignore
       player.current.audio.current.currentTime =
+        // @ts-ignore
         player.current.audio.current.duration * seekTo;
       dispatch(updateSeekTo(0));
     }
@@ -62,8 +63,8 @@ const Audio = () => {
     const currentTracks = router.pathname.includes("playlist")
       ? current.trackItems
       : tracks;
-    // @ts-ignore
     const currentTrackIndex = findIndex(currentTracks, (track) => {
+      // @ts-ignore
       return track.id === id;
     });
     if (currentTrackIndex !== currentTracks.length - 1) {
@@ -105,13 +106,11 @@ const Audio = () => {
               customProgressBarSection={[
                 <div className={styles.waveform} key="audio-player-waveform">
                   {
-                    // @ts-ignore
                     !isEmpty(track) && (
+
                       <Waveform
-                        duration={duration}
-                        time={currentTime}
-                        peakData={peakData}
-                      />
+                        // @ts-ignore
+                        duration={duration} time={currentTime} peakData={peakData} />
                     )
                   }
                 </div>,
