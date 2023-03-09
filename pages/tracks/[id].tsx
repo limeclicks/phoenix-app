@@ -1,7 +1,13 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import SimilarTrackPlayer from "../../components/SearchTracks/SimilarTrackPlayer";
-import Tracks from "../../components/SearchTracks/Tracks";
+import { Button, Row, Col } from "antd";
+import Image from "next/image";
+import image2 from "../../images/staticThumb.png";
+import { FaShare } from "react-icons/fa";
+import SimilarSearch from "../../components/SearchTracks/SimilarSearch";
+import DownloadIcon from "../../components/Download/DownloadIcon";
+import AddToPlaylist from "../../components/Playlists/AddToPlaylist";
+import AddToFavorites from "../../components/SearchTracks/AddToFavorites";
 
 const Details: NextPage = () => {
   return (
@@ -15,7 +21,115 @@ const Details: NextPage = () => {
 
       <div className="generalContent">
         <div className="fixed-container">
-          <SimilarTrackPlayer />
+          <section className="TrackingSection">
+            <Row className="TracksCard">
+              <Col lg={4} md={24} sm={24} xs={24} className="trackInfoColumn">
+                <div className="imageContain">
+                  {/* @ts-ignore */}
+                  <Image
+                    src={image2}
+                    style={{ width: "200px", height: "200px" }}
+                  />
+                </div>
+              </Col>
+              <Col lg={18} md={24} sm={24} xs={24}>
+                <Row className="TrackingIconHeading">
+                  <Col className="musicNameInfo">
+                    <h2 className="trackBodyHead">Made This Feeling</h2>
+                    <p
+                      className="trackingINPara"
+                      style={{ fontSize: "14px", color: "#000" }}
+                    >
+                      Justin G. Marcellus
+                    </p>
+                  </Col>
+                  <Col className="trackingIco">
+                    {/* @ts-ignore */}
+                    <SimilarSearch />
+                    {/* @ts-ignore */}
+                    <DownloadIcon />
+                    {/* @ts-ignore */}
+                    <AddToPlaylist />
+                    {/* @ts-ignore */}
+                    <AddToFavorites />
+                  </Col>
+                </Row>
+                <Row className="TracksInfoContent ">
+                  <Col span={24} className="trackerContainerInfo">
+                    <div>
+                      <span className="GenresInfoSpan">GENRES</span>
+                      <p className="trackContinfo">Electronic</p>
+                    </div>
+                    <div>
+                      <span className="GenresInfoSpan">MOODS</span>
+                      <p className="trackContinfo">Exciting</p>
+                    </div>
+                    <div>
+                      <span className="GenresInfoSpan">VOCALS</span>
+                      <p className="trackContinfo">Male</p>
+                    </div>
+                    <div>
+                      <span className="GenresInfoSpan">INSTRUMENTS</span>
+                      <p className="trackContinfo">Electronic</p>
+                    </div>
+                  </Col>
+                  <Col span={24} className="btnTrackHead">
+                    <Button className="btn btnMainLarge">
+                      <FaShare /> Share
+                    </Button>
+                    <Button className="btn btnMainLarge">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14.987"
+                        height="14.189"
+                        viewBox="0 0 14.987 14.189"
+                        style={{ marginRight: "3px", marginBottom: "5px" }}
+                      >
+                        <g
+                          id="icon-download"
+                          transform="translate(0.5 13.689) rotate(-90)"
+                        >
+                          <path
+                            id="Shape_111"
+                            data-name="Shape 111"
+                            d="M7.455,2.737V.608A.592.592,0,0,0,6.881,0H.573A.592.592,0,0,0,0,.608V13.379a.592.592,0,0,0,.573.608H6.881a.592.592,0,0,0,.573-.608V11.251"
+                            fill="none"
+                            stroke="#1a1c1d"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                          <path
+                            id="Shape_112"
+                            data-name="Shape 112"
+                            d="M0,0H10.9"
+                            transform="translate(2.294 6.994)"
+                            fill="none"
+                            stroke="#1a1c1d"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                          <path
+                            id="Shape_113"
+                            data-name="Shape 113"
+                            d="M2.867,0,0,3.041,2.867,6.081"
+                            transform="translate(2.294 3.953)"
+                            fill="none"
+                            stroke="#1a1c1d"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                        </g>
+                      </svg>
+                      Lyrics
+                    </Button>
+                  </Col>
+                </Row>
+              </Col>
+            </Row>
+          </section>
         </div>
       </div>
     </>
