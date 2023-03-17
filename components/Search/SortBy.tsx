@@ -22,7 +22,7 @@ const SortBy = () => {
     {
       label: 'By Date Added',
       value: {
-        createdAt: -1
+        firstPublished: -1
       },
     },
     {
