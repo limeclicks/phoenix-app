@@ -438,7 +438,7 @@ const Home: NextPage = () => {
                     <div className="stepContent selectOption">
                       <Form>
                         <Form.Label className="stepsLabel">
-                          Select Genre : <span>{step1}</span>
+                          Select Genre : <span>Electronic</span>
                         </Form.Label>
                         <div className="roundedForm">
                           {/* <select
@@ -511,7 +511,7 @@ const Home: NextPage = () => {
                     <div className="stepContent">
                       <Form className="newThemeRadio">
                         <Form.Label className="stepsLabel">
-                          Select Vocals : <span>{step2}</span>
+                          Select Vocals : <span>Male</span>
                         </Form.Label>
                         {/* {["radio"].map((type) => (
                           <div key={`inline-${type}`}>
