@@ -86,12 +86,6 @@ const ProfileForm = () => {
 
               <Form.Item
                 name="phone"
-                rules={[
-                  {
-                    required: true,
-                    message: "Please enter Your Phone number !",
-                  },
-                ]}
               >
                 <Input className="inputProfile" placeholder="Enter phone" />
               </Form.Item>
@@ -114,9 +108,6 @@ const ProfileForm = () => {
               <h4 className="profileInput">Country</h4>
               <Form.Item
                 name="country"
-                rules={[
-                  { required: true, message: "Please enter Country Name!" },
-                ]}
               >
                 <Input className="inputProfile" placeholder="Enter country" />
               </Form.Item>
@@ -125,7 +116,6 @@ const ProfileForm = () => {
               <h4 className="profileInput">City</h4>
               <Form.Item
                 name="city"
-                rules={[{ required: true, message: "Please enter City Name" }]}
               >
                 <Input className="inputProfile" placeholder="Enter city" />
               </Form.Item>
@@ -136,9 +126,6 @@ const ProfileForm = () => {
               <h4 className="profileInput">Address</h4>
               <Form.Item
                 name="address"
-                rules={[
-                  { required: true, message: "Please enter Your Address !" },
-                ]}
               >
                 <Input className="inputProfile" placeholder="Enter here" />
               </Form.Item>
@@ -147,9 +134,6 @@ const ProfileForm = () => {
               <h4 className="profileInput">Postal code</h4>
               <Form.Item
                 name="postal"
-                rules={[
-                  { required: true, message: "Please enter Postal Code" },
-                ]}
               >
                 <Input className="inputProfile" placeholder="Enter code" />
               </Form.Item>
