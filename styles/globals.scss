@@ -7694,6 +7694,10 @@ ul.pagination {
   .filter-suggestion {
     padding: 5px;
     background-color: $darkGrey;
+    .filter-items{
+      max-height: 100px;
+      overflow-y: auto;
+    }
   }
 
   .ant-btn-primary {
