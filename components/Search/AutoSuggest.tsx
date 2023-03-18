@@ -74,21 +74,21 @@ const AutoSuggest = () => {
     }
   };
 
+  const searchOnEnter = (e) => {
+    if (e.key === 'Enter' || e.keyCode === 13) { 
+      triggerFreeSearch()
+    }
+  }
+
   const triggerFreeSearch = () => {
     if (freeSearch !== "") {
       dispatch(setLoadStatus(true));
       if (isUrl(freeSearch)) {
-        const exists = findIndex(search.query, (q) => {
-          return q.type === "similar";
-        });
-        if (exists >= 0) {
-          search.query.splice(exists, 1);
-        }
-        search.query.push({
+        search.query = [{
           key: freeSearch,
           value: `url:${freeSearch}`,
           type: "similar",
-        });
+        }];
       } else {
         search.query.push({
           key: freeSearch,
@@ -126,6 +126,8 @@ const AutoSuggest = () => {
             className="suggestion-input"
             placeholder="Enter a keyword, YouTube link, or Spotify song link…"
             value={freeSearch}
+            forceNotifyByEnter={false}
+            onKeyDown={ (e) => searchOnEnter(e) }
           />
           <div className="suggestion-loader">
             <Audio

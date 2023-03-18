@@ -13,17 +13,11 @@ const SimilarSearch = ({ track }: { track: ITrack }) => {
 
   const searchSimilar = () => {
     dispatch(setLoadStatus(true));
-    const exists = findIndex(search.query, (q) => {
-      return q.type === "similar";
-    });
-    if (exists >= 0) {
-      search.query.splice(exists, 1);
-    }
-    search.query.push({
+    search.query = [{
       key: `Similar: ${track.title}`,
       value: `id:${track.id.toString()}`,
       type: "similar",
-    });
+    }];
     dispatch(updateQuery(search));
     // @ts-ignore
     dispatch(fetchTracks(search));
