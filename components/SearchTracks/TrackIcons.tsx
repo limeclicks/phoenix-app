@@ -143,7 +143,7 @@ const TrackIcons = ({ track }: ITrackProps) => {
               <span>Share</span>
             </Dropdown.Item>
 
-            <Dropdown.Item>
+            {/* <Dropdown.Item>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="15.432"
@@ -259,7 +259,8 @@ const TrackIcons = ({ track }: ITrackProps) => {
                 </g>
               </svg>
               <span>Follow Artist</span>
-            </Dropdown.Item>
+            </Dropdown.Item> */}
+
           </Dropdown.Menu>
         </Dropdown>
       </div>
