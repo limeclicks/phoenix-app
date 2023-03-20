@@ -6,6 +6,7 @@ import { saveAs } from "file-saver";
 import { ThreeCircles } from "react-loader-spinner";
 import { AppDispatch, RootState } from "../../store";
 import AuthRequired from "../Auth/AuthRequired";
+import { bulkDownload } from "../../store/services/download";
 import { setLoaderStatus } from "../../store/playListSlice";
 import { setNotification } from "../../store/notificationSlice";
 
@@ -26,6 +27,15 @@ const DownloadPlaylist = () => {
       const urls = current.trackItems.map((track) => {
         return `${process.env.cloudFront}/${track.opusFile}`;
       });
+      
+      const payload = current.trackItems.map((track) => {
+        return {
+          track: track.id,
+          downloadType: 'music'
+        };
+      });
+      dispatch(bulkDownload(payload));
+
       const zip = new JSZip();
       const folder = zip.folder(current.title);
 
@@ -45,6 +55,8 @@ const DownloadPlaylist = () => {
         // @ts-ignore
         folder.file(name, blobPromise);
       });
+
+      
 
       zip
         .generateAsync({ type: "blob" })

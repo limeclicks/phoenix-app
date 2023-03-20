@@ -34,3 +34,11 @@ export const removeDownload = createAsyncThunk(
     return response.data
   }
 )
+
+export const bulkDownload = createAsyncThunk(
+  'download/bulk',
+  async (payload: any, thunkAPI) => {
+    const response = await baseAxios.post(`/downloads/bulk`, payload)
+    return response.data
+  }
+)

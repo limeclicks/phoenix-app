@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { createDownload, removeDownload, updateDownload, fetchAllDownloads } from './services/download'
+import { createDownload, removeDownload, updateDownload, fetchAllDownloads, bulkDownload } from './services/download'
 import { findIndex } from 'lodash'
 import { ITrack } from './tracksSlice'
 
@@ -85,6 +85,7 @@ const downloadSlice = createSlice({
       const index = findIndex( state.downloads, (download) => { return download._id === action.payload._id } )
       state.downloads.splice(index, 1)
     });
+    builder.addCase(bulkDownload.fulfilled, (state, action: PayloadAction<any>) => {});
   },
 })
 
