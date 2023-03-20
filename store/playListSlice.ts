@@ -1,108 +1,137 @@
-import { createSlice } from '@reduxjs/toolkit'
-import type { PayloadAction } from '@reduxjs/toolkit'
-import { updateThumbnail, updateBanner, create, show, my, curated, update, remove } from './services/playlist'
+import { createSlice } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import {
+  updateThumbnail,
+  updateBanner,
+  create,
+  show,
+  my,
+  curated,
+  update,
+  remove,
+} from "./services/playlist";
 
 export interface IPlayList {
-  drawer: boolean,
-  editDrawer: boolean,
-  loading: boolean,
-  thumbnail: string,
-  banner: string,
-  items: Array<any>,
-  current: any,
-  playlists: Array<any>,
-  removed: boolean,
-  canEdit: boolean,
+  drawer: boolean;
+  editDrawer: boolean;
+  loading: boolean;
+  loader: boolean;
+  thumbnail: string;
+  banner: string;
+  items: Array<any>;
+  current: any;
+  playlists: Array<any>;
+  removed: boolean;
+  canEdit: boolean;
 }
 
 const initialState = {
   drawer: false,
   editDrawer: false,
   loading: false,
-  thumbnail: '',
-  banner: '',
+  loader: false,
+  thumbnail: "",
+  banner: "",
   items: [],
   current: null,
   playlists: [],
   removed: false,
   canEdit: false,
-} as IPlayList
+} as IPlayList;
 
 const playListSlice = createSlice({
-  name: 'playList',
+  name: "playList",
   initialState,
   reducers: {
     setLoadingStatus(state, action: PayloadAction<boolean>) {
-      state.loading = action.payload
+      state.loading = action.payload;
+    },
+    setLoaderStatus(state, action: PayloadAction<boolean>) {
+      state.loader = action.payload;
     },
     updateItems(state, action: PayloadAction<any>) {
-      state.items = action.payload
+      state.items = action.payload;
     },
     updateCurrent(state, action: PayloadAction<any>) {
-      state.current = action.payload
+      state.current = action.payload;
     },
     setDrawerStatus(state, action: PayloadAction<boolean>) {
-      state.drawer = action.payload
+      state.drawer = action.payload;
     },
     setEditDrawerStatus(state, action: PayloadAction<boolean>) {
-      state.editDrawer = action.payload
+      state.editDrawer = action.payload;
     },
     setRemovedStatus(state, action: PayloadAction<boolean>) {
-      state.removed = action.payload
+      state.removed = action.payload;
     },
     setCanEdit(state, action: PayloadAction<boolean>) {
-      state.canEdit = action.payload
+      state.canEdit = action.payload;
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(updateThumbnail.fulfilled, (state, action: PayloadAction<string>) => {
-      state.thumbnail = action.payload
-    });
-    builder.addCase(updateBanner.fulfilled, (state, action: PayloadAction<string>) => {
-      state.banner = action.payload
-    });
+    builder.addCase(
+      updateThumbnail.fulfilled,
+      (state, action: PayloadAction<string>) => {
+        state.thumbnail = action.payload;
+      }
+    );
+    builder.addCase(
+      updateBanner.fulfilled,
+      (state, action: PayloadAction<string>) => {
+        state.banner = action.payload;
+      }
+    );
     builder.addCase(create.fulfilled, (state, action: PayloadAction<any>) => {
-      state.loading = false
-      state.drawer = false
-      state.items = []
-      state.banner = ''
-      state.thumbnail = ''
-      state.playlists = action.payload
+      state.loading = false;
+      state.drawer = false;
+      state.items = [];
+      state.banner = "";
+      state.thumbnail = "";
+      state.playlists = action.payload;
     });
     builder.addCase(show.fulfilled, (state, action: PayloadAction<any>) => {
-      state.loading = false
-      state.current = action.payload
+      state.loading = false;
+      state.current = action.payload;
     });
     builder.addCase(my.fulfilled, (state, action: PayloadAction<any>) => {
-      state.loading = false
-      state.playlists = action.payload
+      state.loading = false;
+      state.playlists = action.payload;
     });
     builder.addCase(curated.fulfilled, (state, action: PayloadAction<any>) => {
-      state.loading = false
-      state.playlists = action.payload
+      state.loading = false;
+      state.playlists = action.payload;
     });
     builder.addCase(update.fulfilled, (state, action: PayloadAction<any>) => {
       if (state.current.title !== action.payload.data.title) {
-        state.playlists = []
+        state.playlists = [];
       }
-      state.current.title = action.payload.data.title
-      state.current.banner = action.payload.data.banner
-      state.current.thumbnail = action.payload.data.thumbnail
+      state.current.title = action.payload.data.title;
+      state.current.banner = action.payload.data.banner;
+      state.current.thumbnail = action.payload.data.thumbnail;
       if (action.payload.data.trackItems) {
-        state.current.trackItems = action.payload.data.trackItems
+        state.current.trackItems = action.payload.data.trackItems;
       }
-      state.loading = false
-      state.drawer = false
-      state.editDrawer = false
-      state.items = []
+      state.loading = false;
+      state.drawer = false;
+      state.editDrawer = false;
+      state.items = [];
     });
     builder.addCase(remove.fulfilled, (state, action: PayloadAction<any>) => {
-      state.current = null
-      state.loading = false
-      state.removed = true
+      state.current = null;
+      state.loading = false;
+      state.removed = true;
     });
   },
-})
+});
 
-export const { setLoadingStatus, updateItems, setDrawerStatus, updateCurrent, setEditDrawerStatus, setRemovedStatus, setCanEdit } = playListSlice.actions
-export default playListSlice.reducer
+export const {
+  setLoadingStatus,
+  setLoaderStatus,
+  updateItems,
+  setDrawerStatus,
+  updateCurrent,
+  setEditDrawerStatus,
+  setRemovedStatus,
+  setCanEdit,
+} = playListSlice.actions;
+export default playListSlice.reducer;

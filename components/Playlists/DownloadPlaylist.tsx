@@ -6,11 +6,11 @@ import { saveAs } from "file-saver";
 import { ThreeCircles } from "react-loader-spinner";
 import { AppDispatch, RootState } from "../../store";
 import AuthRequired from "../Auth/AuthRequired";
-import { setLoadingStatus } from "../../store/playListSlice";
+import { setLoaderStatus } from "../../store/playListSlice";
 import { setNotification } from "../../store/notificationSlice";
 
 const DownloadPlaylist = () => {
-  const { current, loading } = useSelector((state: RootState) => {
+  const { current, loader } = useSelector((state: RootState) => {
     return state.playList;
   });
   const dispatch = useDispatch<AppDispatch>();
@@ -21,7 +21,7 @@ const DownloadPlaylist = () => {
 
   const downloadTracks = () => {
     if (user && user.canDownload) {
-      dispatch(setLoadingStatus(true));
+      dispatch(setLoaderStatus(true));
       let filename = current.title;
       const urls = current.trackItems.map((track) => {
         return `${process.env.cloudFront}/${track.opusFile}`;
@@ -49,7 +49,7 @@ const DownloadPlaylist = () => {
       zip
         .generateAsync({ type: "blob" })
         .then((blob) => {
-          dispatch(setLoadingStatus(false));
+          dispatch(setLoaderStatus(false));
           dispatch(
             setNotification({
               message: "Download Ready!",
@@ -60,7 +60,7 @@ const DownloadPlaylist = () => {
           saveAs(blob, filename);
         })
         .catch((e) => {
-          dispatch(setLoadingStatus(false));
+          dispatch(setLoaderStatus(false));
           dispatch(
             setNotification({
               message: "Download Error!",
@@ -127,7 +127,7 @@ const DownloadPlaylist = () => {
           Download
         </Button>
       </AuthRequired>
-      <Modal title="Downloading In Process" open={loading} footer={false}>
+      <Modal title="Downloading In Process" open={loader} footer={false}>
         <div style={{ marginLeft: "35%" }}>
           <ThreeCircles
             height="100"
