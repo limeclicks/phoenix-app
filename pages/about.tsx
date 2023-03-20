@@ -19,8 +19,9 @@ const About: NextPage = () => {
   return (
     <>
       <Head>
-        <title>Audiosocket - About Us</title>
-        <meta name="description" content="Audiosocket - About Us" />
+        <title>About Us | Audiosocket</title>
+        <meta name="description" content="Audiosocket is a music licensing company working in partnership with our clients to deliver on their vision while helping artists monetize their work. Meet our passionate and dedicated team." />
+        <meta name="keywords" content="music licensing company, about audiosocket" />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
