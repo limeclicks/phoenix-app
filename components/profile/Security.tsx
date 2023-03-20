@@ -8,7 +8,8 @@ import { updatePassword } from "../../store/services/auth";
 const Security = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading } = useSelector((state: RootState) => state.auth);
-
+  const [form] = Form.useForm()
+  
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true));
     dispatch(updatePassword(values))
@@ -20,7 +21,8 @@ const Security = () => {
 
   return (
     <Form
-      name="Profile Info"
+      form={form}
+      name="Profile Security"
       layout="inline"
       autoComplete="off"
       onFinish={onFinish}
