@@ -76,3 +76,11 @@ export const reset = createAsyncThunk(
     return response.data
   }
 )
+
+export const updatePassword = createAsyncThunk(
+  'user/updatePassword',
+  async (user: any, thunkAPI) => {
+    const response = await baseAxios.patch('/password', user)
+    return response.data
+  }
+)

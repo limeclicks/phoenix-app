@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { forget, reset } from './services/auth'
+import { forget, reset, updatePassword } from './services/auth'
 import { create, update, remove } from './services/playlist'
 import { createDownload, removeDownload } from './services/download' 
 
@@ -57,7 +57,7 @@ const notificationSlice = createSlice({
     })
     builder.addCase(createDownload.fulfilled, (state, action: PayloadAction<any>) => {
       state.message = 'Downloading Started!' 
-      state.description = `Successfully added to download list. `
+      state.description = `Successfully added to download list.`
       state.type = 'success'
     })
     builder.addCase(removeDownload.fulfilled, (state, action: PayloadAction<any>) => {
@@ -74,6 +74,16 @@ const notificationSlice = createSlice({
       state.message = 'Password Reset!' 
       state.description = `Please sign in with new password!`
       state.type = 'success'
+    })
+    builder.addCase(updatePassword.fulfilled, (state, action: PayloadAction<any>) => {
+      state.message = 'Password Updated!' 
+      state.description = `Successfully added to updated your password.`
+      state.type = 'success'
+    })
+    builder.addCase(updatePassword.rejected, (state, action: PayloadAction<any>) => {
+      state.message = 'Unable to update password!' 
+      state.description = 'Not able to update your password, please make sure you are entering correct current password.'
+      state.type = 'error'
     })
   }
 })

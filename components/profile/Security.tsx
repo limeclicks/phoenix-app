@@ -1,71 +1,107 @@
 import React from "react";
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
+import { Form, Row, Col, Input, Button } from "antd";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../store";
+import { setLoadingStatus } from "../../store/authSlice";
+import { updatePassword } from "../../store/services/auth";
 
 const Security = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { loading } = useSelector((state: RootState) => state.auth);
+
+  const onFinish = (values: any) => {
+    dispatch(setLoadingStatus(true));
+    dispatch(updatePassword(values))
+  };
+
+  const onFinishFailed = (errorInfo: any) => {
+    console.log("Failed:", errorInfo);
+  };
+
   return (
     <Form
-      className="security-form"
-      noValidate
-      //   validated={validated}
-      //   ref={form}
-      //   onSubmit={handleSubmit}
+      name="Profile Info"
+      layout="inline"
+      autoComplete="off"
+      onFinish={onFinish}
+      onFinishFailed={onFinishFailed}
     >
-      <div className="modal-container">
-        <div className="form-group">
-          <Form.Label>Current Password</Form.Label>
-          <Form.Control
-            required
-            name="current_password"
-            type="password"
-            placeholder="Enter Current Password..."
-          />
-          <Form.Control.Feedback type="invalid">
-            Current password is required!
-          </Form.Control.Feedback>
-        </div>
-        <div className="form-group">
-          <Form.Label>New Password</Form.Label>
-          <Form.Control
-            required
-            name="new_password"
-            type="password"
-            placeholder="Enter New Password..."
-          />
-          <Form.Control.Feedback type="invalid">
-            New password is required!
-          </Form.Control.Feedback>
-        </div>
-        <div className="form-group">
-          <Form.Label>Confirm Password</Form.Label>
-          <Form.Control
-            required
-            name="confirm_password"
-            type="password"
-            placeholder="Enter Password Again..."
-          />
-          <Form.Control.Feedback type="invalid">
-            Confirm password is required!
-          </Form.Control.Feedback>
-        </div>
-      </div>
-      <div className="col-md-12 pt-3 text-center">
-        <Button
-          variant="link"
-          type="submit"
-          className="btnMainLarge submit"
-          style={{ textDecoration: "none" }}
+      <Row gutter={12} className="mb-3">
+        <h4 className="profileInput">Current Password</h4>
+        <Form.Item
+          name="original"
+          rules={[
+            {
+              required: true,
+              message: "Please input your current password!",
+            },
+            {
+              min: 8,
+              message: "Must be minimum 8 characters.",
+            },
+          ]}
+          hasFeedback
         >
-          Update Password
-          {/* {isLoading ? (
-            <div>
-              Updating...
-            </div>
-          ) : (
-            "Update Password"
-          )} */}
-        </Button>
-      </div>
+          <Input.Password placeholder="Password" />
+        </Form.Item>
+      </Row>
+      <Row gutter={12} className="mb-3">
+        <h4 className="profileInput">New Password</h4>
+        <Form.Item
+          name="password"
+          rules={[
+            {
+              required: true,
+              message: "Please input your new password!",
+            },
+            {
+              min: 8,
+              message: "Must be minimum 8 characters.",
+            },
+          ]}
+          hasFeedback
+        >
+          <Input.Password placeholder="Password" />
+        </Form.Item>
+      </Row>
+      <Row gutter={12} className="mb-3">
+        <h4 className="profileInput">Confirm New Password</h4>
+        <Form.Item
+          name="confirm"
+          dependencies={["password"]}
+          hasFeedback
+          rules={[
+            {
+              required: true,
+              message: "Please confirm your new password!",
+            },
+            ({ getFieldValue }) => ({
+              validator(_, value) {
+                if (!value || getFieldValue("password") === value) {
+                  return Promise.resolve();
+                }
+                return Promise.reject(new Error("password do not match!"));
+              },
+            }),
+          ]}
+        >
+          <Input.Password placeholder="Confirm password" />
+        </Form.Item>
+        <Row gutter={12}>
+          <Col span={24}>
+            <Form.Item>
+              <Button
+                type="primary"
+                htmlType="submit"
+                className="pop-up-submit"
+                loading={loading}
+              >
+                Update Password
+              </Button>
+            </Form.Item>
+          </Col>
+        </Row>
+      </Row>
     </Form>
   );
 };

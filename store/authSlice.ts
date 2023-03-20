@@ -1,10 +1,19 @@
-import { createSlice } from '@reduxjs/toolkit'
-import type { PayloadAction } from '@reduxjs/toolkit'
-import { signIn, signUp, forget, reset, fetchProfile, updateProfile, fetchFavorites } from './services/auth'
-import { ITrack } from './tracksSlice';
+import { createSlice } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import {
+  signIn,
+  signUp,
+  forget,
+  reset,
+  fetchProfile,
+  updateProfile,
+  fetchFavorites,
+  updatePassword,
+} from "./services/auth";
+import { ITrack } from "./tracksSlice";
 
 interface IUser {
-  _id: string,
+  _id: string;
   email: string;
   firstName: string;
   lastName: string;
@@ -31,114 +40,135 @@ interface IAuth {
   error: string;
   favorites: Array<ITrack>;
   user?: IUser;
-  faliure: boolean,
-  redirect: boolean
-} 
+  faliure: boolean;
+  redirect: boolean;
+}
 
 const initialState = {
-  token: '',
-  status: '',
-  error: '',
+  token: "",
+  status: "",
+  error: "",
   loading: false,
   favorites: [],
   faliure: false,
   redirect: false,
-} as IAuth
+} as IAuth;
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     setStatus(state, action: PayloadAction<string>) {
-			state.status = action.payload
-      state.error = ''
-		},
+      state.status = action.payload;
+      state.error = "";
+    },
     setLoadingStatus(state, action: PayloadAction<boolean>) {
-			state.loading = action.payload
-		},
+      state.loading = action.payload;
+    },
     setRedirect(state, action: PayloadAction<boolean>) {
-			state.redirect = action.payload
-		},
+      state.redirect = action.payload;
+    },
     logout(state, action: PayloadAction<boolean>) {
-      delete state.user
-      state.token = ''
-      state.faliure = true
-		},
+      delete state.user;
+      state.token = "";
+      state.faliure = true;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(signUp.fulfilled, (state, action: PayloadAction<any>) => {
       if (action.payload.message) {
-        state.error = action.payload.message
+        state.error = action.payload.message;
       } else {
-        state.token = action.payload.token
-        state.user = action.payload.user
-        state.error = ''
-        state.status = ''
+        state.token = action.payload.token;
+        state.user = action.payload.user;
+        state.error = "";
+        state.status = "";
       }
-      state.loading = false
+      state.loading = false;
     });
 
     builder.addCase(signIn.fulfilled, (state, action: PayloadAction<any>) => {
-      state.token = action.payload.token
-      state.user = action.payload.user
-      state.error = ''
-      state.status = ''
-      state.loading = false
+      state.token = action.payload.token;
+      state.user = action.payload.user;
+      state.error = "";
+      state.status = "";
+      state.loading = false;
     });
 
     builder.addCase(signIn.rejected, (state, action: PayloadAction<any>) => {
-      state.error = 'Invalid Email/Password.'
-      state.loading = false
+      state.error = "Invalid Email/Password.";
+      state.loading = false;
     });
 
     builder.addCase(forget.fulfilled, (state, action: PayloadAction<any>) => {
-      state.error = ''
-      state.status = ''
-      state.loading = false
+      state.error = "";
+      state.status = "";
+      state.loading = false;
     });
 
     builder.addCase(forget.rejected, (state, action: PayloadAction<any>) => {
-      state.error = 'Not able to find email.'
-      state.loading = false
+      state.error = "Not able to find email.";
+      state.loading = false;
     });
 
     builder.addCase(reset.fulfilled, (state, action: PayloadAction<any>) => {
-      state.error = ''
-      state.redirect = true
-      state.loading = false
+      state.error = "";
+      state.redirect = true;
+      state.loading = false;
     });
 
     builder.addCase(reset.rejected, (state, action: PayloadAction<any>) => {
-      state.error = 'Invalid password reset token.'
-      state.loading = false
+      state.error = "Invalid password reset token.";
+      state.loading = false;
     });
 
-    builder.addCase(fetchProfile.fulfilled, (state, action: PayloadAction<any>) => {
-      if (action.payload) {
-        state.user = action.payload
-        state.faliure = false
-      } else {
-        state.faliure = true
+    builder.addCase(
+      fetchProfile.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        if (action.payload) {
+          state.user = action.payload;
+          state.faliure = false;
+        } else {
+          state.faliure = true;
+        }
+        state.loading = false;
       }
-      state.loading = false
-    });
+    );
 
-    builder.addCase(updateProfile.fulfilled, (state, action: PayloadAction<any>) => {
-      state.loading = false
-      if (action.payload) {
-        state.user = action.payload
-      } 
-    });
+    builder.addCase(
+      updateProfile.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          state.user = action.payload;
+        }
+      }
+    );
 
+    builder.addCase(
+      fetchFavorites.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.favorites = action.payload;
+        state.loading = false;
+      }
+    );
 
-    builder.addCase(fetchFavorites.fulfilled, (state, action: PayloadAction<any>) => {
-      state.favorites = action.payload
-      state.loading = false
-    });    
-    
+    builder.addCase(
+      updatePassword.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    );
+
+    builder.addCase(
+      updatePassword.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    );
   },
+});
 
-})
-
-export const { setStatus, setLoadingStatus, logout, setRedirect} = authSlice.actions
-export default authSlice.reducer
+export const { setStatus, setLoadingStatus, logout, setRedirect } =
+  authSlice.actions;
+export default authSlice.reducer;
