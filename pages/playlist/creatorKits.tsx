@@ -15,8 +15,18 @@ const creatorKits: NextPage = () => {
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <div className="tilesWrapper" style={{ backgroundColor: "#1a1c1d" }}>
+      <div className="tilesWrapper">
         <div className="generalContent">
+          <div className="fixed-container">
+            <h2 style={{ textAlign: "center" }}>
+              Welcome to Audiosocket&#39;s new BETA site! This page is coming
+              soon. In the meantime, please check back for regular updates to
+              the site and let us know if you run into any issues so we can fix
+              them. Thank you!
+            </h2>
+          </div>
+        </div>
+        {/* <div className="generalContent">
           <div className="fixed-container">
             <Row>
               <Col className="Playlist_creatorKitsItem__ahlOd">
@@ -69,7 +79,7 @@ const creatorKits: NextPage = () => {
               </Col>
             </Row>
           </div>
-        </div>
+        </div> */}
       </div>
     </>
   );
