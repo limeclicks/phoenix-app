@@ -258,8 +258,9 @@ const Home: NextPage = () => {
   return (
     <>
       <Head>
-        <title>Audiosocket</title>
-        <meta name="description" content="Audiosocket - Home" />
+        <title>Find & License Remarkable Music | Audiosocket</title>
+        <meta name="description" content="Audiosocket makes finding and licensing great music simple. Built for creators, trusted by the world's biggest brands and top Hollywood studios." />
+        <meta name="keywords" content="music licensing, music for videos, independent artists, sync licensing, royalty-free music, ad music, film music, production music, music for content creators" />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
 
