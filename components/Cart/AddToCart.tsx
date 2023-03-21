@@ -18,6 +18,13 @@ const AddToCart = ({ track }: { track: ITrack }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectLicense, setSelectLicense] = useState(null);
 
+  useEffect( () => {
+    if (user && store && store.licensingType === "subs") {
+      // @ts-ignore
+      setSelectLicense(store.licenses[0])
+    }
+  }, [user, store])
+
   const handleCancel = () => {
     setIsModalOpen(false);
   };
@@ -27,6 +34,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
       if (store && store.licensingType === "single") {
         setIsModalOpen(true);
       } else {
+        // @ts-ignore
         updateCart();
       }
     } else {
@@ -36,10 +44,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   const updateCart = () => {
     const tempItems = cloneDeep(items);
-    const exists = findIndex(items, (item) => {
-      // @ts-ignore
-      return item.id === track.id;
-    });
+    const exists = alreadyAdded(track.id)
     if (exists > -1) {
       tempItems.splice(exists, 1);
     } else {
@@ -66,6 +71,13 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     }
   };
 
+  const alreadyAdded = (trackId: number) => {
+    const exists = findIndex(items, (item) => {
+      return item.track.id === track.id;
+    });
+    return exists
+  }
+
   return (
     <>
       <OverlayTrigger overlay={<Tooltip>Add to Cart</Tooltip>}>
@@ -75,7 +87,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
             width="22.994"
             height="23.024"
             viewBox="0 0 17.994 17.024"
-            style={{ position: "relative", top: "3px" }}
+            style={{ position: "relative", top: "3px", stroke: ( (alreadyAdded(track.id) > -1) ? '#c1d72e' : '#6e7377' ) }}
           >
             <g id="icon-cart" transform="translate(0.5 0.5)">
               <g id="Group_155" data-name="Group 155" transform="translate(0)">
@@ -86,7 +98,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
                     d="M255.607,1411.542a1.047,1.047,0,1,0-1.108-1.045A1.078,1.078,0,0,0,255.607,1411.542Z"
                     transform="translate(-250.067 -1397.608)"
                     fill="none"
-                    stroke="#6e7377"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="0.8"
@@ -97,7 +108,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
                     d="M248.5,1392.452h2a.732.732,0,0,1,.72.537l2.822,11.306H257"
                     transform="translate(-248.5 -1392.452)"
                     fill="none"
-                    stroke="#6e7377"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="0.8"
@@ -108,7 +118,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
                     d="M265.656,1401.62l.8-2.251a.663.663,0,0,0-.1-.628.753.753,0,0,0-.6-.289H253.412"
                     transform="translate(-249.783 -1394.272)"
                     fill="none"
-                    stroke="#6e7377"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="0.8"
@@ -119,7 +128,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
                     d="M255.293,1406.452h3.459"
                     transform="translate(-250.274 -1396.698)"
                     fill="none"
-                    stroke="#6e7377"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="0.8"
@@ -130,7 +138,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
                     d="M265.2,1412.419a3.489,3.489,0,1,0-3.694-3.483A3.594,3.594,0,0,0,265.2,1412.419Z"
                     transform="translate(-251.895 -1396.395)"
                     fill="none"
-                    stroke="#6e7377"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="0.8"
@@ -141,7 +148,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
                     d="M266.5,1408.452v2.787"
                     transform="translate(-253.201 -1397.305)"
                     fill="none"
-                    stroke="#6e7377"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="0.8"
@@ -152,7 +158,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
                     d="M264.5,1410.452h2.955"
                     transform="translate(-252.679 -1397.912)"
                     fill="none"
-                    stroke="#6e7377"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="0.8"
