@@ -24,7 +24,8 @@ export interface IMapping {
 const initialState = {
   query: [],
   sort: {
-    createdAt: -1,
+    featured: -1,
+    createdAt: -1
   },
   limit: 25,
   page: 1,

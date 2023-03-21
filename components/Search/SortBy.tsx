@@ -20,7 +20,8 @@ const SortBy = () => {
     {
       label: 'Featured',
       value: {
-        featured: -1
+        featured: -1,
+        createdAt: -1
       },
     },
     {
@@ -80,7 +81,7 @@ const SortBy = () => {
         className='react-select-container'
         classNamePrefix='react-select'
         //@ts-ignore
-        placeholder={find(options, (option) => { return  JSON.stringify(option.value) ==  JSON.stringify(search.sort)  })?.label || 'By Date Added'}
+        placeholder={find(options, (option) => { return  JSON.stringify(option.value) ==  JSON.stringify(search.sort)  })?.label || 'Featured'}
         //@ts-ignore
         options={options}
         onChange={(e) => sortTracks(e)}
