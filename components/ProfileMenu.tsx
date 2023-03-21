@@ -3,24 +3,24 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../store';
-import user from "../styles/User.module.scss";
+import userStyles from "../styles/User.module.scss";
 import { setStatus } from "../store/authSlice";
 
 
 const ProfileMenu = () => {
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>()
-  const { faliure } = useSelector((state: RootState) => state.auth);
+  const { user, faliure } = useSelector((state: RootState) => state.auth);
 
   useEffect(() => {
-    if (faliure) {
+    if (faliure && !user) {
       dispatch(setStatus('in'))
       router.push('/', undefined, { shallow: true })
     }
   }, [faliure])
 
   return (
-    <ul className={user.userNav}>
+    <ul className={userStyles.userNav}>
       <li
         className={
           router.pathname.toLowerCase() === "/user/edit"
@@ -96,7 +96,7 @@ const ProfileMenu = () => {
                 strokeLinejoin='round'
                 strokeWidth='16'></path>
               <rect
-                className={user.rectLicense}
+                className={userStyles.rectLicense}
                 x='32'
                 y='48'
                 width='192'
@@ -279,7 +279,7 @@ const ProfileMenu = () => {
               viewBox='0 0 256 256'>
               <rect width='256' height='256' fill='none'></rect>
               <rect
-                className={user.reactBilling}
+                className={userStyles.reactBilling}
                 x='16'
                 y='64'
                 width='224'
