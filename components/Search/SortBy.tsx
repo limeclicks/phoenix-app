@@ -20,7 +20,7 @@ const SortBy = () => {
     {
       label: 'Featured',
       value: {
-        featured: 1
+        featured: -1
       },
     },
     {
