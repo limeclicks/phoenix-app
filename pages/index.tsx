@@ -283,27 +283,11 @@ const Home: NextPage = () => {
             <h1>A Musical Journey Awaits.</h1>
             <p>
               Audiosocket makes finding and licensing great music simple. Use
-              our Search Guides below to start your journey &amp; let the music
-              inspire.
+              our Search Guides below to start your journey or get started now.
+              <div style={{ marginTop: '20px' }} >
+                <Link href='/search' className="btnMainLarge stickyBtn" style={{ paddingLeft: '40px', paddingRight: '40px' }} >Search Now</Link>
+              </div>
             </p>
-            <Form
-              className="stickySearch heroForm"
-              onSubmit={(e) => {
-                e.preventDefault();
-              }}
-            >
-              <Form.Control
-                type="text"
-                placeholder="Enter a keyword, YouTube link, or Spotify song link…"
-              />
-              <Button
-                variant="default"
-                type="submit"
-                className="btnMainLarge stickyBtn"
-              >
-                Search
-              </Button>
-            </Form>
             <div className="brandsStrip">
               <h2>Built for creators, trusted by world-class brands.</h2>
               <Image src={amazon} alt="Amazon" className="heroBrand" />
