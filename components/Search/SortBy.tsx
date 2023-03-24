@@ -14,9 +14,12 @@ const SortBy = () => {
 
   const options = [
     {
-      label: 'By Relevance',
-      value: null,
+      label: 'By Date Added',
+      value: {
+        createdAt: -1
+      },
     },
+
     {
       label: 'Featured',
       value: {
@@ -25,10 +28,8 @@ const SortBy = () => {
       },
     },
     {
-      label: 'By Date Added',
-      value: {
-        createdAt: -1
-      },
+      label: 'By Relevance',
+      value: null,
     },
     {
       label: 'Duration Short to Long',
