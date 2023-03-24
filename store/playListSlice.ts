@@ -21,6 +21,7 @@ export interface IPlayList {
   items: Array<any>;
   current: any;
   playlists: Array<any>;
+  existingPlaylists: Array<any>;
   removed: boolean;
   canEdit: boolean;
 }
@@ -35,6 +36,7 @@ const initialState = {
   items: [],
   current: null,
   playlists: [],
+  existingPlaylists: [],
   removed: false,
   canEdit: false,
 } as IPlayList;
@@ -96,6 +98,7 @@ const playListSlice = createSlice({
     builder.addCase(my.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false;
       state.playlists = action.payload;
+      state.existingPlaylists = action.payload;
     });
     builder.addCase(curated.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false;

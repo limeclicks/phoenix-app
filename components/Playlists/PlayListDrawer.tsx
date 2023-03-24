@@ -27,7 +27,7 @@ import TrackInfo from "../SearchTracks/TrackInfo";
 
 const PlayListDrawer = () => {
   const dispatch = useDispatch<AppDispatch>()
-  const { drawer, items, playlists, current, loading } = useSelector((state: RootState) => { return state.playList })
+  const { drawer, items, existingPlaylists, current, loading } = useSelector((state: RootState) => { return state.playList })
   const { user } = useSelector((state: RootState) => { return state.auth })
   const [filterPlaylists, setFilterPlaylists] = useState([])
   const [switcher, setSwitcher] = useState('new')
@@ -39,8 +39,8 @@ const PlayListDrawer = () => {
   }, [])
 
   useEffect(() => {
-    if (playlists.length > 0) {
-      const tempFilterPlaylist = filter(cloneDeep(playlists), (playlist) => {
+    if (existingPlaylists.length > 0) {
+      const tempFilterPlaylist = filter(cloneDeep(existingPlaylists), (playlist) => {
         if (playlist.type === "music") {
           return playlist;
         }
@@ -48,7 +48,7 @@ const PlayListDrawer = () => {
       // @ts-ignore
       setFilterPlaylists(tempFilterPlaylist);
     }
-  }, [playlists]);
+  }, [existingPlaylists]);
 
   const options = [
     { label: "Add to Existing", value: "existing", disabled: loading },
@@ -166,7 +166,7 @@ const PlayListDrawer = () => {
                   return { label: playlist.title, value: playlist._id };
                 })}
                 onChange={loadPlaylist}
-                disabled={playlists.length === 0}
+                disabled={existingPlaylists.length === 0}
               />
             </Form.Item>
             <Form.Item style={{ marginBottom: "0px" }}>
@@ -176,7 +176,7 @@ const PlayListDrawer = () => {
                 htmlType="submit"
                 className="pop-up-submit"
                 size="middle"
-                disabled={loading || playlists.length === 0}
+                disabled={loading || existingPlaylists.length === 0}
               >
                 Add {items.length} Track(s)
               </Button>
