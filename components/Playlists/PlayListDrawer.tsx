@@ -20,14 +20,14 @@ import {
   updateItems,
   updateCurrent,
 } from "../../store/playListSlice";
-import { my, show, update } from "../../store/services/playlist";
+import { my, showExisting, update } from "../../store/services/playlist";
 import NewOrEditForm from "./NewOrEditForm";
 import TrackPlay from "../SearchTracks/TrackPlay";
 import TrackInfo from "../SearchTracks/TrackInfo";
 
 const PlayListDrawer = () => {
   const dispatch = useDispatch<AppDispatch>()
-  const { drawer, items, existingPlaylists, current, loading } = useSelector((state: RootState) => { return state.playList })
+  const { drawer, items, existingPlaylists, existing, loading } = useSelector((state: RootState) => { return state.playList })
   const { user } = useSelector((state: RootState) => { return state.auth })
   const [filterPlaylists, setFilterPlaylists] = useState([])
   const [switcher, setSwitcher] = useState('new')
@@ -67,7 +67,7 @@ const PlayListDrawer = () => {
   const onExistingFinish = (values: any) => {
     dispatch(setLoadingStatus(true));
     let tempItems = cloneDeep(items);
-    let existingItems = cloneDeep(current.trackItems);
+    let existingItems = cloneDeep(existing.trackItems);
     existingItems = existingItems.concat(tempItems);
     existingItems = uniqBy(existingItems, (item) => {
       // @ts-ignore
@@ -94,7 +94,7 @@ const PlayListDrawer = () => {
 
   const loadPlaylist = (playlistId: string) => {
     dispatch(setLoadingStatus(true));
-    dispatch(show(playlistId));
+    dispatch(showExisting(playlistId));
   };
 
   function handleOnDragEnd(result) {
@@ -136,7 +136,7 @@ const PlayListDrawer = () => {
             onFinishFailed={onExistingFinishFailed}
             autoComplete="off"
             initialValues={{
-              existing: current && current._id,
+              existing: existing && existing._id,
             }}
           >
             <Form.Item
@@ -237,12 +237,12 @@ const PlayListDrawer = () => {
           )}
         </Droppable>
       </DragDropContext>
-      {current && switcher === "existing" && (
+      {existing && switcher === "existing" && (
         <>
           <hr />
-          <h4>Track&#39;s ({current.trackItems.length})</h4>
+          <h4>Track&#39;s ({existing.trackItems.length})</h4>
           <hr />
-          {current.trackItems.map((track) => (
+          {existing.trackItems.map((track) => (
             <>
               <Row className="minTrackRow">
                 <Col span={20}>

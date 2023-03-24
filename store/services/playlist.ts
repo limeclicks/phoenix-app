@@ -50,6 +50,16 @@ export const show = createAsyncThunk(
   }
 )
 
+export const showExisting = createAsyncThunk(
+  'playList/showExisting',
+  async (playlistId: any, thunkAPI) => {
+    const response = await baseAxios.get(`/playlists/${playlistId}`)
+    let formatResponse = cloneDeep(response.data)
+    formatResponse.trackItems = filter(formatResponse.trackItems, (track) => { return track.id })
+    return formatResponse
+  }
+)
+
 export const my = createAsyncThunk(
   'playList/my',
   async (thunkAPI) => {

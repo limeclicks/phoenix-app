@@ -9,6 +9,7 @@ import {
   curated,
   update,
   remove,
+  showExisting
 } from "./services/playlist";
 
 export interface IPlayList {
@@ -20,6 +21,7 @@ export interface IPlayList {
   banner: string;
   items: Array<any>;
   current: any;
+  existing: any;
   playlists: Array<any>;
   existingPlaylists: Array<any>;
   removed: boolean;
@@ -35,6 +37,7 @@ const initialState = {
   banner: "",
   items: [],
   current: null,
+  existing: null,
   playlists: [],
   existingPlaylists: [],
   removed: false,
@@ -95,6 +98,10 @@ const playListSlice = createSlice({
       state.loading = false;
       state.current = action.payload;
     });
+    builder.addCase(showExisting.fulfilled, (state, action: PayloadAction<any>) => {
+      state.loading = false;
+      state.existing = action.payload;
+    });
     builder.addCase(my.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false;
       state.playlists = action.payload;
@@ -113,6 +120,7 @@ const playListSlice = createSlice({
       state.current.thumbnail = action.payload.data.thumbnail;
       if (action.payload.data.trackItems) {
         state.current.trackItems = action.payload.data.trackItems;
+        state.existing.trackItems = action.payload.data.trackItems;
       }
       state.loading = false;
       state.drawer = false;
