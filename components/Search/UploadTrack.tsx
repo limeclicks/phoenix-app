@@ -87,7 +87,7 @@ const UploadTrack = () => {
             <p className="modalBodytext">Upload MP3</p>
             <div className="text-center">
               <Upload
-                accept=".mp3,audio/*"
+                accept=".mp3"
                 className="upload-track-search"
                 customRequest={({ file, onError, onSuccess, onProgress }) =>
                   uploadSearchTrack(file, onError, onSuccess, onProgress)
