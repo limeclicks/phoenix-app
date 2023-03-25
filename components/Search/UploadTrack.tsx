@@ -1,7 +1,7 @@
-import { Button, message, Upload } from "antd";
+import React, { useState } from "react";
+import { Alert, Button, Upload, Modal } from "antd";
 import { RcFile, UploadProps } from "antd/es/upload";
 import { cloneDeep, findIndex } from "lodash";
-import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import { setLoadStatus } from "../../store/tracksSlice";
@@ -15,17 +15,19 @@ const UploadTrack = () => {
   const { loading } = useSelector((state: RootState) => state.tracks);
   const { user } = useSelector((state: RootState) => state.auth);
   let search = cloneDeep(useSelector((state: RootState) => state.search));
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [uploadError, setUploadError] = useState("");
 
   const beforeUpload = (file: RcFile) => {
-    const isAudio = ["audio/mpeg", "audio/x-wav"].includes(file.type);
-    const isLt5M = file.size / 1024 / 1024 < 5;
-    return isAudio && isLt5M;
+    const isAudio = ["audio/mpeg"].includes(file.type); //, "audio/x-wav"
+    const isLt15M = file.size / 1024 / 1024 < 15;
+    return isAudio && isLt15M;
   };
 
   const uploadSearchTrack = async (file, onError, onSuccess, onProgress) => {
     dispatch(setLoadStatus(true));
     if (beforeUpload(file)) {
-      const filename = Date.now()
+      const filename = Date.now();
       const upload = await uploadUserSearch(
         `file_search_upload/${user?._id}/${filename}`,
         file
@@ -37,33 +39,81 @@ const UploadTrack = () => {
           type: "similar",
         },
       ];
+      setIsModalOpen(false);
       dispatch(updateQuery(search));
       dispatch(fetchTracks(search));
       onSuccess("200");
     } else {
       dispatch(setLoadStatus(false));
-      message.error(
-        "You can only upload mp3 and wav and size should be less or equal to 5MB."
+      setUploadError(
+        "You can only upload mp3 and wav and size should be less or equal to 15MB."
       );
       onError(200);
     }
   };
 
+  const showModal = () => {
+    setIsModalOpen(true);
+    setUploadError("");
+  };
+
+  const handleOk = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
+
   return (
     <>
       {user ? (
-        <Upload
-          className="upload-track-search"
-          customRequest={({ file, onError, onSuccess, onProgress }) =>
-            uploadSearchTrack(file, onError, onSuccess, onProgress)
-          }
-        >
-          <Button type="primary" className="upload-track-btn" loading={loading}>
+        <>
+          <Button
+            type="primary"
+            className="upload-track-search"
+            loading={loading}
+            onClick={showModal}
+          >
             Upload Track
           </Button>
-        </Upload>
+          <Modal
+            title="Load A Track To Find Similar Songs"
+            open={isModalOpen}
+            onOk={handleOk}
+            onCancel={handleCancel}
+            footer={null}
+          >
+            <p className="modalBodytext">Upload MP3</p>
+            <div className="text-center">
+              <Upload
+                accept=".mp3,audio/*"
+                className="upload-track-search"
+                customRequest={({ file, onError, onSuccess, onProgress }) =>
+                  uploadSearchTrack(file, onError, onSuccess, onProgress)
+                }
+              >
+                <Button
+                  type="primary"
+                  className="upload-track-btn"
+                  loading={loading}
+                >
+                  Upload Track
+                </Button>
+              </Upload>
+              {uploadError !== "" && (
+                <Alert className="mt-4" message={uploadError} type="error" showIcon />
+              )}
+            </div>
+          </Modal>
+        </>
       ) : (
-        <Button type="primary" className="upload-track-btn" loading={loading} onClick={ () => dispatch(setStatus('in')) } >
+        <Button
+          type="primary"
+          className="upload-track-search"
+          loading={loading}
+          onClick={() => dispatch(setStatus("in"))}
+        >
           Upload Track
         </Button>
       )}
