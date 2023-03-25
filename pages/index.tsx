@@ -284,9 +284,7 @@ const Home: NextPage = () => {
             <p>
               Audiosocket makes finding and licensing great music simple. Use
               our Search Guides below to start your journey or get started now.
-              <div style={{ marginTop: '20px' }} >
-                <Link href='/search' className="btnMainLarge stickyBtn" style={{ paddingLeft: '40px', paddingRight: '40px' }} >Search Now</Link>
-              </div>
+              <Link href='/search' className="btnMainLarge stickyBtn" style={{ display: 'block', width: '200px', textAlign: 'center', marginTop: '20px' }} >Search Now</Link>
             </p>
             <div className="brandsStrip">
               <h2>Built for creators, trusted by world-class brands.</h2>
