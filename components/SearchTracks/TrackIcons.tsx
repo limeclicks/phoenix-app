@@ -8,6 +8,7 @@ import SimilarSearch from "./SimilarSearch";
 import AddToPlaylist from "../Playlists/AddToPlaylist";
 import AddToCart from "../Cart/AddToCart";
 import DownloadIcon from "../Download/DownloadIcon";
+import ShareTrack from "./ShareTrack";
 
 interface ITrackProps {
   track: ITrack;
@@ -86,61 +87,7 @@ const TrackIcons = ({ track }: ITrackProps) => {
           </OverlayTrigger>
           <Dropdown.Menu>
             <Dropdown.Item>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16.927"
-                height="17.134"
-                viewBox="0 0 16.927 17.134"
-              >
-                <g
-                  id="Interface-Essential_Share_share-2"
-                  data-name="Interface-Essential / Share / share-2"
-                  transform="translate(-518 -3841.793)"
-                >
-                  <g
-                    id="Group_395"
-                    data-name="Group 395"
-                    transform="translate(518.5 3842.5)"
-                  >
-                    <g id="share-2">
-                      <path
-                        id="Shape_1972"
-                        data-name="Shape 1972"
-                        d="M528.887,3851.192v9a.693.693,0,0,1-.693.693h-9a.693.693,0,0,1-.692-.693v-9a.693.693,0,0,1,.692-.692h2.77"
-                        transform="translate(-518.5 -3844.96)"
-                        fill="none"
-                        stroke="#fff"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1"
-                      />
-                      <path
-                        id="Shape_1973"
-                        data-name="Shape 1973"
-                        d="M537.5,3842.5l2.77,2.77-2.77,2.77"
-                        transform="translate(-524.343 -3842.5)"
-                        fill="none"
-                        stroke="#fff"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1"
-                      />
-                      <path
-                        id="Shape_1974"
-                        data-name="Shape 1974"
-                        d="M536.887,3846.5h-6.578a3.808,3.808,0,0,0-3.809,3.809v1.039"
-                        transform="translate(-520.96 -3843.73)"
-                        fill="none"
-                        stroke="#fff"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1"
-                      />
-                    </g>
-                  </g>
-                </g>
-              </svg>
-              <span>Share</span>
+              <ShareTrack title={`Share ${track.title}`} id={track.id} />
             </Dropdown.Item>
 
             {/* <Dropdown.Item>
@@ -260,7 +207,6 @@ const TrackIcons = ({ track }: ITrackProps) => {
               </svg>
               <span>Follow Artist</span>
             </Dropdown.Item> */}
-
           </Dropdown.Menu>
         </Dropdown>
       </div>
