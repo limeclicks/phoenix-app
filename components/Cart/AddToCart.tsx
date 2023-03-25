@@ -80,7 +80,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   return (
     <>
-      <OverlayTrigger overlay={<Tooltip>Add to Cart</Tooltip>}>
+      <OverlayTrigger overlay={<Tooltip>License Track</Tooltip>}>
         <a onClick={() => openSinglePopUp()}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
