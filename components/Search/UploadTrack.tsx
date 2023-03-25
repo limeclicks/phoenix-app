@@ -84,7 +84,7 @@ const UploadTrack = () => {
             onCancel={handleCancel}
             footer={null}
           >
-            <p className="modalBodytext">Upload MP3</p>
+            <p className="modalBodytext">Upload MP3, maximum file size allowed 15MB.</p>
             <div className="text-center">
               <Upload
                 accept=".mp3"
