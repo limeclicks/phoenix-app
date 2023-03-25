@@ -7,8 +7,8 @@ const Settings = () => {
       <ToggleFilter label="Exclude Explicit" filter="explicit" key="explicit" />
       <ToggleFilter
         label="YouTube ContentID Cleared"
-        filter="youtubeContentStatus"
-        key="youtubeContentStatus"
+        filter="youTubeCidCleared"
+        key="youTubeCidCleared"
       />
       {/* <ToggleFilter label='Vocals' filter='instrumental' key='instrumental' /> */}
     </div>
