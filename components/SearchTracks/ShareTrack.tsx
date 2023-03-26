@@ -14,7 +14,7 @@ const ShareTrack = ({ title, id }) => {
   };
 
   const handleOk = () => {
-    navigator.clipboard.writeText(`${window.location.origin}${router.asPath}`);
+    navigator.clipboard.writeText(`${window.location.origin}/?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`);
   };
 
   const handleCancel = () => {
