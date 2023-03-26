@@ -14,7 +14,7 @@ const ShareTrack = ({ title, id }) => {
   };
 
   const handleOk = () => {
-    navigator.clipboard.writeText(`${window.location.origin}/?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`);
+    navigator.clipboard.writeText(`${window.location.origin}/search?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`);
   };
 
   const handleCancel = () => {
@@ -34,7 +34,7 @@ const ShareTrack = ({ title, id }) => {
       >
         <>
           <Search
-            value={`${window.location.origin}/?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`}
+            value={`${window.location.origin}/search?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`}
             enterButton="Copy"
             size="large"
             onSearch={handleOk}
@@ -45,7 +45,7 @@ const ShareTrack = ({ title, id }) => {
           <div style={{ textAlign: "center" }}>
             <ShareButtons
               title={title}
-              url={`${window.location.origin}/?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`}
+              url={`${window.location.origin}/search?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`}
             />
           </div>
         </>
