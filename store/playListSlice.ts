@@ -9,7 +9,7 @@ import {
   curated,
   update,
   remove,
-  showExisting
+  showExisting,
 } from "./services/playlist";
 
 export interface IPlayList {
@@ -92,16 +92,19 @@ const playListSlice = createSlice({
       state.items = [];
       state.banner = "";
       state.thumbnail = "";
-      state.playlists = action.payload;
+      state.existingPlaylists = action.payload;
     });
     builder.addCase(show.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false;
       state.current = action.payload;
     });
-    builder.addCase(showExisting.fulfilled, (state, action: PayloadAction<any>) => {
-      state.loading = false;
-      state.existing = action.payload;
-    });
+    builder.addCase(
+      showExisting.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        state.existing = action.payload;
+      }
+    );
     builder.addCase(my.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false;
       state.playlists = action.payload;
@@ -112,16 +115,22 @@ const playListSlice = createSlice({
       state.playlists = action.payload;
     });
     builder.addCase(update.fulfilled, (state, action: PayloadAction<any>) => {
-      if (state.current.title !== action.payload.data.title) {
+      if (state.current) {
+        if (state.current.title !== action.payload.data.title) {
+          state.playlists = [];
+        }
+        state.current.title = action.payload.data.title;
+        state.current.banner = action.payload.data.banner;
+        state.current.thumbnail = action.payload.data.thumbnail;
+        if (action.payload.data.trackItems) {
+          state.current.trackItems = action.payload.data.trackItems;
+          state.existing.trackItems = action.payload.data.trackItems;
+        }
+      } else {
         state.playlists = [];
+        state.existing = null;
       }
-      state.current.title = action.payload.data.title;
-      state.current.banner = action.payload.data.banner;
-      state.current.thumbnail = action.payload.data.thumbnail;
-      if (action.payload.data.trackItems) {
-        state.current.trackItems = action.payload.data.trackItems;
-        state.existing.trackItems = action.payload.data.trackItems;
-      }
+
       state.loading = false;
       state.drawer = false;
       state.editDrawer = false;
