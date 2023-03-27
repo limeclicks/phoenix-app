@@ -26,25 +26,35 @@ import TrackPlay from "../SearchTracks/TrackPlay";
 import TrackInfo from "../SearchTracks/TrackInfo";
 
 const PlayListDrawer = () => {
-  const dispatch = useDispatch<AppDispatch>()
-  const { drawer, items, existingPlaylists, existing, loading } = useSelector((state: RootState) => { return state.playList })
-  const { user } = useSelector((state: RootState) => { return state.auth })
-  const [filterPlaylists, setFilterPlaylists] = useState([])
-  const [switcher, setSwitcher] = useState('new')
+  const dispatch = useDispatch<AppDispatch>();
+  const [form] = Form.useForm();
+  const { drawer, items, existingPlaylists, existing, loading } = useSelector(
+    (state: RootState) => {
+      return state.playList;
+    }
+  );
+  const { user } = useSelector((state: RootState) => {
+    return state.auth;
+  });
+  const [filterPlaylists, setFilterPlaylists] = useState([]);
+  const [switcher, setSwitcher] = useState("new");
 
   useEffect(() => {
     if (!loading) {
-      dispatch(my())
+      dispatch(my());
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
     if (existingPlaylists.length > 0) {
-      const tempFilterPlaylist = filter(cloneDeep(existingPlaylists), (playlist) => {
-        if (playlist.type === "music") {
-          return playlist;
+      const tempFilterPlaylist = filter(
+        cloneDeep(existingPlaylists),
+        (playlist) => {
+          if (playlist.type === "music") {
+            return playlist;
+          }
         }
-      });
+      );
       // @ts-ignore
       setFilterPlaylists(tempFilterPlaylist);
     }
@@ -76,6 +86,7 @@ const PlayListDrawer = () => {
     existingItems = existingItems.map((track, index) => {
       return { item: track.id, order: index + 1 };
     });
+    form.resetFields()
     dispatch(update({ id: values.existing, trackItems: existingItems }));
   };
 
@@ -130,6 +141,7 @@ const PlayListDrawer = () => {
       {switcher === "existing" ? (
         <>
           <Form
+            form={form}
             name="existingPlaylist"
             layout="vertical"
             onFinish={onExistingFinish}
