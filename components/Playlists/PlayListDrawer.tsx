@@ -46,6 +46,12 @@ const PlayListDrawer = () => {
   }, []);
 
   useEffect(() => {
+    if (!existing) {
+      form.resetFields()
+    }
+  }, [existing]);
+
+  useEffect(() => {
     if (existingPlaylists.length > 0) {
       const tempFilterPlaylist = filter(
         cloneDeep(existingPlaylists),
@@ -184,7 +190,7 @@ const PlayListDrawer = () => {
                 htmlType="submit"
                 className="pop-up-submit"
                 size="middle"
-                disabled={loading || existingPlaylists.length === 0}
+                disabled={loading || existingPlaylists.length === 0 || !existing}
               >
                 Add {items.length} Track(s)
               </Button>
