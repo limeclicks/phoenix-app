@@ -122,8 +122,10 @@ const playListSlice = createSlice({
         state.current.title = action.payload.data.title;
         state.current.banner = action.payload.data.banner;
         state.current.thumbnail = action.payload.data.thumbnail;
-        if (action.payload.data.trackItems) {
+        if (state.current && action.payload.data.trackItems) {
           state.current.trackItems = action.payload.data.trackItems;
+        }
+        if (state.existing && action.payload.data.trackItems) {
           state.existing.trackItems = action.payload.data.trackItems;
         }
       } else {

@@ -86,7 +86,6 @@ const PlayListDrawer = () => {
     existingItems = existingItems.map((track, index) => {
       return { item: track.id, order: index + 1 };
     });
-    form.resetFields()
     dispatch(update({ id: values.existing, trackItems: existingItems }));
   };
 
@@ -147,9 +146,6 @@ const PlayListDrawer = () => {
             onFinish={onExistingFinish}
             onFinishFailed={onExistingFinishFailed}
             autoComplete="off"
-            initialValues={{
-              existing: existing && existing._id,
-            }}
           >
             <Form.Item
               name="existing"
