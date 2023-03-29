@@ -84,11 +84,24 @@ const AutoSuggest = () => {
     if (freeSearch !== "") {
       dispatch(setLoadStatus(true));
       if (isUrl(freeSearch)) {
-        search.query = [{
-          key: freeSearch,
-          value: `url:${freeSearch}`,
-          type: "similar",
-        }];
+        const checkYoutubeRegex =  /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)/i;
+        if (checkYoutubeRegex.test(freeSearch)) {
+          const regex = /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?([\w-]{11})(?:\S+)?$/;
+          const youtubeId = freeSearch.replace(regex, "$1");
+          const url = `https://www.youtube.com/watch?v=${youtubeId}`
+          debugger
+          search.query = [{
+            key: url,
+            value: `url:${url}`,
+            type: "similar",
+          }];          
+        } else {
+          search.query = [{
+            key: freeSearch,
+            value: `url:${freeSearch}`,
+            type: "similar",
+          }];
+        }
       } else {
         search.query.push({
           key: freeSearch,
