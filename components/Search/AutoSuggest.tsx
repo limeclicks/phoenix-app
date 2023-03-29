@@ -89,7 +89,6 @@ const AutoSuggest = () => {
           const regex = /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?([\w-]{11})(?:\S+)?$/;
           const youtubeId = freeSearch.replace(regex, "$1");
           const url = `https://www.youtube.com/watch?v=${youtubeId}`
-          debugger
           search.query = [{
             key: url,
             value: `url:${url}`,

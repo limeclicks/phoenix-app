@@ -31,7 +31,7 @@ export const fetchTracks = createAsyncThunk(
       }
       query = `&query=${JSON.stringify(reconstructQuery)}`
     }
-
+    debugger
     let response = await baseAxios.get(`/tracks/?page=${search.page}&limit=${search.limit}&sort=${JSON.stringify(search.sort)}${query}`)
     if (response.data.order.length > 0) {
       const reOrderTracks = response.data.order.map( (id) => { 
