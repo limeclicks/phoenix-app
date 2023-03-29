@@ -73,6 +73,18 @@ const Details: NextPage = () => {
     }
   };
 
+  const formatTime = (totalSeconds: number): string => {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds - hours * 3600) / 60);
+    const seconds = Math.floor(totalSeconds - hours * 3600 - minutes * 60);
+
+    const hoursStr = hours.toString().padStart(2, "0");
+    const minutesStr = minutes.toString().padStart(2, "0");
+    const secondsStr = seconds.toString().padStart(2, "0");
+
+    return `${hoursStr}:${minutesStr}:${secondsStr}`;
+  };
+
   return (
     <>
       {current ? (
@@ -147,13 +159,13 @@ const Details: NextPage = () => {
                         <div className={playlist.tracksCount}>
                           Total Duration:{" "}
                           <span>
-                            {(
+                            {formatTime(
                               sum(
                                 current.trackItems.map(
                                   (track) => track.duration
                                 )
                               ) / 60
-                            ).toFixed(2)}
+                            )}
                           </span>
                         </div>
                       </div>
