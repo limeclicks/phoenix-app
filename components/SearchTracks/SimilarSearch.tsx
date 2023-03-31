@@ -1,5 +1,6 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useRouter } from "next/router";
 import { OverlayTrigger, Tooltip } from "react-bootstrap";
 import { cloneDeep, findIndex } from "lodash";
 import { RootState } from "../../store";
@@ -8,19 +9,24 @@ import { updateQuery } from "../../store/searchSlice";
 import { fetchTracks } from "../../store/services/track";
 
 const SimilarSearch = ({ track }: { track: ITrack }) => {
+  const router = useRouter();
   const dispatch = useDispatch();
   let search = cloneDeep(useSelector((state: RootState) => state.search));
 
   const searchSimilar = () => {
-    dispatch(setLoadStatus(true));
-    search.query = [{
-      key: `Similar: ${track.title}`,
-      value: `id:${track.id.toString()}`,
-      type: "similar",
-    }];
-    dispatch(updateQuery(search));
-    // @ts-ignore
-    dispatch(fetchTracks(search));
+    if (router.pathname !== '/search') {
+      router.push(`/search?query=[{"key":"Similar: ${track.title}","value":"id:${track.id}","type":"similar"}]&sort={"featured":-1,"createdAt":-1}`, undefined, { shallow: true })
+    } else {
+      dispatch(setLoadStatus(true));
+      search.query = [{
+        key: `Similar: ${track.title}`,
+        value: `id:${track.id.toString()}`,
+        type: "similar",
+      }];
+      dispatch(updateQuery(search));
+      // @ts-ignore
+      dispatch(fetchTracks(search));
+    }
   };
 
   return (
