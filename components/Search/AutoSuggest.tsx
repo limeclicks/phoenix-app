@@ -48,6 +48,7 @@ const AutoSuggest = () => {
       );
       const maps = groupBy(sortSuggestions, (map) => map.type);
       let keywords = compact(flatten([maps.keywords, maps.description]));
+      keywords = reverse(sortBy(keywords, (keyword) => keyword.count));
       let reArrangment = [
         ["Genres", maps.genres],
         ["Moods", maps.moods],
@@ -75,31 +76,37 @@ const AutoSuggest = () => {
   };
 
   const searchOnEnter = (e) => {
-    if (e.key === 'Enter' || e.keyCode === 13) { 
-      triggerFreeSearch()
+    if (e.key === "Enter" || e.keyCode === 13) {
+      triggerFreeSearch();
     }
-  }
+  };
 
   const triggerFreeSearch = () => {
     if (freeSearch !== "") {
       dispatch(setLoadStatus(true));
       if (isUrl(freeSearch)) {
-        const checkYoutubeRegex =  /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)/i;
+        const checkYoutubeRegex =
+          /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)/i;
         if (checkYoutubeRegex.test(freeSearch)) {
-          const regex = /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?([\w-]{11})(?:\S+)?$/;
+          const regex =
+            /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?([\w-]{11})(?:\S+)?$/;
           const youtubeId = freeSearch.replace(regex, "$1");
-          const url = `https://www.youtube.com/watch?v=${youtubeId}`
-          search.query = [{
-            key: url,
-            value: `url:${url}`,
-            type: "similar",
-          }];          
+          const url = `https://www.youtube.com/watch?v=${youtubeId}`;
+          search.query = [
+            {
+              key: url,
+              value: `url:${url}`,
+              type: "similar",
+            },
+          ];
         } else {
-          search.query = [{
-            key: freeSearch,
-            value: `url:${freeSearch}`,
-            type: "similar",
-          }];
+          search.query = [
+            {
+              key: freeSearch,
+              value: `url:${freeSearch}`,
+              type: "similar",
+            },
+          ];
         }
       } else {
         search.query.push({
@@ -139,7 +146,7 @@ const AutoSuggest = () => {
             placeholder="Enter a keyword, YouTube link, or Spotify song link…"
             value={freeSearch}
             forceNotifyByEnter={false}
-            onKeyDown={ (e) => searchOnEnter(e) }
+            onKeyDown={(e) => searchOnEnter(e)}
           />
           <div className="suggestion-loader">
             <Audio
