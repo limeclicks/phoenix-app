@@ -1328,7 +1328,7 @@ const Home: NextPage = () => {
                     </div>
                     <div className="licenseType">
                       <span className="licenseName">Custom License</span>
-                      <Link legacyBehavior href="/pricing?enterprise=true">
+                      <Link legacyBehavior href="mailto:sales@audiosocket.com">
                         <a className="contactSale">Contact Sales</a>
                       </Link>
                     </div>
