@@ -14,6 +14,7 @@ import duddy from "../images/duddy.jpeg";
 import jim from "../images/jim.jpeg";
 import josh from "../images/josh.jpeg";
 import craig from "../images/craig.jpeg";
+import muaaz from "../images/muaaz.jpeg";
 
 const About: NextPage = () => {
   return (
@@ -234,6 +235,23 @@ const About: NextPage = () => {
                 <p className="designation">Clearance &amp; Catalog</p>
               </div>
             </div>
+
+            <div className="staffItem">
+              <div className="staffImg">
+                <Image
+                  src={muaaz}
+                  alt="About Us"
+                  className="staffItemImg"
+                ></Image>
+              </div>
+              <div className="staffBio">
+                <p className="name">Muaaz Rafi</p>
+                <p className="designation">
+                  Director of engineering, <br />
+                </p>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
