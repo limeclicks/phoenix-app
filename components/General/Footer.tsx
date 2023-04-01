@@ -52,7 +52,7 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <Link href='/'>Contact Us</Link>
+                      <Link href='mailto:storefront@audiosocket.com'>Contact Us</Link>
                     </li>
                     <li>
                       <Link href='/faqs'>FAQs</Link>
@@ -142,7 +142,7 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul className='socialList'>
                     <li>
-                      <a href='' className='socialLinks'>
+                      <a href='https://www.facebook.com/Audiosocket' className='socialLinks'>
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
                           width='6.865'
@@ -158,7 +158,7 @@ const Footer = () => {
                       </a>
                     </li>
                     <li>
-                      <a href='' className='socialLinks'>
+                      <a href='https://twitter.com/audiosocket' className='socialLinks'>
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
                           width='12.632'
@@ -175,7 +175,7 @@ const Footer = () => {
                     </li>
 
                     <li>
-                      <a href='' className='socialLinks'>
+                      <a href='https://www.instagram.com/audiosocket/?hl=en' className='socialLinks'>
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
                           width='11.809'
@@ -208,7 +208,7 @@ const Footer = () => {
                       </a>
                     </li>
                     <li>
-                      <a href='' className='socialLinks'>
+                      <a href='https://www.youtube.com/user/audiosocket' className='socialLinks'>
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
                           width='12.883'
@@ -262,7 +262,7 @@ const Footer = () => {
                       </a>
                     </li>
                     <li>
-                      <a href='' className='socialLinks'>
+                      <a href='https://vimeo.com/audiosocket' className='socialLinks'>
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
                           width='12.357'
@@ -278,7 +278,7 @@ const Footer = () => {
                       </a>
                     </li>
                     <li>
-                      <a href='' className='socialLinks'>
+                      <a href='https://www.tiktok.com/@audiosocketlicensing' className='socialLinks'>
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
                           width='10.455'
