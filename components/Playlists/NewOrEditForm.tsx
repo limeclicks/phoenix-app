@@ -14,16 +14,16 @@ const NewOrEditForm = ({ edit = false }) => {
   const dispatch = useDispatch<AppDispatch>()
   const { thumbnail, banner, current, loading, items, playlists } = useSelector((state: RootState) => { return state.playList })
   const [form] = Form.useForm()
-  const mappings = useSelector((state: RootState) => { return state.mappings.playlists })
+  // const mappings = useSelector((state: RootState) => { return state.mappings.playlists })
   const { user } = useSelector((state: RootState) => { return state.auth })
   const [fileThumbList, setThumbFileList] = useState<UploadFile[]>([])
   const [fileBannerList, setBannerFileList] = useState<UploadFile[]>([])
 
-  useEffect(() => {
-    if (user && user.role === 'curator' && mappings.length === 0) {
-      dispatch(fetchPlaylistMappings())
-    }
-  }, [user])
+  // useEffect(() => {
+  //   if (user && user.role === 'curator' && mappings.length === 0) {
+  //     dispatch(fetchPlaylistMappings())
+  //   }
+  // }, [user])
 
   const onThumbChange: UploadProps['onChange'] = async ({ fileList: newFileList }) => {
     setThumbFileList(newFileList)
@@ -111,9 +111,9 @@ const NewOrEditForm = ({ edit = false }) => {
     let payload = {
       title: values.title,
       trackItems: updateItems.map((track, index) => { return { item: track.id, order: (index + 1) } }),
-      moods: (values.moods ? values.moods : ''),
-      genres: (values.genres ? values.genres : ''),
-      themes: (values.themes ? values.themes : ''),
+      mood: values.mood,
+      genre: values.genre,
+      theme: values.theme,
       curated: values.curated,
       featured: values.featured,
       showOnHomePage: values.showOnHomePage,
@@ -149,9 +149,9 @@ const NewOrEditForm = ({ edit = false }) => {
       autoComplete="off"
       initialValues={edit ? {
         title: current?.title,
-        moods: current?.moods,
-        genres: current?.genres,
-        themes: current?.themes,
+        mood: current?.mood,
+        genre: current?.genre,
+        theme: current?.theme,
         curated: current?.curated,
         featured: current?.featured,
         showOnHomePage: current?.showOnHomePage,
@@ -215,78 +215,41 @@ const NewOrEditForm = ({ edit = false }) => {
 
         </Col>
       </Row>
-
-      {user && user.role === 'curator' && mappings.length !== 0 &&
+      {/* && mappings.length !== 0 */}
+      {user && user.role === 'curator' &&
         <>
-
           <Row>
-            <Col span={24}>
+            <Col span={8}>
               <Form.Item
-                name='moods'
-                label="Select Mood"
+                name="mood"
+                label="Mood"
                 style={{ marginTop: '0px', marginBottom: '10px' }}
                 hasFeedback
+                valuePropName="checked"
               >
-                <Select
-                  showSearch
-                  placeholder="Select a mood"
-                  optionFilterProp="children"
-                  className='w-100'
-                  allowClear
-                  getPopupContainer={trigger => trigger.parentElement}
-                  options={find(mappings, (playlist) => { return playlist.value === 'playlistMoods' }).meta.map((item) => { return { label: item.key, value: item.value } })}
-                  filterOption={(input, option) =>
-                    (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
-                  }
-                />
-
+                <Switch />
               </Form.Item>
             </Col>
-          </Row>
-          <Row>
-            <Col span={24}>
+            <Col span={8}>
               <Form.Item
-                name='genres'
-                label="Select Genres"
+                name="genre"
+                label="Genre"
                 style={{ marginTop: '0px', marginBottom: '10px' }}
                 hasFeedback
+                valuePropName="checked"
               >
-                <Select
-                  showSearch
-                  placeholder="Select a mood"
-                  optionFilterProp="children"
-                  className='w-100'
-                  allowClear
-                  getPopupContainer={trigger => trigger.parentElement}
-                  options={find(mappings, (playlist) => { return playlist.value === 'playlistGenres' }).meta.map((item) => { return { label: item.key, value: item.value } })}
-                  filterOption={(input, option) =>
-                    (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
-                  }
-                />
-
+                <Switch />
               </Form.Item>
             </Col>
-          </Row>
-          <Row>
-            <Col span={24}>
+            <Col span={8}>
               <Form.Item
-                name='themes'
-                label="Select Theme"
+                name="theme"
+                label="Theme"
                 style={{ marginTop: '0px', marginBottom: '10px' }}
                 hasFeedback
+                valuePropName="checked"
               >
-                <Select
-                  showSearch
-                  placeholder="Select a mood"
-                  optionFilterProp="children"
-                  className='w-100'
-                  allowClear
-                  getPopupContainer={trigger => trigger.parentElement}
-                  options={find(mappings, (playlist) => { return playlist.value === 'playlistThemes' }).meta.map((item) => { return { label: item.key, value: item.value } })}
-                  filterOption={(input, option) =>
-                    (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
-                  }
-                />
+                <Switch />
               </Form.Item>
             </Col>
           </Row>
@@ -340,3 +303,76 @@ const NewOrEditForm = ({ edit = false }) => {
 }
 
 export default NewOrEditForm
+
+
+{/* <Row>
+<Col span={24}>
+  <Form.Item
+    name='moods'
+    label="Select Mood"
+    style={{ marginTop: '0px', marginBottom: '10px' }}
+    hasFeedback
+  >
+    <Select
+      showSearch
+      placeholder="Select a mood"
+      optionFilterProp="children"
+      className='w-100'
+      allowClear
+      getPopupContainer={trigger => trigger.parentElement}
+      options={find(mappings, (playlist) => { return playlist.value === 'playlistMoods' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+      filterOption={(input, option) =>
+        (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+      }
+    />
+
+  </Form.Item>
+</Col>
+</Row>
+<Row>
+<Col span={24}>
+  <Form.Item
+    name='genres'
+    label="Select Genres"
+    style={{ marginTop: '0px', marginBottom: '10px' }}
+    hasFeedback
+  >
+    <Select
+      showSearch
+      placeholder="Select a mood"
+      optionFilterProp="children"
+      className='w-100'
+      allowClear
+      getPopupContainer={trigger => trigger.parentElement}
+      options={find(mappings, (playlist) => { return playlist.value === 'playlistGenres' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+      filterOption={(input, option) =>
+        (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+      }
+    />
+
+  </Form.Item>
+</Col>
+</Row>
+<Row>
+<Col span={24}>
+  <Form.Item
+    name='themes'
+    label="Select Theme"
+    style={{ marginTop: '0px', marginBottom: '10px' }}
+    hasFeedback
+  >
+    <Select
+      showSearch
+      placeholder="Select a mood"
+      optionFilterProp="children"
+      className='w-100'
+      allowClear
+      getPopupContainer={trigger => trigger.parentElement}
+      options={find(mappings, (playlist) => { return playlist.value === 'playlistThemes' }).meta.map((item) => { return { label: item.key, value: item.value } })}
+      filterOption={(input, option) =>
+        (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+      }
+    />
+  </Form.Item>
+</Col>
+</Row> */}

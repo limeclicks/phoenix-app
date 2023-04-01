@@ -31,10 +31,6 @@ export const fetchProfile = createAsyncThunk(
   'user/profile',
   async (auth, thunkAPI) => {
     let response = { data: null }
-    const token = localStoreGet('audioSocketToken')
-    if (token) {
-      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-    }
     try {
       response = await baseAxios.get('/users/profile')
     } catch (error) {

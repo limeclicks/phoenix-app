@@ -28,4 +28,19 @@ let baseAxios = axios.create({
   }
 })
 
+// Request interceptor to add Authorization header
+baseAxios.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('audioSocketToken');
+    if (token) {
+      // @ts-ignore
+      config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
 export default baseAxios
