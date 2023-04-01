@@ -61,7 +61,7 @@ const Playlists = () => {
     const type = router.query.subtype;
     if (playlists.length > 0 && type && !["my", "all"].includes(type)) {
       const filtered = filter(playlists, (playlist) => {
-        if (playlist[type] && playlist[type] !== "") {
+        if (playlist[type]) {
           return playlist;
         }
       });
@@ -74,13 +74,13 @@ const Playlists = () => {
 
     if (playlists.length > 0) {
       const moods = filter(playlists, (playlist) => {
-        return playlist.curated && !isEmpty(playlist.moods);
+        return playlist.curated && playlist.mood;
       });
       const genres = filter(playlists, (playlist) => {
-        return playlist.curated && !isEmpty(playlist.genres);
+        return playlist.curated && playlist.genre;
       });
       const themes = filter(playlists, (playlist) => {
-        return playlist.curated && !isEmpty(playlist.themes);
+        return playlist.curated && playlist.theme;
       });
       setMoodItems(moods);
       setGenresItems(genres);
@@ -114,7 +114,7 @@ const Playlists = () => {
               <Link href="/playlists/list/all" className="parents-menu-a">
                 All playlists
               </Link>
-              <Link href="/playlists/list/moods" className="parents-menu-a">
+              <Link href="/playlists/list/mood" className="parents-menu-a">
                 Moods
               </Link>
               <Dropdown>
@@ -144,7 +144,7 @@ const Playlists = () => {
                   </Dropdown.Menu>
                 </>
               </Dropdown>
-              <Link href="/playlists/list/genres" className="parents-menu-a">
+              <Link href="/playlists/list/genre" className="parents-menu-a">
                 Genres
               </Link>
               <Dropdown>
@@ -174,7 +174,7 @@ const Playlists = () => {
                   </Dropdown.Menu>
                 </>
               </Dropdown>
-              <Link href="/playlists/list/themes" className="parents-menu-a">
+              <Link href="/playlists/list/theme" className="parents-menu-a">
                 Themes
               </Link>
               <Dropdown>

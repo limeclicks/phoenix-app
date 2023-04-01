@@ -40,10 +40,10 @@ const PlayListDrawer = () => {
   const [switcher, setSwitcher] = useState("new");
 
   useEffect(() => {
-    if (!loading) {
+    if (!loading && drawer) {
       dispatch(my());
     }
-  }, []);
+  }, [drawer]);
 
   useEffect(() => {
     if (!existing) {
