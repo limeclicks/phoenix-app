@@ -18,3 +18,11 @@ export const fetchAllLicenses = createAsyncThunk(
     return response.data
   }
 )
+
+export const fetchLicense = createAsyncThunk(
+  'licenses/show',
+  async (id: any, thunkAPI) => {
+    const response = await baseAxios.get(`/licenses/${id}`)
+    return response.data
+  }
+)
