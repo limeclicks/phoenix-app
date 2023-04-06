@@ -41,13 +41,13 @@ const ShareTrack = ({ title, id }) => {
           />
           <br />
           <br />
-          <h5 style={{ textAlign: "center" }}>Share Via</h5>
-          <div style={{ textAlign: "center" }}>
+          {/* <h5 style={{ textAlign: "center" }}>Share Via</h5> */}
+          {/* <div style={{ textAlign: "center" }}>
             <ShareButtons
               title={title}
               url={`${window.location.origin}/search?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`}
             />
-          </div>
+          </div> */}
         </>
       </Modal>
     </>
