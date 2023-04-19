@@ -1,4 +1,6 @@
 import { Card, Row, Col, Form, Button, Popconfirm } from "antd";
+import { Table, Thead, Tbody, Tr, Th, Td } from "react-super-responsive-table";
+import "react-super-responsive-table/dist/SuperResponsiveTableStyle.css";
 import React, { useEffect } from "react";
 import { DebounceInput } from "react-debounce-input";
 import {
@@ -88,14 +90,57 @@ const Downloads = ({}) => {
             If you need to License tracks that you downloaded, please add the
             name of your Work and click “License Track”.
           </p>
-          <Row gutter={12} className="download-container">
-            {downloads.map((download) => {
-              return (
-                <Col lg={6} md={8} sm={12} xs={24} key={download._id}>
-                  <Card
-                    title={moment(download.createdAt).format("MMM Do, YYYY")}
-                    hoverable
-                    extra={
+          <Table style={{ width: "100%" }}>
+            <Thead>
+              <Tr className="licenseTableHead">
+                <Th>Track</Th>
+                <Th>Working Title</Th>
+                <Th>License</Th>
+                <Th>Download Date</Th>
+                <Th className="text-center">Actions</Th>
+              </Tr>
+            </Thead>
+            <Tbody>
+              {downloads.map((download) => {
+                return (
+                  <Tr className="license-row" key={download._id}>
+                    <Td>
+                      <TrackPlay
+                        // @ts-ignore
+                        music={fetchTrackAttr(download.track)}
+                      />
+                    </Td>
+                    <Td>
+                      <div
+                        className="auto-suggest-drop-down"
+                        style={{ margin: "0px" }}
+                      >
+                        <DebounceInput
+                          minLength={2}
+                          debounceTimeout={300}
+                          onChange={(event) =>
+                            updateTitle(event.target.value, download._id)
+                          }
+                          className="suggestion-input"
+                          placeholder="Working Title...."
+                          value={download.title}
+                          style={{ width: '75%' }}
+                        />
+                      </div>
+                    </Td>
+                    <Td>
+                      <Button
+                        type="primary"
+                        // @ts-ignore
+                        loading={false}
+                        disabled={true}
+                      >
+                        License Track
+                      </Button>
+                    </Td>
+                    <Td>{moment(download.createdAt).format("MMM Do, YYYY")}</Td>
+
+                    <Td>
                       <Popconfirm
                         placement="topLeft"
                         title="Are you sure to delete ?"
@@ -112,7 +157,20 @@ const Downloads = ({}) => {
                           style={{ cursor: "pointer" }}
                         />
                       </Popconfirm>
-                    }
+                    </Td>
+                  </Tr>
+                );
+              })}
+            </Tbody>
+          </Table>
+
+          {/* <Row gutter={12} className="download-container">
+            {downloads.map((download) => {
+              return (
+                <Col lg={6} md={8} sm={12} xs={24} key={download._id}>
+                  <Card
+                    title={moment(download.createdAt).format("MMM Do, YYYY")}
+                    hoverable
                     className="mb-3"
                   >
                     <div className="download-track-play mb-3">
@@ -141,20 +199,12 @@ const Downloads = ({}) => {
                         />
                       </div>
                     </div>
-                    <Button
-                      type="primary"
-                      className="upload-track-btn w-100"
-                      // @ts-ignore
-                      loading={false}
-                      disabled={true}
-                    >
-                      License Track
-                    </Button>
+ 
                   </Card>
                 </Col>
               );
             })}
-          </Row>
+          </Row> */}
           <div className="mt-3 text-center">
             {loading ? (
               <InfinitySpin width="200" color="#C1D72E" />
