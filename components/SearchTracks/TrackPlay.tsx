@@ -50,7 +50,7 @@ const TrackPlay = ({
         <Checkbox onChange={updatePlayList} checked={exists >= 0} />
       )}
       {showMoveBtn && <BiMove size={20} />}
-      {music.id === id && isPlaying ? (
+      {music && music.id === id && isPlaying ? (
         <Image
           src={PauseIcon}
           alt="pauseIcon"
@@ -76,14 +76,15 @@ const TrackPlay = ({
           }
         />
       )}
-
-      <div className="playButtonIcon">
-        <div className={`PlayTitle ${wrapTitle && "wrap-txt"}`}>
-          {music.title}
+      {music && (
+        <div className="playButtonIcon">
+          <div className={`PlayTitle ${wrapTitle && "wrap-txt"}`}>
+            {music.title}
+          </div>
+          {wrapTitle ? "" : music.featured && <a className="fire"></a>}
+          <ArtistName artist={music.artist} performedBy={music.performedBy} />
         </div>
-        {wrapTitle ? "" : music.featured && <a className="fire"></a>}
-        <ArtistName artist={music.artist} performedBy={music.performedBy} />
-      </div>
+      )}
     </div>
   );
 };
