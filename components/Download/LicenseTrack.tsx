@@ -68,9 +68,9 @@ const LicenseTrack = () => {
       return;
     }
     let payload = {
+      workingTitle: workingTitle,
       items: [
         {
-          workingTitle: workingTitle,
           licencingInfo: selectLicense,
           trackInfo: {
             id: licenseTrack,
