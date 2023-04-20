@@ -45,7 +45,7 @@ const Downloads = ({}) => {
   useEffect(() => {
     if (licenses.downloadLicense && licenses.downloadLicense.items.length > 0) {
       let tempWorkingTitles = cloneDeep(workingTitles);
-      delete tempWorkingTitles[licenses.downloadLicense.items[0].trackInfo.id];
+      tempWorkingTitles[licenses.downloadLicense.items[0].trackInfo.id] = '';
       setWorkingTitles(tempWorkingTitles);
     }
   }, [licenses.downloadLicense]);
