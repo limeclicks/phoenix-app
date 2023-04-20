@@ -54,7 +54,7 @@ const initialState = {
   license: [],
   loading: false,
   totalRecords: 0,
-  currentPage: 1,
+  currentPage: 0,
   limit: 25,
 } as ILicenses;
 
@@ -64,6 +64,9 @@ const storesSlice = createSlice({
   reducers: {
     setLoadingStatus(state, action: PayloadAction<boolean>) {
       state.loading = action.payload;
+    },
+    setCurrentPage(state, action: PayloadAction<number>) {
+      state.currentPage = action.payload;
     },
     emptyLicense(state) {
       state.license = [];
@@ -94,5 +97,5 @@ const storesSlice = createSlice({
   },
 });
 
-export const { setLoadingStatus, emptyLicense } = storesSlice.actions;
+export const { setLoadingStatus, emptyLicense, setCurrentPage } = storesSlice.actions;
 export default storesSlice.reducer;

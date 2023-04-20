@@ -4,10 +4,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { Table, Thead, Tbody, Tr, Th, Td } from "react-super-responsive-table";
 import "react-super-responsive-table/dist/SuperResponsiveTableStyle.css";
 import { AppDispatch, RootState } from "../../store";
-import { setLoadingStatus } from "../../store/licensesSlice";
+import { setLoadingStatus, setCurrentPage } from "../../store/licensesSlice";
 import { fetchAllLicenses } from "../../store/services/license";
 import AgreementPopup from "./AgreementPopup";
 import Downloads from "./Downloads";
+import { InfinitySpin } from "react-loader-spinner";
+import ReactPaginate from "react-paginate";
 
 const LicenseList = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -19,6 +21,11 @@ const LicenseList = () => {
   useEffect(() => {
     if (!loading && user) {
       dispatch(setLoadingStatus(true));
+      console.log("********************")
+      console.log("********************")
+      console.log(currentPage)
+      console.log("********************")
+      console.log("********************")
       dispatch(
         fetchAllLicenses({
           page: currentPage,
@@ -37,6 +44,7 @@ const LicenseList = () => {
           limit: limit,
         })
       );
+      dispatch(setCurrentPage(event.selected + 1));
     }
   };
 
@@ -107,6 +115,24 @@ const LicenseList = () => {
           })}
         </Tbody>
       </Table>
+      <div className="mt-3 text-center">
+        {loading ? (
+          <InfinitySpin width="200" color="#C1D72E" />
+        ) : (
+          <ReactPaginate
+            nextLabel="next"
+            previousLabel="prev"
+            marginPagesDisplayed={2}
+            pageRangeDisplayed={3}
+            breakClassName={"break-me"}
+            pageCount={Math.ceil(totalRecords / limit)}
+            onPageChange={handlePageClick}
+            containerClassName={"pagination"}
+            activeClassName={"active"}
+            forcePage={(currentPage - 1)}
+          />
+        )}
+      </div>
     </>
   );
 };
