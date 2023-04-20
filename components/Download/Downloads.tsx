@@ -1,19 +1,18 @@
 import { Card, Row, Col, Form, Button, Popconfirm } from "antd";
 import { Table, Thead, Tbody, Tr, Th, Td } from "react-super-responsive-table";
 import "react-super-responsive-table/dist/SuperResponsiveTableStyle.css";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { DebounceInput } from "react-debounce-input";
 import {
   fetchAllDownloads,
   removeDownload,
-  updateDownload,
 } from "../../store/services/download";
 import { FaTrashAlt } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import { setLoadingStatus } from "../../store/downloadSlice";
 import { InfinitySpin } from "react-loader-spinner";
-import { find } from "lodash";
+import { cloneDeep, find } from "lodash";
 import moment from "moment";
 import TrackPlay from "../SearchTracks/TrackPlay";
 import ReactPaginate from "react-paginate";
@@ -23,6 +22,7 @@ const Downloads = ({}) => {
   const { user } = useSelector((state: RootState) => state.auth);
   const { downloads, tracks, loading, totalRecords, currentPage, limit } =
     useSelector((state: RootState) => state.download);
+  const [workingTitles, setWorkingTitles] = useState({});
 
   useEffect(() => {
     if (!loading && user) {
@@ -53,7 +53,9 @@ const Downloads = ({}) => {
   };
 
   const updateTitle = (title: string, id: string) => {
-    dispatch(updateDownload({ id: id, title: title }));
+    let tempWorkingTitles = cloneDeep(workingTitles);
+    tempWorkingTitles[id] = title;
+    setWorkingTitles(tempWorkingTitles);
   };
 
   const fetchTrackAttr = (trackId: number) => {
@@ -123,8 +125,8 @@ const Downloads = ({}) => {
                           }
                           className="suggestion-input"
                           placeholder="Working Title...."
-                          value={download.title}
-                          style={{ width: '75%' }}
+                          value={workingTitles[download._id]}
+                          style={{ width: "90%" }}
                         />
                       </div>
                     </Td>
@@ -133,14 +135,13 @@ const Downloads = ({}) => {
                         type="primary"
                         // @ts-ignore
                         loading={false}
-                        disabled={true}
+                        disabled={!workingTitles[download._id]}
                       >
                         License Track
                       </Button>
                     </Td>
                     <Td>{moment(download.createdAt).format("MMM Do, YYYY")}</Td>
-
-                    <Td>
+                    <Td className="text-center">
                       <Popconfirm
                         placement="topLeft"
                         title="Are you sure to delete ?"
@@ -163,48 +164,6 @@ const Downloads = ({}) => {
               })}
             </Tbody>
           </Table>
-
-          {/* <Row gutter={12} className="download-container">
-            {downloads.map((download) => {
-              return (
-                <Col lg={6} md={8} sm={12} xs={24} key={download._id}>
-                  <Card
-                    title={moment(download.createdAt).format("MMM Do, YYYY")}
-                    hoverable
-                    className="mb-3"
-                  >
-                    <div className="download-track-play mb-3">
-                      <TrackPlay
-                        // @ts-ignore
-                        music={fetchTrackAttr(download.track)}
-                      />
-                    </div>
-                    <div
-                      className="download-card-attr"
-                      style={{ border: "none", marginBottom: "6px" }}
-                    >
-                      <div
-                        className="auto-suggest-drop-down"
-                        style={{ margin: "0px" }}
-                      >
-                        <DebounceInput
-                          minLength={2}
-                          debounceTimeout={300}
-                          onChange={(event) =>
-                            updateTitle(event.target.value, download._id)
-                          }
-                          className="suggestion-input"
-                          placeholder="Working Title...."
-                          value={download.title}
-                        />
-                      </div>
-                    </div>
- 
-                  </Card>
-                </Col>
-              );
-            })}
-          </Row> */}
           <div className="mt-3 text-center">
             {loading ? (
               <InfinitySpin width="200" color="#C1D72E" />
