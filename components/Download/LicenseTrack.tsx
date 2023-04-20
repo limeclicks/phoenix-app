@@ -7,6 +7,7 @@ import {
   setLicenseTrackPopUp,
 } from "../../store/downloadSlice";
 import { createLicense } from "../../store/services/license";
+import { setLoadingStatus } from "../../store/licensesSlice";
 import { find } from "lodash";
 
 const LicenseTrack = () => {
@@ -30,7 +31,6 @@ const LicenseTrack = () => {
     if (licenseTrackPopUp) {
       openSinglePopUp();
     } else {
-      debugger;
       setIsModalOpen(false);
     }
   }, [licenseTrackPopUp]);
@@ -79,6 +79,7 @@ const LicenseTrack = () => {
         },
       ],
     };
+    dispatch(setLoadingStatus(true));
     dispatch(createLicense(payload));
     dispatch(
       setLicenseTrack({

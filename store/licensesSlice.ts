@@ -1,6 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllLicenses, fetchLicense } from "./services/license";
+import {
+  fetchAllLicenses,
+  fetchLicense,
+  createLicense,
+} from "./services/license";
 
 export interface ILTrack {
   _id: string;
@@ -42,6 +46,7 @@ export interface ILicenses {
   totalRecords: number;
   currentPage: number;
   limit: number;
+  downloadLicense?: ILicense;
 }
 
 const initialState = {
@@ -77,6 +82,13 @@ const storesSlice = createSlice({
       fetchLicense.fulfilled,
       (state, action: PayloadAction<Array<ILTrack>>) => {
         state.license = action.payload;
+      }
+    );
+    builder.addCase(
+      createLicense.fulfilled,
+      (state, action: PayloadAction<ILicense>) => {
+        state.downloadLicense = action.payload;
+        state.loading = false;
       }
     );
   },

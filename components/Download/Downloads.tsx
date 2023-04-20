@@ -25,6 +25,7 @@ import LicenseTrack from "./LicenseTrack";
 const Downloads = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => state.auth);
+  const licenses = useSelector((state: RootState) => state.licenses);
   const { downloads, tracks, loading, totalRecords, currentPage, limit } =
     useSelector((state: RootState) => state.download);
   const [workingTitles, setWorkingTitles] = useState({});
@@ -40,6 +41,14 @@ const Downloads = ({}) => {
       );
     }
   }, [user]);
+
+  useEffect(() => {
+    if (licenses.downloadLicense && licenses.downloadLicense.items.length > 0) {
+      let tempWorkingTitles = cloneDeep(workingTitles);
+      delete tempWorkingTitles[licenses.downloadLicense.items[0].trackInfo.id];
+      setWorkingTitles(tempWorkingTitles);
+    }
+  }, [licenses.downloadLicense]);
 
   const handlePageClick = (event: { selected: number }) => {
     if (!loading) {
@@ -57,7 +66,7 @@ const Downloads = ({}) => {
     dispatch(removeDownload({ id: id }));
   };
 
-  const updateTitle = (title: string, id: string) => {
+  const updateTitle = (title: string, id: number) => {
     let tempWorkingTitles = cloneDeep(workingTitles);
     tempWorkingTitles[id] = title;
     setWorkingTitles(tempWorkingTitles);
@@ -126,11 +135,11 @@ const Downloads = ({}) => {
                           minLength={2}
                           debounceTimeout={300}
                           onChange={(event) =>
-                            updateTitle(event.target.value, download._id)
+                            updateTitle(event.target.value, download.track)
                           }
                           className="suggestion-input"
                           placeholder="Working Title...."
-                          value={workingTitles[download._id]}
+                          value={workingTitles[download.track]}
                           style={{ width: "90%" }}
                         />
                       </div>
@@ -139,13 +148,13 @@ const Downloads = ({}) => {
                       <Button
                         type="primary"
                         // @ts-ignore
-                        loading={false}
-                        disabled={!workingTitles[download._id]}
+                        loading={licenses.loading}
+                        disabled={!workingTitles[download.track]}
                         onClick={() => {
                           dispatch(
                             setLicenseTrack({
                               licenseTrack: download.track,
-                              workingTitle: workingTitles[download._id],
+                              workingTitle: workingTitles[download.track],
                             })
                           );
                           dispatch(setLicenseTrackPopUp(true));
