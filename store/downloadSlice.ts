@@ -70,9 +70,8 @@ const downloadSlice = createSlice({
       state.loading = false
     },
     setLicenseTrack(state, action: PayloadAction<any>) {
-      state.licenseTrack = action.payload.id
+      state.licenseTrack = action.payload.licenseTrack
       state.workingTitle = action.payload.workingTitle
-      state.licenseTrackPopUp = true      
     },
     setLicenseTrackPopUp(state, action: PayloadAction<boolean>) {
       state.licenseTrackPopUp = action.payload
@@ -100,5 +99,5 @@ const downloadSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus, setPopupStatus, setTrack, setFileType, cleanStatus, setLicenseTrack } = downloadSlice.actions
+export const { setLoadingStatus, setPopupStatus, setTrack, setFileType, cleanStatus, setLicenseTrack, setLicenseTrackPopUp } = downloadSlice.actions
 export default downloadSlice.reducer

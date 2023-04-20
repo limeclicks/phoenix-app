@@ -16,7 +16,10 @@ import { cloneDeep, find } from "lodash";
 import moment from "moment";
 import ReactPaginate from "react-paginate";
 import TrackPlay from "../SearchTracks/TrackPlay";
-import { setLicenseTrack } from "../../store/downloadSlice";
+import {
+  setLicenseTrack,
+  setLicenseTrackPopUp,
+} from "../../store/downloadSlice";
 import LicenseTrack from "./LicenseTrack";
 
 const Downloads = ({}) => {
@@ -138,14 +141,15 @@ const Downloads = ({}) => {
                         // @ts-ignore
                         loading={false}
                         disabled={!workingTitles[download._id]}
-                        onClick={() =>
+                        onClick={() => {
                           dispatch(
                             setLicenseTrack({
                               licenseTrack: download.track,
                               workingTitle: workingTitles[download._id],
                             })
-                          )
-                        }
+                          );
+                          dispatch(setLicenseTrackPopUp(true));
+                        }}
                       >
                         License Track
                       </Button>

@@ -2,16 +2,20 @@ import React, { useEffect, useState } from "react";
 import { Modal, Radio, Card, Row, Col, Button, Popconfirm } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState, store } from "../../store";
-import { setLicenseTrack } from "../../store/downloadSlice";
+import {
+  setLicenseTrack,
+  setLicenseTrackPopUp,
+} from "../../store/downloadSlice";
+import { createLicense } from "../../store/services/license";
 import { find } from "lodash";
+
 const LicenseTrack = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => state.auth);
   const { store } = useSelector((state: RootState) => state.stores);
-  const { licenseTrack, licenseTrackPopUp, workingTitle } = useSelector(
+  const { licenseTrack, licenseTrackPopUp, workingTitle, tracks } = useSelector(
     (state: RootState) => state.download
   );
-  const [downloadLicenseTrack, setDownloadLicenseTrack] = useState(null);
   const [selectLicense, setSelectLicense] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -22,12 +26,14 @@ const LicenseTrack = () => {
     }
   }, [user, store]);
 
-  useEffect( () => {
-    if(licenseTrackPopUp) {
-      debugger
-      openSinglePopUp()
+  useEffect(() => {
+    if (licenseTrackPopUp) {
+      openSinglePopUp();
+    } else {
+      debugger;
+      setIsModalOpen(false);
     }
-  },[licenseTrackPopUp])
+  }, [licenseTrackPopUp]);
 
   const licenseSelected = (license) => {
     if (store) {
@@ -53,7 +59,38 @@ const LicenseTrack = () => {
   };
 
   const trackLicense = () => {
-    debugger
+    const track = tracks.find((track) => {
+      return track.id === licenseTrack;
+    });
+
+    if (!track) {
+      console.error("Track not found");
+      return;
+    }
+    let payload = {
+      items: [
+        {
+          workingTitle: workingTitle,
+          licencingInfo: selectLicense,
+          trackInfo: {
+            id: licenseTrack,
+            title: track.title,
+          },
+        },
+      ],
+    };
+    dispatch(createLicense(payload));
+    dispatch(
+      setLicenseTrack({
+        licenseTrack: null,
+        workingTitle: null,
+      })
+    );
+    dispatch(setLicenseTrackPopUp(false));
+  };
+
+  const handleCancel = () => {
+    dispatch(setLicenseTrackPopUp(false));
   };
 
   return (
@@ -63,6 +100,7 @@ const LicenseTrack = () => {
       open={isModalOpen}
       footer={false}
       className="single-track-container"
+      onCancel={handleCancel}
     >
       <Row>
         <Col span="12">
@@ -110,13 +148,12 @@ const LicenseTrack = () => {
             onClick={() => trackLicense()}
           >
             {/* @ts-ignore */}
-            Checkout and License Track - ${selectLicense?.price}
+            License Track - ${selectLicense?.price}
           </Button>
         </Col>
       </Row>
     </Modal>
   );
 };
-
 
 export default LicenseTrack;
