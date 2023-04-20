@@ -164,7 +164,7 @@ const Details: NextPage = () => {
                                 current.trackItems.map(
                                   (track) => track.duration
                                 )
-                              ) / 60
+                              )
                             )}
                           </span>
                         </div>
