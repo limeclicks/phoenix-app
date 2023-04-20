@@ -29,7 +29,10 @@ export interface IDownloads {
   track?: ITrack,
   fileType: string,
   downloadable: string,
-  loading: boolean
+  loading: boolean,
+  licenseTrack?: number,
+  workingTitle?: string,
+  licenseTrackPopUp?: boolean,
 }
 
 const initialState = {
@@ -65,6 +68,14 @@ const downloadSlice = createSlice({
       state.fileType = ''
       state.downloadable = ''
       state.loading = false
+    },
+    setLicenseTrack(state, action: PayloadAction<any>) {
+      state.licenseTrack = action.payload.id
+      state.workingTitle = action.payload.workingTitle
+      state.licenseTrackPopUp = true      
+    },
+    setLicenseTrackPopUp(state, action: PayloadAction<boolean>) {
+      state.licenseTrackPopUp = action.payload
     }, 
   },
   extraReducers: (builder) => {
@@ -89,5 +100,5 @@ const downloadSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus, setPopupStatus, setTrack, setFileType, cleanStatus } = downloadSlice.actions
+export const { setLoadingStatus, setPopupStatus, setTrack, setFileType, cleanStatus, setLicenseTrack } = downloadSlice.actions
 export default downloadSlice.reducer

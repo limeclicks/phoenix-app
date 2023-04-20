@@ -14,8 +14,10 @@ import { setLoadingStatus } from "../../store/downloadSlice";
 import { InfinitySpin } from "react-loader-spinner";
 import { cloneDeep, find } from "lodash";
 import moment from "moment";
-import TrackPlay from "../SearchTracks/TrackPlay";
 import ReactPaginate from "react-paginate";
+import TrackPlay from "../SearchTracks/TrackPlay";
+import { setLicenseTrack } from "../../store/downloadSlice";
+import LicenseTrack from "./LicenseTrack";
 
 const Downloads = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -136,6 +138,14 @@ const Downloads = ({}) => {
                         // @ts-ignore
                         loading={false}
                         disabled={!workingTitles[download._id]}
+                        onClick={() =>
+                          dispatch(
+                            setLicenseTrack({
+                              licenseTrack: download.track,
+                              workingTitle: workingTitles[download._id],
+                            })
+                          )
+                        }
                       >
                         License Track
                       </Button>
@@ -189,6 +199,7 @@ const Downloads = ({}) => {
           )}
         </>
       )}
+      <LicenseTrack />
     </>
   );
 };
