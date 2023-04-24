@@ -18,11 +18,6 @@ const apiProxy: RequestHandler = createProxyMiddleware(
 ) as RequestHandler;
 
 const handler = (req: NextApiRequest, res: NextApiResponse) => {
-  console.log("*************************")
-  console.log("*************************")
-  console.log(process.env.API_TOKEN)
-  console.log("*************************")
-  console.log("*************************")
 
   apiProxy(req as any, res as any, (err) => {
     if (err) {
