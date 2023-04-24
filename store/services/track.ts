@@ -1,4 +1,4 @@
-import baseAxios from './baseAxios'
+import axios from 'axios';
 import {
   createAsyncThunk,
 } from '@reduxjs/toolkit';
@@ -32,7 +32,7 @@ export const fetchTracks = createAsyncThunk(
       query = `&query=${JSON.stringify(reconstructQuery)}`
     }
 
-    let response = await baseAxios.get(`/tracks/?page=${search.page}&limit=${search.limit}&sort=${JSON.stringify(search.sort)}${query}`)
+    let response = await axios.get(`/api/v1/tracks/?page=${search.page}&limit=${search.limit}&sort=${JSON.stringify(search.sort)}${query}`)
     if (response.data.order.length > 0) {
       const reOrderTracks = response.data.order.map( (id) => { 
         return find(response.data.tracks, (track) => { return track.id === parseInt(id) } )
