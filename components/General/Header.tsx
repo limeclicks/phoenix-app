@@ -25,7 +25,11 @@ function Header() {
   useEffect(() => {
     if (!loading && !store) {
       dispatch(setLoadingStatus(true));
-      dispatch(fetchStore(window.location.hostname));
+      if (window.location.hostname != process.env.ownStoreUrl) {
+        dispatch(fetchStore(window.location.hostname));
+      } else {
+        dispatch(setLoadingStatus(false));
+      }
     }
   }, []);
 
