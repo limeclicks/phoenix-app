@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState, store } from "../../store";
 import { setStatus } from "../../store/authSlice";
 import { setCartItems } from "../../store/cartSlice";
+import { setCurrentTrack, setDrawerStatus } from "../../store/checkoutSlice";
 import { setLoadingStatus } from "../../store/storesSlice";
 import { ITrack } from "../../store/tracksSlice";
 import AuthRequired from "../Auth/AuthRequired";
@@ -18,12 +19,12 @@ const AddToCart = ({ track }: { track: ITrack }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectLicense, setSelectLicense] = useState(null);
 
-  useEffect( () => {
+  useEffect(() => {
     if (user && store && store.licensingType === "subs") {
       // @ts-ignore
-      setSelectLicense(store.licenses[0])
+      setSelectLicense(store.licenses[0]);
     }
-  }, [user, store])
+  }, [user, store]);
 
   const handleCancel = () => {
     setIsModalOpen(false);
@@ -36,6 +37,8 @@ const AddToCart = ({ track }: { track: ITrack }) => {
       } else {
         // @ts-ignore
         updateCart();
+        dispatch(setDrawerStatus(true));
+        dispatch(setCurrentTrack(track));
       }
     } else {
       dispatch(setStatus("in"));
@@ -44,15 +47,15 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   const updateCart = () => {
     const tempItems = cloneDeep(items);
-    const exists = alreadyAdded(track.id)
+    const exists = alreadyAdded(track.id);
     if (exists > -1) {
       tempItems.splice(exists, 1);
     } else {
       selectLicense
         ? tempItems.push({
-          license: selectLicense,
-          track: track,
-        })
+            license: selectLicense,
+            track: track,
+          })
         : "";
     }
     dispatch(setCartItems(tempItems));
@@ -75,8 +78,8 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     const exists = findIndex(items, (item) => {
       return item.track.id === track.id;
     });
-    return exists
-  }
+    return exists;
+  };
 
   return (
     <>
@@ -87,7 +90,11 @@ const AddToCart = ({ track }: { track: ITrack }) => {
             width="22.994"
             height="23.024"
             viewBox="0 0 17.994 17.024"
-            style={{ position: "relative", top: "3px", stroke: ( (alreadyAdded(track.id) > -1) ? '#c1d72e' : '#6e7377' ) }}
+            style={{
+              position: "relative",
+              top: "3px",
+              stroke: alreadyAdded(track.id) > -1 ? "#c1d72e" : "#6e7377",
+            }}
           >
             <g id="icon-cart" transform="translate(0.5 0.5)">
               <g id="Group_155" data-name="Group 155" transform="translate(0)">

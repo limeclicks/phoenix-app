@@ -1,0 +1,97 @@
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Drawer } from "antd";
+import { AppDispatch, RootState } from "../../store";
+import {
+  setDrawerStatus,
+  setOption,
+  setOptionSelected,
+} from "../../store/checkoutSlice";
+import CheckoutCard from "./Card";
+import PurchaseOption from "./PurchaseOption";
+import Back from "./Back";
+import Commercial from "./Commercial";
+import StripePopup from "./StripePopup";
+import { getPlans } from "../../store/services/checkout";
+
+const CheckoutDrawer = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { drawer, option, optionSelected, currentTrack } = useSelector(
+    (state: RootState) => {
+      return state.checkout;
+    }
+  );
+
+  const { user } = useSelector((state: RootState) => {
+    return state.auth;
+  });
+
+  const onClose = () => {
+    dispatch(setDrawerStatus(false));
+  };
+
+  const handleClick = (option) => {
+    dispatch(setOptionSelected(true));
+    dispatch(getPlans());
+    dispatch(setOption(option));
+  };
+  const options = [
+    {
+      heading: "Personal",
+      description: "Personal Website, social media, student work",
+    },
+    {
+      heading: "Commercial",
+      description: "Personal Website, social media, student work",
+    },
+  ];
+  const header = (
+    <>
+      <h4 style={{ padding: 5 }}>{currentTrack?.title?.toUpperCase()}</h4>
+      <p style={{ paddingLeft: 5, fontWeight: 400 }}>{currentTrack?.artist}</p>
+    </>
+  );
+
+  return (
+    <Drawer
+      title={header}
+      placement="right"
+      // @ts-ignore
+      onClose={onClose}
+      open={drawer}
+      mask={false}
+      width={520}
+    >
+      <div style={{ margin: "10px 20px" }}>
+        <h2>License Track</h2>
+
+        {!optionSelected && (
+          <div style={{ marginTop: 40 }}>
+            <p style={{ fontSize: 23, width: "100%" }}>
+              {" "}
+              What type of content are you creating?
+            </p>
+
+            {options?.map((option) => {
+              return (
+                <CheckoutCard
+                  heading={option.heading}
+                  description={option.description}
+                  onClick={handleClick}
+                />
+              );
+            })}
+          </div>
+        )}
+        {optionSelected && <Back />}
+        {optionSelected && option == "Personal" && (
+          <PurchaseOption type="personal" />
+        )}
+        {optionSelected && option == "Commercial" && <Commercial />}
+      </div>
+      <StripePopup />
+    </Drawer>
+  );
+};
+
+export default CheckoutDrawer;
