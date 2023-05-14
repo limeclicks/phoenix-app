@@ -7,6 +7,7 @@ import { setDrawerStatus, setStripePopup } from "../../store/checkoutSlice";
 import { useDispatch } from "react-redux";
 import { RootState } from "../../store";
 import { useSelector } from "react-redux";
+import { getCheckOutLink } from "../../store/services/payments";
 
 const options = [
   { label: "Annually", value: "annually", disabled: false },
@@ -25,6 +26,11 @@ const PurchaseOption = ({ type }) => {
   const handlePlanSelect = ({ target: { value } }: RadioChangeEvent) => {
     dispatch(setStripePopup(true));
     dispatch(setDrawerStatus(false));
+  };
+
+  const checkOutStripe = async (priceId) => {
+    const resp = await getCheckOutLink(priceId);
+    window.location = resp.url;
   };
 
   return (
@@ -79,7 +85,11 @@ const PurchaseOption = ({ type }) => {
                 }
                 name={planItem.name}
                 value={plan == "annually" ? "Year" : "Month"}
-                onClick={handlePlanSelect}
+                onClick={() => {
+                  plan == "annually"
+                    ? checkOutStripe(planItem.yearlyPriceID)
+                    : checkOutStripe(planItem.monthlyPriceID);
+                }}
               />
             );
           }
