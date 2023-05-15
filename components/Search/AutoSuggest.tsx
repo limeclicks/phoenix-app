@@ -117,7 +117,9 @@ const AutoSuggest = () => {
       }
       dispatch(updateQuery(search));
       dispatch(fetchTracks(search));
-      setFreeSearch("");
+      setTimeout(() => {
+        setFreeSearch("");
+      }, 310);
       removeSuggestion();
     }
   };
@@ -159,11 +161,11 @@ const AutoSuggest = () => {
               // @ts-ignore
               visible={false}
             />
-            {!loading && suggestions.length > 0 && (
+            {!loading && suggestions.length > 0 && freeSearch !== "" && (
               <MdCancel onClick={removeSuggestion} size={32} />
             )}
           </div>
-          {suggestions.length > 0 && (
+          {suggestions.length > 0 && freeSearch !== "" && (
             <div className="suggestions">
               {filters.map((filter) => {
                 return (
