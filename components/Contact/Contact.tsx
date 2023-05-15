@@ -1,0 +1,62 @@
+import React from "react";
+import { Col, Row } from "react-bootstrap";
+import { BsPeopleFill } from "react-icons/bs";
+import Back from "../Checkout/Back";
+import ContactStyles from "../../styles/Contact.module.scss";
+import CustomQoute from "./CustomQoute";
+
+const Contact = () => {
+  const handleBackButton = () => {
+    window.history.back();
+  };
+  return (
+    <div
+      className="container"
+      style={{ maxWidth: 934, padding: "60px 20px 90px 20px" }}
+    >
+      <div className="text-center">
+        <h1 style={{ fontWeight: 400, marginBottom: 10 }}>
+          Standout in a sea of content with remarkable music!
+        </h1>
+        <p style={{ fontSize: 18 }}>
+          Get unlimited music licensing with access to +80,000 songs and over
+          24,000 sound effects/sound design.
+        </p>
+      </div>
+      <Back onClick={handleBackButton} />
+      <div>
+        <Row>
+          <Col md={6} style={{ padding: 20 }}>
+            <Row>
+              <Col sm={2}>
+                <BsPeopleFill fontSize={40} color="#c0d72d" />
+              </Col>
+              <Col sm={10}>
+                <h3 style={{ fontWeight: 400 }}>Enterprise Plan</h3>
+              </Col>
+            </Row>
+            <div className={ContactStyles.enterpriseBody}>
+              <p>
+                Need a plan for a large business (more than 50 employees), a
+                team account with multiple seats, or TV, Film, Radio, VOD or
+                expanded media rights? Let us customize a license or a plan just
+                for you!
+              </p>
+              <p>Our music is available to license for ALL MEDIA.</p>
+              <p>Whatever you’re creating, we’ve got you covered. Just ask!</p>
+              <p>
+                Please request a custom quote and one of our reps will be in
+                touch ASAP.
+              </p>
+            </div>
+          </Col>
+          <Col md={6}>
+            <CustomQoute />
+          </Col>
+        </Row>
+      </div>
+    </div>
+  );
+};
+
+export default Contact;

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Drawer } from "antd";
 import { AppDispatch, RootState } from "../../store";
 import {
+  setCommercialOption,
   setDrawerStatus,
   setOption,
   setOptionSelected,
@@ -13,6 +14,7 @@ import Back from "./Back";
 import Commercial from "./Commercial";
 import StripePopup from "./StripePopup";
 import { getPlans } from "../../store/services/checkout";
+import ContactPopUp from "../Contact/ContactPopUp";
 
 const CheckoutDrawer = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -28,6 +30,10 @@ const CheckoutDrawer = () => {
 
   const onClose = () => {
     dispatch(setDrawerStatus(false));
+  };
+  const handleBackClick = () => {
+    dispatch(setOptionSelected(false));
+    dispatch(setCommercialOption("Commercial"));
   };
 
   const handleClick = (option) => {
@@ -83,13 +89,14 @@ const CheckoutDrawer = () => {
             })}
           </div>
         )}
-        {optionSelected && <Back />}
+        {optionSelected && <Back onClick={handleBackClick} />}
         {optionSelected && option == "Personal" && (
           <PurchaseOption type="personal" />
         )}
         {optionSelected && option == "Commercial" && <Commercial />}
       </div>
       <StripePopup />
+      <ContactPopUp />
     </Drawer>
   );
 };

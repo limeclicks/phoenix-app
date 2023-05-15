@@ -2,7 +2,11 @@ import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
-import { setCommercialOption } from "../../store/checkoutSlice";
+import {
+  setCommercialOption,
+  setContactPopup,
+  setDrawerStatus,
+} from "../../store/checkoutSlice";
 import CheckoutCard from "./Card";
 import PurchaseOption from "./PurchaseOption";
 
@@ -14,6 +18,11 @@ const Commercial = () => {
   );
   const dispatch = useDispatch();
   const handleClick = (heading: string) => {
+    if (heading == "Over 50 Employees" || heading == "Expanded Rights") {
+      dispatch(setContactPopup(true));
+      dispatch(setDrawerStatus(false));
+      return;
+    }
     dispatch(setCommercialOption(heading));
   };
 
@@ -30,7 +39,7 @@ const Commercial = () => {
             marginBottom: 5,
             overflow: "hidden",
             position: "relative",
-            width: "121%",
+            width: "521px",
             left: "-45px",
           }}
           onClick={() => dispatch(setCommercialOption(heading))}

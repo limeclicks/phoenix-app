@@ -11,6 +11,8 @@ export interface ICheckout {
   commercialOption: string;
   stripePopup: boolean;
   plans: any;
+  isLoading: boolean;
+  contactPopup: boolean;
 }
 
 const initialState = {
@@ -21,6 +23,8 @@ const initialState = {
   commercialOption: "Commercial",
   stripePopup: false,
   plans: [],
+  isLoading: false,
+  contactPopup: false,
 } as ICheckout;
 
 const playListSlice = createSlice({
@@ -45,6 +49,12 @@ const playListSlice = createSlice({
     setStripePopup(state, action: PayloadAction<boolean>) {
       state.stripePopup = action.payload;
     },
+    setIsLoading(state, action: PayloadAction<boolean>) {
+      state.isLoading = action.payload;
+    },
+    setContactPopup(state, action: PayloadAction<boolean>) {
+      state.contactPopup = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(
@@ -63,5 +73,7 @@ export const {
   setCurrentTrack,
   setCommercialOption,
   setStripePopup,
+  setIsLoading,
+  setContactPopup,
 } = playListSlice.actions;
 export default playListSlice.reducer;
