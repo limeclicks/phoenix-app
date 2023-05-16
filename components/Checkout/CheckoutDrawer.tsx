@@ -15,9 +15,11 @@ import Commercial from "./Commercial";
 import StripePopup from "./StripePopup";
 import { getPlans } from "../../store/services/checkout";
 import ContactPopUp from "../Contact/ContactPopUp";
+import useWindowResize from "../../hooks/useWindowSize";
 
 const CheckoutDrawer = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const isMobile = useWindowResize();
   const { drawer, option, optionSelected, currentTrack } = useSelector(
     (state: RootState) => {
       return state.checkout;
@@ -66,7 +68,7 @@ const CheckoutDrawer = () => {
       onClose={onClose}
       open={drawer}
       mask={false}
-      width={520}
+      width={isMobile ? "100%" : "520px"}
     >
       <div style={{ margin: "10px 20px" }}>
         <h2>License Track</h2>

@@ -19,28 +19,28 @@ const ProsCons = () => {
   return (
     <>
       <Row style={{ margin: 0, marginTop: 20, padding: 0, width: "100%" }}>
-        <Col>
+        <Col md={6}>
           <p style={{ fontSize: 14, fontWeight: 600 }}> What it's good for </p>
           {pros.map((pro) => (
             <Row style={{ fontSize: 12, margin: 0, padding: 0, width: "100%" }}>
-              <Col md={2}>
+              <Col xs={2}>
                 <CheckOutlined style={{ color: "green" }} />{" "}
               </Col>
-              <Col md={10}>{pro}</Col>
-              <Divider style={{ margin: 0, padding: 0 }} />
+              <Col xs={10}>{pro}</Col>
+              <Divider style={{ marginBottom: 10 }} />
             </Row>
           ))}
         </Col>
-        <Col>
+        <Col md={6}>
           {" "}
           <p style={{ fontSize: 14, fontWeight: 600 }}> What it's not for </p>
           {cons.map((con) => (
             <Row style={{ fontSize: 12, margin: 0, padding: 0 }}>
-              <Col md={2}>
+              <Col xs={2}>
                 <CloseOutlined style={{ color: "red" }} />{" "}
               </Col>
-              <Col md={10}>{con}</Col>
-              <Divider style={{ margin: 0, padding: 0 }} />
+              <Col xs={10}>{con}</Col>
+              <Divider style={{ marginBottom: 10 }} />
             </Row>
           ))}
         </Col>
