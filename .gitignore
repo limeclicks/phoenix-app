@@ -37,3 +37,5 @@ next-env.d.ts
 
 # ENV Vars
 .env
+# Sentry Auth Token
+.sentryclirc
