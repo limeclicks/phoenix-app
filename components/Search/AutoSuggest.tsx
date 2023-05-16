@@ -66,31 +66,31 @@ const AutoSuggest = () => {
   }, [suggestions]);
 
   const triggerSearch = (search: string) => {
+    setFreeSearch(search);
     if (search !== "") {
       dispatch(setLoadingStatus(true));
       dispatch(fetchExtraMappings(search));
-      setFreeSearch(search);
     } else {
       removeSuggestion();
     }
   };
 
-  const searchOnEnter = (e) => {
-    if (e.key === "Enter" || e.keyCode === 13) {
-      triggerFreeSearch();
+  const searchOnEnter = (event) => {
+    if (event.key === "Enter" || event.keyCode === 13) {
+      triggerFreeSearch(event.target.value);
     }
   };
 
-  const triggerFreeSearch = () => {
-    if (freeSearch !== "") {
+  const triggerFreeSearch = (searchTerm: string) => {
+    if (searchTerm !== "") {
       dispatch(setLoadStatus(true));
-      if (isUrl(freeSearch)) {
+      if (isUrl(searchTerm)) {
         const checkYoutubeRegex =
           /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)/i;
-        if (checkYoutubeRegex.test(freeSearch)) {
+        if (checkYoutubeRegex.test(searchTerm)) {
           const regex =
             /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?([\w-]{11})(?:\S+)?$/;
-          const youtubeId = freeSearch.replace(regex, "$1");
+          const youtubeId = searchTerm.replace(regex, "$1");
           const url = `https://www.youtube.com/watch?v=${youtubeId}`;
           search.query = [
             {
@@ -102,22 +102,24 @@ const AutoSuggest = () => {
         } else {
           search.query = [
             {
-              key: freeSearch,
-              value: `url:${freeSearch}`,
+              key: searchTerm,
+              value: `url:${searchTerm}`,
               type: "similar",
             },
           ];
         }
       } else {
         search.query.push({
-          key: freeSearch,
-          value: freeSearch,
+          key: searchTerm,
+          value: searchTerm,
           type: "free",
         });
       }
       dispatch(updateQuery(search));
       dispatch(fetchTracks(search));
-      setFreeSearch("");
+      setTimeout(() => {
+        setFreeSearch("");
+      }, 310);
       removeSuggestion();
     }
   };
@@ -159,11 +161,11 @@ const AutoSuggest = () => {
               // @ts-ignore
               visible={false}
             />
-            {!loading && suggestions.length > 0 && (
+            {!loading && suggestions.length > 0 && freeSearch !== "" && (
               <MdCancel onClick={removeSuggestion} size={32} />
             )}
           </div>
-          {suggestions.length > 0 && (
+          {suggestions.length > 0 && freeSearch !== "" && (
             <div className="suggestions">
               {filters.map((filter) => {
                 return (
@@ -188,7 +190,7 @@ const AutoSuggest = () => {
           <Button
             type="primary"
             className="txt-search-btn"
-            onClick={(e) => triggerFreeSearch()}
+            onClick={(e) => triggerFreeSearch(freeSearch)}
             loading={tLoading}
           >
             Search
