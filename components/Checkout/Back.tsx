@@ -1,18 +1,7 @@
 import { ArrowLeftOutlined } from "@ant-design/icons";
 import React from "react";
-import { useDispatch } from "react-redux";
-import {
-  setCommercialOption,
-  setOptionSelected,
-} from "../../store/checkoutSlice";
 
-const Back = () => {
-  const dispatch = useDispatch();
-  const handleBackClick = () => {
-    dispatch(setOptionSelected(false));
-    dispatch(setCommercialOption("Commercial"));
-  };
-
+const Back = ({ onClick }) => {
   return (
     <div
       style={{
@@ -21,7 +10,7 @@ const Back = () => {
         margin: "50px 0px",
         cursor: "pointer",
       }}
-      onClick={handleBackClick}
+      onClick={onClick}
     >
       <ArrowLeftOutlined style={{ marginRight: 5, color: "black" }} />
       Back to Select Plan

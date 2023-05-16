@@ -7694,7 +7694,7 @@ ul.pagination {
   .filter-suggestion {
     padding: 5px;
     background-color: $darkGrey;
-    .filter-items{
+    .filter-items {
       max-height: 100px;
       overflow-y: auto;
     }
@@ -8386,6 +8386,10 @@ ul.pagination {
     position: relative !important;
     top: 5px !important;
   }
+}
+
+.pointerCursor:hover {
+  cursor: pointer;
 }
 
 // ************** Tracks ************ //

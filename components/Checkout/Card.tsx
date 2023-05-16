@@ -19,6 +19,8 @@ const CheckoutCard = ({
       maxHeight: 120,
       padding: 0,
     }}
+    onClick={() => onClick(heading)}
+    className="pointerCursor"
   >
     <Row style={{ margin: 0, padding: 0 }}>
       <Col md={11}>
@@ -35,7 +37,6 @@ const CheckoutCard = ({
             margin: 0,
             padding: 0,
           }}
-          onClick={() => onClick(heading)}
         >
           <ArrowRightOutlined />{" "}
         </Button>
