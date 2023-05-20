@@ -29,8 +29,12 @@ interface IUser {
   followArtists: Array<string>;
   active: boolean;
   canDownload: boolean;
+  canLicense: boolean;
   store: string;
   license: string;
+  stripePriceId: string;
+  stripeSubscriptionStatus: string;
+  stripeValidity: string;
 }
 
 interface IAuth {

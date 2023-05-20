@@ -1,10 +1,43 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import user from "../../styles/User.module.scss";
+import userStyles from "../../styles/User.module.scss";
+import { Button, Descriptions } from "antd";
+import baseAxios from "../../store/services/baseAxios";
+import { useSelector } from "react-redux";
+import { RootState } from "../../store";
+import moment from "moment";
 
 const Subscription = () => {
+  const [loading, setLoading] = useState(false);
+  const [planDetails, setPlanDetails] = useState<any>();
+  const { user } = useSelector((state: RootState) => state.auth);
+  const handlePurchaseSubscription = async () => {
+    setLoading(true);
+    const subscription = await baseAxios.get(
+      "payments/create-customer-portal-session"
+    );
+    window.location = subscription.data.url;
+    setLoading(false);
+  };
+
+  const getPlanDetails = async () => {
+    if (user?.stripeSubscriptionStatus == "active") {
+      let plans = await baseAxios.get("/v1/plans");
+      plans = plans.data.filter(
+        (plan) =>
+          plan.yearlyPriceID == user.stripePriceId ||
+          plan.monthlyPriceID == user.stripePriceId
+      );
+      setPlanDetails(plans[0]);
+    }
+  };
+
+  useEffect(() => {
+    getPlanDetails();
+  }, [user]);
+
   return (
-    <div className={user.subscription}>
+    <div className={`${userStyles.subscription} text-center`}>
       {/* {!isLoading ? (
       currentSubscription && currentSubscription.subscription_plan ?  */}
       {/* <> */}
@@ -33,11 +66,35 @@ const Subscription = () => {
       {/* </> :
         // <> */}
 
-      <span>No Active subscription</span>
+      {user?.stripeSubscriptionStatus == "active" ? (
+        <Descriptions>
+          <Descriptions.Item label="Name">
+            {planDetails?.name}
+          </Descriptions.Item>
+          <Descriptions.Item label="Price">
+            {planDetails?.monthlyPriceID == user?.stripePriceId
+              ? planDetails?.monthlyPrice
+              : planDetails?.yearlyPrice}
+          </Descriptions.Item>
+          <Descriptions.Item label="Type">
+            {planDetails?.type}
+          </Descriptions.Item>
+          <Descriptions.Item label="Validity">
+            {moment(user?.stripeValidity).format("YYYY-MM-DD")}
+          </Descriptions.Item>
+        </Descriptions>
+      ) : (
+        <span>No Active subscription</span>
+      )}
       <br></br>
-      <Link legacyBehavior href='/user/subscription'>
-        <a className='btn btnMainLarge'>Purchase Subscription</a>
-      </Link>
+      <Button
+        className="btn btnMainLarge"
+        onClick={handlePurchaseSubscription}
+        loading={loading}
+        style={{ color: "#1a1c1d" }}
+      >
+        Purchase Subscription
+      </Button>
 
       {/* // </> */}
       {/* ) : (
