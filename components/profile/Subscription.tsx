@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import userStyles from "../../styles/User.module.scss";
-import { Button, Descriptions } from "antd";
+import { Button, Descriptions, Spin } from "antd";
 import baseAxios from "../../store/services/baseAxios";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
@@ -9,6 +9,7 @@ import moment from "moment";
 
 const Subscription = () => {
   const [loading, setLoading] = useState(false);
+  const [detailsLoading, setDetailsLoading] = useState(true);
   const [planDetails, setPlanDetails] = useState<any>();
   const { user } = useSelector((state: RootState) => state.auth);
   const handlePurchaseSubscription = async () => {
@@ -28,6 +29,7 @@ const Subscription = () => {
           plan.yearlyPriceID == user.stripePriceId ||
           plan.monthlyPriceID == user.stripePriceId
       );
+      setDetailsLoading(false);
       setPlanDetails(plans[0]);
     }
   };
@@ -67,22 +69,25 @@ const Subscription = () => {
         // <> */}
 
       {user?.stripeSubscriptionStatus == "active" ? (
-        <Descriptions>
-          <Descriptions.Item label="Name">
-            {planDetails?.name}
-          </Descriptions.Item>
-          <Descriptions.Item label="Price">
-            {planDetails?.monthlyPriceID == user?.stripePriceId
-              ? planDetails?.monthlyPrice
-              : planDetails?.yearlyPrice}
-          </Descriptions.Item>
-          <Descriptions.Item label="Type">
-            {planDetails?.type}
-          </Descriptions.Item>
-          <Descriptions.Item label="Validity">
-            {moment(user?.stripeValidity).format("YYYY-MM-DD")}
-          </Descriptions.Item>
-        </Descriptions>
+        <Spin spinning={detailsLoading}>
+          <Descriptions>
+            <Descriptions.Item label="Name">
+              {planDetails?.name}
+            </Descriptions.Item>
+            <Descriptions.Item label="Price">
+              {planDetails?.monthlyPriceID == user?.stripePriceId
+                ? planDetails?.monthlyPrice
+                : planDetails?.yearlyPrice}
+              $
+            </Descriptions.Item>
+            <Descriptions.Item label="Type">
+              {planDetails?.type}
+            </Descriptions.Item>
+            <Descriptions.Item label="Validity">
+              {moment(user?.stripeValidity).format("YYYY-MM-DD")}
+            </Descriptions.Item>
+          </Descriptions>
+        </Spin>
       ) : (
         <span>No Active subscription</span>
       )}
