@@ -86,6 +86,7 @@ const CheckoutDrawer = () => {
                   heading={option.heading}
                   description={option.description}
                   onClick={handleClick}
+                  key={option.heading}
                 />
               );
             })}
