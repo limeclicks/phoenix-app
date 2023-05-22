@@ -5,8 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import image1 from "../../images/image.jpeg";
 import playlist from "../../styles/playlist.module.scss";
+import { Button, Result } from "antd";
+import { CheckCircleFilled, CheckOutlined } from "@ant-design/icons";
 
-const creatorKits: NextPage = () => {
+const success: NextPage = () => {
   return (
     <>
       <Head>
@@ -15,9 +17,45 @@ const creatorKits: NextPage = () => {
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <div>Payment Successfull</div>
+      <div
+        className="text-center p-5"
+        style={{ maxWidth: 850, margin: "0 auto" }}
+      >
+        {" "}
+        <h2 style={{ fontWeight: 400, fontSize: 36, marginBottom: 40 }}>
+          Subscription Successful!
+        </h2>{" "}
+        <div className="confirmSubscription">
+          <CheckOutlined style={{ fontSize: 90 }} />
+        </div>
+        <div style={{ fontSize: 17 }}>
+          <p style={{ marginBottom: 20 }}>
+            The deepest and most diverse music licensing catalog is now at your
+            fingertips for unlimited use. This literally means endless
+            possibilities..
+          </p>
+          <p style={{ marginBottom: 20 }}>
+            You will receive an email confirming your new subscription and tips
+            to get started
+          </p>
+          <p style={{ marginBottom: 20 }}>
+            If you are monetizing your Channel on YouTube, we recommend adding
+            your YouTube URL to your Profile for Whitelisting. You can do so now
+            by clicking the button below or go to your Profile settings to add
+            it at any time.
+          </p>
+          <div>
+            <Link className="btn btnMainLarge m-1" href="/user/edit">
+              Add Youtube URL
+            </Link>
+            <Link className="btn btnMainLarge m-1" href="/playlists/list/all">
+              Explore Our Artists
+            </Link>
+          </div>
+        </div>
+      </div>
     </>
   );
 };
 
-export default creatorKits;
+export default success;

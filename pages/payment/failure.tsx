@@ -1,7 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 
-const creatorKits: NextPage = () => {
+const failure: NextPage = () => {
   return (
     <>
       <Head>
@@ -15,4 +15,4 @@ const creatorKits: NextPage = () => {
   );
 };
 
-export default creatorKits;
+export default failure;
