@@ -33,6 +33,7 @@ const Commercial = () => {
     return filteredArray.map((heading) => {
       return (
         <div
+          key={`commercial-${heading}`}
           style={{
             backgroundColor: "#F0F2F4",
             padding: "20px 30px 08px 30px",

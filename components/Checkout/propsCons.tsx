@@ -10,7 +10,7 @@ const ProsCons = () => {
   ];
   const cons = [
     "Promoting a product service or brand",
-    "Videos created for a business or a client’s business",
+    "Videos created for a business or a client's business",
     "Digital ads",
     "TV, Radio, Video On Demand (Netflix, Hulu, Amazon Prime etc)",
     "Games & Apps",
@@ -20,9 +20,15 @@ const ProsCons = () => {
     <>
       <Row style={{ margin: 0, marginTop: 20, padding: 0, width: "100%" }}>
         <Col md={6}>
-          <p style={{ fontSize: 14, fontWeight: 600 }}> What it's good for </p>
+          <p style={{ fontSize: 14, fontWeight: 600 }}>
+            {" "}
+            What it&#39;s good for{" "}
+          </p>
           {pros.map((pro) => (
-            <Row style={{ fontSize: 12, margin: 0, padding: 0, width: "100%" }}>
+            <Row
+              style={{ fontSize: 12, margin: 0, padding: 0, width: "100%" }}
+              key={`pro-${pro}`}
+            >
               <Col xs={2}>
                 <CheckOutlined style={{ color: "green" }} />{" "}
               </Col>
@@ -33,9 +39,15 @@ const ProsCons = () => {
         </Col>
         <Col md={6}>
           {" "}
-          <p style={{ fontSize: 14, fontWeight: 600 }}> What it's not for </p>
+          <p style={{ fontSize: 14, fontWeight: 600 }}>
+            {" "}
+            What it&#39;s not for{" "}
+          </p>
           {cons.map((con) => (
-            <Row style={{ fontSize: 12, margin: 0, padding: 0 }}>
+            <Row
+              style={{ fontSize: 12, margin: 0, padding: 0 }}
+              key={`con-${con}`}
+            >
               <Col xs={2}>
                 <CloseOutlined style={{ color: "red" }} />{" "}
               </Col>
