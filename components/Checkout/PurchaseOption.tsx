@@ -92,6 +92,7 @@ const PurchaseOption = ({ type }) => {
             if (planItem.type == type) {
               return (
                 <SelectPlan
+                  key={planItem.monthlyPriceID}
                   price={
                     plan == "annually"
                       ? planItem.yearlyPrice
