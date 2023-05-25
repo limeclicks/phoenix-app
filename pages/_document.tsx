@@ -9,7 +9,7 @@ export default function Document() {
           href="https://use.typekit.net/njq2ndz.css"
           crossOrigin="anonymous"
         />
-        <script src="dist/notiflix-report-aio-X.X.X.min.js"></script>
+        <script src="dist/notiflix-report-aio-X.X.X.min.js" async />
         <script
           dangerouslySetInnerHTML={{
             __html: `

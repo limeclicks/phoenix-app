@@ -7,7 +7,7 @@ import Security from "../../components/profile/Security";
 import Settings from "../../components/profile/Settings";
 import Subscription from "../../components/profile/Subscription";
 
-const edit: NextPage = () => {
+const Edit: NextPage = () => {
   const [showSubsciption, setShowSubscription] = useState(false);
 
   useEffect(() => {
@@ -57,4 +57,4 @@ const edit: NextPage = () => {
   );
 };
 
-export default edit;
+export default Edit;

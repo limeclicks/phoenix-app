@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import { fetchProfile } from "../../store/services/auth";
 import { AppDispatch } from "../../store";
 
-const success: NextPage = () => {
+const Success: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   useEffect(() => {
     dispatch(fetchProfile());
@@ -62,4 +62,4 @@ const success: NextPage = () => {
   );
 };
 
-export default success;
+export default Success;
