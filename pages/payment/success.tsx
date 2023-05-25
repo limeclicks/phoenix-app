@@ -1,14 +1,18 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import { Row, Col } from "react-bootstrap";
 import Link from "next/link";
-import Image from "next/image";
-import image1 from "../../images/image.jpeg";
-import playlist from "../../styles/playlist.module.scss";
-import { Button, Result } from "antd";
-import { CheckCircleFilled, CheckOutlined } from "@ant-design/icons";
+import { CheckOutlined } from "@ant-design/icons";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { fetchProfile } from "../../store/services/auth";
+import { AppDispatch } from "../../store";
 
 const success: NextPage = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  useEffect(() => {
+    dispatch(fetchProfile());
+  }, []);
+
   return (
     <>
       <Head>

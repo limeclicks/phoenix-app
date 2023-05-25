@@ -1,5 +1,6 @@
 import { Modal, Radio, Button } from "antd";
 import { cloneDeep, find, findIndex } from "lodash";
+import { Report } from "notiflix/build/notiflix-report-aio";
 import React, { useEffect, useState } from "react";
 import { Row, Col, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
@@ -18,6 +19,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
   const { store } = useSelector((state: RootState) => state.stores);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectLicense, setSelectLicense] = useState(null);
+  const [storeFront, setStoreFront] = useState(false);
 
   useEffect(() => {
     if (user && store && store.licensingType === "subs") {
@@ -30,15 +32,37 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     setIsModalOpen(false);
   };
 
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setStoreFront(window.location.hostname != process.env.ownStoreUrl);
+    }
+  }, []);
+
   const openSinglePopUp = () => {
     if (user) {
       if (store && store.licensingType === "single") {
         setIsModalOpen(true);
       } else {
         // @ts-ignore
-        updateCart();
-        dispatch(setDrawerStatus(true));
         dispatch(setCurrentTrack(track));
+        if (!storeFront && !user.canLicense) {
+          dispatch(setDrawerStatus(true));
+        }
+        if (!storeFront && user.canLicense) {
+          updateCart();
+          setIsModalOpen(true);
+        }
+        if (storeFront && !user.canLicense) {
+          Report.failure(
+            "Alert",
+            "You cannot buy a license without a subscription",
+            "Ok"
+          );
+        }
+        if (storeFront && user.canLicense) {
+          updateCart();
+          setIsModalOpen(true);
+        }
       }
     } else {
       dispatch(setStatus("in"));

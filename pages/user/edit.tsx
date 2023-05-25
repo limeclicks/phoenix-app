@@ -1,5 +1,6 @@
 import type { NextPage } from "next";
 import Head from "next/head";
+import { useEffect, useState } from "react";
 
 import ProfileForm from "../../components/profile/ProfileForm";
 import Security from "../../components/profile/Security";
@@ -7,6 +8,14 @@ import Settings from "../../components/profile/Settings";
 import Subscription from "../../components/profile/Subscription";
 
 const edit: NextPage = () => {
+  const [showSubsciption, setShowSubscription] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setShowSubscription(window.location.hostname == process.env.ownStoreUrl);
+    }
+  }, []);
+
   return (
     <>
       <Head>
@@ -31,10 +40,13 @@ const edit: NextPage = () => {
           </div>
         </div>
         <div className="boxColumn">
-          <div className="boxWithShadow">
-            <div className="boxHeading">Subscription</div>
-            <Subscription />
-          </div>
+          {showSubsciption && (
+            <div className="boxWithShadow">
+              <div className="boxHeading">Subscription</div>
+              <Subscription />
+            </div>
+          )}
+
           <div className="boxWithShadow">
             <div className="boxHeading">Settings</div>
             <Settings />

@@ -1,32 +1,35 @@
-import { notification } from 'antd'
-import React from 'react'
-import { OverlayTrigger, Tooltip } from 'react-bootstrap'
-import { ITrack } from '../../store/tracksSlice'
-import AuthRequired from '../Auth/AuthRequired'
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../../store';
-import { setPopupStatus, setTrack } from '../../store/downloadSlice';
+import { notification } from "antd";
+import React from "react";
+import { OverlayTrigger, Tooltip } from "react-bootstrap";
+import { Report } from "notiflix/build/notiflix-report-aio";
+import { ITrack } from "../../store/tracksSlice";
+import AuthRequired from "../Auth/AuthRequired";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../store";
+import { setPopupStatus, setTrack } from "../../store/downloadSlice";
 
 const DownloadIcon = ({ track }: { track: ITrack }) => {
-  const dispatch = useDispatch<AppDispatch>()
-  const { user } = useSelector((state: RootState) => { return state.auth })
+  const dispatch = useDispatch<AppDispatch>();
+  const { user } = useSelector((state: RootState) => {
+    return state.auth;
+  });
   const [api, contextHolder] = notification.useNotification();
 
   const openPopup = () => {
-    if(user && user.canDownload){
-      dispatch(setPopupStatus(true))
-      dispatch(setTrack(track))
+    if (user && user.canDownload) {
+      dispatch(setPopupStatus(true));
+      dispatch(setTrack(track));
     } else {
-      api['error']({
-        message: "Not Allowed!",
-        description:
-          'You are not allowed to download content.',
-      });
+      Report.failure(
+        "Alert",
+        "You must have subscription to be able to download a track.",
+        "Ok"
+      );
     }
-  }
+  };
 
   return (
-    <AuthRequired action={openPopup} >
+    <AuthRequired action={openPopup}>
       {contextHolder}
       <OverlayTrigger overlay={<Tooltip>Download Track</Tooltip>}>
         <a>
@@ -36,10 +39,7 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
             height="21.503"
             viewBox="0 0 22.743 21.503"
           >
-            <g
-              id="icon-download"
-              transform="translate(0.5 21.003) rotate(-90)"
-            >
+            <g id="icon-download" transform="translate(0.5 21.003) rotate(-90)">
               <path
                 id="Shape_111"
                 data-name="Shape 111"
@@ -77,7 +77,7 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
         </a>
       </OverlayTrigger>
     </AuthRequired>
-  )
-}
+  );
+};
 
-export default DownloadIcon
+export default DownloadIcon;
