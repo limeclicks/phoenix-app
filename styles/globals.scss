@@ -376,8 +376,9 @@ header {
         margin: 0 !important;
 
         &.logo-icon {
-          min-width: 160px !important;
-          max-width: 160px !important;
+          max-height: 60px;
+          // min-width: 160px !important;
+          // max-width: 160px !important;
         }
       }
     }
@@ -6182,8 +6183,9 @@ input[type="number"]::-webkit-outer-spin-button {
           margin: 0 !important;
 
           &.logo-icon {
-            min-width: 160px !important;
-            max-width: 160px !important;
+            max-height: 60px;
+            // min-width: 160px !important;
+            // max-width: 160px !important;
           }
         }
       }
