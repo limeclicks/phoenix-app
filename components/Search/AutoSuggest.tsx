@@ -145,7 +145,7 @@ const AutoSuggest = () => {
             debounceTimeout={300}
             onChange={(event) => triggerSearch(event.target.value)}
             className="suggestion-input"
-            placeholder="Enter a keyword, YouTube link, or Spotify song link…"
+            placeholder={ !isSFX ? "Enter a keyword, YouTube link, or Spotify song link…" : "Search by keyword to find animal sounds, background noises, vehicles, etc." }
             value={freeSearch}
             forceNotifyByEnter={false}
             onKeyDown={(e) => searchOnEnter(e)}
@@ -161,11 +161,11 @@ const AutoSuggest = () => {
               // @ts-ignore
               visible={false}
             />
-            {!loading && suggestions.length > 0 && freeSearch !== "" && (
+            { !isSFX && !loading && suggestions.length > 0 && freeSearch !== "" && (
               <MdCancel onClick={removeSuggestion} size={32} />
             )}
           </div>
-          {suggestions.length > 0 && freeSearch !== "" && (
+          { !isSFX && suggestions.length > 0 && freeSearch !== "" && (
             <div className="suggestions">
               {filters.map((filter) => {
                 return (
