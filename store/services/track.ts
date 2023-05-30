@@ -1,45 +1,59 @@
-import axios from 'axios';
-import {
-  createAsyncThunk,
-} from '@reduxjs/toolkit';
+import axios from "axios";
+import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import { groupBy, cloneDeep, compact, uniq, find } from 'lodash'
-import { ISearch } from '../searchSlice'
+import { groupBy, cloneDeep, compact, uniq, find } from "lodash";
+import { ISearch } from "../searchSlice";
 
 export const fetchTracks = createAsyncThunk(
-  'tracks/fetchTracks',
+  "tracks/fetchTracks",
   async (search: ISearch, thunkAPI) => {
-    let query = ''
-    let reconstructQuery = {}
+    let query = "";
+    let reconstructQuery = {};
+
     if (search.query.length > 0) {
-      let queryObj = cloneDeep(search.query)
-      let parentMissingOnjs = compact(queryObj.map((queryParentItem) => {
-        if (queryParentItem.parent) {
-          return {
-            key: queryParentItem.parent,
-            value: queryParentItem.parent,
-            type: queryParentItem.parentType
+      let queryObj = cloneDeep(search.query);
+      let parentMissingOnjs = compact(
+        queryObj.map((queryParentItem) => {
+          if (queryParentItem.parent) {
+            return {
+              key: queryParentItem.parent,
+              value: queryParentItem.parent,
+              type: queryParentItem.parentType,
+            };
           }
-        }
-      }))
+        })
+      );
       // @ts-ignore
-      queryObj = queryObj.concat(parentMissingOnjs)
-      const maps = groupBy(queryObj, (map) => map.type)
+      queryObj = queryObj.concat(parentMissingOnjs);
+      const maps = groupBy(queryObj, (map) => map.type);
       for (const filterKey of Object.keys(maps)) {
         // @ts-ignore
-        reconstructQuery[filterKey] = uniq(maps[filterKey].map((filterValue) => { return filterValue.value })) 
+        reconstructQuery[filterKey] = uniq(
+          maps[filterKey].map((filterValue) => {
+            return filterValue.value;
+          })
+        );
       }
-      query = `&query=${JSON.stringify(reconstructQuery)}`
+      query = `&query=${JSON.stringify(reconstructQuery)}`;
     }
-
-    let response = await axios.get(`/api/v1/tracks/?page=${search.page}&limit=${search.limit}&sort=${JSON.stringify(search.sort)}${query}`)
+    // Adding isSFX to the query string
+    let isSFX = window.location.pathname === "/sfx" ? "true" : "false";
+    query = query + `&isSFX=${isSFX}`;
+    
+    let response = await axios.get(
+      `/api/v1/tracks/?page=${search.page}&limit=${
+        search.limit
+      }&sort=${JSON.stringify(search.sort)}${query}`
+    );
     if (response.data.order.length > 0) {
-      const reOrderTracks = response.data.order.map( (id) => { 
-        return find(response.data.tracks, (track) => { return track.id === parseInt(id) } )
-      })
-      response.data.tracks = compact(reOrderTracks)
+      const reOrderTracks = response.data.order.map((id) => {
+        return find(response.data.tracks, (track) => {
+          return track.id === parseInt(id);
+        });
+      });
+      response.data.tracks = compact(reOrderTracks);
     }
 
-    return response.data
+    return response.data;
   }
-)
+);

@@ -146,7 +146,7 @@ const SFX: NextPage = () => {
                 })}
               </div>
             )}
-            {!loading && tracks.length === 0 && <h2>No Tracks Found</h2>}
+            {!loading && tracks.length === 0 && <h2>No SFX's Found</h2>}
           </div>
           {totalRecords > 0 && (
             <Row>
