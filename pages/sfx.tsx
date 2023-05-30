@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import dynamic from "next/dynamic";
 import { RootState, AppDispatch } from "../store";
 import { fetchTracks } from "../store/services/track";
-import { updatePage, updateQuery } from "../store/searchSlice";
+import { updatePage, updateQuery, setSFXStatus } from "../store/searchSlice";
 import { setLoadStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
 import { cloneDeep, times } from "lodash";
@@ -44,6 +44,7 @@ const SFX: NextPage = () => {
 
   useEffect(() => {
     const tempQuery = router.asPath.split("?query=");
+
     if (tempQuery.length === 2) {
       const rawQuery = tempQuery[1].split("&sort=");
       search.query = JSON.parse(decodeURI(rawQuery[0]));
@@ -55,6 +56,10 @@ const SFX: NextPage = () => {
       dispatch(fetchTracks(search));
     }
   }, []);
+
+  useEffect(() => {
+    dispatch(setSFXStatus(window.location.pathname === "/sfx"));
+  }, [router.pathname]);
 
   useEffect(() => {
     router.push(
@@ -80,8 +85,14 @@ const SFX: NextPage = () => {
     <>
       <Head>
         <title>Our Music | Discover New Artists & Bands | Audiosocket</title>
-        <meta name="description" content="Search our deep and diverse catalog of trending music from top indie artists and bands. Discover the perfect soundtrack for your content. " />
-        <meta name="keywords" content="soundtracks for videos, music for videos, music licensing, music for content creators, music discovery, pop music, rock music, hip hop music, electronic music, trending indie artists" />
+        <meta
+          name="description"
+          content="Search our deep and diverse catalog of trending music from top indie artists and bands. Discover the perfect soundtrack for your content. "
+        />
+        <meta
+          name="keywords"
+          content="soundtracks for videos, music for videos, music licensing, music for content creators, music discovery, pop music, rock music, hip hop music, electronic music, trending indie artists"
+        />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

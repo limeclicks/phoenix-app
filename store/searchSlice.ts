@@ -9,6 +9,7 @@ export interface ISearch {
   page: number;
   loading: boolean;
   suggestions: Array<IMapping>;
+  isSFX: boolean;
 }
 
 export interface IMapping {
@@ -31,6 +32,7 @@ const initialState = {
   page: 1,
   loading: false,
   suggestions: [],
+  isSFX: false,
 } as ISearch;
 
 const searchSlice = createSlice({
@@ -53,6 +55,9 @@ const searchSlice = createSlice({
     emptySuggestions(state, action: PayloadAction<boolean>) {
       state.suggestions = [];
     },
+    setSFXStatus(state, action: PayloadAction<boolean>) {
+      state.isSFX = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(
@@ -71,5 +76,6 @@ export const {
   updateLimit,
   setLoadingStatus,
   emptySuggestions,
+  setSFXStatus
 } = searchSlice.actions;
 export default searchSlice.reducer;

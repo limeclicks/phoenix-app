@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import dynamic from "next/dynamic";
 import { RootState, AppDispatch } from "../store";
 import { fetchTracks } from "../store/services/track";
-import { updatePage, updateQuery } from "../store/searchSlice";
+import { updatePage, updateQuery, setSFXStatus } from "../store/searchSlice";
 import { setLoadStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
 import { cloneDeep, times } from "lodash";
@@ -55,6 +55,10 @@ const Search: NextPage = () => {
       dispatch(fetchTracks(search));
     }
   }, []);
+
+  useEffect(() => {
+    dispatch(setSFXStatus(window.location.pathname === "/sfx"));
+  }, [router.pathname]);
 
   useEffect(() => {
     router.push(

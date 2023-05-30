@@ -31,7 +31,7 @@ import UploadTrack from "./UploadTrack";
 
 const AutoSuggest = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { suggestions, loading } = useSelector(
+  const { suggestions, loading, isSFX } = useSelector(
     (state: RootState) => state.search
   );
   const tLoading = useSelector((state: RootState) => state.tracks.loading);
@@ -195,7 +195,7 @@ const AutoSuggest = () => {
           >
             Search
           </Button>
-          <UploadTrack />
+          {!isSFX && <UploadTrack />}
         </Col>
       </Row>
     </div>

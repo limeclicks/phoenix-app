@@ -15,17 +15,20 @@ import AutoSuggest from "../Search/AutoSuggest";
 
 const Filters = () => {
   const dispatch = useDispatch();
+  const { isSFX } = useSelector((state: RootState) => state.search);
   const { mappings } = useSelector((state: RootState) => state.mappings);
   const { loading } = useSelector((state: RootState) => state.tracks);
-  const filters = [
-    "vocals",
-    "genres",
-    "moods",
-    "themes",
-    "duration/Tempo",
-    "instruments",
-    "settings",
-  ];
+  const filters = !isSFX
+    ? [
+        "vocals",
+        "genres",
+        "moods",
+        "themes",
+        "duration/Tempo",
+        "instruments",
+        "settings",
+      ]
+    : ["soundEffects", "soundDesign", "duration/Tempo"];
   const [active, setActive] = useState("");
 
   useEffect(() => {
@@ -46,6 +49,10 @@ const Filters = () => {
         return <FilterList type={active} list={maps["moods"]} key="moods" />;
       case "themes":
         return <FilterList type={active} list={maps["themes"]} key="themes" />;
+      case "soundEffects":
+        return <FilterList type={active} list={maps["soundEffects"]} key="soundEffects" />;
+      case "soundDesign":
+        return <FilterList type={active} list={maps["soundDesign"]} key="soundDesign" />;
       case "duration/Tempo":
         return <DurationTempo list={maps["tempo"]} />;
       case "instruments":
@@ -82,10 +89,11 @@ const Filters = () => {
             </Button>
           );
         })}
-
-        <span className="to-be-vocal-or-not">
-          <ToggleFilter label="No Vocals" filter="instrumental" />
-        </span>
+        {!isSFX && (
+          <span className="to-be-vocal-or-not">
+            <ToggleFilter label="No Vocals" filter="instrumental" />
+          </span>
+        )}
         {mappings.length === 0 ? (
           <div className="filter-items text-center">
             <InfinitySpin width="200" color="#C1D72E" />
