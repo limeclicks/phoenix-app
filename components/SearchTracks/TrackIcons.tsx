@@ -9,20 +9,24 @@ import AddToPlaylist from "../Playlists/AddToPlaylist";
 import AddToCart from "../Cart/AddToCart";
 import DownloadIcon from "../Download/DownloadIcon";
 import ShareTrack from "./ShareTrack";
+import { useSelector } from "react-redux";
+import { RootState } from "../../store";
 
 interface ITrackProps {
   track: ITrack;
 }
 
 const TrackIcons = ({ track }: ITrackProps) => {
+  const { isSFX } = useSelector((state: RootState) => state.search);
+
   return (
     <>
       <div className="rowParticipant controls">
-        <SimilarSearch track={track} />
+        {!isSFX && <SimilarSearch track={track} />}
         <DownloadIcon track={track} />
         <AddToPlaylist track={track} />
         <AddToFavorites id={track.id} />
-        <TrackInfo track={track} />
+        {!isSFX && <TrackInfo track={track} />}
         <AddToCart track={track} />
         <Dropdown>
           <OverlayTrigger overlay={<Tooltip>More</Tooltip>}>
