@@ -14,7 +14,7 @@ interface ICountProps {
 const FilterList = ({ type, list }: ICountProps) => {
   const dispatch = useDispatch();
   let search = cloneDeep(useSelector((state: RootState) => state.search));
-
+  debugger
   const searchTracks = (searchItem: IMapping) => {
     const index = findIndex(search.query, (filterItem) => { return (filterItem.type === searchItem.type) && (filterItem.value === searchItem.value) })
     if (index >= 0) {
@@ -52,7 +52,7 @@ const FilterList = ({ type, list }: ICountProps) => {
       {list.map((item: IMapping) => {
         return <Dropdown className={`subs-dropdown ${(search.query.length > 0 && isActive(item)) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" key={item.value} >
           <Button onClick={(e) => searchTracks(item)} size='sm' className={`filter-btn filter-item`}>
-            {`${item.key} (${item.count})`}
+            {`${item.key} (${ search.isSFX ? item.SFXcount : item.count })`}
           </Button>
           {(item && item.meta && item.meta.length > 0) &&
             <>

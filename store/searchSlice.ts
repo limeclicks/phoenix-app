@@ -17,6 +17,7 @@ export interface IMapping {
   value: string;
   type: string;
   count?: number;
+  SFXcount?: number;
   parent?: string;
   parentType?: string;
   meta?: Array<IMapping>;
