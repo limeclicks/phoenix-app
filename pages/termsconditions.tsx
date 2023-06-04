@@ -2,6 +2,7 @@ import type { NextPage } from "next";
 import Head from "next/head";
 
 const Conditions: NextPage = () => {
+  throw("No TOS here")
   return (
     <>
       <Head>
