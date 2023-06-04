@@ -2,7 +2,6 @@ import type { NextPage } from "next";
 import Head from "next/head";
 
 const Conditions: NextPage = () => {
-  throw("No TOS here")
   return (
     <>
       <Head>
@@ -13,6 +12,14 @@ const Conditions: NextPage = () => {
       </Head>
       <div className="generalContent">
         <div className="fixed-container">
+          <button
+            type="button"
+            onClick={() => {
+              throw new Error("Sentry Frontend Error");
+            }}
+          >
+            Throw error
+          </button>
           <h1 className="gCHeading">Terms And Conditions</h1>
           <p>
             The following Terms and Conditions of Use, together with our Privacy
