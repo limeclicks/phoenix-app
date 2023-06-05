@@ -34,6 +34,12 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
       partialRender: true,
     })
 
+    console.log("**************************");
+    console.log("**************************");
+    console.log("Track Changed ?");
+    console.log("**************************");
+    console.log("**************************");
+
     fetch(`${process.env.cloudFront}/${peakData}`,
       {
         method: "get",
