@@ -33,7 +33,7 @@ module.exports = withSentryConfig(
     silent: true,
 
     org: "audiosocket",
-    project: "staging",
+    project: "app",
   },
   {
     // For all available options, see:

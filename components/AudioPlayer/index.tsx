@@ -107,10 +107,9 @@ const Audio = () => {
                 <div className={styles.waveform} key="audio-player-waveform">
                   {
                     !isEmpty(track) && (
-
                       <Waveform
                         // @ts-ignore
-                        duration={duration} time={currentTime} peakData={peakData} />
+                        trackId={track.id} duration={duration} time={currentTime} track={track} peakData={peakData} />
                     )
                   }
                 </div>,
