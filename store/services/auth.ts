@@ -51,7 +51,7 @@ export const updateProfile = createAsyncThunk(
 export const fetchFavorites = createAsyncThunk(
   'user/favorites',
   async (auth, thunkAPI) => {
-    const response = await baseAxios.get('/tracks/user/favorites')
+    const response = await baseAxios.get('/v1/tracks/user/favorites')
     return response.data
   }
 )
