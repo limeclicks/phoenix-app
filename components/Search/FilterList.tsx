@@ -14,7 +14,7 @@ interface ICountProps {
 const FilterList = ({ type, list }: ICountProps) => {
   const dispatch = useDispatch();
   let search = cloneDeep(useSelector((state: RootState) => state.search));
-  debugger
+
   const searchTracks = (searchItem: IMapping) => {
     const index = findIndex(search.query, (filterItem) => { return (filterItem.type === searchItem.type) && (filterItem.value === searchItem.value) })
     if (index >= 0) {
@@ -60,8 +60,8 @@ const FilterList = ({ type, list }: ICountProps) => {
               <Dropdown.Menu>
                 {item.meta.map((sub) => {
                   return <>
-                    {(sub.count || 0) > 0 && <Dropdown.Item onClick={(e) => searchSubTracks(sub, item)} key={`${sub.key}-${sub.key}`}
-                      className={(search.query.length > 0 && isSubActive(sub, `sub${capitalize(item.type)}`)) ? 'sub-item-active' : ''} dangerouslySetInnerHTML={{ __html: `${sub.key} (${sub.count || 0})` }} >
+                    {(sub.count || sub.SFXcount || 0) > 0 && <Dropdown.Item onClick={(e) => searchSubTracks(sub, item)} key={`${sub.key}-${sub.key}`}
+                      className={(search.query.length > 0 && isSubActive(sub, `sub${capitalize(item.type)}`)) ? 'sub-item-active' : ''} dangerouslySetInnerHTML={{ __html: `${sub.key} (${sub.count || sub.SFXcount || 0})` }} >
                     </Dropdown.Item>}
                   </>
                 })}
