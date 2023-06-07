@@ -9,6 +9,7 @@ import AuthRequired from "../Auth/AuthRequired";
 import { bulkDownload } from "../../store/services/download";
 import { setLoaderStatus } from "../../store/playListSlice";
 import { setNotification } from "../../store/notificationSlice";
+import { find } from "lodash";
 
 const DownloadPlaylist = () => {
   const { current, loader } = useSelector((state: RootState) => {
@@ -27,11 +28,11 @@ const DownloadPlaylist = () => {
       const urls = current.trackItems.map((track) => {
         return `${process.env.cloudFront}/${track.opusFile}`;
       });
-      
+
       const payload = current.trackItems.map((track) => {
         return {
           track: track.id,
-          downloadType: 'music'
+          downloadType: "music",
         };
       });
       dispatch(bulkDownload(payload));
@@ -49,14 +50,15 @@ const DownloadPlaylist = () => {
           }
         });
         const splitPartsUrl = url.split("/");
-        const name = `Audiosocket_${splitPartsUrl[
-          splitPartsUrl.length - 1
-        ].replace("_compressed", "")}`;
+        const track = find(current.trackItems, (track) => {
+          return track.id === parseInt(splitPartsUrl[3]);
+        });
+        const dotSplitUrl = url.split('.');
+        const extention =  dotSplitUrl[dotSplitUrl.length - 1];
+        const name = `${track.id}_${track.artist}_${track.title}.${extention}`;
         // @ts-ignore
         folder.file(name, blobPromise);
       });
-
-      
 
       zip
         .generateAsync({ type: "blob" })
