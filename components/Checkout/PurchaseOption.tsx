@@ -99,7 +99,7 @@ const PurchaseOption = ({ type }) => {
                         : planItem.monthlyPrice
                     }
                     name={planItem.name}
-                    value={plan == "annually" ? "Year" : "Month"}
+                    value={plan == "annually" ? "Year*" : "Month"}
                     onClick={() => {
                       plan == "annually"
                         ? checkOutStripe(planItem.yearlyPriceID)
@@ -108,7 +108,7 @@ const PurchaseOption = ({ type }) => {
                   />
                   <p
                     className="text-center"
-                    style={{ fontSize: 12, marginTop: 5 }}
+                    style={{ fontSize: 12, margin: 2 }}
                   >
                     {plan != "annually"
                       ? `$${planItem.monthlyPrice * 12} / year`
