@@ -137,10 +137,6 @@ const About: NextPage = () => {
                   className="staffItemImg"
                 ></Image>
               </div>
-              <div className="staffBio">
-                <p className="name">Emilia Ellington</p>
-                <p className="designation">Accounting</p>
-              </div>
             </div>
 
             <div className="staffItem">
@@ -153,7 +149,7 @@ const About: NextPage = () => {
               </div>
               <div className="staffBio">
                 <p className="name">Vanessa Rogeiro</p>
-                <p className="designation">Music Licensing Coordinator</p>
+                <p className="designation">Artist Manager & Creative</p>
               </div>
             </div>
 
@@ -182,7 +178,7 @@ const About: NextPage = () => {
               <div className="staffBio">
                 <p className="name">Duddy</p>
                 <p className="designation">
-                  Lead Producer Pop,
+                  Executive Producer,
                   <br /> The RED Collective
                 </p>
               </div>
@@ -199,7 +195,7 @@ const About: NextPage = () => {
               <div className="staffBio">
                 <p className="name">Jim Hustwit</p>
                 <p className="designation">
-                  Lead Producer Orchestral, The RED Collective
+                  Lead Producer
                 </p>
               </div>
             </div>
@@ -215,9 +211,8 @@ const About: NextPage = () => {
               <div className="staffBio">
                 <p className="name">Josh Collopy</p>
                 <p className="designation">
-                  Producer, <br />
-                  The Red Collective. <br />
-                  Music Licensing Sales
+                  Executive Producer, <br />
+                  Custom Music. <br />
                 </p>
               </div>
             </div>
