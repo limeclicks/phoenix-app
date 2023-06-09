@@ -45,7 +45,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
       } else {
         // @ts-ignore
         dispatch(setCurrentTrack(track));
-        if (!storeFront && !user.canLicense) {
+        if (!storeFront && user.canLicense) {
           dispatch(setDrawerStatus(true));
         }
         if (!storeFront && user.canLicense) {

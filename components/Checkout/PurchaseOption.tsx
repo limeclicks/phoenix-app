@@ -44,7 +44,6 @@ const PurchaseOption = ({ type }) => {
   return (
     <div>
       <Spin spinning={isLoading}>
-        <h4 style={{ fontWeight: 400 }}>Purchase Options</h4>
         <Card
           style={{
             marginTop: 15,
@@ -91,21 +90,31 @@ const PurchaseOption = ({ type }) => {
           {plans.map((planItem) => {
             if (planItem.type == type) {
               return (
-                <SelectPlan
-                  key={planItem.monthlyPriceID}
-                  price={
-                    plan == "annually"
-                      ? planItem.yearlyPrice
-                      : planItem.monthlyPrice
-                  }
-                  name={planItem.name}
-                  value={plan == "annually" ? "Year" : "Month"}
-                  onClick={() => {
-                    plan == "annually"
-                      ? checkOutStripe(planItem.yearlyPriceID)
-                      : checkOutStripe(planItem.monthlyPriceID);
-                  }}
-                />
+                <>
+                  <SelectPlan
+                    key={planItem.monthlyPriceID}
+                    price={
+                      plan == "annually"
+                        ? planItem.yearlyPrice
+                        : planItem.monthlyPrice
+                    }
+                    name={planItem.name}
+                    value={plan == "annually" ? "Year" : "Month"}
+                    onClick={() => {
+                      plan == "annually"
+                        ? checkOutStripe(planItem.yearlyPriceID)
+                        : checkOutStripe(planItem.monthlyPriceID);
+                    }}
+                  />
+                  <p
+                    className="text-center"
+                    style={{ fontSize: 12, marginTop: 5 }}
+                  >
+                    {plan != "annually"
+                      ? `$${planItem.monthlyPrice * 12} / year`
+                      : null}
+                  </p>
+                </>
               );
             }
           })}

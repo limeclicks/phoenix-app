@@ -55,8 +55,12 @@ const CheckoutDrawer = () => {
   ];
   const header = (
     <>
-      <h4 style={{ padding: 5 }}>{currentTrack?.title?.toUpperCase()}</h4>
-      <p style={{ paddingLeft: 5, fontWeight: 400 }}>{currentTrack?.artist}</p>
+      <h4 style={{ paddingLeft: 5, margin: 0 }}>
+        {currentTrack?.title?.toUpperCase()}
+      </h4>
+      <p style={{ paddingLeft: 5, fontWeight: 400, margin: 0 }}>
+        {currentTrack?.artist}
+      </p>
     </>
   );
 
@@ -70,8 +74,8 @@ const CheckoutDrawer = () => {
       mask={false}
       width={isMobile ? "100%" : "520px"}
     >
-      <div style={{ margin: "10px 20px" }}>
-        <h2>License Track</h2>
+      <div style={{ margin: "0px 20px 10px 20px" }}>
+        <h2>Choose Your Plan </h2>
 
         {!optionSelected && (
           <div style={{ marginTop: 40 }}>
