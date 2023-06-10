@@ -1,26 +1,62 @@
-import React from "react"
-import Form from "react-bootstrap/Form"
-import OverlayTrigger from "react-bootstrap/OverlayTrigger"
-import Button from "react-bootstrap/Button"
-import Tooltip from "react-bootstrap/Tooltip"
-import user from "../../styles/User.module.scss"
-import { NoOptionsMessage } from "react-select/dist/declarations/src/components/Menu"
+import React, { useEffect, useState } from "react";
+import { Form, Switch, Button } from "antd";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../store";
+import OverlayTrigger from "react-bootstrap/OverlayTrigger";
+import Tooltip from "react-bootstrap/Tooltip";
+import userStyle from "../../styles/User.module.scss";
+import { setLoadingStatus } from "../../store/authSlice";
+import { updateProfile } from "../../store/services/auth";
+import { isEmpty } from "lodash";
 
 const Settings = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { user, loading } = useSelector((state: RootState) => state.auth);
+  const [youtubeWhiteListing, setYoutubeWhiteListing] = useState(false);
+  const [marketingEmail, setMarketingEmail] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      setYoutubeWhiteListing(user?.youtubeWhiteListing);
+      setMarketingEmail(user?.marketingEmail);
+    }
+  }, [user]);
+
+  const onFinish = (values: any) => {
+    values.youtubeWhiteListing = youtubeWhiteListing;
+    values.marketingEmail = marketingEmail;
+    dispatch(setLoadingStatus(true));
+    dispatch(updateProfile(values));
+  };
+
+  const onFinishFailed = (errorInfo: any) => {
+    console.log("Failed:", errorInfo);
+  };
+
   return (
     <div>
-      <Form //  onSubmit={handleSubmit} className={user.boxSetting + " profileEdit as-form-control"} ref={form} noValidate validated={validated}
-      >
-        <Form.Group>
-          <div className='toogleSwitch'>
-            <input
-              type='checkbox'
-              id='youtubeWhitelisting'
-              name='youtube_white_listing'
-              //   checked={youtubeWhitelistingState} onClick={() => toggleYoutubeWhitelisting()}
+      {user && (
+        <Form
+          name="Profile Info"
+          layout="inline"
+          autoComplete="off"
+          onFinish={onFinish}
+          onFinishFailed={onFinishFailed}
+          initialValues={{ ...user }}
+        >
+          <Form.Item
+            label=""
+            valuePropName="checked"
+            name="youtubeWhiteListing"
+          >
+            <Switch
+              disabled={isEmpty(user.youtubeUrl)}
+              checked={youtubeWhiteListing}
+              onChange={setYoutubeWhiteListing}
             />
-            <Form.Label for='youtubeWhitelisting'>&nbsp;</Form.Label>
-            <span className='switchText'>YouTube whitelisting Enabled</span>
+            <span className="profile-settings-switch-span">
+              YouTube whitelisting Enabled
+            </span>
             <OverlayTrigger
               overlay={
                 <Tooltip>
@@ -28,37 +64,34 @@ const Settings = () => {
                   YouTube URL to the Profile Info, enable this whitelisting
                   toggle and click Update Settings.
                 </Tooltip>
-              }>
-              <a className={user.info}></a>
+              }
+            >
+              <a className={userStyle.info}></a>
             </OverlayTrigger>
-          </div>
-        </Form.Group>
-        <Form.Group>
-          <div className='toogleSwitch'>
-            <input
-              type='checkbox'
-              id='audiosocketEmail'
-              name='audiosocket_marketing_email'
-              //   checked={marketingEmailsState} onClick={() => togglemarketingEmail()}
-            />
-            <Form.Label for='audiosocketEmail'>&nbsp;</Form.Label>
-            <span className='switchText'>
+          </Form.Item>
+          <Form.Item label="" valuePropName="checked" name="marketingEmail">
+            <Switch checked={marketingEmail} onChange={setMarketingEmail} />
+            <span className="profile-settings-switch-span">
               Receive marketing emails from Audiosocket
             </span>
+          </Form.Item>
+          <div className="col-md-12 pt-3 text-center">
+            <Form.Item>
+              <Button
+                type="primary"
+                htmlType="submit"
+                className="btn btnMainLarge"
+                loading={loading}
+                style={{ color: "#1a1c1d" }}
+              >
+                Update Settings
+              </Button>
+            </Form.Item>
           </div>
-        </Form.Group>
-        <div className='col-md-12 pt-3 text-center'>
-          <Button
-            variant='link'
-            className='btn btnMainLarge'
-            type='submit'
-            style={{ textDecoration: "none" }}>
-            Update Settings
-          </Button>
-        </div>
-      </Form>
+        </Form>
+      )}
     </div>
-  )
-}
+  );
+};
 
-export default Settings
+export default Settings;

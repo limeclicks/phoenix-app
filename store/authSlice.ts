@@ -35,6 +35,8 @@ interface IUser {
   stripePriceId: string;
   stripeSubscriptionStatus: string;
   stripeValidity: string;
+  youtubeWhiteListing: boolean;
+  marketingEmail: boolean;
 }
 
 interface IAuth {
