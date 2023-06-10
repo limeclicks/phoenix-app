@@ -39,33 +39,72 @@ const AddToCart = ({ track }: { track: ITrack }) => {
   }, []);
 
   const openSinglePopUp = () => {
-    if (user) {
-      if (store && store.licensingType === "single") {
-        setIsModalOpen(true);
-      } else {
-        // @ts-ignore
-        dispatch(setCurrentTrack(track));
-        if (!storeFront && user.canLicense) {
-          dispatch(setDrawerStatus(true));
-        }
-        if (!storeFront && user.canLicense) {
-          updateCart();
-          setIsModalOpen(true);
-        }
-        if (storeFront && !user.canLicense) {
-          Report.failure(
-            "Alert",
-            "You cannot buy a license without a subscription",
-            "Ok"
-          );
-        }
-        if (storeFront && user.canLicense) {
-          updateCart();
-          setIsModalOpen(true);
-        }
-      }
-    } else {
+    storeFront ? storeFrontCart() : subsCart();
+    console.log("***********************");
+    console.log("***********************");
+    console.log(storeFront);
+    console.log("***********************");
+    console.log("***********************");
+    // if (user) {
+    //   if (store && store.licensingType === "single") {
+
+    //   } else {
+
+    //   }
+
+    //   if (store && store.licensingType === "single") {
+    //     setIsModalOpen(true);
+    //   } else {
+    //     // @ts-ignore
+    //     dispatch(setCurrentTrack(track));
+    //     if (!storeFront && user.canLicense) {
+    //       dispatch(setDrawerStatus(true));
+    //     }
+    //     if (!storeFront && user.canLicense) {
+    //       updateCart();
+    //       setIsModalOpen(true);
+    //     }
+    //     if (storeFront && user.canLicense) {
+    //       updateCart();
+    //       setIsModalOpen(true);
+    //     }
+    //   }
+    // } else {
+    //
+    // }
+  };
+
+  const storeFrontCart = () => {
+    if (!user) {
       dispatch(setStatus("in"));
+      return false;
+    }
+    
+    if (!store) {
+      NotAllowed("Not Able to find your store, please contact support.");
+      return false;
+    }
+
+    if (!user.canLicense) {
+      NotAllowed(
+        "You are not allowed to perform this action, please contact support."
+      );
+      return false;
+    }
+
+    if (store.licensingType === "single") {
+      setIsModalOpen(true);
+    } else if (store.licensingType === "subs") {
+      updateCart();
+    } else {
+      NotAllowed("There is some technical issue, please contact support.");
+    }
+  };
+
+  const subsCart = () => {
+    if (!user) {
+      dispatch(setStatus("in"));
+      return false;
     }
   };
 
@@ -103,6 +142,10 @@ const AddToCart = ({ track }: { track: ITrack }) => {
       return item.track.id === track.id;
     });
     return exists;
+  };
+
+  const NotAllowed = (message: string) => {
+    Report.failure("Alert", message, "Ok");
   };
 
   return (
