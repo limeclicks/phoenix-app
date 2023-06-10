@@ -40,38 +40,6 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   const openSinglePopUp = () => {
     storeFront ? storeFrontCart() : subsCart();
-    console.log("***********************");
-    console.log("***********************");
-    console.log(storeFront);
-    console.log("***********************");
-    console.log("***********************");
-    // if (user) {
-    //   if (store && store.licensingType === "single") {
-
-    //   } else {
-
-    //   }
-
-    //   if (store && store.licensingType === "single") {
-    //     setIsModalOpen(true);
-    //   } else {
-    //     // @ts-ignore
-    //     dispatch(setCurrentTrack(track));
-    //     if (!storeFront && user.canLicense) {
-    //       dispatch(setDrawerStatus(true));
-    //     }
-    //     if (!storeFront && user.canLicense) {
-    //       updateCart();
-    //       setIsModalOpen(true);
-    //     }
-    //     if (storeFront && user.canLicense) {
-    //       updateCart();
-    //       setIsModalOpen(true);
-    //     }
-    //   }
-    // } else {
-    //
-    // }
   };
 
   const storeFrontCart = () => {
@@ -79,7 +47,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
       dispatch(setStatus("in"));
       return false;
     }
-    
+
     if (!store) {
       NotAllowed("Not Able to find your store, please contact support.");
       return false;
@@ -105,6 +73,12 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     if (!user) {
       dispatch(setStatus("in"));
       return false;
+    }
+
+    if (user.canLicense) {
+      updateCart();
+    } else {
+      dispatch(setDrawerStatus(true));
     }
   };
 
