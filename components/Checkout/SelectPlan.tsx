@@ -28,11 +28,11 @@ const SelectPlan = ({ price, name, value, onClick }) => {
       onClick={onClick}
     >
       <Row style={{ marginLeft: 5 }}>
-        <Col xs={7}>
+        <Col xs={6}>
           <p style={{ fontSize: 14, margin: 0 }}>Select Plan</p>
           <h4>{name}</h4>
         </Col>
-        <Col xs={5}>
+        <Col xs={6}>
           <h3 style={{ marginTop: 10, fontWeight: 600, width: "auto" }}>
             ${price}{" "}
             <span style={{ fontSize: 16, fontWeight: 400 }}>/{value} </span>
