@@ -78,6 +78,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     if (user.canLicense) {
       updateCart();
     } else {
+      dispatch(setCurrentTrack(track));
       dispatch(setDrawerStatus(true));
     }
   };

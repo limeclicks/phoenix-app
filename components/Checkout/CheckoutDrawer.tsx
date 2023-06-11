@@ -78,7 +78,7 @@ const CheckoutDrawer = () => {
         <h2>Choose Your Plan </h2>
 
         {!optionSelected && (
-          <div style={{ marginTop: 40 }}>
+          <div style={{ marginTop: 30 }}>
             <p style={{ fontSize: 23, width: "100%" }}>
               {" "}
               What type of content are you creating?
