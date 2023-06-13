@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Col, Row } from "react-bootstrap";
 
-const SelectPlan = ({ price, name, value, plan, isAnnual, onClick }) => {
+const SelectPlan = ({ price, name, value, isAnnual, onClick }) => {
   const [isHovering, setIsHovering] = useState(false);
 
   const handleMouseOver = () => {
