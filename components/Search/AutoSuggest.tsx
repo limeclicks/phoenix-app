@@ -114,6 +114,7 @@ const AutoSuggest = () => {
           value: searchTerm,
           type: "free",
         });
+        search.sort = null;
       }
       dispatch(updateQuery(search));
       dispatch(fetchTracks(search));
