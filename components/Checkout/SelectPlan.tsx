@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Col, Row } from "react-bootstrap";
 
-const SelectPlan = ({ price, name, value, onClick }) => {
+const SelectPlan = ({ price, name, value, plan, isAnnual, onClick }) => {
   const [isHovering, setIsHovering] = useState(false);
 
   const handleMouseOver = () => {
@@ -35,7 +35,7 @@ const SelectPlan = ({ price, name, value, onClick }) => {
         <Col xs={6}>
           <h3 style={{ marginTop: 10, fontWeight: 600, width: "auto" }}>
             ${price}{" "}
-            <span style={{ fontSize: 16, fontWeight: 400 }}>/{value} </span>
+            <span style={{ fontSize: 16, fontWeight: 400 }}>/{value}{ plan }{ isAnnual && '*' } </span>
           </h3>
         </Col>
         {/* <Col md={1}></Col> */}
