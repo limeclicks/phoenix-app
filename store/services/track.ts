@@ -1,4 +1,4 @@
-import axios from "axios";
+import baseAxios from './baseAxios'
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import { groupBy, cloneDeep, compact, uniq, find } from "lodash";
@@ -40,8 +40,8 @@ export const fetchTracks = createAsyncThunk(
     let isSFX = window.location.pathname === "/sfx" ? "true" : "false";
     query = query + `&isSFX=${isSFX}`;
     
-    let response = await axios.get(
-      `/api/v1/tracks/?page=${search.page}&limit=${
+    let response = await baseAxios.get(
+      `/v1/tracks/?page=${search.page}&limit=${
         search.limit
       }&sort=${JSON.stringify(search.sort)}${query}`
     );
