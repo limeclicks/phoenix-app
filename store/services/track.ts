@@ -41,7 +41,7 @@ export const fetchTracks = createAsyncThunk(
     query = query + `&isSFX=${isSFX}`;
     
     let response = await axios.get(
-      `/v1/tracks/?page=${search.page}&limit=${
+      `/api/v1/tracks/?page=${search.page}&limit=${
         search.limit
       }&sort=${JSON.stringify(search.sort)}${query}`
     );
