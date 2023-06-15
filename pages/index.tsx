@@ -52,6 +52,7 @@ import { useRouter } from "next/router";
 import { useContext, useEffect, useState, useRef, SetStateAction } from "react";
 import { random } from "lodash";
 import { curated } from "../store/services/playlist";
+import LinkSearch from "../components/Search/LinkSearch";
 const imagess = [Sample1, Sample2, Sample3, mood1, mood2, mood4];
 const images = [
   slick001,
@@ -105,14 +106,30 @@ const Home: NextPage = () => {
   const { playlists } = useSelector((state: RootState) => state.playList);
   const dispatch = useDispatch<AppDispatch>();
 
-  // let genresArray = [];
-  // let vocalsArray = [];
+  let genresArray = [
+    { id: 1, value: "Ambient" },
+    { id: 2, value: "Avant-Garde" },
+    { id: 3, value: "Bluegras" },
+    { id: 4, value: "Blues" },
+    { id: 5, value: "Cajun" },
+    { id: 6, value: "Electronic" },
+  ];
+  let vocalsArray = [
+    { id: 1, value: "A Cappella" },
+    { id: 2, value: "Background" },
+    { id: 3, value: "Choral" },
+    { id: 4, value: "Female" },
+    { id: 5, value: "Male" },
+  ];
 
   const [step1, setStep1] = useState("");
   const [step2, setStep2] = useState("");
   const [step3, setStep3] = useState("");
   const [imageIndex, setImageIndex] = useState(0);
   const [videoPlay, setVideoPlay] = useState(false);
+  const [genre, setGenre] = useState("");
+  const [vocal, setVocal] = useState("");
+
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -255,12 +272,26 @@ const Home: NextPage = () => {
     },
   };
 
+  const handleGenreChange = async (e) => {
+    setGenre(e.target.value);
+  };
+
+  const handleVocalsChange = async (e) => {
+    setVocal(e.target.value);
+  };
+
   return (
     <>
       <Head>
         <title>Find & License Remarkable Music | Audiosocket</title>
-        <meta name="description" content="Audiosocket makes finding and licensing great music simple. Built for creators, trusted by the world's biggest brands and top Hollywood studios." />
-        <meta name="keywords" content="music licensing, music for videos, independent artists, sync licensing, royalty-free music, ad music, film music, production music, music for content creators" />
+        <meta
+          name="description"
+          content="Audiosocket makes finding and licensing great music simple. Built for creators, trusted by the world's biggest brands and top Hollywood studios."
+        />
+        <meta
+          name="keywords"
+          content="music licensing, music for videos, independent artists, sync licensing, royalty-free music, ad music, film music, production music, music for content creators"
+        />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
 
@@ -284,8 +315,8 @@ const Home: NextPage = () => {
             <p>
               Audiosocket makes finding and licensing great music simple. Use
               our Search Guides below to start your journey or get started now.
-              <Link href='/search' className="btnMainLarge stickyBtn" style={{ display: 'block', width: '200px', textAlign: 'center', marginTop: '20px' }} >Search Now</Link>
             </p>
+            <LinkSearch />
             <div className="brandsStrip">
               <h2>Built for creators, trusted by world-class brands.</h2>
               <Image src={amazon} alt="Amazon" className="heroBrand" />
@@ -421,20 +452,21 @@ const Home: NextPage = () => {
                     <div className="stepContent selectOption">
                       <Form>
                         <Form.Label className="stepsLabel">
-                          Select Genre : <span>Electronic</span>
+                          Select Genre : <span>{genre}</span>
                         </Form.Label>
                         <div className="roundedForm">
-                          {/* <select
-                            aria-label='Default select example'
-                            className='form-control circularInput'
-                            onChange={(e) => handleFiltersKeywordStep1(e)}>
-                            <option>Select Genre</option>
-                            {/* {genresArray.map((filter) => (
-                              <option key={filter.id} value={filter.name}>
-                                {filter.name}
+                          <select
+                            aria-label="Default select example"
+                            className="form-control circularInput"
+                            onChange={handleGenreChange}
+                            placeholder="Select Genre"
+                          >
+                            {genresArray.map((filter) => (
+                              <option key={filter.id} value={filter.value}>
+                                {filter.value}
                               </option>
-                            ))} 
-                          </select> */}
+                            ))}
+                          </select>
 
                           <div className="circularBtn">
                             <svg
@@ -494,23 +526,23 @@ const Home: NextPage = () => {
                     <div className="stepContent">
                       <Form className="newThemeRadio">
                         <Form.Label className="stepsLabel">
-                          Select Vocals : <span>Male</span>
+                          Select Vocals : <span>{vocal}</span>
                         </Form.Label>
-                        {/* {["radio"].map((type) => (
+                        {["radio"].map((type) => (
                           <div key={`inline-${type}`}>
                             {vocalsArray.map((filter) => (
                               <Form.Check
                                 key={filter.id}
-                                label={filter.name}
-                                name='group1'
+                                label={filter.value}
+                                name="group1"
                                 type={type}
                                 id={`inline-${filter.id}-1`}
-                                value={filter.name}
-                                onClick={(e) => handleFiltersKeywordStep2(e)}
+                                value={filter.value}
+                                onClick={handleVocalsChange}
                               />
                             ))}
                           </div>
-                        ))} */}
+                        ))}
                       </Form>
                     </div>
                   </div>
@@ -528,62 +560,65 @@ const Home: NextPage = () => {
                           Add “David Guetta”” in keyword search.
                         </Form.Label>
                         <div className="roundedForm">
-                          {/* <Form.Control
-                            type='text'
-                            className='circularInput'
-                            placeholder='Enter David Guetta'
+                          <Form.Control
+                            type="text"
+                            className="circularInput"
+                            placeholder="Enter David Guetta"
                             onChange={(e) => handleFiltersKeywordStep3(e)}
-                          /> */}
-                          {/* <Button
-                            variant='default'
-                            type='submit'
-                            className='circularBtn'
-                            onClick={() => handleSubmit()}>
+                          />
+                          <Button
+                            variant="default"
+                            type="submit"
+                            className="circularBtn"
+                            onClick={() => handleSubmit()}
+                          >
                             <svg
-                              xmlns='http://www.w3.org/2000/svg'
-                              width='15.014'
-                              height='12.278'
-                              viewBox='0 0 15.014 12.278'>
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="15.014"
+                              height="12.278"
+                              viewBox="0 0 15.014 12.278"
+                            >
                               <g
-                                id='Group_16'
-                                data-name='Group 16'
-                                transform='translate(1 10.864) rotate(-90)'>
+                                id="Group_16"
+                                data-name="Group 16"
+                                transform="translate(1 10.864) rotate(-90)"
+                              >
                                 <path
-                                  id='Shape_1938'
-                                  data-name='Shape 1938'
-                                  d='M0,0V12.6'
-                                  transform='translate(4.725 0)'
-                                  fill='none'
-                                  stroke='#313438'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='2'
+                                  id="Shape_1938"
+                                  data-name="Shape 1938"
+                                  d="M0,0V12.6"
+                                  transform="translate(4.725 0)"
+                                  fill="none"
+                                  stroke="#313438"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="2"
                                 />
                                 <path
-                                  id='Shape_1939'
-                                  data-name='Shape 1939'
-                                  d='M4.725,4.725,0,0'
-                                  transform='translate(0 7.875)'
-                                  fill='none'
-                                  stroke='#313438'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='2'
+                                  id="Shape_1939"
+                                  data-name="Shape 1939"
+                                  d="M4.725,4.725,0,0"
+                                  transform="translate(0 7.875)"
+                                  fill="none"
+                                  stroke="#313438"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="2"
                                 />
                                 <path
-                                  id='Shape_1940'
-                                  data-name='Shape 1940'
-                                  d='M0,4.725,4.725,0'
-                                  transform='translate(4.725 7.875)'
-                                  fill='none'
-                                  stroke='#313438'
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='2'
+                                  id="Shape_1940"
+                                  data-name="Shape 1940"
+                                  d="M0,4.725,4.725,0"
+                                  transform="translate(4.725 7.875)"
+                                  fill="none"
+                                  stroke="#313438"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="2"
                                 />
                               </g>
                             </svg>
-                          </Button> */}
+                          </Button>
                         </div>
                       </Form>
                     </div>

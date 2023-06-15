@@ -3391,7 +3391,7 @@ section {
   .tabsContainer {
     position: relative;
     padding: 100px 0;
-    min-height: 840px;
+    min-height: 1100px;
 
     .tabs {
       @include flexbox;
@@ -4482,6 +4482,9 @@ input[type="file"]::file-selector-button {
 
     &.outline {
       border: 1px solid $darkGrey;
+    }
+    &.default {
+      background-color: white;
     }
   }
 
