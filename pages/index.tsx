@@ -316,7 +316,9 @@ const Home: NextPage = () => {
               Audiosocket makes finding and licensing great music simple. Use
               our Search Guides below to start your journey or get started now.
             </p>
-            <LinkSearch />
+            <div style={{ maxWidth: 580 }}>
+              <LinkSearch />
+            </div>
             <div className="brandsStrip">
               <h2>Built for creators, trusted by world-class brands.</h2>
               <Image src={amazon} alt="Amazon" className="heroBrand" />
@@ -551,76 +553,17 @@ const Home: NextPage = () => {
                       <h5>Step 3 :</h5>
                     </div>
                     <div className="stepContent">
-                      <Form
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                        }}
-                      >
-                        <Form.Label className="stepsLabel">
-                          Add “David Guetta”” in keyword search.
-                        </Form.Label>
-                        <div className="roundedForm">
-                          <Form.Control
-                            type="text"
-                            className="circularInput"
-                            placeholder="Enter David Guetta"
-                            onChange={(e) => handleFiltersKeywordStep3(e)}
-                          />
-                          <Button
-                            variant="default"
-                            type="submit"
-                            className="circularBtn"
-                            onClick={() => handleSubmit()}
-                          >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="15.014"
-                              height="12.278"
-                              viewBox="0 0 15.014 12.278"
-                            >
-                              <g
-                                id="Group_16"
-                                data-name="Group 16"
-                                transform="translate(1 10.864) rotate(-90)"
-                              >
-                                <path
-                                  id="Shape_1938"
-                                  data-name="Shape 1938"
-                                  d="M0,0V12.6"
-                                  transform="translate(4.725 0)"
-                                  fill="none"
-                                  stroke="#313438"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth="2"
-                                />
-                                <path
-                                  id="Shape_1939"
-                                  data-name="Shape 1939"
-                                  d="M4.725,4.725,0,0"
-                                  transform="translate(0 7.875)"
-                                  fill="none"
-                                  stroke="#313438"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth="2"
-                                />
-                                <path
-                                  id="Shape_1940"
-                                  data-name="Shape 1940"
-                                  d="M0,4.725,4.725,0"
-                                  transform="translate(4.725 7.875)"
-                                  fill="none"
-                                  stroke="#313438"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth="2"
-                                />
-                              </g>
-                            </svg>
-                          </Button>
-                        </div>
-                      </Form>
+                      <p className="stepsLabel">
+                        Add “David Guetta”” in keyword search.
+                      </p>
+                      <div className="roundedForm" style={{ minWidth: 300 }}>
+                        <LinkSearch
+                          placeholder="David Guetta"
+                          filtersAndKeyswords={true}
+                          vocal={vocal}
+                          genre={genre}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -878,22 +821,9 @@ const Home: NextPage = () => {
                       royalty-free, we can find tracks for you to license based
                       on your track.
                     </p>
-                    <a href="" className="tryOut">
-                      Try it Out
-                    </a>
-                    <Form.Group
-                      controlId="formFile"
-                      className="uploadComponent"
-                    >
-                      <Form.Label>
-                        Chose an mp3 or WAV file from your computer to get
-                        results within seconds!
-                      </Form.Label>
-                      {/* <Form.Control
-                        type='file'
-                        onChange={(e) => handleUploadTrack(e)}
-                      /> */}
-                    </Form.Group>
+                  </div>
+                  <div className="text-center">
+                    <button className="btn btnMainLarge">Get Started</button>
                   </div>
                 </div>
               </div>
@@ -1033,24 +963,7 @@ const Home: NextPage = () => {
                     <a href="" className="tryOut">
                       Try it Out
                     </a>
-                    <Form
-                      className="stickySearch"
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                      }}
-                    >
-                      <Form.Control
-                        type="text"
-                        placeholder="Paste in a YouTube link or Spotify song link"
-                      />
-                      {/* <Button
-                        variant='default'
-                        type='submit'
-                        className='btnMainLarge stickyBtn'
-                        onClick={(e) => handleAimsSearch(e)}>
-                        Search
-                      </Button> */}
-                    </Form>
+                    <LinkSearch />
                   </div>
                 </div>
               </div>

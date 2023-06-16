@@ -3,59 +3,75 @@ import React, { MouseEventHandler, useState } from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 
-const LinkSearch = () => {
+const LinkSearch = ({
+  placeholder = "Enter a keyword, YouTube link, or Spotify song link…",
+  genre,
+  vocal,
+  filtersAndKeyswords = false,
+}) => {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState("");
 
   const handleSearch = (e: any) => {
     e.preventDefault();
-    let query = { key: searchValue, value: searchValue, type: "" };
+    let query = [{ key: searchValue, value: searchValue, type: "" }] as any[];
     if (searchValue.includes("http")) {
-      query.type = "similar";
+      query[0].type = "similar";
     } else {
-      query.type = "free";
+      query[0].type = "free";
+    }
+    if (filtersAndKeyswords) {
+      query.push(
+        {
+          SFXcount: 0,
+          _id: "63d75f5ba2ab1faad3d7fc1d",
+          key: vocal,
+          value: vocal.toLowerCase(),
+          type: "vocals",
+          count: 147,
+          meta: [],
+          __v: 0,
+        },
+        {
+          SFXcount: 0,
+          _id: "63d75f57a2ab1faad3d7fbb7",
+          key: genre,
+          value: genre.toLowerCase(),
+          type: "genres",
+          count: 625,
+          __v: 0,
+        }
+      );
     }
     router.push(
-      `https://www.audiosocket.net/search?query=[${JSON.stringify(
+      `https://www.audiosocket.net/search?query=${JSON.stringify(
         query
-      )}]&sort=null`
+      )}&sort=null`
     );
   };
   return (
-    <Form className="footerForm" style={{ width: 580 }}>
-      <div className="roundedForm">
-        <Form.Control
-          style={{ height: 45 }}
-          type="text"
-          className="circularInput default"
-          placeholder="Enter a keyword, YouTube link, or Spotify song link…"
-          value={searchValue}
-          onChange={(e) => {
-            setSearchValue(e.target.value);
-          }}
-        />
-        <Button
-          variant="default"
-          type="submit"
-          style={{
-            position: "absolute",
-            top: "49%",
-            right: 1,
-            transform: "translateY(-49%)",
-            backgroundColor: "#c1d72e",
-            padding: "9px 33px",
-            borderRadius: 29,
-            lineHeight: "20px",
-            height: 44,
-            fontSize: 16,
-            fontWeight: 500,
-            color: "#1a1c1d",
-          }}
-          onClick={handleSearch}
-        >
-          Search
-        </Button>
-      </div>
+    <Form
+      className="stickySearch"
+      onSubmit={(e) => {
+        e.preventDefault();
+      }}
+    >
+      <Form.Control
+        type="text"
+        placeholder={placeholder}
+        value={searchValue}
+        onChange={(e) => {
+          setSearchValue(e.target.value);
+        }}
+      />
+      <Button
+        variant="default"
+        type="submit"
+        className="btnMainLarge stickyBtn"
+        onClick={(e) => handleSearch(e)}
+      >
+        Search
+      </Button>
     </Form>
   );
 };
