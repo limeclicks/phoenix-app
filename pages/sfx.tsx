@@ -107,7 +107,7 @@ const SFX: NextPage = () => {
             <>
               <Row style={{ marginBottom: "25px" }}>
                 <Col lg={9}>
-                  <h2 className="totalTracking">SFX({tracksRecords})</h2>
+                  <h2 className="totalTracking">SFX ({tracksRecords})</h2>
                 </Col>
                 <Col className="featuringTrack" lg={3}>
                   <SortBy />
