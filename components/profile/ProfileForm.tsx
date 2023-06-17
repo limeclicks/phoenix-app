@@ -144,7 +144,12 @@ const ProfileForm = () => {
               <h4 className="profileInput">Youtube URL</h4>
               <Form.Item
                 name="youtubeUrl"
-                // rules={[{ required: true, message: 'Enter your Youtube Url !' }]}
+                rules={[
+                  {
+                    pattern: /^(https?|ftp):\/\/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?\/(channel\/UC([a-zA-Z0-9_-]{22})|c\/[a-zA-Z0-9_-]+|user\/[a-zA-Z0-9_-]+)$/,
+                    message: 'Invalid YouTube channel URL!',
+                  }
+                ]}
               >
                 <Input className="inputProfile" placeholder="Enter here" />
               </Form.Item>

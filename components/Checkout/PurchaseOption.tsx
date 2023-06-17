@@ -100,6 +100,7 @@ const PurchaseOption = ({ type }) => {
                     }
                     name={planItem.name}
                     value={plan == "annually" ? "Month" : "Month"}
+                    isAnnual={plan == "annually"}
                     onClick={() => {
                       plan == "annually"
                         ? checkOutStripe(planItem.yearlyPriceID)
