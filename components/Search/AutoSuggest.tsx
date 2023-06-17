@@ -116,6 +116,7 @@ const AutoSuggest = () => {
         });
         search.sort = null;
       }
+      search.page = 1;
       dispatch(updateQuery(search));
       dispatch(fetchTracks(search));
       setTimeout(() => {
