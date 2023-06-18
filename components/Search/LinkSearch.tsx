@@ -21,8 +21,19 @@ const LinkSearch = ({
       query[0].type = "free";
     }
     if (filtersAndKeyswords) {
-      query.push(
-        {
+      if (genre != "") {
+        query.push({
+          SFXcount: 0,
+          _id: "63d75f57a2ab1faad3d7fbb7",
+          key: genre,
+          value: genre.toLowerCase(),
+          type: "genres",
+          count: 625,
+          __v: 0,
+        });
+      }
+      if (vocal != "") {
+        query.push({
           SFXcount: 0,
           _id: "63d75f5ba2ab1faad3d7fc1d",
           key: vocal,
@@ -31,17 +42,8 @@ const LinkSearch = ({
           count: 147,
           meta: [],
           __v: 0,
-        },
-        {
-          SFXcount: 0,
-          _id: "63d75f57a2ab1faad3d7fbb7",
-          key: genre,
-          value: genre.toLowerCase(),
-          type: "genres",
-          count: 625,
-          __v: 0,
-        }
-      );
+        });
+      }
     }
     router.push(
       `https://www.audiosocket.net/search?query=${JSON.stringify(
