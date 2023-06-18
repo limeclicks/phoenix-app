@@ -108,7 +108,6 @@ const Home: NextPage = () => {
 
   let genresArray = [
     { id: 1, value: "Ambient" },
-    { id: 2, value: "Avant-Garde" },
     { id: 3, value: "Bluegras" },
     { id: 4, value: "Blues" },
     { id: 5, value: "Cajun" },
@@ -463,6 +462,10 @@ const Home: NextPage = () => {
                             onChange={handleGenreChange}
                             placeholder="Select Genre"
                           >
+                            <option key="selectGenre" value="">
+                              {" "}
+                              Select Genre
+                            </option>
                             {genresArray.map((filter) => (
                               <option key={filter.id} value={filter.value}>
                                 {filter.value}
