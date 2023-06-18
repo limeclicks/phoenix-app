@@ -3,6 +3,7 @@ import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import Head from "next/head";
+import Image from "next/image";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { cloneDeep, sum } from "lodash";
 import playlist from "../../../styles/playlist.module.scss";
@@ -23,6 +24,7 @@ import SharePlaylist from "../../../components/Playlists/SharePlaylist";
 import { FaEdit } from "react-icons/fa";
 import { ITrack } from "../../../store/tracksSlice";
 import DownloadPlaylist from "../../../components/Playlists/DownloadPlaylist";
+import logo from "../../../images/logoAudiosocket.svg";
 
 const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
@@ -131,10 +133,18 @@ const Details: NextPage = () => {
               <div className={playlist.playlistInfo}>
                 <div className={playlist.playlistCard}>
                   <div className={playlist.imgSec}>
-                    <img
-                      src={current.thumbnail}
-                      style={{ width: "205px", height: "200px" }}
-                    />
+                    {current.thumbnail ? (
+                      <img
+                        src={current.thumbnail}
+                        style={{ width: "205px", height: "200px" }}
+                      />
+                    ) : (
+                      // @ts-ignore
+                      <Image
+                        src={logo}
+                        style={{ width: "185px", height: "185px", marginLeft: '5px' }}
+                      />
+                    )}
                     {/* <Image
                       src={current.thumbnail}
                       alt='image1'
