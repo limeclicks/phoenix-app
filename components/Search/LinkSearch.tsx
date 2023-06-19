@@ -14,11 +14,14 @@ const LinkSearch = ({
 
   const handleSearch = (e: any) => {
     e.preventDefault();
-    let query = [{ key: searchValue, value: searchValue, type: "" }] as any[];
-    if (searchValue.includes("http")) {
-      query[0].type = "similar";
-    } else {
-      query[0].type = "free";
+    let query: ISearchQuery[] = [];
+    if (searchValue != "") {
+      query.push({ key: searchValue, value: searchValue, type: "" });
+      if (searchValue.includes("http")) {
+        query[0].type = "similar";
+      } else {
+        query[0].type = "free";
+      }
     }
     if (filtersAndKeyswords) {
       if (genre != "") {
@@ -77,5 +80,16 @@ const LinkSearch = ({
     </Form>
   );
 };
+
+interface ISearchQuery {
+  SFXcount?: number;
+  _id?: string;
+  key: string;
+  value: string;
+  type?: string;
+  count?: number;
+  meta?: [];
+  __v?: number;
+}
 
 export default LinkSearch;
