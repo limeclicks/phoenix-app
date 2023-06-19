@@ -56,9 +56,9 @@ const PlayListDrawer = () => {
       const tempFilterPlaylist = filter(
         cloneDeep(existingPlaylists),
         (playlist) => {
-          if (playlist.type === "music") {
+          // if (playlist.type === "music") {
             return playlist;
-          }
+          // }
         }
       );
       // @ts-ignore

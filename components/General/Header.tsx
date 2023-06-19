@@ -14,6 +14,8 @@ import { setStatus } from "../../store/authSlice";
 import { setLoadingStatus } from "../../store/storesSlice";
 import { fetchStore } from "../../store/services/stores";
 import { InfinitySpin } from "react-loader-spinner";
+import { cloneDeep } from "lodash";
+import { updateQuery } from "../../store/searchSlice";
 
 function Header() {
   // const { isOpen, setIsOpen } = useState(false);
@@ -21,6 +23,7 @@ function Header() {
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => state.auth);
   const { loading, store } = useSelector((state: RootState) => state.stores);
+  let search = cloneDeep(useSelector((state: RootState) => state.search));
 
   useEffect(() => {
     if (!loading && !store) {
@@ -32,6 +35,13 @@ function Header() {
       }
     }
   }, []);
+
+  const RefreshTo = (path) => {
+    search.query = [];
+    search.sort = { featured: -1, createdAt: -1 };
+    dispatch(updateQuery(search));
+    router.push(path, undefined, { shallow: true });
+  };
 
   const playlistRoutes = ["/curatedplaylist", "/myplaylists", "/creatorkit"];
   return (
@@ -86,24 +96,24 @@ function Header() {
                 className="closeConditional"
               />
               <Nav.Link eventKey="1">
-                <Link
-                  href="/search"
+                <a
+                  onClick={() => RefreshTo("/search")}
                   className={`${
                     router.pathname.toLowerCase() === "/search" ? "active" : ""
                   }`}
                 >
                   Music
-                </Link>
+                </a>
               </Nav.Link>
               <Nav.Link eventKey="2">
-                <Link
-                  href="/sfx"
+                <a
+                  onClick={() => RefreshTo("/sfx")}
                   className={`${
                     router.pathname.toLowerCase() === "/sfx" ? "active" : ""
                   }`}
                 >
                   SFX
-                </Link>
+                </a>
               </Nav.Link>
               <NavDropdown
                 title="Playlists"

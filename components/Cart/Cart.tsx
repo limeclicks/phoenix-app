@@ -210,9 +210,13 @@ const Cart = ({}) => {
                 Total:
                 <strong>
                   $
-                  {sumBy(items, (item) => {
-                    return item.license.price;
-                  })}
+                  {((sum) => {
+                    return typeof sum === "number" ? sum.toFixed(2) : "0.00";
+                  })(
+                    sumBy(items, (item) => {
+                      return item.license ? item.license.price : 0;
+                    })
+                  )}
                 </strong>
               </span>
             </div>

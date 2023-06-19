@@ -137,110 +137,120 @@ const AuthControl = () => {
                   <span>Sign Out</span>
                 </NavDropdown.Item>
               </NavDropdown>
-              <Nav.Link
-                href="/cart"
-                className={`cartItem${
-                  router.pathname.toLowerCase() === "/cart" ? " active" : ""
-                }`}
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="22.994"
-                  height="23.024"
-                  viewBox="0 0 17.994 17.024"
+              <Nav.Item>
+                <Link
+                  href="/cart"
+                  className={`cartItem${
+                    router.pathname.toLowerCase() === "/cart" ? " active" : ""
+                  }`}
                 >
-                  <g id="icon-cart" transform="translate(0.5 0.5)">
-                    <g
-                      id="Group_155"
-                      data-name="Group 155"
-                      transform="translate(0)"
-                    >
-                      <g id="shopping-cart-add">
-                        <path
-                          id="Oval_67"
-                          data-name="Oval 67"
-                          d="M255.607,1411.542a1.047,1.047,0,1,0-1.108-1.045A1.078,1.078,0,0,0,255.607,1411.542Z"
-                          transform="translate(-250.067 -1397.608)"
-                          fill="none"
-                          stroke="#fff"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1"
-                        />
-                        <path
-                          id="Shape_1172"
-                          data-name="Shape 1172"
-                          d="M248.5,1392.452h2a.732.732,0,0,1,.72.537l2.822,11.306H257"
-                          transform="translate(-248.5 -1392.452)"
-                          fill="none"
-                          stroke="#fff"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1"
-                        />
-                        <path
-                          id="Shape_1173"
-                          data-name="Shape 1173"
-                          d="M265.656,1401.62l.8-2.251a.663.663,0,0,0-.1-.628.753.753,0,0,0-.6-.289H253.412"
-                          transform="translate(-249.783 -1394.272)"
-                          fill="none"
-                          stroke="#fff"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1"
-                        />
-                        <path
-                          id="Shape_1174"
-                          data-name="Shape 1174"
-                          d="M255.293,1406.452h3.459"
-                          transform="translate(-250.274 -1396.698)"
-                          fill="none"
-                          stroke="#fff"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1"
-                        />
-                        <path
-                          id="Oval_68"
-                          data-name="Oval 68"
-                          d="M265.2,1412.419a3.489,3.489,0,1,0-3.694-3.483A3.594,3.594,0,0,0,265.2,1412.419Z"
-                          transform="translate(-251.895 -1396.395)"
-                          fill="none"
-                          stroke="#fff"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1"
-                        />
-                        <path
-                          id="Shape_1175"
-                          data-name="Shape 1175"
-                          d="M266.5,1408.452v2.787"
-                          transform="translate(-253.201 -1397.305)"
-                          fill="none"
-                          stroke="#fff"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1"
-                        />
-                        <path
-                          id="Shape_1176"
-                          data-name="Shape 1176"
-                          d="M264.5,1410.452h2.955"
-                          transform="translate(-252.679 -1397.912)"
-                          fill="none"
-                          stroke="#fff"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1"
-                        />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22.994"
+                    height="23.024"
+                    viewBox="0 0 17.994 17.024"
+                  >
+                    <g id="icon-cart" transform="translate(0.5 0.5)">
+                      <g
+                        id="Group_155"
+                        data-name="Group 155"
+                        transform="translate(0)"
+                      >
+                        <g id="shopping-cart-add">
+                          <path
+                            id="Oval_67"
+                            data-name="Oval 67"
+                            d="M255.607,1411.542a1.047,1.047,0,1,0-1.108-1.045A1.078,1.078,0,0,0,255.607,1411.542Z"
+                            transform="translate(-250.067 -1397.608)"
+                            fill="none"
+                            stroke="#fff"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                          <path
+                            id="Shape_1172"
+                            data-name="Shape 1172"
+                            d="M248.5,1392.452h2a.732.732,0,0,1,.72.537l2.822,11.306H257"
+                            transform="translate(-248.5 -1392.452)"
+                            fill="none"
+                            stroke="#fff"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                          <path
+                            id="Shape_1173"
+                            data-name="Shape 1173"
+                            d="M265.656,1401.62l.8-2.251a.663.663,0,0,0-.1-.628.753.753,0,0,0-.6-.289H253.412"
+                            transform="translate(-249.783 -1394.272)"
+                            fill="none"
+                            stroke="#fff"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                          <path
+                            id="Shape_1174"
+                            data-name="Shape 1174"
+                            d="M255.293,1406.452h3.459"
+                            transform="translate(-250.274 -1396.698)"
+                            fill="none"
+                            stroke="#fff"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                          <path
+                            id="Oval_68"
+                            data-name="Oval 68"
+                            d="M265.2,1412.419a3.489,3.489,0,1,0-3.694-3.483A3.594,3.594,0,0,0,265.2,1412.419Z"
+                            transform="translate(-251.895 -1396.395)"
+                            fill="none"
+                            stroke="#fff"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                          <path
+                            id="Shape_1175"
+                            data-name="Shape 1175"
+                            d="M266.5,1408.452v2.787"
+                            transform="translate(-253.201 -1397.305)"
+                            fill="none"
+                            stroke="#fff"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                          <path
+                            id="Shape_1176"
+                            data-name="Shape 1176"
+                            d="M264.5,1410.452h2.955"
+                            transform="translate(-252.679 -1397.912)"
+                            fill="none"
+                            stroke="#fff"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1"
+                          />
+                        </g>
                       </g>
                     </g>
-                  </g>
-                </svg>
-                {items.length > 0 && (
-                  <span className="cartBadge">{items.length}</span>
-                )}
-              </Nav.Link>
+                  </svg>
+                  {items.length > 0 && (
+                    <span
+                      className="cartBadge"
+                      style={{
+                        marginTop: "-8px",
+                        marginLeft: "-2px",
+                      }}
+                    >
+                      {items.length}
+                    </span>
+                  )}
+                </Link>
+              </Nav.Item>
             </>
           ) : (
             <>

@@ -7,7 +7,7 @@ const Back = ({ onClick }) => {
       style={{
         fontSize: 14,
         fontWeight: 500,
-        margin: "50px 0px",
+        margin: "30px 0px",
         cursor: "pointer",
       }}
       onClick={onClick}
