@@ -38,11 +38,19 @@ const Audio = () => {
   const player = useRef();
 
   useEffect(() => {
-    if (seekTo !== 0) {
+    // Add a guard clause to return early if seekTo is undefined
+    if (seekTo === undefined || seekTo === 0) return;
+  
+    // Ensure the audio element and its metadata have loaded
+    if (
+      player.current &&
       // @ts-ignore
-      player.current.audio.current.currentTime =
-        // @ts-ignore
-        player.current.audio.current.duration * seekTo;
+      player.current.audio.current &&
+      // @ts-ignore
+      isFinite(player.current.audio.current.duration)
+    ) {
+      // @ts-ignore
+      player.current.audio.current.currentTime = player.current.audio.current.duration * seekTo;
       dispatch(updateSeekTo(0));
     }
   }, [seekTo]);
