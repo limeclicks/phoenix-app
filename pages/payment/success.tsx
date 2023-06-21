@@ -40,7 +40,7 @@ const Success: NextPage = () => {
           </p>
           <p style={{ marginBottom: 20 }}>
             You will receive an email confirming your new subscription and tips
-            to get started
+            to get started.
           </p>
           <p style={{ marginBottom: 20 }}>
             If you are monetizing your Channel on YouTube, we recommend adding
@@ -53,7 +53,7 @@ const Success: NextPage = () => {
               Add Youtube URL
             </Link>
             <Link className="btn btnMainLarge m-1" href="/playlists/list/all">
-              Explore Our Artists
+              Explore our Playlists
             </Link>
           </div>
         </div>
