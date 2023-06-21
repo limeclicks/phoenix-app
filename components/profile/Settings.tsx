@@ -8,6 +8,7 @@ import userStyle from "../../styles/User.module.scss";
 import { setLoadingStatus } from "../../store/authSlice";
 import { updateProfile } from "../../store/services/auth";
 import { isEmpty } from "lodash";
+import { setDrawerStatus } from "../../store/checkoutSlice";
 
 const Settings = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -33,6 +34,13 @@ const Settings = () => {
     console.log("Failed:", errorInfo);
   };
 
+  const needCheckoutDrawer = () => {
+    return (
+      user?.stripeSubscriptionStatus != "active" &&
+      window.location.hostname === process.env.ownStoreUrl
+    );
+  };
+
   return (
     <div>
       {user && (
@@ -53,6 +61,11 @@ const Settings = () => {
               disabled={isEmpty(user.youtubeUrl)}
               checked={youtubeWhiteListing}
               onChange={setYoutubeWhiteListing}
+              onClick={() => {
+                if (needCheckoutDrawer()) {
+                  dispatch(setDrawerStatus(true));
+                }
+              }}
             />
             <span className="profile-settings-switch-span">
               YouTube whitelisting Enabled
