@@ -793,7 +793,7 @@ const Home: NextPage = () => {
                 </div>
                 <div className="tabHeading">
                   <h3>Upload a track for reference.</h3>
-                  <p>Upload your own track to find similar tracks.</p>
+                  <p>Upload your own track to find similar songs.</p>
                 </div>
               </div>
               <div className="tabsContent">
@@ -821,13 +821,13 @@ const Home: NextPage = () => {
                   <div className="outOfScenario">
                     <h5>Upload a reference track</h5>
                     <p>
-                      If you have a track that sounds about right but isn’t
-                      royalty-free, we can find tracks for you to license based
-                      on your track.
+                      If you have a track that sounds about right but isn't
+                      available for your needs, we can find similar songs for
+                      you to license based on your reference track.
                     </p>
-                  </div>
-                  <div className="text-center">
-                    <button className="btn btnMainLarge">Get Started</button>
+                    <div className="text-center" style={{marginTop: '20px'  }}  onClick={handleSearchCatalog} >
+                      <button className="btn btnMainLarge">Try It Out!</button>
+                    </div>
                   </div>
                 </div>
               </div>
