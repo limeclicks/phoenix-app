@@ -21,9 +21,12 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
       dispatch(setTrack(track));
     } else {
       Report.failure(
-        "Alert",
-        "You must have subscription to be able to download a track.",
-        "Ok"
+        "Oops!",
+        "It doesn't look like you have permission to download tracks. To download, you need to have an active subscription or a professional account. If you have one and still cannot download, please contact <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
+        "Close",
+        {
+          plainText: false
+        }
       );
     }
   };

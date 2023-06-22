@@ -86,8 +86,8 @@ const DownloadPlaylist = () => {
         });
     } else {
       api["error"]({
-        message: "Not Allowed!",
-        description: "You are not allowed to download content.",
+        message: "Oops!",
+        description: "It doesn't look like you have permission to download tracks. To download, you need to have an active subscription or a professional account. If you have one and still cannot download, please contact storefront@audiosocket.com. Thank you!",
       });
     }
   };
