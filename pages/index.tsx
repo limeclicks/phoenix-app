@@ -821,7 +821,7 @@ const Home: NextPage = () => {
                   <div className="outOfScenario">
                     <h5>Upload a reference track</h5>
                     <p>
-                      If you have a track that sounds about right but isn't
+                      If you have a track that sounds about right but isn&#39;t
                       available for your needs, we can find similar songs for
                       you to license based on your reference track.
                     </p>
