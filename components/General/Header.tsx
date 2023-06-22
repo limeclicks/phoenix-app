@@ -15,7 +15,10 @@ import { fetchStore } from "../../store/services/stores";
 import { InfinitySpin } from "react-loader-spinner";
 import { cloneDeep } from "lodash";
 import { updateQuery } from "../../store/searchSlice";
-import { localStoreGet } from "../../store/services/baseAxios";
+import {
+  localStoreGet,
+  localStoreDelete,
+} from "../../store/services/baseAxios";
 
 function Header() {
   const router = useRouter();
@@ -36,11 +39,16 @@ function Header() {
   }, []);
 
   useEffect(() => {
-    if (user && user.store && window.location.hostname !== user.store.vanityUrl) {
+    if (
+      user &&
+      user.store &&
+      window.location.hostname !== user.store.vanityUrl
+    ) {
       let url = new URL(window.location.href);
       url.host = user.store.vanityUrl;
-      const token = localStoreGet('audioSocketToken') || '';
-      url.searchParams.set('fingerPrintForMove', token); 
+      const token = localStoreGet("audioSocketToken") || "";
+      url.searchParams.set("fingerPrintForMove", token);
+      localStoreDelete("audioSocketToken");
       router.push(url.href);
     }
   }, [user]);
