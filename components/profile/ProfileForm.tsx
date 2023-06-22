@@ -139,7 +139,7 @@ const ProfileForm = () => {
                   overlay={
                     <Tooltip>
                       Please copy / paste your full YouTube channel here. You
-                      must see the word 'channel' in the URL as seen in this
+                      must see the word &#39;channel&#39; in the URL as seen in this
                       example: https://www.youtube.com/channel/UC4T7FyXI4_mshXbofn6ivGg.
                       YouTube shortened channel links or handles will not work
                       for whitelisting.
