@@ -7,6 +7,7 @@ import AuthRequired from "../Auth/AuthRequired";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import { setPopupStatus, setTrack } from "../../store/downloadSlice";
+import { setDrawerStatus } from "../../store/checkoutSlice";
 
 const DownloadIcon = ({ track }: { track: ITrack }) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -20,14 +21,21 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
       dispatch(setPopupStatus(true));
       dispatch(setTrack(track));
     } else {
-      Report.failure(
-        "Oops!",
-        "It doesn't look like you have permission to download tracks. To download, you need to have an active subscription or a professional account. If you have one and still cannot download, please contact <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
-        "Close",
-        {
-          plainText: false
-        }
-      );
+      if (
+        typeof window !== "undefined" &&
+        window.location.hostname != process.env.ownStoreUrl
+      ) {
+        Report.failure(
+          "Oops!",
+          "It doesn't look like you have permission to download tracks. To download, you need to have an active subscription or a professional account. If you have one and still cannot download, please contact <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
+          "Close",
+          {
+            plainText: false,
+          }
+        );
+      } else {
+        dispatch(setDrawerStatus(true));
+      }
     }
   };
 
