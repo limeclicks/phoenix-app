@@ -650,17 +650,18 @@ const Home: NextPage = () => {
                   </svg>
                 </div>
                 <div className="tabHeading">
-                  <h3>Curated Playlists &amp; Creator Kits.</h3>
+                  {/* &amp; Creator Kits. */}
+                  <h3>Curated Playlists </h3>
                   <p>
-                    Find inspiration using our professionally curated playlists
-                    &amp; creators kits.
+                    Find inspiration using our professionally curated playlists.
                   </p>
                 </div>
               </div>
               <div className="tabsContent">
                 <div className="tabsInnerContent">
                   <div className="searchvideoSection">
-                    <p>Watch the curated playlists &amp; creator kits guide.</p>
+                    {/* &amp; creator kits guide */}
+                    <p>Watch the curated playlists.</p>
                     <div className="videoContainer" onClick={togglePlay}>
                       <span></span>
                       <video poster="./creatorKits.png" controls>
@@ -684,7 +685,7 @@ const Home: NextPage = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="outOfScenario">
+                  {/* <div className="outOfScenario">
                     <h5>Creator Kits</h5>
                     <p>
                       Creator Kits include everything you need to add audio to
@@ -700,7 +701,7 @@ const Home: NextPage = () => {
                         Go to Creator Kits
                       </button>
                     </div>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </div>
@@ -1193,7 +1194,7 @@ const Home: NextPage = () => {
               </div>
             </div>
           </div>
-          <div className="singleLicenseOffer homeColorTrend">
+          {/* <div className="singleLicenseOffer homeColorTrend">
             <div className="fixed-container">
               <div className="licenseHeading">
                 <h3>We also offer single-use licenses.</h3>
@@ -1298,7 +1299,7 @@ const Home: NextPage = () => {
                 </Button>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 
