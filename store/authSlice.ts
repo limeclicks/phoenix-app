@@ -12,6 +12,13 @@ import {
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
 
+interface IStore {
+  _id: string;
+  name: string;
+  vanityUrl: string;
+  active: boolean;  
+}
+
 interface IUser {
   _id: string;
   email: string;
@@ -30,7 +37,7 @@ interface IUser {
   active: boolean;
   canDownload: boolean;
   canLicense: boolean;
-  store: string;
+  store: IStore;
   license: string;
   stripePriceId: string;
   stripeSubscriptionStatus: string;

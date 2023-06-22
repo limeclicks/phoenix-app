@@ -1,40 +1,51 @@
-import axios from "axios"
+import axios from "axios";
+import { isEmpty } from "lodash";
 
 export const localStoreSave = (key: string, value: string) => {
-  if (typeof window !== 'undefined') {
-    return localStorage.setItem(key, value)
+  if (typeof window !== "undefined") {
+    return localStorage.setItem(key, value);
   }
-}
+};
 
 export const localStoreGet = (key: string) => {
-  if (typeof window !== 'undefined') {
-    return localStorage.getItem(key)
+  if (typeof window !== "undefined") {
+    return localStorage.getItem(key);
   }
-}
+};
 
 export const localStoreDelete = (key: string) => {
-  if (typeof window !== 'undefined') {
-    return localStorage.removeItem(key)
+  if (typeof window !== "undefined") {
+    return localStorage.removeItem(key);
   }
-}
+};
 
 let baseAxios = axios.create({
   baseURL: process.env.baseUrl,
   headers: {
     common: {
       "Access-Control-Allow-Origin": "*",
-      'Content-Type': 'application/json'
-    }
-  }
-})
+      "Content-Type": "application/json",
+    },
+  },
+});
 
 // Request interceptor to add Authorization header
 baseAxios.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('audioSocketToken');
+    let token = localStorage.getItem("audioSocketToken");
+    if (
+      isEmpty(token) &&
+      window &&
+      window.location &&
+      window.location.href.includes("fingerPrintForMove")
+    ) {
+      let url = new URL(window.location.href);
+      token = url.searchParams.get('fingerPrintForMove') || '';
+      localStoreSave("audioSocketToken", token);
+    }
     if (token) {
       // @ts-ignore
-      config.headers['Authorization'] = `Bearer ${token}`;
+      config.headers["Authorization"] = `Bearer ${token}`;
     }
     return config;
   },
@@ -43,4 +54,4 @@ baseAxios.interceptors.request.use(
   }
 );
 
-export default baseAxios
+export default baseAxios;

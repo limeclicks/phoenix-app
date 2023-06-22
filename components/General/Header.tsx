@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Nav from "react-bootstrap/Nav";
 import Link from "next/link";
 import Navbar from "react-bootstrap/Navbar";
-
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
@@ -16,9 +15,9 @@ import { fetchStore } from "../../store/services/stores";
 import { InfinitySpin } from "react-loader-spinner";
 import { cloneDeep } from "lodash";
 import { updateQuery } from "../../store/searchSlice";
+import { localStoreGet } from "../../store/services/baseAxios";
 
 function Header() {
-  // const { isOpen, setIsOpen } = useState(false);
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => state.auth);
@@ -35,6 +34,16 @@ function Header() {
       }
     }
   }, []);
+
+  useEffect(() => {
+    if (user && user.store && window.location.hostname !== user.store.vanityUrl) {
+      let url = new URL(window.location.href);
+      url.host = user.store.vanityUrl;
+      const token = localStoreGet('audioSocketToken') || '';
+      url.searchParams.set('fingerPrintForMove', token); 
+      router.push(url.href);
+    }
+  }, [user]);
 
   const RefreshTo = (path) => {
     search.query = [];

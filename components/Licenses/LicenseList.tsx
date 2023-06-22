@@ -21,11 +21,6 @@ const LicenseList = () => {
   useEffect(() => {
     if (!loading && user) {
       dispatch(setLoadingStatus(true));
-      console.log("********************")
-      console.log("********************")
-      console.log(currentPage)
-      console.log("********************")
-      console.log("********************")
       dispatch(
         fetchAllLicenses({
           page: currentPage,
