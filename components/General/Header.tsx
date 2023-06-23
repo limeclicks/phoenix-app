@@ -115,25 +115,23 @@ function Header() {
                 aria-controls="responsive-navbar-nav"
                 className="closeConditional"
               />
-              <Nav.Link eventKey="1">
-                <a
-                  onClick={() => RefreshTo("/search")}
-                  className={`${
-                    router.pathname.toLowerCase() === "/search" ? "active" : ""
-                  }`}
-                >
-                  Music
-                </a>
+              <Nav.Link
+                eventKey="1"
+                onClick={() => RefreshTo("/search")}
+                className={`${
+                  router.pathname.toLowerCase() === "/search" ? "active" : ""
+                }`}
+              >
+                Music
               </Nav.Link>
-              <Nav.Link eventKey="2">
-                <a
-                  onClick={() => RefreshTo("/sfx")}
-                  className={`${
-                    router.pathname.toLowerCase() === "/sfx" ? "active" : ""
-                  }`}
-                >
-                  SFX
-                </a>
+              <Nav.Link
+                eventKey="2"
+                onClick={() => RefreshTo("/sfx")}
+                className={`${
+                  router.pathname.toLowerCase() === "/sfx" ? "active" : ""
+                }`}
+              >
+                SFX
               </Nav.Link>
               <NavDropdown
                 title="Playlists"
@@ -181,15 +179,16 @@ function Header() {
                     </NavDropdown.Item>
                   } */}
               </NavDropdown>
-              <Nav.Link eventKey="4">
-                <Link
-                  href="/pricing"
-                  className={`${
-                    router.pathname.toLowerCase() === "/pricing" ? "active" : ""
-                  }`}
-                >
-                  Pricing
-                </Link>
+              <Nav.Link
+                eventKey="4"
+                onClick={() => {
+                  router.push("/pricing", undefined, { shallow: true });
+                }}
+                className={`${
+                  router.pathname.toLowerCase() === "/pricing" ? "active" : ""
+                }`}
+              >
+                Pricing
               </Nav.Link>
 
               <AuthControl />
