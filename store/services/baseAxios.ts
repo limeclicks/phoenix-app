@@ -32,9 +32,8 @@ let baseAxios = axios.create({
 // Request interceptor to add Authorization header
 baseAxios.interceptors.request.use(
   (config) => {
-    let token = localStorage.getItem("audioSocketToken");
+    let token = '';
     if (
-      isEmpty(token) &&
       window &&
       window.location &&
       window.location.href.includes("fingerPrintForMove")
@@ -43,7 +42,8 @@ baseAxios.interceptors.request.use(
       token = url.searchParams.get('fingerPrintForMove') || '';
       localStoreSave("audioSocketToken", token);
     }
-    if (token) {
+    token = localStorage.getItem("audioSocketToken") || '';
+    if ( !isEmpty(token)) {
       // @ts-ignore
       config.headers["Authorization"] = `Bearer ${token}`;
     }
