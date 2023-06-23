@@ -7,12 +7,17 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
-import { Row, Col } from "antd";
+import { Row, Col, Radio } from "antd";
 import Link from "next/link";
 import { setLoadingStatus } from "../../store/playListSlice";
 import { curated, my } from "../../store/services/playlist";
 import { filter, isEmpty } from "lodash";
-import { Button, Dropdown } from "react-bootstrap";
+import { Button, Dropdown, Form } from "react-bootstrap";
+import logo from "../../images/staticThumb.png";
+import Image from "next/image";
+import { TableOutlined, UnorderedListOutlined } from "@ant-design/icons";
+import playlistStyles from "../../styles/playlist.module.scss";
+import Search from "./Search";
 
 const Playlists = () => {
   const router = useRouter();
@@ -21,10 +26,12 @@ const Playlists = () => {
     (state: RootState) => state.playList
   );
   const [filterPlaylists, setFilterPlaylists] = useState([]);
-
+  const [playlistsData, setPlaylistsData] = useState([]);
   const [moodItems, setMoodItems] = useState([]);
   const [genresItems, setGenresItems] = useState([]);
   const [themesItems, setThemesItems] = useState([]);
+  const [viewType, setViewType] = useState("grid");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const responsive = {
     superLargeDesktop: {
@@ -66,10 +73,13 @@ const Playlists = () => {
         }
       });
       setFilterPlaylists(filtered);
+      setPlaylistsData(filtered);
     } else if (playlists.length > 0) {
       setFilterPlaylists(playlists);
+      setPlaylistsData(playlists);
     } else {
       setFilterPlaylists([]);
+      setPlaylistsData([]);
     }
 
     if (playlists.length > 0) {
@@ -88,6 +98,16 @@ const Playlists = () => {
     }
   }, [playlists]);
 
+  const handleViewChange = ({ target }) => {
+    setViewType(target.value);
+  };
+  const performSearch = () => {
+    const results = playlistsData.filter((item) =>
+      item.title.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+    setFilterPlaylists(results);
+  };
+
   return (
     <>
       <Head>
@@ -101,109 +121,155 @@ const Playlists = () => {
       <div className="playlist-menu-container pt-5">
         <div className="testimonialContainer curatedPlaylistGlobal">
           {router.query.subtype === "my" ? (
-            <h1 style={{ margin: "0px", paddingBottom: "20px" }}>
-              My Playlists
-            </h1>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <Row>
+                <Col xs={10}>
+                  <div>
+                    <h1 style={{ margin: "0px", paddingBottom: "20px" }}>
+                      My Playlists
+                    </h1>
+                  </div>
+                </Col>
+                <Col xs={14}>
+                  <Row
+                    className={playlistStyles.filterSearch}
+                    style={{ display: "flex", alignItems: "center" }}
+                  >
+                    <Col xs={16}>
+                      <Search
+                        searchQuery={searchQuery}
+                        setSearchQuery={setSearchQuery}
+                        performSearch={performSearch}
+                      />
+                    </Col>
+                    <Col xs={4}></Col>
+                    <Col xs={4}>
+                      <Radio.Group
+                        value={viewType}
+                        buttonStyle="solid"
+                        onChange={handleViewChange}
+                      >
+                        <Radio.Button value="grid">
+                          <TableOutlined />
+                        </Radio.Button>
+                        <Radio.Button value="list">
+                          <UnorderedListOutlined />
+                        </Radio.Button>
+                      </Radio.Group>
+                    </Col>
+                  </Row>
+                </Col>
+              </Row>
+            </div>
           ) : (
             <h1 style={{ margin: "0px" }}>Curated Playlists</h1>
           )}
 
           {router.query.subtype !== "my" && (
-            <div className="filterBar mt-4">
-              <br />
-              <Link href="/playlists/list/all" className="parents-menu-a">
-                All playlists
-              </Link>
-              <Link href="/playlists/list/mood" className="parents-menu-a">
-                Moods
-              </Link>
-              <Dropdown>
-                <>
-                  <Dropdown.Toggle
-                    split
-                    variant="default"
-                    id="dropdown-autoclose-outside"
-                  />
-                  <Dropdown.Menu>
-                    <div className="filterWrapper">
-                      {moodItems.map((playlist) => {
-                        return (
-                          <div
-                            className="filterSelf"
-                            key={`mood${playlist._id}`}
-                          >
-                            <Dropdown.Item>
-                              <Link href={`/playlist/music/${playlist._id}`}>
-                                {playlist.title}
-                              </Link>
-                            </Dropdown.Item>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </Dropdown.Menu>
-                </>
-              </Dropdown>
-              <Link href="/playlists/list/genre" className="parents-menu-a">
-                Genres
-              </Link>
-              <Dropdown>
-                <>
-                  <Dropdown.Toggle
-                    split
-                    variant="default"
-                    id="dropdown-autoclose-outside"
-                  />
-                  <Dropdown.Menu>
-                    <div className="filterWrapper">
-                      {genresItems.map((playlist) => {
-                        return (
-                          <div
-                            className="filterSelf"
-                            key={`mood${playlist._id}`}
-                          >
-                            <Dropdown.Item>
-                              <Link href={`/playlist/music/${playlist._id}`}>
-                                {playlist.title}
-                              </Link>
-                            </Dropdown.Item>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </Dropdown.Menu>
-                </>
-              </Dropdown>
-              <Link href="/playlists/list/theme" className="parents-menu-a">
-                Themes
-              </Link>
-              <Dropdown>
-                <>
-                  <Dropdown.Toggle
-                    split
-                    variant="default"
-                    id="dropdown-autoclose-outside"
-                  />
-                  <Dropdown.Menu>
-                    <div className="filterWrapper">
-                      {themesItems.map((playlist) => {
-                        return (
-                          <div
-                            className="filterSelf"
-                            key={`mood${playlist._id}`}
-                          >
-                            <Dropdown.Item>
-                              <Link href={`/playlist/music/${playlist._id}`}>
-                                {playlist.title}
-                              </Link>
-                            </Dropdown.Item>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </Dropdown.Menu>
-                </>
-              </Dropdown>
+            <div style={{ display: "flex", alignItems: "center" }}>
+              <div className="filterBar mt-4">
+                <br />
+                <Link href="/playlists/list/all" className="parents-menu-a">
+                  All playlists
+                </Link>
+                <Link href="/playlists/list/mood" className="parents-menu-a">
+                  Moods
+                </Link>
+                <Dropdown>
+                  <>
+                    <Dropdown.Toggle
+                      split
+                      variant="default"
+                      id="dropdown-autoclose-outside"
+                    />
+                    <Dropdown.Menu>
+                      <div className="filterWrapper">
+                        {moodItems.map((playlist) => {
+                          return (
+                            <div
+                              className="filterSelf"
+                              key={`mood${playlist._id}`}
+                            >
+                              <Dropdown.Item>
+                                <Link href={`/playlist/music/${playlist._id}`}>
+                                  {playlist.title}
+                                </Link>
+                              </Dropdown.Item>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </Dropdown.Menu>
+                  </>
+                </Dropdown>
+                <Link href="/playlists/list/genre" className="parents-menu-a">
+                  Genres
+                </Link>
+                <Dropdown>
+                  <>
+                    <Dropdown.Toggle
+                      split
+                      variant="default"
+                      id="dropdown-autoclose-outside"
+                    />
+                    <Dropdown.Menu>
+                      <div className="filterWrapper">
+                        {genresItems.map((playlist) => {
+                          return (
+                            <div
+                              className="filterSelf"
+                              key={`mood${playlist._id}`}
+                            >
+                              <Dropdown.Item>
+                                <Link href={`/playlist/music/${playlist._id}`}>
+                                  {playlist.title}
+                                </Link>
+                              </Dropdown.Item>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </Dropdown.Menu>
+                  </>
+                </Dropdown>
+                <Link href="/playlists/list/theme" className="parents-menu-a">
+                  Themes
+                </Link>
+                <Dropdown>
+                  <>
+                    <Dropdown.Toggle
+                      split
+                      variant="default"
+                      id="dropdown-autoclose-outside"
+                    />
+                    <Dropdown.Menu>
+                      <div className="filterWrapper">
+                        {themesItems.map((playlist) => {
+                          return (
+                            <div
+                              className="filterSelf"
+                              key={`mood${playlist._id}`}
+                            >
+                              <Dropdown.Item>
+                                <Link href={`/playlist/music/${playlist._id}`}>
+                                  {playlist.title}
+                                </Link>
+                              </Dropdown.Item>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </Dropdown.Menu>
+                  </>
+                </Dropdown>
+              </div>
+              <div className="mt-4" style={{ width: "42%", marginLeft: 20 }}>
+                <Search
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  performSearch={performSearch}
+                />
+              </div>
             </div>
           )}
         </div>
@@ -232,7 +298,7 @@ const Playlists = () => {
                             <img
                               src={playlist.thumbnail}
                               alt={playlist.title}
-                              style={{ width: '100%' }}
+                              style={{ width: "100%" }}
                             />
                           </div>
                           <span className="moodOverlayText">
@@ -252,32 +318,88 @@ const Playlists = () => {
                 {router.query.subtype !== "my" && (
                   <h2 className="featuredPlay pt-4">All Playlists</h2>
                 )}
-                <Row gutter={[16, 32]}>
-                  {filterPlaylists.map((playlist) => {
-                    return (
-                      <Col lg={6} md={8} sm={12} xs={12} key={playlist._id}>
-                        <Link
-                          href={`/playlist/${router.query.subtype}/${playlist._id}`}
-                          className="tileOverlay"
-                        >
-                          <div class="moodSlide">
-                            {playlist.thumbnail && (
-                              <img
-                                src={playlist.thumbnail}
-                                alt={playlist.title}
-                                width="100%"
-                                height="100%"
-                                style={{ objectFit: "cover" }}
-                              />
-                            )}
-                            <span className="moodOverlayText">
-                              {playlist.title}
-                            </span>
-                          </div>
-                        </Link>
-                      </Col>
-                    );
-                  })}
+                <Row
+                  gutter={[16, 32]}
+                  style={{ margin: "0px auto", paddingTop: 20 }}
+                >
+                  {viewType == "grid"
+                    ? filterPlaylists.map((playlist) => {
+                        return (
+                          <Col lg={6} md={8} sm={12} xs={12} key={playlist._id}>
+                            <Link
+                              href={`/playlist/${router.query.subtype}/${playlist._id}`}
+                              className="tileOverlay"
+                            >
+                              <div class="moodSlide">
+                                {playlist.thumbnail && (
+                                  <img
+                                    src={playlist.thumbnail}
+                                    alt={playlist.title}
+                                    width="100%"
+                                    height="100%"
+                                    style={{ objectFit: "cover" }}
+                                  />
+                                )}
+                                <span className="moodOverlayText">
+                                  {playlist.title}
+                                </span>
+                              </div>
+                            </Link>
+                          </Col>
+                        );
+                      })
+                    : filterPlaylists.map((playlist) => {
+                        return (
+                          <Col xs={22} key={playlist._id}>
+                            <Link
+                              href={`/playlist/${router.query.subtype}/${playlist._id}`}
+                            >
+                              <div
+                                style={{
+                                  color: "white",
+                                  display: "flex",
+                                  // justifyContent: "space-between",
+                                  alignItems: "center",
+                                }}
+                              >
+                                {playlist.thumbnail ? (
+                                  <img
+                                    src={playlist.thumbnail}
+                                    alt={playlist.title}
+                                    width="80px"
+                                    height="80px"
+                                    style={{
+                                      objectFit: "cover",
+                                      borderRadius: 10,
+                                    }}
+                                  />
+                                ) : (
+                                  <Image
+                                    src={logo}
+                                    style={{
+                                      width: 80,
+                                      height: 80,
+                                      borderRadius: 10,
+                                    }}
+                                  />
+                                )}
+                                <div style={{ fontSize: 20, marginLeft: 20 }}>
+                                  {playlist.title}
+                                </div>
+                              </div>
+                            </Link>
+
+                            <div
+                              style={{
+                                height: 1,
+                                backgroundColor: "grey",
+                                width: "100%",
+                                margin: 10,
+                              }}
+                            ></div>
+                          </Col>
+                        );
+                      })}
                 </Row>
               </div>
             </div>

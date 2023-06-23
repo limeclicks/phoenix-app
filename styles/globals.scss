@@ -1401,11 +1401,11 @@ footer {
     color: $middleGrey;
     padding-inline: 20px 118px;
     padding-block: 13px 10px;
-    // &:focus {
-    //   transition: all 0.3s ease-in-out;
-    //   box-shadow: 0 0 5px $green-light;
-    //   border: 1px solid $green-light;
-    // }
+    &:focus {
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 0 5px $green-light;
+      border: 1px solid $green-light;
+    }
   }
 
   .stickyBtn {
@@ -8476,18 +8476,18 @@ ul.pagination {
   padding-top: 2px;
 }
 
-.sticky-player-artist-name{
+.sticky-player-artist-name {
   margin-top: 5px;
   p {
     margin-bottom: 0px;
   }
 }
 
-.playArtist{
+.playArtist {
   cursor: pointer;
   color: rgb(59, 89, 152);
   text-decoration: underline;
-  &:hover{
+  &:hover {
     color: rgb(59, 89, 152);
     text-decoration: none;
   }
