@@ -33,6 +33,7 @@ import Sponsers from "../components/Pricing/Sponsers";
 import Link from "next/link";
 import LeftPanelCommercial from "../components/Pricing/LeftPanelCommercial";
 import Comparison from "../components/Pricing/Comparison";
+import { useRouter } from "next/router";
 
 const pricing: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -41,6 +42,8 @@ const pricing: NextPage = () => {
       return state.pricing;
     }
   );
+
+  const router = useRouter();
 
   const options = [
     {
@@ -93,6 +96,25 @@ const pricing: NextPage = () => {
     dispatch(getPlans());
   }, []);
 
+  useEffect(() => {
+    if (router.query.type) {
+      dispatch(setOptionSelected(true));
+      if (router.query.type === "personal") {
+        dispatch(setOption("Personal"));
+      } else if (router.query.type === "commercial") {
+        dispatch(setOption("Commercial"));
+        dispatch(setCommercialOption("Under 50 Employees"));
+      } else if (router.query.type === "enterprise") {
+        dispatch(setOption("Commercial"));
+        dispatch(setCommercialOption("Expanded Rights"));
+      }
+    } else {
+      dispatch(setOption(""));
+      dispatch(setCommercialOption("Commercial"));
+      dispatch(setOptionSelected(false));
+    }
+  }, [router.query.type]);
+
   return (
     <>
       <Head>
@@ -122,11 +144,13 @@ const pricing: NextPage = () => {
             </p>
             <div></div>
           </div>
+          {optionSelected && <Back onClick={handleBackClick} />}
+
           {optionSelected &&
             option == "Commercial" &&
             commercialOption != "Expanded Rights" &&
             commercialOption != "Over 50 Employees" && (
-              <div className="themeBreadcrumb inPricingWay">
+              <div className="themeBreadcrumb inPricingWay mb-5">
                 <Breadcrumb>
                   <Breadcrumb.Item
                     href="#"
@@ -157,7 +181,6 @@ const pricing: NextPage = () => {
                 </Breadcrumb>
               </div>
             )}
-          {optionSelected && <Back onClick={handleBackClick} />}
           {!optionSelected && (
             <div className={pricingStyles.planTypes}>
               <div className={pricingStyles.pricingLeftSec}>

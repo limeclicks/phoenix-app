@@ -25,7 +25,7 @@ const PurchaseOption = ({ type }) => {
   );
   const [plan, setPlan] = useState("annually");
 
-  const handlePlanChange = ({ target: { value } }: RadioChangeEvent) => {
+  const handlePlanChange = (value) => {
     setPlan(value);
   };
 
@@ -72,17 +72,32 @@ const PurchaseOption = ({ type }) => {
             Billing Frequency
           </p>
           <div className="text-center">
-            <Radio.Group
-              options={options}
-              value={plan}
-              onChange={handlePlanChange}
-              optionType="button"
-              buttonStyle="solid"
-              size="large"
-              style={{
-                padding: "8px 20px",
-              }}
-            />
+            <div className="toggleButton">
+              <input
+                id="toggle-on"
+                className="toggle toggleLeft"
+                name="toggle"
+                value="false"
+                type="radio"
+                checked={plan == "annually" ? true : false}
+                onClick={() => handlePlanChange("annually")}
+              />
+              <label htmlFor="toggle-on" className="movingBtn">
+                Annually
+              </label>
+              <input
+                id="toggle-off"
+                className="toggle toggleRight"
+                name="toggle"
+                value="true"
+                type="radio"
+                checked={plan == "annually" ? false : true}
+                onClick={() => handlePlanChange("monthly")}
+              />
+              <label htmlFor="toggle-off" className="movingBtn">
+                Monthly
+              </label>
+            </div>
           </div>
           <p className="text-center" style={{ color: "#a73c1c", fontSize: 13 }}>
             Save 33% with an annual plan
