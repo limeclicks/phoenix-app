@@ -1125,7 +1125,7 @@ const Home: NextPage = () => {
                     href={{
                       pathname: "pricing",
                       query: {
-                        personal: true,
+                        type: "personal",
                       },
                     }}
                   >
@@ -1156,7 +1156,7 @@ const Home: NextPage = () => {
                     href={{
                       pathname: "pricing",
                       query: {
-                        commercial: true,
+                        type: "commercial",
                       },
                     }}
                   >
@@ -1184,7 +1184,7 @@ const Home: NextPage = () => {
                     href={{
                       pathname: "pricing",
                       query: {
-                        enterprise: true,
+                        type: "enterprise",
                       },
                     }}
                   >

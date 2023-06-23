@@ -16,9 +16,10 @@ const LinkSearch = ({
     e.preventDefault();
     let query: ISearchQuery[] = [];
     if (searchValue != "") {
-      query.push({ key: searchValue, value: searchValue, type: "" });
+      query.push({ key: searchValue, value: searchValue });
       if (searchValue.includes("http")) {
         query[0].type = "similar";
+        query[0].value = `url:${searchValue}`;
       } else {
         query[0].type = "free";
       }
