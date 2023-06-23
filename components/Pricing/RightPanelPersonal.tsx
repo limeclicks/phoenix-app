@@ -79,6 +79,7 @@ const RightPanelPersonal = ({ type }) => {
               if (plan.type == type) {
                 return (
                   <SelectPlan
+                    key={plan.name}
                     personalMonthlyAnnual={personalMonthlyAnnual}
                     planTitle={plan.name}
                     price={

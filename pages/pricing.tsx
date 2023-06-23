@@ -35,7 +35,7 @@ import LeftPanelCommercial from "../components/Pricing/LeftPanelCommercial";
 import Comparison from "../components/Pricing/Comparison";
 import { useRouter } from "next/router";
 
-const pricing: NextPage = () => {
+const Pricing: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { option, optionSelected, commercialOption } = useSelector(
     (state: RootState) => {
@@ -696,4 +696,4 @@ const pricing: NextPage = () => {
   );
 };
 
-export default pricing;
+export default Pricing;
