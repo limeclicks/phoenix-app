@@ -131,10 +131,10 @@ const Search: NextPage = () => {
           )}
           <div>
             {tracks.map((track) => (
-              <>
-                <Track music={track} key={track.id} />
-                <AltVersionTrack track={track} key={`child${track.id}`} />
-              </>
+              <React.Fragment key={`track${track.id}`}>
+                <Track music={track} />
+                <AltVersionTrack track={track} />
+                </React.Fragment>
             ))}
             {loading && tracks.length === 0 && (
               <div className="loading-tracks">
