@@ -1,25 +1,673 @@
 import type { NextPage } from "next";
 import Head from "next/head";
+import { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import Back from "../components/Checkout/Back";
+import CheckoutCard from "../components/Checkout/Card";
+import Rob from "../images/Rob.jpg";
+import JJ from "../images/JJ.jpg";
+import Scott from "../images/Scott.png";
+import Joel from "../images/Joel.png";
+import Peter from "../images/Peter.jpg";
+import Kent from "../images/Kent.jpg";
+import Brenda from "../images/Brenda.jpg";
+import Zach from "../images/Zach.png";
+
+import { AppDispatch, RootState } from "../store";
+import {
+  setCommercialOption,
+  setOption,
+  setOptionSelected,
+} from "../store/pricingSlice";
+import { getPlans } from "../store/services/checkout";
+import pricingStyles from "../styles/Pricing.module.scss";
+
+import LeftPanelPersonal from "../components/Pricing/LeftPanelPersonal";
+import RightPanelPersonal from "../components/Pricing/RightPanelPersonal";
+import CustomQoute from "../components/Contact/CustomQoute";
+import { Breadcrumb, Carousel } from "react-bootstrap";
+
+import Faq from "../components/Pricing/Faq";
+import Image from "next/image";
+import Sponsers from "../components/Pricing/Sponsers";
+import Link from "next/link";
+import LeftPanelCommercial from "../components/Pricing/LeftPanelCommercial";
+import Comparison from "../components/Pricing/Comparison";
 
 const pricing: NextPage = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { option, optionSelected, commercialOption } = useSelector(
+    (state: RootState) => {
+      return state.pricing;
+    }
+  );
+
+  const options = [
+    {
+      heading: "Personal",
+      description: "Personal Website, social media, student work",
+    },
+    {
+      heading: "Commercial",
+      description: "Personal Website, social media, student work",
+    },
+  ];
+
+  const commercialOptions = [
+    {
+      heading: "Web Only",
+      description: "Website, social media, web ads",
+    },
+    {
+      heading: "Expanded Rights",
+      description: "Film, TV, VOD, Games, Apps",
+    },
+  ];
+
+  const webOnlyOptions = [
+    {
+      heading: "Under 50 Employees",
+      description: "This is for testing purposes",
+    },
+    {
+      heading: "Over 50 Employees",
+      description: "Film, TV, VOD and other",
+    },
+  ];
+  const handleBackClick = () => {
+    dispatch(setOptionSelected(false));
+    dispatch(setCommercialOption("Commercial"));
+    dispatch(setOption(""));
+  };
+  const handleClick = (option) => {
+    dispatch(setOptionSelected(true));
+    dispatch(setOption(option));
+  };
+
+  const handleCommercialClick = (option) => {
+    dispatch(setOptionSelected(true));
+    dispatch(setCommercialOption(option));
+  };
+
+  useEffect(() => {
+    dispatch(getPlans());
+  }, []);
+
   return (
     <>
       <Head>
         <title>Pricing | Simple Licensing | Audiosocket</title>
-        <meta name="description" content="Find the perfect licensing plan with our flexible pricing options. Subscribe to unlimited music or select a single-use license. Priced to fit your needs." />
-        <meta name="keywords" content="affordable music licensing, music for videos, music subscriptions, licensing plans, single-use licenses, customizable plans, budget-friendly, music licensing fees, affordable soundtracks " />
+        <meta
+          name="description"
+          content="Find the perfect licensing plan with our flexible pricing options. Subscribe to unlimited music or select a single-use license. Priced to fit your needs."
+        />
+        <meta
+          name="keywords"
+          content="affordable music licensing, music for videos, music subscriptions, licensing plans, single-use licenses, customizable plans, budget-friendly, music licensing fees, affordable soundtracks "
+        />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <div className="generalContent">
-        <div className="fixed-container">
-          <h2 style={{ textAlign: "center" }}>
-            Welcome to Audiosocket&#39;s new BETA site! This page is coming soon. In
-            the meantime, please check back for regular updates to the site and
-            let us know if you run into any issues so we can fix them. Thank
-            you!
-          </h2>
+      <div className={pricingStyles.pricingWrapper + " pricingwrapperGlobal"}>
+        <div
+          className={
+            pricingStyles.priceContentContainer + " pricingwrapperGlobal"
+          }
+        >
+          <div className={pricingStyles.contentHeading}>
+            <h1>Standout in a sea of content with remarkable music!</h1>
+            <p>
+              Get unlimited music licensing with access to +80,000 songs and
+              over 24,000 sound effects/sound design.
+            </p>
+            <div></div>
+          </div>
+          {optionSelected &&
+            option == "Commercial" &&
+            commercialOption != "Expanded Rights" &&
+            commercialOption != "Over 50 Employees" && (
+              <div className="themeBreadcrumb inPricingWay">
+                <Breadcrumb>
+                  <Breadcrumb.Item
+                    href="#"
+                    className={commercialOption == "Commercial" ? "active" : ""}
+                    onClick={() => dispatch(setCommercialOption("Commercial"))}
+                  >
+                    Commercial
+                  </Breadcrumb.Item>
+                  {(commercialOption == "Web Only" ||
+                    commercialOption == "Under 50 Employees") && (
+                    <Breadcrumb.Item
+                      href="#"
+                      className={commercialOption == "Web Only" ? "active" : ""}
+                      onClick={() => dispatch(setCommercialOption("Web Only"))}
+                    >
+                      Web Only
+                    </Breadcrumb.Item>
+                  )}
+                  {commercialOption == "Under 50 Employees" && (
+                    <Breadcrumb.Item
+                      className={
+                        commercialOption == "Under 50 Employees" ? "active" : ""
+                      }
+                    >
+                      Under 50 Employess
+                    </Breadcrumb.Item>
+                  )}
+                </Breadcrumb>
+              </div>
+            )}
+          {optionSelected && <Back onClick={handleBackClick} />}
+          {!optionSelected && (
+            <div className={pricingStyles.planTypes}>
+              <div className={pricingStyles.pricingLeftSec}>
+                <p>What type of content are you creating?</p>
+              </div>
+              <div className={pricingStyles.pricingRightSec}>
+                <ul className={pricingStyles.plansList}>
+                  {options?.map((option) => {
+                    return (
+                      <CheckoutCard
+                        heading={option.heading}
+                        description={option.description}
+                        onClick={handleClick}
+                        key={option.heading}
+                      />
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+          )}
+          {optionSelected && option == "Personal" && (
+            <div className={pricingStyles.choosePlans}>
+              <LeftPanelPersonal />
+              <RightPanelPersonal type="personal" />
+            </div>
+          )}
+          {optionSelected &&
+            option == "Commercial" &&
+            commercialOption == "Commercial" && (
+              <>
+                <div className={pricingStyles.planTypes}>
+                  <div className={pricingStyles.pricingLeftSec}>
+                    <p>What type of content are you creating?</p>
+                  </div>
+                  <div className={pricingStyles.pricingRightSec}>
+                    <ul className={pricingStyles.plansList}>
+                      {commercialOptions?.map((option) => {
+                        return (
+                          <CheckoutCard
+                            heading={option.heading}
+                            description={option.description}
+                            onClick={handleCommercialClick}
+                            key={option.heading}
+                          />
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              </>
+            )}
+          {optionSelected &&
+            option == "Commercial" &&
+            commercialOption == "Web Only" && (
+              <>
+                <div className={pricingStyles.planTypes}>
+                  <div className={pricingStyles.pricingLeftSec}>
+                    <p>What type of content are you creating?</p>
+                  </div>
+                  <div className={pricingStyles.pricingRightSec}>
+                    <ul className={pricingStyles.plansList}>
+                      {webOnlyOptions?.map((option) => {
+                        return (
+                          <CheckoutCard
+                            heading={option.heading}
+                            description={option.description}
+                            onClick={handleCommercialClick}
+                            key={option.heading}
+                          />
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              </>
+            )}
+          {optionSelected &&
+            option == "Commercial" &&
+            (commercialOption == "Over 50 Employees" ||
+              commercialOption == "Expanded Rights") && (
+              <div className={pricingStyles.enterprisePricing}>
+                <div className={pricingStyles.pricingLeftSec}>
+                  <div className={pricingStyles.headingWithIcon}>
+                    <span className={pricingStyles.headingIcon}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="31.274"
+                        height="28.142"
+                        viewBox="0 0 31.274 28.142"
+                      >
+                        <g
+                          id="Group_33"
+                          data-name="Group 33"
+                          transform="translate(1.319 1)"
+                        >
+                          <g id="business-deal-cash-1" transform="translate(0)">
+                            <path
+                              id="Shape_203"
+                              data-name="Shape 203"
+                              d="M413.9,333.9s-2.461-1.087-4.181-1.724c-1.128-.419-.967-2.322-.314-3.038a5.217,5.217,0,0,0,1.534-4.3,3.751,3.751,0,1,0-7.477,0,5.217,5.217,0,0,0,1.534,4.3c.653.716.814,2.619-.314,3.038-1.72.637-4.181,1.724-4.181,1.724"
+                              transform="translate(-400.5 -308.078)"
+                              fill="none"
+                              stroke="#1a1c1d"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                            />
+                            <path
+                              id="Shape_204"
+                              data-name="Shape 204"
+                              d="M425.9,333.9s-2.461-1.087-4.181-1.724c-1.128-.419-.967-2.322-.314-3.038a5.217,5.217,0,0,0,1.534-4.3,3.747,3.747,0,1,0-7.477,0,5.217,5.217,0,0,0,1.534,4.3c.653.716.814,2.619-.314,3.038-1.72.637-4.181,1.724-4.181,1.724"
+                              transform="translate(-397.263 -308.079)"
+                              fill="none"
+                              stroke="#1a1c1d"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                            />
+                            <path
+                              id="Shape_205"
+                              data-name="Shape 205"
+                              d="M414.933,308.562h4.158a1.04,1.04,0,0,1,1.039,1.039v7.276a1.04,1.04,0,0,1-1.039,1.039h-4.158l-3.118,3.118v-3.118h-7.276a1.04,1.04,0,0,1-1.039-1.039V309.6a1.04,1.04,0,0,1,1.039-1.039H408.7"
+                              transform="translate(-397.717 -308.562)"
+                              fill="none"
+                              stroke="#1a1c1d"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                            />
+                            <path
+                              id="Shape_206"
+                              data-name="Shape 206"
+                              d="M411.5,314.563V315.6"
+                              transform="translate(-397.402 -308.326)"
+                              fill="none"
+                              stroke="#1a1c1d"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                            />
+                            <path
+                              id="Shape_207"
+                              data-name="Shape 207"
+                              d="M411.5,309.563V310.6"
+                              transform="translate(-397.402 -308.523)"
+                              fill="none"
+                              stroke="#1a1c1d"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                            />
+                            <path
+                              id="Shape_208"
+                              data-name="Shape 208"
+                              d="M409.5,314.72h3.118a1.039,1.039,0,0,0,0-2.079h-2.079a1.039,1.039,0,0,1,0-2.079h3.118"
+                              transform="translate(-397.481 -308.483)"
+                              fill="none"
+                              stroke="#1a1c1d"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                            />
+                          </g>
+                        </g>
+                      </svg>
+                    </span>
+                    <h3>Enterprise Plan</h3>
+                  </div>
+                  <div className={pricingStyles.enterpriseContent}>
+                    <p className="mb-4">
+                      Need a plan for a large business (more than 50 employees),
+                      a team account with multiple seats, or TV, Film, Radio,
+                      VOD or expanded media rights? Let us customize a license
+                      or a plan just for you!
+                    </p>
+                    <p className="mb-4">
+                      Our music is available to license for{" "}
+                      <strong>ALL MEDIA</strong>.
+                    </p>
+                    <p className="mb-4">
+                      Whatever you’re creating, we’ve got you covered. Just ask!
+                    </p>
+                    <p className="mb-4">
+                      Please request a custom quote and one of our reps will be
+                      in touch ASAP.
+                    </p>
+                  </div>
+                </div>
+                <div className={pricingStyles.pricingRightSec}>
+                  <CustomQoute />
+                </div>
+              </div>
+            )}
+          {optionSelected &&
+            option == "Commercial" &&
+            commercialOption == "Under 50 Employees" && (
+              <div className={pricingStyles.choosePlans}>
+                <LeftPanelCommercial />
+
+                <RightPanelPersonal type={"commercial"} />
+              </div>
+            )}
         </div>
+
+        {(option == "Personal" || commercialOption == "Under 50 Employees") && (
+          <Comparison />
+        )}
+
+        {(option == "Personal" || commercialOption == "Under 50 Employees") && (
+          <Sponsers />
+        )}
+
+        {option == "Personal" ? (
+          <section className="testimonial">
+            <div className="testimonialContainer">
+              <Carousel>
+                <Carousel.Item interval={3000}>
+                  <div className="authorImg">
+                    <Image src={Rob} alt="Picture" className="" />
+                  </div>
+                  <Carousel.Caption>
+                    <p>
+                      “My preference is for moody ambient music and I find it in
+                      spades on Audiosocket. Their similarity search also solves
+                      a big issue in my workflow when I use temp tracks to match
+                      a creative vision but then am unable to license those
+                      specific temps. It’s been a great help for me to quickly
+                      find similar songs when these cases arise.”
+                    </p>
+                    <div className="authorStatus">
+                      <p className="authorName">Rob Ellis</p>
+                      <p>
+                        <span>Cinematographer and YouTube Creator</span>
+                      </p>
+                    </div>
+                  </Carousel.Caption>
+                </Carousel.Item>
+
+                <Carousel.Item>
+                  <div className="authorImg">
+                    <Image src={JJ} alt="Picture" className="" />
+                  </div>
+                  <Carousel.Caption>
+                    <p>
+                      “Audiosocket is the leader in music licensing with a huge
+                      library of amazing assets that make it incredibly easy to
+                      find high-quality music for all of your projects and with
+                      their find similar feature, it’s faster than ever before
+                      to find music for your project. Highly recommend!!”
+                    </p>
+                    <div className="authorStatus">
+                      <p className="authorName">JJ Englert</p>
+                      <p>
+                        <span>Jump Studios</span>
+                      </p>
+                    </div>
+                  </Carousel.Caption>
+                </Carousel.Item>
+
+                <Carousel.Item>
+                  <div className="authorImg">
+                    <Image src={Scott} alt="Picture" className="" />
+                  </div>
+                  <Carousel.Caption>
+                    <p>
+                      “Just wanted to let you know that the interface and
+                      licensing platform are just awesome. Couldn’t be more
+                      intuitive and easy to use, and the stuff I’m finding is
+                      perfect for my needs. So this is just a note to say thanks
+                      for building and maintaining a platform that works great
+                      for people like me. I’m also grateful to y’all for
+                      suggesting very cool tracks. I’m sure I’ll be using more
+                      of them soon.”
+                    </p>
+                    <div className="authorStatus">
+                      <p className="authorName">Scott Aiges</p>
+                      <p>
+                        <span>Bird Photographer and Videographer</span>
+                      </p>
+                    </div>
+                  </Carousel.Caption>
+                </Carousel.Item>
+              </Carousel>
+            </div>
+          </section>
+        ) : (
+          commercialOption == "Under 50 Employees" && (
+            <section className="testimonial">
+              <div className="testimonialContainer">
+                <Carousel>
+                  <Carousel.Item interval={3000}>
+                    <div className="authorImg">
+                      <Image src={Joel} alt="Picture" className="" />
+                    </div>
+                    <Carousel.Caption>
+                      <p>
+                        “I have been playing around with your new Similarity
+                        Search and am excited to put it to work for us. We have
+                        licensed individual songs from you in the past and have
+                        consistently been impressed with the music content we
+                        are able to find on your site. So far, I am impressed
+                        with the collection of music your AI supplies. I have a
+                        hard time believing I could find some of these tracks by
+                        using keywords only to try and match the sound I’m
+                        looking for.”
+                      </p>
+                      <div className="authorStatus">
+                        <p className="authorName">
+                          Joel Land - Threefold Video Production Agency
+                        </p>
+                        <p>
+                          <span>Project Manager</span>
+                        </p>
+                      </div>
+                    </Carousel.Caption>
+                  </Carousel.Item>
+
+                  <Carousel.Item>
+                    <div className="authorImg">
+                      <Image src={Peter} alt="Picture" className="" />
+                    </div>
+                    <Carousel.Caption>
+                      <p>
+                        “I’ve spent some time on Audiosocket’s website and am
+                        extremely impressed by the quality music that you
+                        provide. Having used several competitors, I definitely
+                        think that your offering is far superior.”
+                      </p>
+                      <div className="authorStatus">
+                        <p className="authorName">Peter Larson</p>
+                        <p>
+                          <span>Ready Fire Digital</span>
+                        </p>
+                      </div>
+                    </Carousel.Caption>
+                  </Carousel.Item>
+
+                  <Carousel.Item>
+                    <div className="authorImg">
+                      <Image src={Kent} alt="Picture" className="" />
+                    </div>
+                    <Carousel.Caption>
+                      <p>
+                        “Audiosocket has always been our secret weapon for the
+                        biggest variety of music genres. Audiosocket has styles
+                        of music we have never found anywhere else your new
+                        search feature using YouTube as a reference is really
+                        working! This is a big time saver, which you know I’m
+                        obsessed with.”
+                      </p>
+                      <div className="authorStatus">
+                        <p className="authorName">Kent Rayhill - Ohana Films</p>
+                        <p>
+                          <span>Wedding Videographer</span>
+                        </p>
+                      </div>
+                    </Carousel.Caption>
+                  </Carousel.Item>
+
+                  <Carousel.Item>
+                    <div className="authorImg">
+                      <Image src={Brenda} alt="Picture" className="" />
+                    </div>
+                    <Carousel.Caption>
+                      <p>
+                        “WOW you folks have AMAZING music and the search
+                        function is really wonderful.”
+                      </p>
+                      <div className="authorStatus">
+                        <p className="authorName">
+                          Brenda Hipsher - Calbrite / MAC Group
+                        </p>
+                        <p>
+                          <span>VP Sales & Marketing / Brand Manager</span>
+                        </p>
+                      </div>
+                    </Carousel.Caption>
+                  </Carousel.Item>
+
+                  <Carousel.Item>
+                    <div className="authorImg">
+                      <Image src={Zach} alt="Picture" className="" />
+                    </div>
+                    <Carousel.Caption>
+                      <p>
+                        “I thought similarity search seemed a little gimmicky,
+                        but it has seriously proved to be a time-saving asset
+                        for me on multiple edits so far. It’s kind of crazy how
+                        it works”
+                      </p>
+                      <div className="authorStatus">
+                        <p className="authorName">
+                          Zach Wentz. Threefold Video Production Agency.
+                        </p>
+                        <p>
+                          <span>Senior Editor</span>
+                        </p>
+                      </div>
+                    </Carousel.Caption>
+                  </Carousel.Item>
+                </Carousel>
+              </div>
+            </section>
+          )
+        )}
+
+        {(option == "Personal" || commercialOption == "Under 50 Employees") && (
+          <section className="pricing">
+            <div className="bgWave">
+              <div className="pricingContainer">
+                <h2>Priced to fit your needs.</h2>
+                <div className="pricingPlans">
+                  <div className="plan personal">
+                    <h4 className="planHeading">personal</h4>
+                    <div className="planPrice">
+                      <p className="planPriceText">Plans starting at</p>
+                      <p className="planPriceAmount">
+                        <span>$10</span>&nbsp;/Month
+                      </p>
+                    </div>
+                    <p className="planDescription">
+                      Perfect if you’re creating and publishing videos or
+                      podcasts on your personal web channels. This is a single
+                      user account.
+                    </p>
+                    <div className="PlanBtnContainer">
+                      <Link
+                        legacyBehavior
+                        href={{
+                          pathname: "pricing",
+                          query: {
+                            personal: true,
+                          },
+                        }}
+                      >
+                        <a className="btn btnMainLarge">Learn More</a>
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="plan commercial">
+                    <h4 className="planHeading">commercial</h4>
+                    <div className="planPrice">
+                      <p className="planPriceText">Plans starting at</p>
+                      <p className="planPriceAmount">
+                        <span>
+                          $33
+                          <small className="index-very-small-amount">.25</small>
+                        </span>
+                        &nbsp;/Month
+                      </p>
+                    </div>
+                    <p className="planDescription">
+                      Perfect for the freelancer or business with up to 50
+                      employees creating web media for commercial purposes. This
+                      is a single user account.
+                    </p>
+                    <div className="PlanBtnContainer">
+                      <Link
+                        legacyBehavior
+                        href={{
+                          pathname: "pricing",
+                          query: {
+                            commercial: true,
+                          },
+                        }}
+                      >
+                        <a className="btn btnMainLarge">Learn More</a>
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="plan enterprises">
+                    <h4 className="planHeading">enterprises</h4>
+                    <div className="planPrice">
+                      <p className="planPriceText">
+                        Customized quote to meet your needs.
+                      </p>
+                    </div>
+                    <p className="planDescription">
+                      Need a plan for a large business (more than 50 employees),
+                      a team account with multiple seats, or TV, Film, Radio,
+                      VOD or expanded media rights? Let us customize a license
+                      or a plan just for you!
+                    </p>
+                    <div className="PlanBtnContainer">
+                      <Link
+                        legacyBehavior
+                        href={{
+                          pathname: "pricing",
+                          query: {
+                            enterprise: true,
+                          },
+                        }}
+                      >
+                        <a className="btn btnMainLarge">
+                          Request a custom quote
+                        </a>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+        {(option == "Personal" || commercialOption == "Under 50 Employees") && (
+          <Faq />
+        )}
       </div>
     </>
   );
