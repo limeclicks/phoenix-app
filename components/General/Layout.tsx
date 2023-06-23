@@ -6,12 +6,8 @@ import Notification from "./Notification";
 import ProfileMenu from "../ProfileMenu";
 import user from "../../styles/User.module.scss";
 import CheckoutDrawer from "../Checkout/CheckoutDrawer";
-
+import Header from './Header';
 const AudioPlayer = dynamic(() => import("../AudioPlayer"), {
-  ssr: false,
-});
-
-const Header = dynamic(() => import("./Header"), {
   ssr: false,
 });
 

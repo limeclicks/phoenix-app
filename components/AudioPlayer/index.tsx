@@ -17,6 +17,7 @@ import { findIndex, isEmpty } from "lodash";
 import TrackIcons from "../SearchTracks/TrackIcons";
 import { FloatButton } from "antd";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
+import ArtistName from "../SearchTracks/ArtistName";
 
 const Audio = () => {
   const dispatch = useDispatch();
@@ -128,13 +129,9 @@ const Audio = () => {
               customControlsSection={[
                 <div key={`AudioControl${item.id}`}>
                   <div>{title}</div>
-                  <div>
-                    <a
-                      style={{ color: "#3b5998", textDecoration: "underline" }}
-                      className="playArtist"
-                    >
-                      {item.artist}
-                    </a>
+                  <div className="sticky-player-artist-name" style={{ marginTop: '5px' }} >
+                  <ArtistName artist={item.artist} performedBy={item.performedBy} />
+
                   </div>
                 </div>,
                 RHAP_UI.MAIN_CONTROLS,

@@ -94,8 +94,8 @@ const LicenseList = () => {
                       {license.multiple ? (
                         <AgreementPopup license={license} />
                       ) : (
-                        <a href={license.pdf} target="_blank" rel="noreferrer">
-                          License Agreement
+                        <a href={license.pdf} target="_blank" rel="noreferrer" className="playArtist" style={{ color: '#000' }} >
+                          View Agreement
                         </a>
                       )}
                     </>

@@ -8475,3 +8475,20 @@ ul.pagination {
   padding-left: 5px;
   padding-top: 2px;
 }
+
+.sticky-player-artist-name{
+  margin-top: 5px;
+  p {
+    margin-bottom: 0px;
+  }
+}
+
+.playArtist{
+  cursor: pointer;
+  color: rgb(59, 89, 152);
+  text-decoration: underline;
+  &:hover{
+    color: rgb(59, 89, 152);
+    text-decoration: none;
+  }
+}

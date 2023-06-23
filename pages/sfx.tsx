@@ -84,14 +84,14 @@ const SFX: NextPage = () => {
   return (
     <>
       <Head>
-        <title>Our Music | Discover New Artists & Bands | Audiosocket</title>
+        <title>Sound Effects & Sound Design | Audiosocket</title>
         <meta
           name="description"
-          content="Search our deep and diverse catalog of trending music from top indie artists and bands. Discover the perfect soundtrack for your content. "
+          content="Create a cinematic soundscape in your work with our sound effects and sound design. Browse our diverse catalog and elevate your production."
         />
         <meta
           name="keywords"
-          content="soundtracks for videos, music for videos, music licensing, music for content creators, music discovery, pop music, rock music, hip hop music, electronic music, trending indie artists"
+          content="sound effects, sound design, audio clips, movie sound effects, foley, license, sfx for videos, audio design, SFX, sound effects for videos"
         />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />

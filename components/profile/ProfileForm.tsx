@@ -4,6 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import { setLoadingStatus } from "../../store/authSlice";
 import { updateProfile } from "../../store/services/auth";
+import userStyle from "../../styles/User.module.scss";
+import { OverlayTrigger, Tooltip } from "react-bootstrap";
 
 const ProfileForm = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -84,9 +86,7 @@ const ProfileForm = () => {
             <Col span={12}>
               <h4 className="profileInput">Phone Number</h4>
 
-              <Form.Item
-                name="phone"
-              >
+              <Form.Item name="phone">
                 <Input className="inputProfile" placeholder="Enter phone" />
               </Form.Item>
             </Col>
@@ -106,17 +106,13 @@ const ProfileForm = () => {
           <Row gutter={12} className="mb-3">
             <Col span={12}>
               <h4 className="profileInput">Country</h4>
-              <Form.Item
-                name="country"
-              >
+              <Form.Item name="country">
                 <Input className="inputProfile" placeholder="Enter country" />
               </Form.Item>
             </Col>
             <Col span={12}>
               <h4 className="profileInput">City</h4>
-              <Form.Item
-                name="city"
-              >
+              <Form.Item name="city">
                 <Input className="inputProfile" placeholder="Enter city" />
               </Form.Item>
             </Col>
@@ -124,31 +120,43 @@ const ProfileForm = () => {
           <Row gutter={12} className="mb-3">
             <Col span={12}>
               <h4 className="profileInput">Address</h4>
-              <Form.Item
-                name="address"
-              >
+              <Form.Item name="address">
                 <Input className="inputProfile" placeholder="Enter here" />
               </Form.Item>
             </Col>
             <Col span={12}>
               <h4 className="profileInput">Postal code</h4>
-              <Form.Item
-                name="postal"
-              >
+              <Form.Item name="postal">
                 <Input className="inputProfile" placeholder="Enter code" />
               </Form.Item>
             </Col>
           </Row>
           <Row gutter={12} className="mb-3">
             <Col span={24}>
-              <h4 className="profileInput">Youtube URL</h4>
+              <h4 className="profileInput">
+                Youtube URL
+                <OverlayTrigger
+                  overlay={
+                    <Tooltip>
+                      Please copy / paste your full YouTube channel here. You
+                      must see the word &#39;channel&#39; in the URL as seen in this
+                      example: https://www.youtube.com/channel/UC4T7FyXI4_mshXbofn6ivGg.
+                      YouTube shortened channel links or handles will not work
+                      for whitelisting.
+                    </Tooltip>
+                  }
+                >
+                  <a className={userStyle.info}></a>
+                </OverlayTrigger>
+              </h4>
               <Form.Item
                 name="youtubeUrl"
                 rules={[
                   {
-                    pattern: /^(https?|ftp):\/\/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?\/(channel\/UC([a-zA-Z0-9_-]{22})|c\/[a-zA-Z0-9_-]+|user\/[a-zA-Z0-9_-]+)$/,
-                    message: 'Invalid YouTube channel URL!',
-                  }
+                    pattern:
+                      /^(https?|ftp):\/\/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?\/(channel\/UC([a-zA-Z0-9_-]{22})|c\/[a-zA-Z0-9_-]+|user\/[a-zA-Z0-9_-]+)$/,
+                    message: "Invalid YouTube channel URL!",
+                  },
                 ]}
               >
                 <Input className="inputProfile" placeholder="Enter here" />
