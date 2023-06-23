@@ -11,6 +11,7 @@ import notificationSlice from "./notificationSlice";
 import storesSlice from "./storesSlice";
 import cartSlice from "./cartSlice";
 import checkoutSlice from "./checkoutSlice";
+import pricingSlice from "./pricingSlice";
 
 export const store = configureStore({
   reducer: {
@@ -26,6 +27,7 @@ export const store = configureStore({
     notification: notificationSlice,
     stores: storesSlice,
     checkout: checkoutSlice,
+    pricing: pricingSlice,
   },
 });
 
