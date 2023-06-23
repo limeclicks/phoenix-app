@@ -125,7 +125,7 @@ const pricing: NextPage = () => {
         />
         <meta
           name="keywords"
-          content="affordable music licensing, music for videos, music subscriptions, licensing plans, single-use licenses, customizable plans, budget-friendly, music licensing fees, affordable soundtracks "
+          content="affordable music licensing, music for videos, music subscriptions, licensing plans, single-use licenses, customizable plans, budget-friendly, music licensing fees, affordable soundtracks"
         />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
