@@ -8,6 +8,7 @@ const Search = ({ searchQuery, setSearchQuery, performSearch }) => {
       style={{
         marginRight: 20,
       }}
+      onSubmit={performSearch}
     >
       <Form.Control
         type="text"
@@ -22,7 +23,7 @@ const Search = ({ searchQuery, setSearchQuery, performSearch }) => {
       <Button
         variant="default"
         className="btnMainLarge stickyBtn"
-        onClick={performSearch}
+        type="submit"
       >
         Search
       </Button>

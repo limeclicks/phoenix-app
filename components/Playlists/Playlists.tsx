@@ -15,9 +15,9 @@ import { filter, isEmpty } from "lodash";
 import { Button, Dropdown, Form } from "react-bootstrap";
 import logo from "../../images/staticThumb.png";
 import Image from "next/image";
-import { TableOutlined, UnorderedListOutlined } from "@ant-design/icons";
 import playlistStyles from "../../styles/playlist.module.scss";
 import Search from "./Search";
+import GirdListToggle from "./GirdListToggle";
 
 const Playlists = () => {
   const router = useRouter();
@@ -101,7 +101,8 @@ const Playlists = () => {
   const handleViewChange = ({ target }) => {
     setViewType(target.value);
   };
-  const performSearch = () => {
+  const performSearch = (e) => {
+    e.preventDefault();
     const results = playlistsData.filter((item) =>
       item.title.toLowerCase().includes(searchQuery.toLowerCase())
     );
@@ -144,18 +145,10 @@ const Playlists = () => {
                     </Col>
                     <Col xs={4}></Col>
                     <Col xs={4}>
-                      <Radio.Group
+                      <GirdListToggle
                         value={viewType}
-                        buttonStyle="solid"
                         onChange={handleViewChange}
-                      >
-                        <Radio.Button value="grid">
-                          <TableOutlined />
-                        </Radio.Button>
-                        <Radio.Button value="list">
-                          <UnorderedListOutlined />
-                        </Radio.Button>
-                      </Radio.Group>
+                      />
                     </Col>
                   </Row>
                 </Col>
@@ -316,7 +309,15 @@ const Playlists = () => {
             <div className="generalContainer">
               <div className="fixed-container">
                 {router.query.subtype !== "my" && (
-                  <h2 className="featuredPlay pt-4">All Playlists</h2>
+                  <div
+                    style={{ display: "flex", justifyContent: "space-between" }}
+                  >
+                    <h2 className="featuredPlay pt-4">All Playlists</h2>
+                    <GirdListToggle
+                      value={viewType}
+                      onChange={handleViewChange}
+                    />
+                  </div>
                 )}
                 <Row
                   gutter={[16, 32]}
