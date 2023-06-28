@@ -7,7 +7,7 @@ import bryan from "../images/bryan.jpg";
 import shauna from "../images/shauna.jpg";
 import sophie from "../images/sophie.jpeg";
 import JM from "../images/JM.jpg";
-import emilia from "../images/Emilia.jpeg";
+import brad from "../images/brad.jpeg";
 import vanessa from "../images/vanessa.jpg";
 import lindsey from "../images/lindsey.jpeg";
 import duddy from "../images/duddy.jpeg";
@@ -15,6 +15,7 @@ import jim from "../images/jim.jpeg";
 import josh from "../images/josh.jpeg";
 import craig from "../images/craig.jpeg";
 import muaaz from "../images/muaaz.jpeg";
+import fplaceholder from "../images/fplaceholder.png";
 
 const About: NextPage = () => {
   return (
@@ -132,10 +133,14 @@ const About: NextPage = () => {
             <div className="staffItem">
               <div className="staffImg">
                 <Image
-                  src={emilia}
+                  src={brad}
                   alt="About Us"
                   className="staffItemImg"
                 ></Image>
+              </div>
+              <div className="staffBio">
+                <p className="name">Brad Couture</p>
+                <p className="designation">Lead Producer</p>
               </div>
             </div>
 
@@ -242,10 +247,26 @@ const About: NextPage = () => {
               <div className="staffBio">
                 <p className="name">Muaaz Rafi</p>
                 <p className="designation">
-                  Director of engineering, <br />
+                  Director of engineering <br />
                 </p>
               </div>
             </div>
+
+            <div className="staffItem">
+              <div className="staffImg">
+                <Image
+                  src={fplaceholder}
+                  alt="About Us"
+                  className="staffItemImg"
+                ></Image>
+              </div>
+              <div className="staffBio">
+                <p className="name">Iqra Arshad</p>
+                <p className="designation">
+                Project Administrator<br />
+                </p>
+              </div>
+            </div>            
 
           </div>
         </div>
