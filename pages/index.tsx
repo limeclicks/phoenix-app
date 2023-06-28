@@ -825,13 +825,13 @@ const Home: NextPage = () => {
                       available for your needs, we can find similar songs for
                       you to license based on your reference track.
                     </p>
-                    <div
+                    {/* <div
                       className="text-center"
                       style={{ marginTop: "20px" }}
                       onClick={handleSearchCatalog}
                     >
                       <button className="btn btnMainLarge">Try It Out!</button>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>
