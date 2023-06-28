@@ -2,22 +2,24 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import userStyles from "../../styles/User.module.scss";
 import { Button, Descriptions, Spin } from "antd";
+import moment from "moment";
+import { useRouter } from "next/router";
 import baseAxios from "../../store/services/baseAxios";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
-import moment from "moment";
 
 const Subscription = () => {
   const [loading, setLoading] = useState(false);
   const [detailsLoading, setDetailsLoading] = useState(true);
   const [planDetails, setPlanDetails] = useState<any>();
   const { user } = useSelector((state: RootState) => state.auth);
+  const router = useRouter();
   const handlePurchaseSubscription = async () => {
     setLoading(true);
     const subscription = await baseAxios.get(
       "payments/create-customer-portal-session"
     );
-    window.location = subscription.data.url;
+    router.push(subscription.data.url);
     setLoading(false);
   };
 
@@ -39,72 +41,61 @@ const Subscription = () => {
   }, [user]);
 
   return (
-    <div className={`${userStyles.subscription} text-center`}>
-      {/* {!isLoading ? (
-      currentSubscription && currentSubscription.subscription_plan ?  */}
-      {/* <> */}
-      {/* <div className='subscriptionPlan'>
-        {/* <div className='aboutPlan'>
-          {/* <span className="planType">{currentSubscription.subscription_plan.name}</span> */}
-      {/* <span className="planDuration">{currentSubscription.subscription_date.duration}</span> 
-        </div> 
-        {/* <div className='planPrice'>
-          {/* <span>${currentSubscription.subscription_plan.price}</span> 
-        </div> 
-      </div>
-      <div
-      //    className={user.subscriptionPeriod}
-      >
-        {/* <span className={user.subscriptionLabel}> 
-          Current Subscription Period
-         </span> */}
-      {/* <span className={user.subscriptionFromTo}>{currentSubscription.subscription_date.starting_date} - {currentSubscription.subscription_date.ending_date}</span>
-      </div> */}
-      {/* <div className='col-md-12 pt-3 text-center'> 
-         <Link legacyBehavior href='/user/subscription'>
-          <a className='btn btnMainLarge'>Edit Subscription</a>
-        </Link>
-      </div> */}
-      {/* </> :
-        // <> */}
-
+    <div className={`${userStyles.subscription} `}>
       {user?.stripeSubscriptionStatus == "active" ? (
         <Spin spinning={detailsLoading}>
-          <Descriptions>
-            <Descriptions.Item label="Name">
-              {planDetails?.name}
-            </Descriptions.Item>
-            <Descriptions.Item label="Price">
-              {planDetails?.monthlyPriceID == user?.stripePriceId
-                ? planDetails?.monthlyPrice
-                : planDetails?.yearlyPrice}
-              $
-            </Descriptions.Item>
-            <Descriptions.Item label="Type">
-              {planDetails?.type}
-            </Descriptions.Item>
-            <Descriptions.Item label="Validity">
-              {moment(user?.stripeValidity).format("YYYY-MM-DD")}
-            </Descriptions.Item>
-          </Descriptions>
+          <>
+            <div className="subscriptionPlan">
+              <div className="aboutPlan">
+                <span className="planType">{planDetails?.name}</span>
+                <span className="planDuration">
+                  {planDetails?.monthlyPriceID == user?.stripePriceId
+                    ? "Monthly"
+                    : "Yearly"}
+                </span>
+              </div>
+              <div className="planPrice">
+                <span>
+                  $
+                  {planDetails?.monthlyPriceID == user?.stripePriceId
+                    ? planDetails?.monthlyPrice
+                    : planDetails?.yearlyPrice}
+                </span>
+              </div>
+            </div>
+            <div className={userStyles.subscriptionPeriod}>
+              <span className={userStyles.subscriptionLabel}>
+                Current Subscription Period
+              </span>
+              <span className={userStyles.subscriptionFromTo}>
+                {moment(user?.stripeValidity).format("YYYY-MM-DD")} -{" "}
+                {moment(user?.stripeValidity).format("YYYY-MM-DD")}
+              </span>
+            </div>
+            <div className={userStyles.subscriptionPeriod}>
+              <span className={userStyles.subscriptionLabel}>Status</span>
+              <span className={userStyles.subscriptionFromTo}>
+                {user?.stripeSubscriptionStatus.toUpperCase()}
+              </span>
+            </div>
+          </>
         </Spin>
       ) : (
-        <span>No Active subscription</span>
+        <div className="text-center">
+          <span>No Active subscription</span>
+        </div>
       )}
-      <br></br>
-      <Button
-        className="btn btnMainLarge"
-        onClick={handlePurchaseSubscription}
-        loading={loading}
-        style={{ color: "#1a1c1d" }}
-      >
-        Purchase Subscription
-      </Button>
-
-      {/* // </> */}
-      {/* ) : (
-      <InpageLoader/>
-    )} */}
+      <div className="col-md-12 pt-3 text-center">
+        <Button
+          className="btn btnMainLarge"
+          onClick={handlePurchaseSubscription}
+          loading={loading}
+          style={{ color: "#1a1c1d" }}
+        >
+          {user?.stripeSubscriptionStatus == "active" ? "Edit" : "Purchase"}{" "}
+          Subscription
+        </Button>
+      </div>
     </div>
   );
 };
