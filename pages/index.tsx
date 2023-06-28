@@ -2,7 +2,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
-import { filter } from "lodash";
+import { filter, isEmpty } from "lodash";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import Collapse from "react-bootstrap/Collapse";
@@ -825,7 +825,11 @@ const Home: NextPage = () => {
                       available for your needs, we can find similar songs for
                       you to license based on your reference track.
                     </p>
-                    <div className="text-center" style={{marginTop: '20px'  }}  onClick={handleSearchCatalog} >
+                    <div
+                      className="text-center"
+                      style={{ marginTop: "20px" }}
+                      onClick={handleSearchCatalog}
+                    >
                       <button className="btn btnMainLarge">Try It Out!</button>
                     </div>
                   </div>
@@ -1012,11 +1016,23 @@ const Home: NextPage = () => {
                   <select
                     aria-label="Default select example"
                     className="form-control circularInput"
+                    onChange={(event) => {
+                      if (!isEmpty(event.target.value)) {
+                        router.push(
+                          `/playlists/list/${event.target.value}`,
+                          undefined,
+                          {
+                            shallow: true,
+                          }
+                        );
+                      }
+                    }}
                   >
-                    <option>Creator Kits</option>
-                    <option value="1">Moods</option>
-                    <option value="2">Genres</option>
-                    <option value="3">Themes</option>
+                    {/* <option>Creator Kits</option> */}
+                    <option value="">Select...</option>
+                    <option value="mood">Moods</option>
+                    <option value="genre">Genres</option>
+                    <option value="theme">Themes</option>
                   </select>
                   <div className="circularBtn">
                     <svg
