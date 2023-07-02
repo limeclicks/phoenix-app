@@ -205,7 +205,7 @@ const ProfileMenu = () => {
           </a>
         </Link>
       </li>
-      <li
+      {/* <li
         className={
           router.pathname.toLowerCase() === "/user/following"
             ? "following selected"
@@ -260,8 +260,8 @@ const ProfileMenu = () => {
             </svg>
           </a>
         </Link>
-      </li>
-      <li
+      </li> */}
+      {/* <li
         className={
           router.pathname.toLowerCase() === "/user/billing"
             ? "billing selected"
@@ -342,7 +342,7 @@ const ProfileMenu = () => {
             </svg>
           </a>
         </Link>
-      </li>
+      </li> */}
     </ul>
   );
 };

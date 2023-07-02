@@ -117,7 +117,7 @@ const AuthControl = () => {
                     <span>Favorites</span>
                   </Link>
                 </NavDropdown.Item>
-                <NavDropdown.Item
+                {/* <NavDropdown.Item
                   href="/user/following"
                   className={
                     router.pathname.toLowerCase() === "/user/following"
@@ -128,7 +128,7 @@ const AuthControl = () => {
                   <Link href="/user/following">
                     <span>Following</span>
                   </Link>
-                </NavDropdown.Item>
+                </NavDropdown.Item> */}
                 <NavDropdown.Item
                   onClick={() => {
                     signOut();
