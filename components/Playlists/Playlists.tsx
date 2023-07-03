@@ -30,7 +30,7 @@ const Playlists = () => {
   const [moodItems, setMoodItems] = useState([]);
   const [genresItems, setGenresItems] = useState([]);
   const [themesItems, setThemesItems] = useState([]);
-  const [viewType, setViewType] = useState("grid");
+  const [viewType, setViewType] = useState("list");
   const [searchQuery, setSearchQuery] = useState("");
 
   const responsive = {
