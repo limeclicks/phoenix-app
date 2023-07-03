@@ -1,30 +1,31 @@
-// hooks/useScript.tsx
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-interface ScriptOptions {
-  [key: string]: boolean;
-}
+type Status = {
+  loaded: boolean;
+  error: boolean;
+};
 
-const useScript = (source: string, options: ScriptOptions = {}) => {
+const useScript = (src: string): Status => {
+  // State to store loaded status
+  const [status, setStatus] = useState<Status>({
+    loaded: false,
+    error: false,
+  });
+
   useEffect(() => {
-    const script = document.createElement('script');
-    script.src = source;
-    script.async = true;
+    let script = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
 
-    Object.entries(options).forEach(([key, value]) => {
-      if (value === false) {
-        script[key] = false;
-      } else {
-        script[key] = value;
-      }
-    });
+    if (!script) {
+      script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = () => setStatus({ loaded: true, error: false });
+      script.onerror = () => setStatus({ loaded: true, error: true });
+      document.body.appendChild(script);
+    }
+  }, [src]); 
 
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, [source]);
+  return status;
 };
 
 export default useScript;

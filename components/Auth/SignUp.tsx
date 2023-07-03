@@ -7,6 +7,8 @@ import signup from "../../styles/Signup.module.scss";
 import { setLoadingStatus } from "../../store/authSlice";
 import { signUp } from "../../store/services/auth";
 import { AppDispatch, RootState } from "../../store";
+import TermsConditionsLink from "../General/TermsConditionsLink";
+import PrivacyPolicyLink from "../General/PrivacyPolicyLink";
 
 interface IProps {
   changeForm(): (type: string) => void;
@@ -237,8 +239,9 @@ const SignUp = ({ changeForm }: IProps) => {
               </div>
               <div className={signup.privacy}>
                 By creating an account you agree to Audiosocket’s{" "}
-                <Link href={"/termsConditions"}>Terms of Use</Link> and{" "}
-                <Link href={"/privacyPolicy"}>Privacy Policy.</Link>
+                <TermsConditionsLink /> and{" "} <PrivacyPolicyLink />.         
+                {/* <Link href={"/termsConditions"}>Terms of Use</Link> and{" "}
+                <Link href={"/privacyPolicy"}>Privacy Policy.</Link> */}
               </div>
             </div>
           </div>
