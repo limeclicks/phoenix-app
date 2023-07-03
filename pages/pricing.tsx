@@ -1,6 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import { useEffect } from "react";
+import { useRouter } from "next/router";
 import { useSelector, useDispatch } from "react-redux";
 import Back from "../components/Checkout/Back";
 import CheckoutCard from "../components/Checkout/Card";
@@ -30,10 +31,9 @@ import { Breadcrumb, Carousel } from "react-bootstrap";
 import Faq from "../components/Pricing/Faq";
 import Image from "next/image";
 import Sponsers from "../components/Pricing/Sponsers";
-import Link from "next/link";
 import LeftPanelCommercial from "../components/Pricing/LeftPanelCommercial";
 import Comparison from "../components/Pricing/Comparison";
-import { useRouter } from "next/router";
+import Plans from "../components/Pricing/Plans";
 
 const Pricing: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -589,104 +589,7 @@ const Pricing: NextPage = () => {
         )}
 
         {(option == "Personal" || commercialOption == "Under 50 Employees") && (
-          <section className="pricing">
-            <div className="bgWave">
-              <div className="pricingContainer">
-                <h2>Priced to fit your needs.</h2>
-                <div className="pricingPlans">
-                  <div className="plan personal">
-                    <h4 className="planHeading">personal</h4>
-                    <div className="planPrice">
-                      <p className="planPriceText">Plans starting at</p>
-                      <p className="planPriceAmount">
-                        <span>$10</span>&nbsp;/Month
-                      </p>
-                    </div>
-                    <p className="planDescription">
-                      Perfect if you’re creating and publishing videos or
-                      podcasts on your personal web channels. This is a single
-                      user account.
-                    </p>
-                    <div className="PlanBtnContainer">
-                      <Link
-                        legacyBehavior
-                        href={{
-                          pathname: "pricing",
-                          query: {
-                            personal: true,
-                          },
-                        }}
-                      >
-                        <a className="btn btnMainLarge">Learn More</a>
-                      </Link>
-                    </div>
-                  </div>
-
-                  <div className="plan commercial">
-                    <h4 className="planHeading">commercial</h4>
-                    <div className="planPrice">
-                      <p className="planPriceText">Plans starting at</p>
-                      <p className="planPriceAmount">
-                        <span>
-                          $33
-                          <small className="index-very-small-amount">.25</small>
-                        </span>
-                        &nbsp;/Month
-                      </p>
-                    </div>
-                    <p className="planDescription">
-                      Perfect for the freelancer or business with up to 50
-                      employees creating web media for commercial purposes. This
-                      is a single user account.
-                    </p>
-                    <div className="PlanBtnContainer">
-                      <Link
-                        legacyBehavior
-                        href={{
-                          pathname: "pricing",
-                          query: {
-                            commercial: true,
-                          },
-                        }}
-                      >
-                        <a className="btn btnMainLarge">Learn More</a>
-                      </Link>
-                    </div>
-                  </div>
-
-                  <div className="plan enterprises">
-                    <h4 className="planHeading">enterprises</h4>
-                    <div className="planPrice">
-                      <p className="planPriceText">
-                        Customized quote to meet your needs.
-                      </p>
-                    </div>
-                    <p className="planDescription">
-                      Need a plan for a large business (more than 50 employees),
-                      a team account with multiple seats, or TV, Film, Radio,
-                      VOD or expanded media rights? Let us customize a license
-                      or a plan just for you!
-                    </p>
-                    <div className="PlanBtnContainer">
-                      <Link
-                        legacyBehavior
-                        href={{
-                          pathname: "pricing",
-                          query: {
-                            enterprise: true,
-                          },
-                        }}
-                      >
-                        <a className="btn btnMainLarge">
-                          Request a custom quote
-                        </a>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+          <Plans />
         )}
         {(option == "Personal" || commercialOption == "Under 50 Employees") && (
           <Faq />
