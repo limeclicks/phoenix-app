@@ -7,6 +7,9 @@ import logo from "../../images/logoAudiosocket.svg";
 import { LoaderImage } from "./LoaderImage";
 import DownloadPopup  from '../Download/DownloadPopup';
 import React from "react";
+import PrivacyPolicyLink from "./PrivacyPolicyLink";
+import CookiePolicyLink from "./CookiePolicyLink";
+import TermsConditionsLink from "./TermsConditionsLink";
 
 const Footer = () => {
   return (
@@ -104,12 +107,20 @@ const Footer = () => {
                     </li>
 
                     <li>
-                      <Link href='/privacypolicy'>privacy policy</Link>
+                      <PrivacyPolicyLink />
+                      {/* <Link href='/privacypolicy'>privacy policy</Link> */}
                     </li>
 
                     <li>
-                      <Link href='/termsconditions'>terms and conditions</Link>
+                      <CookiePolicyLink />
+                      {/* <Link href='/termsconditions'>terms and conditions</Link> */}
                     </li>
+
+                    <li>
+                      <TermsConditionsLink />
+                      {/* <Link href='/termsconditions'>terms and conditions</Link> */}
+                    </li>
+
                   </ul>
                 </div>
               </div>
