@@ -39,7 +39,7 @@ import mood4 from "../images/mood4.jpg";
 import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
-import Carousel from "react-multi-carousel";
+import Carousel from "react-elastic-carousel";
 import "react-multi-carousel/lib/styles.css";
 import $ from "jquery";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
@@ -277,6 +277,18 @@ const Home: NextPage = () => {
 
   const handleVocalsChange = async (e) => {
     setVocal(e.target.value);
+  };
+
+  const carouselRef = useRef(null);
+  const onNextStart = (currentItem, nextItem) => {
+    if (currentItem.index === nextItem.index) {
+      carouselRef.current.goTo(0);
+    }
+  };
+  const onPrevStart = (currentItem, nextItem) => {
+    if (currentItem.index === nextItem.index) {
+      carouselRef.current.goTo(playlists.length);
+    }
   };
 
   return (
@@ -1083,7 +1095,15 @@ const Home: NextPage = () => {
             </div>
           </div>
 
-          <Carousel responsive={responsive}>
+          <Carousel
+            responsive={responsive}
+            itemsToShow={4}
+            renderPagination={() => <></>}
+            ref={carouselRef}
+            onPrevStart={onPrevStart}
+            onNextStart={onNextStart}
+            disableArrowsOnEnd={false}
+          >
             {filter(playlists, (playlist) => {
               return playlist.showOnHomePage;
             }).map((playlist) => {

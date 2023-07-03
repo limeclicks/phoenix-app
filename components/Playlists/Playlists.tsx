@@ -1,11 +1,11 @@
 // @ts-nocheck
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import { InfinitySpin } from "react-loader-spinner";
 import { useRouter } from "next/router";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import Carousel from "react-multi-carousel";
+import Carousel from "react-elastic-carousel";
 import "react-multi-carousel/lib/styles.css";
 import { Row, Col, Radio } from "antd";
 import Link from "next/link";
@@ -107,6 +107,17 @@ const Playlists = () => {
       item.title.toLowerCase().includes(searchQuery.toLowerCase())
     );
     setFilterPlaylists(results);
+  };
+  const carouselRef = useRef(null);
+  const onNextStart = (currentItem, nextItem) => {
+    if (currentItem.index === nextItem.index) {
+      carouselRef.current.goTo(0);
+    }
+  };
+  const onPrevStart = (currentItem, nextItem) => {
+    if (currentItem.index === nextItem.index) {
+      carouselRef.current.goTo(filterPlaylists.length);
+    }
   };
 
   return (
@@ -277,7 +288,17 @@ const Playlists = () => {
             >
               <div className="testimonialContainer">
                 <h2 className="featuredPlay">Featured Playlists</h2>
-                <Carousel responsive={responsive}>
+                <Carousel
+                  responsive={responsive}
+                  itemsToShow={4}
+                  renderPagination={() => {
+                    return <></>;
+                  }}
+                  ref={carouselRef}
+                  onPrevStart={onPrevStart}
+                  onNextStart={onNextStart}
+                  disableArrowsOnEnd={false}
+                >
                   {filter(filterPlaylists, (playlist) => {
                     return playlist.featured;
                   }).map((playlist) => {
