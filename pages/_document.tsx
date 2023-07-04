@@ -9,7 +9,7 @@ export default function Document() {
           href="https://use.typekit.net/njq2ndz.css"
           crossOrigin="anonymous"
         />
-                  <script
+                  {/* <script
             dangerouslySetInnerHTML={{
               __html: `
                 var _iub = _iub || [];
@@ -20,7 +20,7 @@ export default function Document() {
           <script type="text/javascript" src="//cdn.iubenda.com/cs/tcf/stub-v2.js" async />
           <script type="text/javascript" src="//cdn.iubenda.com/cs/tcf/safe-tcf-v2.js" async />
           <script type="text/javascript" src="//cdn.iubenda.com/cs/gpp/stub.js" async />
-          <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" async />
+          <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" async /> */}
       </Head>
       <body>
         <Main />

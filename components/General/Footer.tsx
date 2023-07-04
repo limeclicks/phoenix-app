@@ -107,18 +107,13 @@ const Footer = () => {
                     </li>
 
                     <li>
-                      <PrivacyPolicyLink />
-                      {/* <Link href='/privacypolicy'>privacy policy</Link> */}
+                      {/* <PrivacyPolicyLink /> */}
+                      <Link href='/privacypolicy'>privacy policy</Link>
                     </li>
 
                     <li>
-                      <CookiePolicyLink />
-                      {/* <Link href='/termsconditions'>terms and conditions</Link> */}
-                    </li>
-
-                    <li>
-                      <TermsConditionsLink />
-                      {/* <Link href='/termsconditions'>terms and conditions</Link> */}
+                      {/* <CookiePolicyLink /> */}
+                      <Link href='/termsconditions'>terms and conditions</Link>
                     </li>
 
                   </ul>

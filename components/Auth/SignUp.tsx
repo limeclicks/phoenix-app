@@ -238,10 +238,10 @@ const SignUp = ({ changeForm }: IProps) => {
                 </div>
               </div>
               <div className={signup.privacy}>
-                By creating an account you agree to Audiosocket’s{" "}
-                <TermsConditionsLink /> and{" "} <PrivacyPolicyLink />.         
-                {/* <Link href={"/termsConditions"}>Terms of Use</Link> and{" "}
-                <Link href={"/privacyPolicy"}>Privacy Policy.</Link> */}
+                {/* By creating an account you agree to Audiosocket’s{" "}
+                <TermsConditionsLink /> and{" "} <PrivacyPolicyLink />.          */}
+                <Link href={"/termsConditions"}>Terms of Use</Link> and{" "}
+                <Link href={"/privacyPolicy"}>Privacy Policy.</Link>
               </div>
             </div>
           </div>
