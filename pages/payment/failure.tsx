@@ -16,7 +16,7 @@ const failure: NextPage = () => {
         style={{ maxWidth: 500, margin: "5% auto 10px auto" }}
       >
         <h4>
-          Oops! It seems like something went wrong. Don't worry, we've got your
+          Oops! It seems like something went wrong. Don&#39;t worry, we&#39;ve got your
           back. Please refresh the page and give it another go. If the issue
           persists, please contact us with a description of the problem.
         </h4>
