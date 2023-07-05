@@ -20,15 +20,25 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   useEffect(() => {
     if (isEmpty(selectLicense)) {
-      if (user && store && !isEmpty(user.license) && store.licensingType === "subs") {
+      if (
+        user &&
+        store &&
+        !isEmpty(user.license) &&
+        store.licensingType === "subs"
+      ) {
         const licensed = find(store.licenses, (lic) => {
           return lic.id === user.license;
         });
         if (licensed) {
           // @ts-ignore
           setSelectLicense(licensed);
-        } 
-      } else if (user && store && isEmpty(store.primary) && store.licensingType === "subs") {
+        }
+      } else if (
+        user &&
+        store &&
+        isEmpty(store.primary) &&
+        store.licensingType === "subs"
+      ) {
         // @ts-ignore
         setSelectLicense(store.licenses[0]);
       }
@@ -39,9 +49,8 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     setIsModalOpen(false);
   };
 
-
   const openSinglePopUp = () => {
-    (store && !store.primary) ? storeFrontCart() : subsCart();
+    store && !store.primary ? storeFrontCart() : subsCart();
   };
 
   const storeFrontCart = () => {
@@ -76,8 +85,10 @@ const AddToCart = ({ track }: { track: ITrack }) => {
       dispatch(setStatus("in"));
       return false;
     }
-
-    if (user.canLicense) {
+    
+    if (track && track.isSFX && user.canSFX && user.canLicense) {
+      updateCart();
+    } else if (track && !track.isSFX && user.canLicense) {
       updateCart();
     } else {
       dispatch(setCurrentTrack(track));

@@ -26,7 +26,8 @@ export interface ITrack {
   peakDataFile: string,
   mp3File?: string,
   wavFile?: string, 
-  progress: 0
+  progress: 0,
+  isSFX?: boolean,
 }
 
 export interface ICount {

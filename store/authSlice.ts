@@ -37,6 +37,7 @@ interface IUser {
   active: boolean;
   canDownload: boolean;
   canLicense: boolean;
+  canSFX: boolean;
   store: IStore;
   license: string;
   stripePriceId: string;
