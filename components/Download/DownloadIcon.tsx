@@ -5,14 +5,17 @@ import { Report } from "notiflix/build/notiflix-report-aio";
 import { ITrack } from "../../store/tracksSlice";
 import AuthRequired from "../Auth/AuthRequired";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "../../store";
+import { AppDispatch, RootState, store } from "../../store";
 import { setPopupStatus, setTrack } from "../../store/downloadSlice";
-import { setDrawerStatus } from "../../store/checkoutSlice";
+import { setCurrentTrack, setDrawerStatus } from "../../store/checkoutSlice";
 
 const DownloadIcon = ({ track }: { track: ITrack }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => {
     return state.auth;
+  });
+  const { store } = useSelector((state: RootState) => {
+    return state.stores;
   });
   const [api, contextHolder] = notification.useNotification();
 
@@ -21,10 +24,7 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
       dispatch(setPopupStatus(true));
       dispatch(setTrack(track));
     } else {
-      if (
-        typeof window !== "undefined" &&
-        window.location.hostname != process.env.ownStoreUrl
-      ) {
+      if (store && !store.primary) {
         Report.failure(
           "Oops!",
           "It doesn't look like you have permission to download tracks. To download, you need to have an active subscription or a professional account. If you have one and still cannot download, please contact <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
@@ -34,6 +34,7 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
           }
         );
       } else {
+        dispatch(setCurrentTrack(track));
         dispatch(setDrawerStatus(true));
       }
     }

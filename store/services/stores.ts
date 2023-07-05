@@ -1,14 +1,12 @@
-import axios from 'axios';
+import axios from "axios";
 
-import {
-  createAsyncThunk,
-} from '@reduxjs/toolkit';
-
+import { createAsyncThunk } from "@reduxjs/toolkit";
 
 export const fetchStore = createAsyncThunk(
-  'store/fetch',
+  "store/fetch",
   async (domain: string, thunkAPI) => {
-    const response = await axios.get(`${process.env.assetsUrl}/store/${domain}`)
-    return response.data
+    // const response = await axios.get(`${process.env.assetsUrl}/store/${domain}`)
+    const response = await axios.get(`/api/store/${domain}`);
+    return response.data;
   }
-)
+);

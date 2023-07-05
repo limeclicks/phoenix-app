@@ -20,6 +20,7 @@ export interface IStore {
   active: boolean,
   licensingType: string,
   licenses: Array<ILicense>
+  primary?: boolean 
 }
 
 export interface IStores {

@@ -1,5 +1,5 @@
 import { Modal, Radio, Button } from "antd";
-import { cloneDeep, find, findIndex } from "lodash";
+import { cloneDeep, find, findIndex, isEmpty } from "lodash";
 import { Report } from "notiflix/build/notiflix-report-aio";
 import React, { useEffect, useState } from "react";
 import { Row, Col, OverlayTrigger, Tooltip } from "react-bootstrap";
@@ -8,9 +8,7 @@ import { AppDispatch, RootState, store } from "../../store";
 import { setStatus } from "../../store/authSlice";
 import { setCartItems } from "../../store/cartSlice";
 import { setCurrentTrack, setDrawerStatus } from "../../store/checkoutSlice";
-import { setLoadingStatus } from "../../store/storesSlice";
 import { ITrack } from "../../store/tracksSlice";
-import AuthRequired from "../Auth/AuthRequired";
 
 const AddToCart = ({ track }: { track: ITrack }) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -19,12 +17,22 @@ const AddToCart = ({ track }: { track: ITrack }) => {
   const { store } = useSelector((state: RootState) => state.stores);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectLicense, setSelectLicense] = useState(null);
-  const [storeFront, setStoreFront] = useState(false);
 
   useEffect(() => {
-    if (user && store && store.licensingType === "subs") {
-      // @ts-ignore
-      setSelectLicense(store.licenses[0]);
+    if (isEmpty(selectLicense)) {
+      if (user && store && !isEmpty(user.license) && store.licensingType === "subs") {
+        const licensed = find(store.licenses, (lic) => {
+          return lic.id === user.license;
+        });
+        if (licensed) {
+          // @ts-ignore
+          setSelectLicense(licensed);
+        }
+        debugger 
+      } else if (user && store && isEmpty(store.primary) && store.licensingType === "subs") {
+        // @ts-ignore
+        setSelectLicense(store.licenses[0]);
+      }
     }
   }, [user, store]);
 
@@ -32,14 +40,9 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     setIsModalOpen(false);
   };
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setStoreFront(window.location.hostname != process.env.ownStoreUrl);
-    }
-  }, []);
 
   const openSinglePopUp = () => {
-    storeFront ? storeFrontCart() : subsCart();
+    (store && !store.primary) ? storeFrontCart() : subsCart();
   };
 
   const storeFrontCart = () => {
