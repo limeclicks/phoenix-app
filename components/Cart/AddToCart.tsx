@@ -27,8 +27,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
         if (licensed) {
           // @ts-ignore
           setSelectLicense(licensed);
-        }
-        debugger 
+        } 
       } else if (user && store && isEmpty(store.primary) && store.licensingType === "subs") {
         // @ts-ignore
         setSelectLicense(store.licenses[0]);
