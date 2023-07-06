@@ -1,20 +1,15 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import { useEffect, useState } from "react";
-
+import { useSelector } from "react-redux";
+import { RootState } from "../../store";
 import ProfileForm from "../../components/profile/ProfileForm";
 import Security from "../../components/profile/Security";
 import Settings from "../../components/profile/Settings";
 import Subscription from "../../components/profile/Subscription";
 
 const Edit: NextPage = () => {
-  const [showSubsciption, setShowSubscription] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setShowSubscription(window.location.hostname == process.env.ownStoreUrl);
-    }
-  }, []);
+  const { store } = useSelector((state: RootState) => state.stores);
 
   return (
     <>
@@ -40,7 +35,7 @@ const Edit: NextPage = () => {
           </div>
         </div>
         <div className="boxColumn">
-          {showSubsciption && (
+          {(store && store.primary) && (
             <div className="boxWithShadow">
               <div className="boxHeading">Subscription</div>
               <Subscription />

@@ -45,6 +45,7 @@ interface IUser {
   stripeValidity: string;
   youtubeWhiteListing: boolean;
   marketingEmail: boolean;
+  planId: string;
 }
 
 interface IAuth {
