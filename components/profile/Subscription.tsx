@@ -27,9 +27,9 @@ const Subscription = () => {
     if (user?.stripeSubscriptionStatus == "active") {
       let plans = await baseAxios.get("/v1/plans");
       plans = plans.data.filter(
-        (plan) => {
-          return plan._id == user.planId
-        }
+        (plan) =>
+          plan.yearlyPriceID == user.stripePriceId ||
+          plan.monthlyPriceID == user.stripePriceId
       );
       setDetailsLoading(false);
       setPlanDetails(plans[0]);
