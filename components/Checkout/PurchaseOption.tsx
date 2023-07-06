@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { Button, Card, Radio, RadioChangeEvent, Spin } from "antd";
+import { Card, RadioChangeEvent, Spin } from "antd";
 import SelectPlan from "./SelectPlan";
-import SingleTrack from "./SingleTrack";
 import ProsCons from "./propsCons";
 import {
   setDrawerStatus,
@@ -11,7 +10,7 @@ import {
 import { useDispatch } from "react-redux";
 import { RootState } from "../../store";
 import { useSelector } from "react-redux";
-import { getCheckOutLink } from "../../store/services/payments";
+import { getCheckOutLink, getCheckOutUpdateLink } from "../../store/services/payments";
 
 const options = [
   { label: "Annually", value: "annually", disabled: false },
@@ -20,6 +19,7 @@ const options = [
 
 const PurchaseOption = ({ type }) => {
   const dispatch = useDispatch();
+  const { user } = useSelector((state: RootState) => state.auth);
   const { plans, isLoading } = useSelector(
     (state: RootState) => state.checkout
   );
@@ -35,10 +35,17 @@ const PurchaseOption = ({ type }) => {
   };
 
   const checkOutStripe = async (priceId) => {
-    dispatch(setIsLoading(true));
-    const resp = await getCheckOutLink(priceId);
-    dispatch(setIsLoading(false));
-    window.location = resp.url;
+    if( user && user.stripeSubscriptionStatus == "active") {
+      dispatch(setIsLoading(true));
+      const resp = await getCheckOutUpdateLink(priceId);
+      dispatch(setIsLoading(false));
+      window.location = resp.url;
+    } else {
+      dispatch(setIsLoading(true));
+      const resp = await getCheckOutLink(priceId);
+      dispatch(setIsLoading(false));
+      window.location = resp.url;
+    }
   };
 
   return (
