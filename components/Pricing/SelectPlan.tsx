@@ -18,7 +18,9 @@ const SelectPlan = ({ personalMonthlyAnnual, planTitle, onClick, price }) => {
       </div>
       <small>
         <strong>
-          {personalMonthlyAnnual == "Annually" ? "$199 / Year" : ""}
+          {personalMonthlyAnnual == "Annually"
+            ? `$${Math.round(price * 12)} / Year`
+            : ""}
         </strong>
       </small>
     </>
