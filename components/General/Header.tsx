@@ -17,7 +17,7 @@ import { cloneDeep } from "lodash";
 import { updateQuery } from "../../store/searchSlice";
 import {
   localStoreGet,
-  localStoreDelete,
+  localStoreDelete
 } from "../../store/services/baseAxios";
 
 function Header() {
@@ -30,11 +30,7 @@ function Header() {
   useEffect(() => {
     if (!loading && !store) {
       dispatch(setLoadingStatus(true));
-      if (window.location.hostname != process.env.ownStoreUrl) {
-        dispatch(fetchStore(window.location.hostname));
-      } else {
-        dispatch(setLoadingStatus(false));
-      }
+      dispatch(fetchStore(window.location.hostname));
     }
   }, []);
 
