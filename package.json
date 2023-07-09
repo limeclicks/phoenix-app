@@ -36,6 +36,7 @@
     "react-boostrap-carousel": "^3.0.0",
     "react-bootstrap": "^2.6.0",
     "react-bootstrap-validation": "^0.1.11",
+    "react-cookie": "^4.1.1",
     "react-debounce-input": "^3.3.0",
     "react-dom": "^18.2.0",
     "react-elastic-carousel": "^0.11.5",
