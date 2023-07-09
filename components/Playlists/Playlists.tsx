@@ -5,7 +5,7 @@ import { InfinitySpin } from "react-loader-spinner";
 import { useRouter } from "next/router";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import Carousel from "react-elastic-carousel";
+import Carousel from "@itseasy21/react-elastic-carousel";
 import "react-multi-carousel/lib/styles.css";
 import { Row, Col, Radio } from "antd";
 import Link from "next/link";

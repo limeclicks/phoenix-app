@@ -39,7 +39,7 @@ import mood4 from "../images/mood4.jpg";
 import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
-import Carousel from "react-elastic-carousel";
+import Carousel from "@itseasy21/react-elastic-carousel";
 import "react-multi-carousel/lib/styles.css";
 import $ from "jquery";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
