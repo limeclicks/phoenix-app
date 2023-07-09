@@ -47,7 +47,8 @@ const AutoSuggest = () => {
         })
       );
       const maps = groupBy(sortSuggestions, (map) => map.type);
-      let keywords = compact(flatten([maps.keywords, maps.description]));
+      // [maps.keywords, maps.description]
+      let keywords = compact(flatten([maps.keywords]));
       keywords = reverse(sortBy(keywords, (keyword) => keyword.count));
       let reArrangment = [
         ["Genres", maps.genres],
