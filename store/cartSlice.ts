@@ -40,6 +40,9 @@ const cartSlice = createSlice({
       state.items = action.payload
       localStoreSave('cart', JSON.stringify(action.payload))
     },
+    resetRedirect(state) {
+      state.redirect = false
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(createLicense.fulfilled, (state, action: PayloadAction<any>) => {
@@ -52,5 +55,5 @@ const cartSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus, setWorkingTitle, setCartItems} = cartSlice.actions
+export const { setLoadingStatus, setWorkingTitle, setCartItems, resetRedirect} = cartSlice.actions
 export default cartSlice.reducer

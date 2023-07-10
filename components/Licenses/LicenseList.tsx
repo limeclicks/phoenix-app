@@ -10,6 +10,7 @@ import AgreementPopup from "./AgreementPopup";
 import Downloads from "./Downloads";
 import { InfinitySpin } from "react-loader-spinner";
 import ReactPaginate from "react-paginate";
+import { resetRedirect } from "../../store/cartSlice";
 
 const LicenseList = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -19,12 +20,16 @@ const LicenseList = () => {
   );
 
   useEffect(() => {
+    dispatch(resetRedirect());
+  }, []);
+
+  useEffect(() => {
     if (!loading && user) {
       dispatch(setLoadingStatus(true));
       dispatch(
         fetchAllLicenses({
           page: currentPage,
-          limit: limit,
+          limit: limit
         })
       );
     }
@@ -36,7 +41,7 @@ const LicenseList = () => {
       dispatch(
         fetchAllLicenses({
           page: event.selected + 1,
-          limit: limit,
+          limit: limit
         })
       );
       dispatch(setCurrentPage(event.selected + 1));
@@ -94,7 +99,13 @@ const LicenseList = () => {
                       {license.multiple ? (
                         <AgreementPopup license={license} />
                       ) : (
-                        <a href={license.pdf} target="_blank" rel="noreferrer" className="playArtist" style={{ color: '#000' }} >
+                        <a
+                          href={license.pdf}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="playArtist"
+                          style={{ color: "#000" }}
+                        >
                           View Agreement
                         </a>
                       )}
@@ -124,7 +135,7 @@ const LicenseList = () => {
             onPageChange={handlePageClick}
             containerClassName={"pagination"}
             activeClassName={"active"}
-            forcePage={(currentPage - 1)}
+            forcePage={currentPage - 1}
           />
         )}
       </div>
