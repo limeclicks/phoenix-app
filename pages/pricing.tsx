@@ -70,7 +70,7 @@ const Pricing: NextPage = () => {
   const webOnlyOptions = [
     {
       heading: "Under 50 Employees",
-      description: "This is for testing purposes",
+      description: "Commercial License",
     },
     {
       heading: "Over 50 Employees",
