@@ -107,7 +107,7 @@ const Subscription = () => {
             }}
             loading={loading}
           >
-            {user?.stripeSubscriptionStatus == "active" ? "Update" : "Purchase"}{" "}
+            {user?.stripeSubscriptionStatus == "active" ? "Manage" : "Purchase"}{" "}
             Subscription
           </Button>
         </Col>
