@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import { capitalize } from "lodash";
+import { Button, Spin, Row, Col } from "antd";
 import userStyles from "../../styles/User.module.scss";
-import { Button, Descriptions, Spin } from "antd";
 import moment from "moment";
 import { useRouter } from "next/router";
 import baseAxios from "../../store/services/baseAxios";
-import { useSelector } from "react-redux";
-import { RootState } from "../../store";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../store";
+import { setDrawerStatus } from "../../store/checkoutSlice";
 
 const Subscription = () => {
+  const dispatch = useDispatch<AppDispatch>();
   const [loading, setLoading] = useState(false);
   const [detailsLoading, setDetailsLoading] = useState(true);
   const [planDetails, setPlanDetails] = useState<any>();
@@ -47,7 +49,9 @@ const Subscription = () => {
           <>
             <div className="subscriptionPlan">
               <div className="aboutPlan">
-                <span className="planType">{planDetails?.name}</span>
+                <span className="planType">
+                  {capitalize(planDetails?.type)} {planDetails?.name}
+                </span>
                 <span className="planDuration">
                   {planDetails?.monthlyPriceID == user?.stripePriceId
                     ? "Monthly"
@@ -64,11 +68,8 @@ const Subscription = () => {
               </div>
             </div>
             <div className={userStyles.subscriptionPeriod}>
-              <span className={userStyles.subscriptionLabel}>
-                Current Subscription Period
-              </span>
+              <span className={userStyles.subscriptionLabel}>Valid Uptil</span>
               <span className={userStyles.subscriptionFromTo}>
-                {moment(user?.stripeValidity).format("YYYY-MM-DD")} -{" "}
                 {moment(user?.stripeValidity).format("YYYY-MM-DD")}
               </span>
             </div>
@@ -85,17 +86,32 @@ const Subscription = () => {
           <span>No Active subscription</span>
         </div>
       )}
-      <div className="col-md-12 pt-3 text-center">
-        <Button
-          className="btn btnMainLarge"
-          onClick={handlePurchaseSubscription}
-          loading={loading}
-          style={{ color: "#1a1c1d" }}
-        >
-          {user?.stripeSubscriptionStatus == "active" ? "Edit" : "Purchase"}{" "}
-          Subscription
-        </Button>
-      </div>
+      <Row>
+        <Col span={12}>
+          {user?.stripeSubscriptionStatus == "active" && (
+            <Button
+              className="btn btnMainLarge btnDanger"
+              onClick={handlePurchaseSubscription}
+              loading={loading}
+              danger
+            >
+              Cancel Subscription
+            </Button>
+          )}
+        </Col>
+        <Col span={12} style={{ textAlign: "right" }}>
+          <Button
+            className="btn btnMainLarge"
+            onClick={() => {
+              dispatch(setDrawerStatus(true));
+            }}
+            loading={loading}
+          >
+            {user?.stripeSubscriptionStatus == "active" ? "Update" : "Purchase"}{" "}
+            Subscription
+          </Button>
+        </Col>
+      </Row>
     </div>
   );
 };
