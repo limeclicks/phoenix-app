@@ -9,7 +9,9 @@ const ExistingUserNotice = () => {
 
   const handleOk = () => {
     setIsModalOpen(false);
-    setCookie('reset-pwd-existing-user', true);
+    let expiryDate = new Date();
+    expiryDate.setMonth(expiryDate.getMonth() + 6);
+    setCookie('reset-pwd-existing-user', true, { path: '/', expires: expiryDate });
   };
 
   useEffect(() => {
