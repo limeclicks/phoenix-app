@@ -1,65 +1,87 @@
-import React, { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { capitalize, cloneDeep, findIndex } from 'lodash'
-import { IoMdCloseCircle } from 'react-icons/io'
-import { RootState } from '../../store'
-import { IMapping, ISearch } from '../../store/searchSlice'
-import { updateQuery } from '../../store/searchSlice'
-import { fetchTracks } from '../../store/services/track'
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { capitalize, cloneDeep, findIndex, isEmpty } from "lodash";
+import { IoMdCloseCircle } from "react-icons/io";
+import { RootState } from "../../store";
+import { IMapping, ISearch } from "../../store/searchSlice";
+import { updateQuery } from "../../store/searchSlice";
+import { fetchTracks } from "../../store/services/track";
 
 const CurrentSearch = () => {
-  let search = cloneDeep(useSelector((state: RootState) => state.search))
-  const { query } = useSelector((state: RootState) => state.search)
-  const dispatch = useDispatch()
+  let search = cloneDeep(useSelector((state: RootState) => state.search));
+  const { query } = useSelector((state: RootState) => state.search);
+  const dispatch = useDispatch();
 
-  useEffect(() => {
-
-  }, [query]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {}, [query]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const removeFilter = (searchItem: IMapping) => {
-    const index = findIndex(search.query, (filterItem) => { return (filterItem.type === searchItem.type) && (filterItem.value === searchItem.value) })
+    const index = findIndex(search.query, (filterItem) => {
+      return (
+        filterItem.type === searchItem.type &&
+        filterItem.value === searchItem.value
+      );
+    });
     if (index >= 0) {
-      search.query.splice(index, 1)
+      search.query.splice(index, 1);
     }
-    dispatch(updateQuery(search))
+
+    if (isEmpty(search.query)) {
+      search.sort = {
+        featured: -1,
+        createdAt: -1
+      };
+    }
+
+    dispatch(updateQuery(search));
     // @ts-ignore
-    dispatch(fetchTracks(search))
-  }
+    dispatch(fetchTracks(search));
+  };
 
   const clearAll = () => {
-    search.query = []
+    search.query = [];
+    search.sort = {
+      featured: -1,
+      createdAt: -1
+    };
     // @ts-ignore
-    dispatch(updateQuery(search))
+    dispatch(updateQuery(search));
     // @ts-ignore
-    dispatch(fetchTracks(search))
-  }
+    dispatch(fetchTracks(search));
+  };
 
   return (
     <>
-      {
-        (search.query.length > 0) && <div className='brandWall' style={{ position: 'relative' }}>
+      {search.query.length > 0 && (
+        <div className="brandWall" style={{ position: "relative" }}>
           {search.query.map((filterItem: IMapping) => {
-            return <>
-              <h6 className='headding-badge-pill' >
-                <span className="badge badge-pill badge-primary" onClick={(e) => removeFilter(filterItem)} key={`current-filter-${filterItem.value}`} >
-                  {filterItem.parent ? `${capitalize(filterItem.parent)} : ${filterItem.key}` : filterItem.key}
-                  <span className='pill-badge-close' >
-                    <IoMdCloseCircle size={20} color='#313438' />
+            return (
+              <>
+                <h6 className="headding-badge-pill">
+                  <span
+                    className="badge badge-pill badge-primary"
+                    onClick={(e) => removeFilter(filterItem)}
+                    key={`current-filter-${filterItem.value}`}
+                  >
+                    {filterItem.parent
+                      ? `${capitalize(filterItem.parent)} : ${filterItem.key}`
+                      : filterItem.key}
+                    <span className="pill-badge-close">
+                      <IoMdCloseCircle size={20} color="#313438" />
+                    </span>
                   </span>
-                </span>
-              </h6>
-            </>
+                </h6>
+              </>
+            );
           })}
-          <div className='clear-all-filters'>
-            <h5 className='headding-badge-pill' onClick={(e) => clearAll()} ><span className="badge badge-pill clear-all-pill">Clear All</span></h5>
+          <div className="clear-all-filters">
+            <h5 className="headding-badge-pill" onClick={(e) => clearAll()}>
+              <span className="badge badge-pill clear-all-pill">Clear All</span>
+            </h5>
           </div>
         </div>
-      }
-
+      )}
     </>
+  );
+};
 
-  )
-
-}
-
-export default CurrentSearch
+export default CurrentSearch;
