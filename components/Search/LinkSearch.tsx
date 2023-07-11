@@ -50,7 +50,7 @@ const LinkSearch = ({
       }
     }
     router.push(
-      `https://www.audiosocket.net/search?query=${JSON.stringify(
+      `/search?query=${JSON.stringify(
         query
       )}&sort=null`
     );
