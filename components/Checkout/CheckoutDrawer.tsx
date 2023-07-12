@@ -50,7 +50,7 @@ const CheckoutDrawer = () => {
     },
     {
       heading: "Commercial",
-      description: "Personal Website, social media, student work",
+      description: "Work that can be used by a business or client",
     },
   ];
   const header = (

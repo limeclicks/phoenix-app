@@ -85,7 +85,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
       dispatch(setStatus("in"));
       return false;
     }
-    
+
     if (track && track.isSFX && user.canSFX && user.canLicense) {
       updateCart();
     } else if (track && !track.isSFX && user.canLicense) {
@@ -105,7 +105,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
       selectLicense
         ? tempItems.push({
             license: selectLicense,
-            track: track,
+            track: track
           })
         : "";
     }
@@ -148,7 +148,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
             style={{
               position: "relative",
               top: "3px",
-              stroke: alreadyAdded(track.id) > -1 ? "#c1d72e" : "#6e7377",
+              stroke: alreadyAdded(track.id) > -1 ? "#c1d72e" : "#6e7377"
             }}
           >
             <g id="icon-cart" transform="translate(0.5 0.5)">
@@ -238,7 +238,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
         className="single-track-container"
       >
         <Row>
-          <Col span="12">
+          <Col span={store?.primary ? "12" : "24"}>
             {store?.licenses.map((license) => {
               // @ts-ignore
               return (
@@ -259,19 +259,21 @@ const AddToCart = ({ track }: { track: ITrack }) => {
               assistance.
             </p>
           </Col>
-          <Col span="12">
-            <div className="discountOffer">
-              <h4>Save money with unlimited music licenses</h4>
-              <hr />
-              <div className="discountContent">
-                <p>
-                  For the same price as a single track license, get an unlimited
-                  subscription.
-                </p>
-                <a className="btn btnMainSmall">View Plans &amp; Pricing</a>
+          {store?.primary && (
+            <Col span="12">
+              <div className="discountOffer">
+                <h4>Save money with unlimited music licenses</h4>
+                <hr />
+                <div className="discountContent">
+                  <p>
+                    For the same price as a single track license, get an
+                    unlimited subscription.
+                  </p>
+                  <a className="btn btnMainSmall">View Plans &amp; Pricing</a>
+                </div>
               </div>
-            </div>
-          </Col>
+            </Col>
+          )}
         </Row>
         <Row>
           <Col span={24}>

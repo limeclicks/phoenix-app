@@ -68,7 +68,7 @@ const Commercial = () => {
           </p>
           <CheckoutCard
             heading="Web Only"
-            description="This is for testing purposes"
+            description="Commercial License"
             onClick={handleClick}
           />
           <CheckoutCard
@@ -92,7 +92,7 @@ const Commercial = () => {
           </p>
           <CheckoutCard
             heading="Under 50 Employees"
-            description="This is for testing purposes"
+            description="Commercial License"
             onClick={handleClick}
           />
           <CheckoutCard

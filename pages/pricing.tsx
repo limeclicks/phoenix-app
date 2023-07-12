@@ -52,7 +52,7 @@ const Pricing: NextPage = () => {
     },
     {
       heading: "Commercial",
-      description: "Personal Website, social media, student work",
+      description: "Work that can be used by a business or client",
     },
   ];
 
@@ -70,7 +70,7 @@ const Pricing: NextPage = () => {
   const webOnlyOptions = [
     {
       heading: "Under 50 Employees",
-      description: "This is for testing purposes",
+      description: "Commercial License",
     },
     {
       heading: "Over 50 Employees",

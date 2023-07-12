@@ -181,7 +181,7 @@ const Home: NextPage = () => {
   const NextArrow = ({ onClick }: CustomArrowProps): JSX.Element => {
     return (
       <div className="arrow next" onClick={onClick}>
-        <FaArrowRight />
+        {/* <FaArrowRight /> */}
       </div>
     );
   };
@@ -189,7 +189,7 @@ const Home: NextPage = () => {
   const PrevArrow = ({ onClick }: CustomArrowProps): JSX.Element => {
     return (
       <div className="arrow prev" onClick={onClick}>
-        <FaArrowLeft />
+        {/* <FaArrowLeft /> */}
       </div>
     );
   };

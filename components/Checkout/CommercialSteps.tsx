@@ -14,7 +14,7 @@ const CommercialSteps: React.FC = () => {
       {" "}
       <CheckoutCard
         heading="Web Only"
-        description="This is for testing purposes"
+        description="Commercial License"
         onClick={() => {}}
       />
       <CheckoutCard

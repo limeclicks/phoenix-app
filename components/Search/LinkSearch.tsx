@@ -7,7 +7,7 @@ const LinkSearch = ({
   placeholder = "Enter a keyword, YouTube link, or Spotify song link…",
   genre,
   vocal,
-  filtersAndKeyswords = false,
+  filtersAndKeyswords = false
 }) => {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState("");
@@ -17,9 +17,18 @@ const LinkSearch = ({
     let query: ISearchQuery[] = [];
     if (searchValue != "") {
       query.push({ key: searchValue, value: searchValue });
-      if (searchValue.includes("http")) {
+      let searchTerm = searchValue;
+      if (isUrl(searchTerm)) {
+        const checkYoutubeRegex =
+          /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)/i;
+        if (checkYoutubeRegex.test(searchTerm)) {
+          const regex =
+            /^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?([\w-]{11})(?:\S+)?$/;
+          const youtubeId = searchTerm.replace(regex, "$1");
+          searchTerm = `https://www.youtube.com/watch?v=${youtubeId}`;
+        }
         query[0].type = "similar";
-        query[0].value = `url:${searchValue}`;
+        query[0].value = `url:${searchTerm}`;
       } else {
         query[0].type = "free";
       }
@@ -33,7 +42,7 @@ const LinkSearch = ({
           value: genre.toLowerCase(),
           type: "genres",
           count: 625,
-          __v: 0,
+          __v: 0
         });
       }
       if (vocal != "") {
@@ -45,16 +54,19 @@ const LinkSearch = ({
           type: "vocals",
           count: 147,
           meta: [],
-          __v: 0,
+          __v: 0
         });
       }
     }
-    router.push(
-      `https://www.audiosocket.net/search?query=${JSON.stringify(
-        query
-      )}&sort=null`
-    );
+    router.push(`/search?query=${JSON.stringify(query)}&sort=null`);
   };
+
+  const isUrl = (s) => {
+    var regexp =
+      /(http|https):\/\/(\w+:{0,1}\w*@)?(\S+)(:[0-9]+)?(\/|\/([\w#!:.?+=&%@!\-\/]))?/;
+    return regexp.test(s);
+  };
+
   return (
     <Form
       className="stickySearch"
