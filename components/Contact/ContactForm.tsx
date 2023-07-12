@@ -1,10 +1,14 @@
 import React from "react";
 import { Button, Checkbox, Col, Form, Input, Row, Select } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "../../store";
+import { createCustomQuote } from "../../store/services/contact";
 
 const ContactForm: React.FC = () => {
+  const dispatch = useDispatch<AppDispatch>();
   const onFinish = (values: any) => {
-    console.log("Received values of form: ", values);
+    dispatch(createCustomQuote(values));
   };
 
   const useTypes = [
@@ -62,27 +66,14 @@ const ContactForm: React.FC = () => {
 
       <Row gutter={12} className="mb-3">
         <Col span={24}>
-          <Form.Item
-            name="phoneNumber"
-            rules={[
-              {
-                required: true,
-                message: "Please input your phone number!",
-              },
-            ]}
-            hasFeedback
-          >
+          <Form.Item name="phone" hasFeedback>
             <Input placeholder="Phone Number" />
           </Form.Item>
         </Col>
       </Row>
       <Row gutter={12} className="mb-3">
         <Col span={24}>
-          <Form.Item
-            name="typeOfUse"
-            rules={[{ required: true, message: "Please enter Type of Use?" }]}
-            className="type-of-content-select"
-          >
+          <Form.Item name="typeOfUse" className="type-of-content-select">
             <Select
               placeholder="Type of Use"
               allowClear
@@ -101,16 +92,7 @@ const ContactForm: React.FC = () => {
       </Row>
       <Row gutter={12} className="mb-3">
         <Col span={24}>
-          <Form.Item
-            name="endClient"
-            rules={[
-              {
-                required: true,
-                message: "Please input end client!",
-              },
-            ]}
-            hasFeedback
-          >
+          <Form.Item name="endClient">
             <Input placeholder="End Client" />
           </Form.Item>
         </Col>
@@ -118,7 +100,7 @@ const ContactForm: React.FC = () => {
 
       <Row gutter={12} className="mb-3">
         <Col span={24}>
-          <Form.Item>
+          <Form.Item name="addtionalInfo">
             {/* @ts-ignore */}
             <Input.TextArea rows={4} placeholder="Additional Information" />
           </Form.Item>

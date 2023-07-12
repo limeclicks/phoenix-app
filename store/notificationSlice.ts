@@ -4,6 +4,7 @@ import { forget, reset, updatePassword } from "./services/auth";
 import { create, update, remove } from "./services/playlist";
 import { createDownload, removeDownload } from "./services/download";
 import { createLicense } from "./services/license";
+import { createCustomQuote } from "./services/contact";
 
 interface INotification {
   message: string;
@@ -114,6 +115,22 @@ const notificationSlice = createSlice({
         state.message = "Unable to queue license(s)";
         state.description =
           "Not able to queue license(s), please contact support.";
+        state.type = "error";
+      }
+    );
+    builder.addCase(
+      createCustomQuote.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.message = "Request Sent Successfully";
+        state.description = "Request for custom quote sent successfully";
+        state.type = "success";
+      }
+    );
+    builder.addCase(
+      createCustomQuote.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.message = "Request Failed";
+        state.description = "This email is invalid or has already been used";
         state.type = "error";
       }
     );

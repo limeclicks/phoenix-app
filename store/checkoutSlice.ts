@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { ITrack } from "./tracksSlice";
 import { getPlans } from "./services/checkout";
+import { createCustomQuote } from "./services/contact";
 
 export interface ICheckout {
   drawer: boolean;
@@ -61,6 +62,12 @@ const playListSlice = createSlice({
       getPlans.fulfilled,
       (state, action: PayloadAction<any[]>) => {
         state.plans = action.payload;
+      }
+    );
+    builder.addCase(
+      createCustomQuote.fulfilled,
+      (state, action: PayloadAction<boolean>) => {
+        state.contactPopup = false;
       }
     );
   },
