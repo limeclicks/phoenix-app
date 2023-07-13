@@ -12,6 +12,7 @@ interface INotification {
   type: string;
   duration?: number;
   placement?: string;
+  done?: boolean;
 }
 
 const initialState = {
@@ -122,8 +123,9 @@ const notificationSlice = createSlice({
       createCustomQuote.fulfilled,
       (state, action: PayloadAction<any>) => {
         state.message = "Request Sent Successfully";
-        state.description = "Request for custom quote sent successfully";
+        state.description = "Thank you for your inquiry, Our team will review it and get in touch to gather more information or provide a quote.";
         state.type = "success";
+        state.done = true;
       }
     );
     builder.addCase(

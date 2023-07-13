@@ -1,14 +1,24 @@
-import { Card } from "antd";
+import { Alert } from 'antd';
 import React from "react";
 import ContactForm from "./ContactForm";
+import { useSelector } from "react-redux";
+import { RootState } from "../../store";
 
 const CustomQoute = () => {
+  const { done } = useSelector((state: RootState) => state.notification);
+
   return (
     <div style={{ padding: "30px 20px" }}>
       <h3 style={{ fontWeight: 400, marginBottom: 30 }}>
         Request Custom Quote
       </h3>
-      <ContactForm />
+      { done ?
+          <Alert
+          message="Successfully Request Sent!"
+          description="Thank you for your inquiry, Our team will review it and get in touch to gather more information or provide a quote."
+          type="success"
+        />
+      : <ContactForm /> }
     </div>
   );
 };

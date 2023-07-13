@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Button, Checkbox, Col, Form, Input, Row, Select } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
 import { useDispatch } from "react-redux";
@@ -7,6 +7,7 @@ import { createCustomQuote } from "../../store/services/contact";
 
 const ContactForm: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const [loading, setLoading] = useState(false);
   const onFinish = (values: any) => {
     dispatch(createCustomQuote(values));
   };
@@ -25,7 +26,7 @@ const ContactForm: React.FC = () => {
   ];
 
   return (
-    <Form name="contact" layout="inline" onFinish={onFinish} autoComplete="off">
+    <Form name="contact" layout="inline" onFinish={onFinish} onFinishFailed={ () => setLoading(false) } autoComplete="off">
       <Row gutter={12} className="mb-3">
         <Col span={24}>
           <Form.Item
@@ -115,7 +116,8 @@ const ContactForm: React.FC = () => {
             <Button
               type="primary"
               htmlType="submit"
-
+              loading={loading}
+              onClick={() => setLoading(true) }
               // loading={loading}
             >
               <span style={{ fontSize: 16, fontWeight: 500 }}>
