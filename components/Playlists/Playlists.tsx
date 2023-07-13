@@ -57,8 +57,10 @@ const Playlists = () => {
     if (router.query.subtype) {
       dispatch(setLoadingStatus(true));
       if (router.query.subtype === "my") {
+        setViewType('list');
         dispatch(my());
       } else {
+        setViewType('grid');
         dispatch(curated());
       }
     }
