@@ -17,6 +17,7 @@ interface IStore {
   name: string;
   vanityUrl: string;
   active: boolean;  
+  primary?: boolean;
 }
 
 interface IUser {

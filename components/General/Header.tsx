@@ -39,6 +39,7 @@ function Header() {
     if (
       user &&
       user.store &&
+      !user.store.primary &&
       window.location.hostname !== user.store.vanityUrl
     ) {
       let url = new URL(window.location.href);
