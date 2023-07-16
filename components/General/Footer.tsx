@@ -87,7 +87,7 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <a href='https://www.audiosocket.com/blog/'>blog</a>
+                      <a href='https://blog.audiosocket.com/' target="_blank" >blog</a>
                     </li>
                     <li>
                       <Link href='/about'>about us</Link>
