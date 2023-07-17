@@ -112,6 +112,32 @@ const FAQs: NextPage = () => {
           </p>
 
           <h5>Can I use the same track in multiple projects?</h5>
+          <ul style={{ listStyle: 'decimal', marginBottom: '5px' }} >
+            <li>Sign in to your YouTube Studio.</li>
+            <li>From the left Menu, click Videos.</li>
+            <li>Filter for Copyright claims.</li>
+            <li>Hover over “Copyright claim” in the Restrictions column and click
+            SEE DETAILS.</li>
+          </ul>
+          <p>
+            When you are asked to explain your claim, please state &quot;This
+            track was licensed through Audiosocket&quot;. <br /> Please submit our
+            Claim{" "}
+            <a
+              href="https://audiosocket.activehosted.com/f/53"
+              target="_blank"
+              style={{
+                color: "#000",
+                fontWeight: "bold",
+                textDecoration: "underline"
+              }}
+            >
+              FORM
+            </a>{" "}
+            as well so we can assist with speedy resolution.
+          </p>
+
+          <h5>How to dispute a Content ID claim?</h5>
           <p>
             You can use the same track multiple times, BUT you will need a new
             license for each and every use of a track. Make sure to License Now

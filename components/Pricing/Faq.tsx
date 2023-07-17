@@ -179,7 +179,8 @@ const Faq = () => {
                 </p>
                 <br />
                 <p>
-                  Please submit our Claim FORM as well so we can assist with
+                  Please submit our Claim <a href='https://audiosocket.activehosted.com/f/53' target='_blank' style={{ color: '#000', fontWeight: 'bold', textDecoration: 'underline' }} >
+                    FORM</a> as well so we can assist with
                   speedy resolution.
                 </p>
               </Card.Body>
