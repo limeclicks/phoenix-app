@@ -122,11 +122,13 @@ const SignIn = ({ changeForm }: IProps) => {
                   </Row>
                 </Form>
               </div>
-              {/* @ts-ignore */}
               {store && store.internal ? (
                 <></>
               ) : (
-                <p>Don’t have an account yet?<a onClick={(e) => changeForm('up')} >Sign up</a></p>
+                <p>Don’t have an account yet?
+                  {/* @ts-ignore */}
+                  <a onClick={(e) => changeForm('up')} >Sign up</a>
+                </p>
               )}
 
             </div>
