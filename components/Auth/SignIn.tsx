@@ -12,7 +12,8 @@ interface IProps {
 }
 
 const SignIn = ({ changeForm }: IProps) => {
-  const { loading, error } = useSelector((state: RootState) => state.auth)
+  const { loading, error } = useSelector((state: RootState) => state.auth);
+  const { store } = useSelector((state: RootState) => state.stores);
   const dispatch = useDispatch<AppDispatch>()
 
   const onFinish = (values: any) => {
@@ -122,7 +123,12 @@ const SignIn = ({ changeForm }: IProps) => {
                 </Form>
               </div>
               {/* @ts-ignore */}
-              <p>Don’t have an account yet?<a onClick={(e) => changeForm('up')} >Sign up</a></p>
+              {store && store.internal ? (
+                <></>
+              ) : (
+                <p>Don’t have an account yet?<a onClick={(e) => changeForm('up')} >Sign up</a></p>
+              )}
+
             </div>
 
             {/* <div className={login.existingAccount}>

@@ -19,6 +19,7 @@ const AuthControl = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading, user } = useSelector((state: RootState) => state.auth);
   const { items } = useSelector((state: RootState) => state.cart);
+  const { store } = useSelector((state: RootState) => state.stores);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -243,7 +244,7 @@ const AuthControl = () => {
                       className="cartBadge"
                       style={{
                         marginTop: "-8px",
-                        marginLeft: "-2px",
+                        marginLeft: "-2px"
                       }}
                     >
                       {items.length}
@@ -259,15 +260,18 @@ const AuthControl = () => {
                   Sign in
                 </Button>
               </AuthPopUp>
-
-              <AuthPopUp type="up">
-                <Button
-                  variant="primary"
-                  className="headerAccount btn btnMainSmall sign-up-btn"
-                >
-                  Sign up
-                </Button>
-              </AuthPopUp>
+              {store && store.internal ? (
+                <></>
+              ) : (
+                <AuthPopUp type="up">
+                  <Button
+                    variant="primary"
+                    className="headerAccount btn btnMainSmall sign-up-btn"
+                  >
+                    Sign up
+                  </Button>
+                </AuthPopUp>
+              )}
             </>
           )}
         </>
