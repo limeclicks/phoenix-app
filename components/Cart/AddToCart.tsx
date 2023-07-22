@@ -9,6 +9,7 @@ import { setStatus } from "../../store/authSlice";
 import { setCartItems } from "../../store/cartSlice";
 import { setCurrentTrack, setDrawerStatus } from "../../store/checkoutSlice";
 import { ITrack } from "../../store/tracksSlice";
+import { setNotification } from "../../store/notificationSlice";
 
 const AddToCart = ({ track }: { track: ITrack }) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -110,6 +111,13 @@ const AddToCart = ({ track }: { track: ITrack }) => {
         : "";
     }
     dispatch(setCartItems(tempItems));
+    dispatch(
+      setNotification({
+        message: `${track.id} added to cart!`,
+        description: `${track.title} by ${track.artist} added to cart for licensing.`,
+        type: "success",
+      })
+    );
     setIsModalOpen(false);
   };
 
