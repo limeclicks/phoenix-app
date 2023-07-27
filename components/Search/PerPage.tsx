@@ -21,8 +21,8 @@ const PerPage = () => {
       value: 100
     },
     {
-      label: 150,
-      value: 150
+      label: 250,
+      value: 250
     }        
   ]
 

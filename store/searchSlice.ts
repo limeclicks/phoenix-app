@@ -29,7 +29,7 @@ const initialState = {
     featured: -1,
     createdAt: -1
   },
-  limit: 25,
+  limit: 50,
   page: 1,
   loading: false,
   suggestions: [],
