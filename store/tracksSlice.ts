@@ -1,50 +1,51 @@
-import { createSlice } from '@reduxjs/toolkit'
-import type { PayloadAction } from '@reduxjs/toolkit'
-import { fetchTracks } from './services/track'
+import { createSlice } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import { fetchTracks, fetchTrack } from "./services/track";
 
 export interface ITrack {
-  _id: string,
-  id: number,
-  parentID: number,
-  title: string,
-  album: string,
-  catalogs: Array<string>,
-  duration: number,
-  featured: boolean,
-  genres: Array<string>,
-  instruments: Array<string>,
-  language: string,
-  moods: Array<string>,
-  artist: string,
-  performedBy: string,
-  subGenres: Array<string>,
-  subInstruments: Array<string>,
-  themes: Array<string>,
-  subThemes: Array<string>,
-  vocals: Array<string>,
-  opusFile: string,
-  peakDataFile: string,
-  mp3File?: string,
-  wavFile?: string, 
-  progress: 0,
-  isSFX?: boolean,
+  _id: string;
+  id: number;
+  parentID: number;
+  title: string;
+  album: string;
+  catalogs: Array<string>;
+  duration: number;
+  featured: boolean;
+  genres: Array<string>;
+  instruments: Array<string>;
+  language: string;
+  moods: Array<string>;
+  artist: string;
+  performedBy: string;
+  subGenres: Array<string>;
+  subInstruments: Array<string>;
+  themes: Array<string>;
+  subThemes: Array<string>;
+  vocals: Array<string>;
+  opusFile: string;
+  peakDataFile: string;
+  mp3File?: string;
+  wavFile?: string;
+  progress: 0;
+  isSFX?: boolean;
 }
 
 export interface ICount {
-  _id: string,
-  count: number
+  _id: string;
+  count: number;
 }
 
 interface Tracks {
-  tracks: Array<ITrack>,
-  childTracks: Array<ITrack>,
-  totalRecords: number,
-  tracksRecords: number,
-  totalPages: number,
-  currentPage: number,
-  limit: number,
-  loading: boolean,
-  order: Array<string>
+  tracks: Array<ITrack>;
+  childTracks: Array<ITrack>;
+  totalRecords: number;
+  tracksRecords: number;
+  totalPages: number;
+  currentPage: number;
+  limit: number;
+  loading: boolean;
+  order: Array<string>;
+  track?: any;
 }
 
 const initialState = {
@@ -57,28 +58,32 @@ const initialState = {
   limit: 50,
   loading: false,
   order: []
-} as Tracks
+} as Tracks;
 
 const playerSlice = createSlice({
-  name: 'track',
+  name: "track",
   initialState,
   reducers: {
     setLoadStatus(state, action: PayloadAction<boolean>) {
-      state.loading = action.payload
-    },
+      state.loading = action.payload;
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(fetchTracks.fulfilled, (state, action) => {
-      state.tracks = action.payload.tracks
-      state.childTracks = action.payload.childTracks
-      state.totalRecords = action.payload.totalRecords
-      state.tracksRecords = action.payload.tracksRecords
-      state.totalPages = Math.ceil(action.payload.totalRecords/state.limit)
-      state.order = action.payload.order
+      state.tracks = action.payload.tracks;
+      state.childTracks = action.payload.childTracks;
+      state.totalRecords = action.payload.totalRecords;
+      state.tracksRecords = action.payload.tracksRecords;
+      state.totalPages = Math.ceil(action.payload.totalRecords / state.limit);
+      state.order = action.payload.order;
       state.loading = false;
     });
-  },
-})
+    builder.addCase(fetchTrack.fulfilled, (state, action) => {
+      state.track = action.payload;
+      state.loading = false;
+    });
+  }
+});
 
-export const { setLoadStatus } = playerSlice.actions
-export default playerSlice.reducer
+export const { setLoadStatus } = playerSlice.actions;
+export default playerSlice.reducer;

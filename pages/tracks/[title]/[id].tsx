@@ -1,15 +1,34 @@
+import React, { useEffect } from "react";
 import type { NextPage } from "next";
 import Head from "next/head";
+import { useRouter } from "next/router";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../../store";
 import { Button, Row, Col } from "antd";
 import Image from "next/image";
 import image2 from "../../images/staticThumb.png";
 import { FaShare } from "react-icons/fa";
-import SimilarSearch from "../../components/SearchTracks/SimilarSearch";
-import DownloadIcon from "../../components/Download/DownloadIcon";
-import AddToPlaylist from "../../components/Playlists/AddToPlaylist";
-import AddToFavorites from "../../components/SearchTracks/AddToFavorites";
+import SimilarSearch from "../../../components/SearchTracks/SimilarSearch";
+import DownloadIcon from "../../../components/Download/DownloadIcon";
+import AddToPlaylist from "../../../components/Playlists/AddToPlaylist";
+import AddToFavorites from "../../../components/SearchTracks/AddToFavorites";
 
 const Details: NextPage = () => {
+  const router = useRouter();
+  const dispatch = useDispatch<AppDispatch>();
+  const { loading, tracks, track } = useSelector(
+    (state: RootState) => state.tracks
+  );
+  useEffect(() => {
+    if (router.query.id && !loading) {
+      console.log("*******************");
+      console.log("*******************");
+      console.log(router.query.id);
+      console.log("*******************");
+      console.log("*******************");
+    }
+  }, [router.query.id]);
+
   return (
     <>
       <Head>

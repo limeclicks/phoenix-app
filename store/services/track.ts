@@ -5,7 +5,7 @@ import { groupBy, cloneDeep, compact, uniq, find } from "lodash";
 import { ISearch } from "../searchSlice";
 
 export const fetchTracks = createAsyncThunk(
-  "tracks/fetchTracks",
+  'tracks/fetchTracks',
   async (search: ISearch, thunkAPI) => {
     let query = "";
     let reconstructQuery = {};
@@ -57,3 +57,12 @@ export const fetchTracks = createAsyncThunk(
     return response.data;
   }
 );
+
+
+export const fetchTrack = createAsyncThunk(
+  'tracks/fetchTrack',
+  async (id: number, thunkAPI) => {
+    const response = await baseAxios.get(`/v1/tracks/${id}`)
+    return response.data
+  }
+)
