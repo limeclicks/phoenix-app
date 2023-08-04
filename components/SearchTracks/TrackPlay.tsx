@@ -12,6 +12,7 @@ import { BiMove } from "react-icons/bi";
 import { CheckboxChangeEvent } from "antd/es/checkbox";
 import { cloneDeep, findIndex } from "lodash";
 import { setDrawerStatus, updateItems } from "../../store/playListSlice";
+import Link from "next/link";
 
 interface ITrackProps {
   music: ITrack;
@@ -79,7 +80,9 @@ const TrackPlay = ({
       {music && (
         <div className="playButtonIcon">
           <div className={`PlayTitle ${wrapTitle && "wrap-txt"}`}>
-            {music.title}
+            <Link href={`/tracks/${music.title.replace(/[^a-zA-Z0-9 ]/g, "").replace(/ /g, "_").toLowerCase()}/${music.id}`} >
+              {music.title}
+            </Link>          
           </div>
           {wrapTitle ? "" : music.featured && <a className="fire"></a>}
           <ArtistName artist={music.artist} performedBy={music.performedBy} />

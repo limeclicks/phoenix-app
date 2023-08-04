@@ -61,7 +61,7 @@ export const fetchTracks = createAsyncThunk(
 
 export const fetchTrack = createAsyncThunk(
   'tracks/fetchTrack',
-  async (id: number, thunkAPI) => {
+  async (id: any, thunkAPI) => {
     const response = await baseAxios.get(`/v1/tracks/${id}`)
     return response.data
   }
