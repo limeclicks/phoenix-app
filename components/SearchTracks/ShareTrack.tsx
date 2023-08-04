@@ -14,7 +14,7 @@ const ShareTrack = ({ title, id }) => {
   };
 
   const handleOk = () => {
-    navigator.clipboard.writeText(`${window.location.origin}/search?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`);
+    navigator.clipboard.writeText(`${window.location.origin}/tracks/${title.replace(/[^a-zA-Z0-9 ]/g, "").replace(/ /g, "_").toLowerCase()}/${id}`);
   };
 
   const handleCancel = () => {
@@ -34,7 +34,7 @@ const ShareTrack = ({ title, id }) => {
       >
         <>
           <Search
-            value={`${window.location.origin}/search?query=[{"key":"${id}","value":"${id}","type":"free"}]&sort={"featured":-1,"createdAt":-1}`}
+            value={`${window.location.origin}/tracks/${title.replace(/[^a-zA-Z0-9 ]/g, "").replace(/ /g, "_").toLowerCase()}/${id}`}
             enterButton="Copy"
             size="large"
             onSearch={handleOk}

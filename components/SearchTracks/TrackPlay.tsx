@@ -79,8 +79,8 @@ const TrackPlay = ({
       )}
       {music && (
         <div className="playButtonIcon">
-          <div className={`PlayTitle ${wrapTitle && "wrap-txt"}`}>
-            <Link href={`/tracks/${music.title.replace(/[^a-zA-Z0-9 ]/g, "").replace(/ /g, "_").toLowerCase()}/${music.id}`} >
+          <div className='PlayTitle'>
+            <Link className={`PlayHref ${wrapTitle && "wrap-txt"}`} href={`/tracks/${music.title.replace(/[^a-zA-Z0-9 ]/g, "").replace(/ /g, "_").toLowerCase()}/${music.id}`} >
               {music.title}
             </Link>          
           </div>

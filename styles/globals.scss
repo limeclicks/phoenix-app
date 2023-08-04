@@ -8502,15 +8502,22 @@ ul.pagination {
   font-size: 14px;
   font-weight: 500;
   color: #fff;
-  background-color: #000;
+  background-color: $clr-black;
   padding: 5px 10px;
-  border: 1px solid #000;
+  border: 1px solid $clr-black;
   margin-bottom: 5px;
 }
 
 .track-meta-info-value {
   font-size: 14px;
   padding: 5px 10px;
-  border: 1px solid #000;
+  border: 1px solid $clr-black;
   margin-bottom: 5px;
+}
+
+.PlayHref{
+  color: $clr-black;
+  &:hover{
+    color: $middleGrey;
+  }
 }
