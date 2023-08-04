@@ -38,6 +38,7 @@
     "react-bootstrap": "^2.6.0",
     "react-bootstrap-validation": "^0.1.11",
     "react-cookie": "^4.1.1",
+    "react-copy-to-clipboard": "^5.1.0",
     "react-debounce-input": "^3.3.0",
     "react-dom": "^18.2.0",
     "react-h5-audio-player": "^3.8.6",
