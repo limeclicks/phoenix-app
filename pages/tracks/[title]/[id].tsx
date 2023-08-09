@@ -72,11 +72,56 @@ const Details: NextPage = () => {
                 <hr />
                 <h3>Track Info.</h3>
                 <Row gutter={16}>
-                  <TrackMetaInfo title='GENRES' collection={track.genres} />
-                  <TrackMetaInfo title='MOODS' collection={track.moods} />
-                  <TrackMetaInfo title='VOCALS' collection={track.vocals} />
-                  <TrackMetaInfo title='THEMES' collection={track.themes} />
-                  <TrackMetaInfo title='INSTRUMENTS' collection={track.instruments} />
+                  <TrackMetaInfo title="ID" collection={[track?.id]} />
+                  <TrackMetaInfo
+                    title="DURATION"
+                    collection={[`${track.duration} sec`]}
+                  />
+                  {track.isSFX ? (
+                    <>
+                      <TrackMetaInfo title="Sound Design" collection={track.soundDesign} />
+                      <TrackMetaInfo title="Sound Effects" collection={track.soundEffects} />
+                      <TrackMetaInfo title="Sub Sound Effects" collection={track.subSoundEffects} />                      
+                    </>
+                  ) : (
+                    <>
+                      <>
+                        <Col
+                          md={3}
+                          sm={4}
+                          xs={8}
+                          className="track-meta-info-head"
+                        >
+                          <span className="GenresInfoSpan">Explicit</span>
+                        </Col>
+                        <Col
+                          md={5}
+                          sm={8}
+                          xs={16}
+                          className="track-meta-info-value"
+                        >
+                          {track?.explicit ? "Yes" : "No"}
+                        </Col>
+                      </>
+                      <TrackMetaInfo title="BPM" collection={[track?.bpm]} />
+                      <TrackMetaInfo
+                        title="TEMPO"
+                        collection={[track?.tempo]}
+                      />
+                      <TrackMetaInfo
+                        title="Key"
+                        collection={[track?.musicalKey]}
+                      />
+                      <TrackMetaInfo title="GENRES" collection={track.genres} />
+                      <TrackMetaInfo title="MOODS" collection={track.moods} />
+                      <TrackMetaInfo title="VOCALS" collection={track.vocals} />
+                      <TrackMetaInfo title="THEMES" collection={track.themes} />
+                      <TrackMetaInfo
+                        title="INSTRUMENTS"
+                        collection={track.instruments}
+                      />
+                    </>
+                  )}
                 </Row>
                 <hr />
               </>
