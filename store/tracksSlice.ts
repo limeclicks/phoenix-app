@@ -46,6 +46,7 @@ interface Tracks {
   loading: boolean;
   order: Array<string>;
   track?: any;
+  childTrack?: any;
 }
 
 const initialState = {
@@ -79,7 +80,8 @@ const playerSlice = createSlice({
       state.loading = false;
     });
     builder.addCase(fetchTrack.fulfilled, (state, action) => {
-      state.track = action.payload;
+      state.track = action.payload.track;
+      state.childTrack = action.payload.childTracks;
       state.loading = false;
     });
   }
