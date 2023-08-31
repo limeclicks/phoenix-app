@@ -25,6 +25,7 @@ import { FaEdit } from "react-icons/fa";
 import { ITrack } from "../../../store/tracksSlice";
 import DownloadPlaylist from "../../../components/Playlists/DownloadPlaylist";
 import logo from "../../../images/logoAudiosocket.svg";
+import DownloadPopup from "../../../components/Playlists/DownloadPopup";
 
 const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
@@ -181,7 +182,7 @@ const Details: NextPage = () => {
                       </div>
                       <div className={playlist.cardBtnWrapper}>
                         <SharePlaylist />
-                        <DownloadPlaylist />
+                        <DownloadPopup />
                         {canEdit && (
                           <>
                             <Button
