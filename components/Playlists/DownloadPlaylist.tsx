@@ -1,11 +1,12 @@
 import React, { useState } from "react";
+import baseAxios from "../../store/services/baseAxios";
 import { Col, Button, Modal, Row, notification } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import JSZip from "jszip";
+import { FiDownload } from "react-icons/fi";
 import { saveAs } from "file-saver";
 import { ThreeCircles } from "react-loader-spinner";
 import { AppDispatch, RootState } from "../../store";
-import AuthRequired from "../Auth/AuthRequired";
 import { bulkDownload } from "../../store/services/download";
 import { setDownloadPopup, setLoaderStatus } from "../../store/playListSlice";
 import { setNotification } from "../../store/notificationSlice";
@@ -21,14 +22,22 @@ const DownloadPlaylist = () => {
   });
   const [api, contextHolder] = notification.useNotification();
 
-  const downloadTracks = (type: string) => {
+  const downloadTracks = async (type: string) => {
+    let urls;
     if (user && user.canDownload) {
       dispatch(setDownloadPopup(false));
       dispatch(setLoaderStatus(true));
       let filename = current.title;
-      const urls = current.trackItems.map((track) => {
-        return `${process.env.cloudFront}/${track.opusFile}`;
-      });
+      if (type === "wav") {
+        const resp = await baseAxios.get(
+          `/playlists/download/wav/${current._id}`
+        );
+        urls = resp.data.paths;
+      } else {
+        urls = current.trackItems.map((track) => {
+          return `${process.env.cloudFront}/${track.opusFile}`;
+        });
+      }
 
       const payload = current.trackItems.map((track) => {
         return {
@@ -52,11 +61,17 @@ const DownloadPlaylist = () => {
         });
         const splitPartsUrl = url.split("/");
         const track = find(current.trackItems, (track) => {
-          return track.id === parseInt(splitPartsUrl[3]);
+          if (type === "wav") {
+            return track.id === parseInt(splitPartsUrl[4]);
+          } else {
+            return track.id === parseInt(splitPartsUrl[3]);
+          }
         });
         const dotSplitUrl = url.split(".");
         const extention = dotSplitUrl[dotSplitUrl.length - 1];
-        const name = ` Audiosocket_${track.id}_${track.artist}_${track.title}.${extention}`;
+        const name = ` Audiosocket_${track.id}_${track.artist}_${
+          track.title
+        }.${extention.replace("%22", "")}`;
         // @ts-ignore
         folder.file(name, blobPromise);
       });
@@ -103,50 +118,7 @@ const DownloadPlaylist = () => {
             className="btn btnMainLarge"
             onClick={() => downloadTracks("mp3")}
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="14.987"
-              height="14.189"
-              viewBox="0 0 14.987 14.189"
-            >
-              <g
-                id="icon-download"
-                transform="translate(0.5 13.689) rotate(-90)"
-              >
-                <path
-                  id="Shape_111"
-                  data-name="Shape 111"
-                  d="M7.455,2.737V.608A.592.592,0,0,0,6.881,0H.573A.592.592,0,0,0,0,.608V13.379a.592.592,0,0,0,.573.608H6.881a.592.592,0,0,0,.573-.608V11.251"
-                  fill="none"
-                  stroke="#1a1c1d"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1"
-                />
-                <path
-                  id="Shape_112"
-                  data-name="Shape 112"
-                  d="M0,0H10.9"
-                  transform="translate(2.294 6.994)"
-                  fill="none"
-                  stroke="#1a1c1d"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1"
-                />
-                <path
-                  id="Shape_113"
-                  data-name="Shape 113"
-                  d="M2.867,0,0,3.041,2.867,6.081"
-                  transform="translate(2.294 3.953)"
-                  fill="none"
-                  stroke="#1a1c1d"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1"
-                />
-              </g>
-            </svg>
+            <FiDownload  style={{ marginTop: '-4px', marginRight: '4px', fontSize: '18px' }} />
             Download MP3
           </Button>
         </Col>
@@ -155,50 +127,7 @@ const DownloadPlaylist = () => {
             className="btn btnMainLarge"
             onClick={() => downloadTracks("wav")}
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="14.987"
-              height="14.189"
-              viewBox="0 0 14.987 14.189"
-            >
-              <g
-                id="icon-download"
-                transform="translate(0.5 13.689) rotate(-90)"
-              >
-                <path
-                  id="Shape_111"
-                  data-name="Shape 111"
-                  d="M7.455,2.737V.608A.592.592,0,0,0,6.881,0H.573A.592.592,0,0,0,0,.608V13.379a.592.592,0,0,0,.573.608H6.881a.592.592,0,0,0,.573-.608V11.251"
-                  fill="none"
-                  stroke="#1a1c1d"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1"
-                />
-                <path
-                  id="Shape_112"
-                  data-name="Shape 112"
-                  d="M0,0H10.9"
-                  transform="translate(2.294 6.994)"
-                  fill="none"
-                  stroke="#1a1c1d"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1"
-                />
-                <path
-                  id="Shape_113"
-                  data-name="Shape 113"
-                  d="M2.867,0,0,3.041,2.867,6.081"
-                  transform="translate(2.294 3.953)"
-                  fill="none"
-                  stroke="#1a1c1d"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1"
-                />
-              </g>
-            </svg>
+            <FiDownload  style={{ marginTop: '-4px', marginRight: '4px', fontSize: '18px' }} />
             Download Wav
           </Button>
         </Col>
