@@ -8,6 +8,8 @@ import baseAxios from "../../store/services/baseAxios";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import { setDrawerStatus } from "../../store/checkoutSlice";
+import { setSubsCancelPopupStatus } from "../../store/authSlice";
+import SubscriptionCancelPopup from "./SubscriptionCancelPopup";
 
 const Subscription = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -17,12 +19,18 @@ const Subscription = () => {
   const { user } = useSelector((state: RootState) => state.auth);
   const router = useRouter();
   const handlePurchaseSubscription = async () => {
-    setLoading(true);
-    const subscription = await baseAxios.get(
-      "payments/create-customer-portal-session"
-    );
-    router.push(subscription.data.url);
-    setLoading(false);
+    try {
+      setLoading(true);
+      const subscription = await baseAxios.get(
+        "payments/create-customer-portal-session"
+      );
+      router.push(subscription.data.url);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      dispatch(setSubsCancelPopupStatus(true));
+    }
+
   };
 
   const getPlanDetails = async () => {
@@ -112,6 +120,7 @@ const Subscription = () => {
           </Button>
         </Col>
       </Row>
+      <SubscriptionCancelPopup />
     </div>
   );
 };

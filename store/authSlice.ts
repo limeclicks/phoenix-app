@@ -8,7 +8,7 @@ import {
   fetchProfile,
   updateProfile,
   fetchFavorites,
-  updatePassword,
+  updatePassword
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
 
@@ -16,7 +16,7 @@ interface IStore {
   _id: string;
   name: string;
   vanityUrl: string;
-  active: boolean;  
+  active: boolean;
   primary?: boolean;
 }
 
@@ -58,6 +58,7 @@ interface IAuth {
   user?: IUser;
   faliure: boolean;
   redirect: boolean;
+  subsCancelPopup: boolean;
 }
 
 const initialState = {
@@ -68,6 +69,7 @@ const initialState = {
   favorites: [],
   faliure: false,
   redirect: false,
+  subsCancelPopup: false
 } as IAuth;
 
 const authSlice = createSlice({
@@ -84,11 +86,14 @@ const authSlice = createSlice({
     setRedirect(state, action: PayloadAction<boolean>) {
       state.redirect = action.payload;
     },
+    setSubsCancelPopupStatus(state, action: PayloadAction<boolean>) {
+      state.subsCancelPopup = action.payload;
+    },
     logout(state, action: PayloadAction<boolean>) {
       delete state.user;
       state.token = "";
       state.faliure = true;
-    },
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(signUp.fulfilled, (state, action: PayloadAction<any>) => {
@@ -182,9 +187,14 @@ const authSlice = createSlice({
         state.loading = false;
       }
     );
-  },
+  }
 });
 
-export const { setStatus, setLoadingStatus, logout, setRedirect } =
-  authSlice.actions;
+export const {
+  setStatus,
+  setLoadingStatus,
+  logout,
+  setRedirect,
+  setSubsCancelPopupStatus
+} = authSlice.actions;
 export default authSlice.reducer;
