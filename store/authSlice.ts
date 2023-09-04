@@ -47,6 +47,7 @@ interface IUser {
   youtubeWhiteListing: boolean;
   marketingEmail: boolean;
   planId: string;
+  cancelSubDate?: string
 }
 
 interface IAuth {

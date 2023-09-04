@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { capitalize } from "lodash";
+import { capitalize, isEmpty } from "lodash";
 import { Button, Spin, Row, Col } from "antd";
 import userStyles from "../../styles/User.module.scss";
 import moment from "moment";
@@ -30,7 +30,6 @@ const Subscription = () => {
       setLoading(false);
       dispatch(setSubsCancelPopupStatus(true));
     }
-
   };
 
   const getPlanDetails = async () => {
@@ -87,6 +86,16 @@ const Subscription = () => {
                 {user?.stripeSubscriptionStatus.toUpperCase()}
               </span>
             </div>
+            {!isEmpty(user?.cancelSubDate) && (
+              <div className={userStyles.subscriptionPeriod}>
+                <span className={userStyles.subscriptionLabel}>
+                  Canceled At
+                </span>
+                <span className={userStyles.subscriptionFromTo}>
+                  {moment(user?.cancelSubDate).format("YYYY-MM-DD")}
+                </span>
+              </div>
+            )}
           </>
         </Spin>
       ) : (

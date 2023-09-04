@@ -49,7 +49,7 @@ const SubscriptionCancelPopup = () => {
       setNotification({
         message: "Cancellation Request Successfully Submitted!",
         description:
-          "Your subscription cancellation request successfully submitted, within 24-48 hours your subscription will be deactivated. Thank you!",
+          "Your subscription cancellation request successfully submitted. Thank you!",
         type: "success"
       })
     );
