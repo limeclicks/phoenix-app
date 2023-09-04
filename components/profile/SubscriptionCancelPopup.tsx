@@ -24,7 +24,7 @@ const SubscriptionCancelPopup = () => {
   const { subsCancelPopup } = useSelector((state: RootState) => state.auth);
 
   const reasons = [
-    { label: "Too Expensive", value: "Too Expensive" },
+    { label: "Not Using Features", value: "Not Using Features" },
     { label: "Too Expensive", value: "Too Expensive" },
     { label: "Found an Alternative", value: "Found an Alternative" },
     { label: "Temporary Need", value: "Temporary Need" },
