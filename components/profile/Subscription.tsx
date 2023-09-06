@@ -19,6 +19,7 @@ const Subscription = () => {
   const { user } = useSelector((state: RootState) => state.auth);
   const router = useRouter();
   const handlePurchaseSubscription = async () => {
+    debugger
     try {
       setLoading(true);
       const subscription = await baseAxios.get(
@@ -120,7 +121,12 @@ const Subscription = () => {
           <Button
             className="btn btnMainLarge"
             onClick={() => {
-              dispatch(setDrawerStatus(true));
+              if(user?.stripeSubscriptionStatus == "active") {
+                handlePurchaseSubscription();
+              } else {
+                dispatch(setDrawerStatus(true));
+              }
+
             }}
             loading={loading}
           >
