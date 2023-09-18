@@ -116,6 +116,142 @@ ol {
   padding: 0 20px;
 }
 
+.maas-container{
+  max-width: 1280px;
+  width: 100%;
+  padding: 200px 0px
+}
+
+.bold-text-3 {
+    letter-spacing: 0vw;
+    text-transform: capitalize;
+}
+
+.para-text-about {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    color: var(--swatch_e3beb9c1);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    letter-spacing: normal;
+    margin: 0 !important;
+}
+
+.maas-button {
+    // display: flex;
+    padding: 0.625rem 1.125rem;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.5rem;
+    border-style: none;
+    border-width: 1px;
+    border-top-color: var(--swatch_51e0117e);
+    border-right-color: var(--swatch_51e0117e);
+    border-bottom-color: var(--swatch_51e0117e);
+    border-left-color: var(--swatch_51e0117e);
+    border-radius: 0.5rem;
+    background-color: rgb(196, 214, 0);
+    box-shadow: rgba(16, 24, 40, 0.05) 0px 1px 2px 0px;
+    transition-property: all;
+    transition-duration: 300ms;
+    transition-timing-function: ease;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    color: var(--swatch_75c2ceda);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.maas-item {
+    box-sizing: border-box;
+    display: flex;
+    padding: 20px 10px;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 20px;
+    background-color: white;
+    text-align: center;
+    margin: 10px;
+    max-width: '296px';
+    width: 100%
+}
+
+.maas-icon-outline {
+    display: flex;
+    width: 3.5rem;
+    height: 3.5rem;
+    justify-content: center;
+    align-items: center;
+    border-style: solid;
+    border-width: 0.5rem;
+    border-top-color: rgb(249, 245, 255);
+    border-right-color: rgb(249, 245, 255);
+    border-bottom-color: rgb(249, 245, 255);
+    border-left-color: rgb(249, 245, 255);
+    border-radius: 100%;
+    background-color: rgb(244, 235, 255);
+    color: rgb(127, 86, 217);
+}
+.maas-card { 
+    display: flex;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 20px;
+    background-color: #fff;
+    text-align: center;
+    max-height: 534px;
+}
+
+.maasSection {
+  background: url("../images/homeBg23.png") no-repeat $hero-dark;
+  background-size: cover;
+  overflow: hidden;
+  height: 45vw;
+  max-height: 850px;
+  background-position: center bottom;
+  background-color: #1b1d1d;
+
+  .heroContent {
+    padding-block: 120px 80px;
+    height: 100%;
+    @include flexbox;
+    @include justify-content(center);
+    @include align-items(center);
+
+    h1 {
+      font-size: 64px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: normal;
+      text-align: left;
+      color: $white;
+    }
+
+    p {
+      max-width: 585px;
+      width: 100%;
+      font-size: 22px;
+      line-height: 1.18;
+      letter-spacing: -0.55px;
+      text-align: left;
+      color: $nav-link;
+      margin-bottom: 65px;
+    }
+
+    .heroForm {
+      max-width: 580px;
+      width: 100%;
+    }
+  }
+}
+
+
+
 .homepage {
   .fixed-container {
     max-width: 1120px;
