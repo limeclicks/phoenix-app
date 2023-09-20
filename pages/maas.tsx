@@ -15,6 +15,8 @@ import maasApi from "../images/maas_API.jpeg";
 import maasToolkit from "../images/maaSToolkit.jpeg";
 import maasStorefront from "../images/maasStorefront.jpeg";
 import canva from "../images/canva.png";
+import AccordianItem from "../components/MaaS/AccordianItem";
+import MaasForm from "../components/MaaS/MaasForm";
 
 const MaaS: NextPage = () => {
   const maasItems = [
@@ -62,6 +64,111 @@ const MaaS: NextPage = () => {
       header: "MaaS Toolkit",
       content:
         "MaaS Toolkit offers our catalog of music with access to all of the AI bells and whistles including intuitive search, dynamic playlisting, AI-driven stemming, and precision editing & remixing features.",
+    },
+  ];
+
+  const column1 = [
+    {
+      title: "What is MaaS (Music-as-a-Service)™?",
+      content:
+        "MaaS (Music as a Service)™ is a music search and licensing technology that lets our media partners provide music licensing solutions to their end users. Your users can search, stream, and sync tens of thousands of pre-cleared tracks from our quality roster of bands and award-winning composers. MaaS™ is fundamentally designed for a seamless integration into a variety of platforms including gaming, mobile, video editing and AR/VR sites. With MaaS™ you can deliver over 80,000 unique tracks, for use in any media.",
+    },
+    {
+      title: "What is MaaS Storefront?",
+      content:
+        "MaaS™ Storefront offers digital media partners a hosted, individually-branded, and customizable version of our sister site audiosocket.com. Storefront is hosted by Audiosocket and eliminates the need for integration on the partner’s end. Just provide your brand guidelines, and our team will 'skin' a Storefront to match your brand identity. For filmmakers and content creators, the MaaS™ Storefront provides a plug-and-play web presence. Storefront delivers affordable, copyright-compliant music for immediate discovery and licensing for any partner site or platform. Have questions about MaaS™ Storefront? Please get in touch.",
+    },
+    {
+      title: "What is Audiosocket's family of brands?",
+      content:
+        "Audiosocket's family of brands include SyncHits, ASX and Audiosocket. Each brand uniquely serves a different clientele depending on the type of licensing needs. Audiosocket offers creators and small businesses an easy way to secure web licenses for content published online. ASX serves large businesses, networks, trailer houses, media studios and other customers in need of music licenses for Film, TV, Broadcast and additional extended media rights. ASX also has an exclusive catalog of premium film and tv music with a dedicated sales staff offering white glove services. SyncHits services enterprise clients and developers through direct integrations and partnerships. With SyncHits, platform providers can offer their end-users over 100,000 songs and sound effects directly from their app, game or website.",
+    },
+    {
+      title: "What genres of music does MaaS offer?",
+      content:
+        "MaaS offers over 250 genres of music such as: pop, rock, electronic, hip-hop, orchestral, ambient, jazz, world, and classical. Find the right music for your apps, games, and more, with trending tracks and a broad selection. Create immersive experiences across styles and genres.",
+    },
+    {
+      title: "Are there APIs available to simplify the integration process?",
+      content:
+        "Yes, via our API developers can seamlessly integrate music playback, metadata retrieval, search, and more into their apps or platforms.",
+    },
+    {
+      title:
+        "Is the music in the MaaS catalog royalty-free, or will I need to pay additional fees for usage?",
+      content:
+        "Not all the music in the MaaS catalog is royalty-free. Additional fees may apply for usage. Licensing agreements and fees vary. Please review terms to understand usage rights or contact support@audiosocket.com",
+    },
+    {
+      title:
+        "Can I customize the music playback, such as volume, looping, or transitioning between tracks?",
+      content:
+        "Yes, you can customize music playback and all features within your product. Control volume, looping, and track transitions. Enhance audio balance, create continuous loops, and switch seamlessly between tracks. Tailor music to apps, games, metaverses, and more for immersive user experiences.",
+    },
+    {
+      title:
+        "What is the level of customer support provided by MaaS, and are there any resources or documentation available for developers?",
+      content:
+        "MaaS provides customer support, resources, and documentation for developers. The level of support depends on the terms of your agreement. Explore the developer docs or reach out for assistance if you have any questions.",
+    },
+    {
+      title:
+        "Can I use MaaS to integrate music into both offline and online experiences within my project?",
+      content:
+        "MaaS offers versatile music integrations across platforms, devices, and environments and you may use MaaS in both online and offline experiences per the terms of your agreement. Please get in touch with us to discuss these Terms and secure the needed rights to support your products.",
+    },
+    {
+      title: "I'm a developer, can I use MaaS™?",
+      content:
+        "MaaS API was created with developers in mind. We're always excited to explore new opportunities for our artists. Get in touch with us to share an overview of your idea and request an API key. We'll review your idea and grant your team access after we execute a mutual NDA.",
+    },
+  ];
+
+  const column2 = [
+    {
+      title: "What is MaaS API?",
+      content:
+        "MaaS™ API enables any digital media company to deliver music to their end-users via a direct integration. Our API enables our partners to build a custom music solution, to suit any use-case, directly into their site or platform. You control all the design, features, search functionality, file formats and delivery. Have questions about MaaS™ API? Please get in touch.",
+    },
+    {
+      title: "I'm a developer, can I use MaaS™?",
+      content:
+        "MaaS API was created with developers in mind. We're always excited to explore new opportunities for our artists. Get in touch with us to share an overview of your idea and request an API key. We'll review your idea and grant your team access after we execute a mutual NDA.",
+    },
+    {
+      title: "How extensive is MaaS's music catalog?",
+      content:
+        "MaaS offers access to 100,000+ songs & sound effects across genres for developers. Find energetic tracks, ambient melodies, and sound effects to enhance user interactions. Elevate your projects with diverse music options for immersive app, game, social platform experiences, and more.",
+    },
+    {
+      title:
+        "Can I preview the tracks before integrating them into my project?",
+      content:
+        "MaaS offers access to 100,000+ songs & sound effects across genres for developers. Find energetic tracks, ambient melodies, and sound effects to enhance user interactions. Elevate your projects with diverse music options for immersive app, game, social platform experiences, and more.",
+    },
+    {
+      title:
+        "Are there any limitations or restrictions on how the music can be used within my project?",
+      content:
+        "MaaS can enable any type of use, but the terms of each plan vary. Users must adhere to their agreement's terms, including usage rights and restrictions on platforms, duration, and distribution. Reviewing and understanding the terms of your agreement ensures compliance and aligns your music integration with the negotiated rights.",
+    },
+    {
+      title:
+        "How does MaaS handle in-app music purchases or sublicensing for user-generated content?",
+      content:
+        "MaaS enables in-app music purchases and sublicensing for user-generated content. Developers can monetize projects by offering sync rights, streaming and premium content purchases. Users can incorporate music in their creations, complying with copyrights. Implementation varies based on agreements.",
+    },
+    {
+      title:
+        "Can I use the music from MaaS for promotional materials, such as trailers or social media posts?",
+      content:
+        "Yes, you can use music from MaaS for promos, trailers, or social media posts based on your agreement's terms. Be sure to discuss these rights when you reach out or check your licensing agreement for specifics if you're an existing customer. Complying with terms ensures legal and ethical use of our artist's work.",
+    },
+    {
+      title:
+        "How does MaaS ensure the security and privacy of the music and user data within my project?",
+      content:
+        "MaaS prioritizes security and privacy of music and user data. We use industry-standard practices, encryption, access controls, and secure storage. And we comply with all data protection laws. Please review terms for specific measures.",
     },
   ];
 
@@ -387,7 +494,7 @@ const MaaS: NextPage = () => {
                   letterSpacing: -0.5,
                   color: "#fff",
                   marginBottom: 15,
-                  width: '90%'
+                  width: "90%",
                 }}
               >
                 Pick Your MaaS Plan Today And Start Building
@@ -437,6 +544,87 @@ const MaaS: NextPage = () => {
                 Learn More
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+      <section style={{ background: "#fff" }}>
+        <div style={{ maxWidth: 860, padding: "112px 0px", margin: "0 auto" }}>
+          <h1
+            style={{
+              textAlign: "center",
+              marginBottom: "10%",
+              color: "#272727",
+              fontSize: "36px",
+              lineHeight: "1.3",
+              fontWeight: "600",
+              letterSpacing: "0vw",
+              textTransform: "capitalize",
+            }}
+          >
+            Frequently Asked Questions
+          </h1>
+          <div
+            style={{
+              display: "flex",
+            }}
+          >
+            <div style={{ flex: 1 }}>
+              {column1.map((item, index) => (
+                <AccordianItem
+                  key={index}
+                  title={item.title}
+                  content={item.content}
+                />
+              ))}
+            </div>
+            <div style={{ flex: 1 }}>
+              {column2.map((item, index) => (
+                <AccordianItem
+                  key={index}
+                  title={item.title}
+                  content={item.content}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="maasSection" style={{ maxHeight: 945 }}>
+        <div className="heroContent" style={{ padding: 0 }}>
+          <div
+            className="maas-container"
+            style={{ maxWidth: 1280, padding: "112px 0px" }}
+          >
+            <Row>
+              <Col md={12} sm={24}>
+                <h1
+                  style={{
+                    fontWeight: "bolder",
+                    fontSize: 36,
+                    lineHeight: 1.3,
+                    letterSpacing: "0.01rem",
+                    color: "hsla(0, 0.00%, 100.00%, 1.00)",
+                    marginBottom: 15,
+                  }}
+                >
+                  How Can MaaS Amp Up Your Project?
+                </h1>
+                <p
+                  style={{
+                    color: "hsla(0, 0.00%, 100.00%, 1.00)",
+                    fontSize: 18,
+                    lineHeight: 1.5,
+                    letterSpacing: "normal",
+                  }}
+                >
+                  Tell us about your project and we'll tailor a solution just
+                  for you.
+                </p>
+              </Col>
+              <Col md={12} sm={24}>
+                <MaasForm />
+              </Col>
+            </Row>
           </div>
         </div>
       </section>
