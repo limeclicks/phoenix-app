@@ -175,8 +175,9 @@ const MaaS: NextPage = () => {
   return (
     <>
       <Head>
-        <title>MaaS</title>
-        <meta name="description" content="Audiosocket - MaaS" />
+        <title>Music-as-a-Service (MaaS)™ | Audiosocket</title>
+        <meta name="description" content="Integrate premium music into apps, games, metaverses and more. Elevate your user experiences with our globally-cleared music catalog and suite of AI-enhanced tools. Empower your projects with MaaS today!" />
+        <meta name="description" content="Music-as-a-Service, Music Licensing, API Integration, White-Label Solutions, Commercial Music Catalog, Music for Creators, Music for Developers, AI Music Toolkit, Flexible Music Experiences, Metaverse Soundtracks, MaaS, music integrations, Music for Games, Music for Apps, Music for the Metaverse, Music for TikTok, Music for Social Media" />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

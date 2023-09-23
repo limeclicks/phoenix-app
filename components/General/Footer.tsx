@@ -124,7 +124,7 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <Link href='https://synchits.com/'>
+                      <Link href='/music-as-a-service'>
                         MaaS API for Developers
                       </Link>
                     </li>
