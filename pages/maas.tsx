@@ -227,7 +227,7 @@ const MaaS: NextPage = () => {
                 </p>
                 <button className="maas-button">Get Started</button>
               </div>
-              <div style={{ padding: "0px 40px" }}>
+              <div className="about-of-picture" style={{ padding: "0px 40px" }}>
                 <Image
                   src={aboutImage}
                   alt="picture of about"
@@ -240,6 +240,7 @@ const MaaS: NextPage = () => {
         </div>
       </section>
       <section
+        id="menuItemsMaas"
         className="maasSection"
         style={{ maxHeight: 580, background: "#272727" }}
       >
@@ -263,6 +264,7 @@ const MaaS: NextPage = () => {
         </div>
       </section>
       <section
+        id="artistsMaas"
         className="maasSection"
         style={{ maxHeight: 850, background: "#272727" }}
       >
@@ -349,7 +351,9 @@ const MaaS: NextPage = () => {
           </div>
         </div>
       </section>
-      <section className="maasSection" style={{ maxHeight: 758 }}>
+      <section className="maasSection" 
+      id="toolSetMaas"
+      style={{ maxHeight: 758 }}>
         <div className="heroContent" style={{ padding: 0 }}>
           <div
             className="maas-container"
@@ -372,6 +376,7 @@ const MaaS: NextPage = () => {
         </div>
       </section>
       <section
+        id="canvaMaas"
         className="maasSection"
         style={{ maxHeight: 784, background: "#000" }}
       >
@@ -468,6 +473,7 @@ const MaaS: NextPage = () => {
         </div>
       </section>
       <section
+        id="pickYourMaas"
         className="maasSection"
         style={{ maxHeight: 490, background: "#272727" }}
       >
@@ -589,7 +595,9 @@ const MaaS: NextPage = () => {
           </div>
         </div>
       </section>
-      <section className="maasSection" style={{ maxHeight: 945 }}>
+      <section className="maasSection" style={{ maxHeight: 945 }}
+      id="contactUsMaas"
+      >
         <div className="heroContent" style={{ padding: 0 }}>
           <div
             className="maas-container"
