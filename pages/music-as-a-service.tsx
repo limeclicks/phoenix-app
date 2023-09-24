@@ -254,6 +254,7 @@ const MaaS: NextPage = () => {
               {maasItems.map((item) => {
                 return (
                   <MaasItem
+                    key={item.header}
                     icon={item.icon}
                     header={item.header}
                     content={item.content}
@@ -363,7 +364,7 @@ const MaaS: NextPage = () => {
             <Row>
               {maasCards.map((card) => {
                 return (
-                  <Col md={8} sm={24} style={{ padding: 15 }}>
+                  <Col md={8} sm={24} style={{ padding: 15 }} key={card.header} >
                     <MaasCard
                       header={card.header}
                       content={card.content}
@@ -440,7 +441,7 @@ const MaaS: NextPage = () => {
                     The music provided by Audiosocket is undeniably some of the
                     most sought-after on Canva, resonating with our users and
                     elevating their creative experiences. However, what truly
-                    sets Audiosocket apart is their team's dedication to
+                    sets Audiosocket apart is their team&#39;s dedication to
                     delivering above and beyond any ask. Their empathetic and
                     end-user-focused approach has been a key driver in fostering
                     successful results. We sincerely look forward to working
@@ -626,7 +627,7 @@ const MaaS: NextPage = () => {
                     letterSpacing: "normal",
                   }}
                 >
-                  Tell us about your project and we'll tailor a solution just
+                  Tell us about your project and we&#39;ll tailor a solution just
                   for you.
                 </p>
               </Col>
