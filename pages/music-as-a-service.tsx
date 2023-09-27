@@ -176,6 +176,11 @@ const MaaS: NextPage = () => {
 
   const { done } = useSelector((state: RootState) => state.notification);
 
+  const scrollToAbout = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) element.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <>
       <Head>
@@ -206,7 +211,12 @@ const MaaS: NextPage = () => {
             >
               High-Quality Music For Creators & Developers.
             </h1>
-            <button className="maas-button">Learn More</button>
+            <button
+              onClick={() => scrollToAbout("about")}
+              className="maas-button"
+            >
+              Learn More
+            </button>
           </div>
         </div>
       </section>
@@ -236,7 +246,6 @@ const MaaS: NextPage = () => {
                   curated music, sound design, and SFX to empower your next
                   project.
                 </p>
-                <button className="maas-button">Get Started</button>
               </div>
               <div className="about-of-picture" style={{ padding: "0px 40px" }}>
                 <Image
@@ -356,7 +365,11 @@ const MaaS: NextPage = () => {
               </Col>
             </Row>
             <div className="text-center" style={{ marginTop: 60 }}>
-              <button className="maas-button" style={{ fontSize: 16 }}>
+              <button
+                onClick={() => scrollToAbout("contactUsMaas")}
+                className="maas-button"
+                style={{ fontSize: 16 }}
+              >
                 Get Started
               </button>
             </div>
@@ -560,8 +573,12 @@ const MaaS: NextPage = () => {
               >
                 musicality into your apps, games, worlds, and creator platforms.
               </div>
-              <button className="maas-button" style={{}}>
-                Learn More
+              <button
+                onClick={() => scrollToAbout("contactUsMaas")}
+                className="maas-button"
+                style={{ fontSize: 16 }}
+              >
+                Get Started
               </button>
             </div>
           </div>

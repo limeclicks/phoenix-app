@@ -20,7 +20,6 @@ const MaasForm = () => {
   const dispatch = useDispatch<AppDispatch>();
   const [loading, setLoading] = useState(false);
   const onFinish = (values: any) => {
-    debugger
     if(values.botField) {
       console.log("Bot Detected!");
       return;
