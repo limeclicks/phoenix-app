@@ -16,6 +16,7 @@ import StripePopup from "./StripePopup";
 import { getPlans } from "../../store/services/checkout";
 import ContactPopUp from "../Contact/ContactPopUp";
 import useWindowResize from "../../hooks/useWindowSize";
+import MaaS from "./MaaS";
 
 const CheckoutDrawer = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -51,6 +52,10 @@ const CheckoutDrawer = () => {
     {
       heading: "Commercial",
       description: "Work that can be used by a business or client",
+    },
+    {
+      heading: "MaaS (Music as a Service)",
+      description: " Music that can be used by a Company to integrate or sell within their product, app, world, game, etc.",
     },
   ];
   const header = (
@@ -101,6 +106,7 @@ const CheckoutDrawer = () => {
           <PurchaseOption type="personal" />
         )}
         {optionSelected && option == "Commercial" && <Commercial />}
+        {optionSelected && option == "MaaS (Music as a Service)" && <MaaS />}
       </div>
       <StripePopup />
       <ContactPopUp />
