@@ -88,7 +88,7 @@ const Commercial = () => {
               marginBottom: 25,
             }}
           >
-            How large is the end users business?
+            What is the size of your company?
           </p>
           <CheckoutCard
             heading="Under 50 Employees"

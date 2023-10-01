@@ -18,7 +18,7 @@ import { AppDispatch, RootState } from "../store";
 import {
   setCommercialOption,
   setOption,
-  setOptionSelected,
+  setOptionSelected
 } from "../store/pricingSlice";
 import { getPlans } from "../store/services/checkout";
 import pricingStyles from "../styles/Pricing.module.scss";
@@ -48,35 +48,63 @@ const Pricing: NextPage = () => {
   const options = [
     {
       heading: "Personal",
-      description: "Personal Website, social media, student work",
+      description: "Personal Website, social media, student work"
     },
     {
       heading: "Commercial",
-      description: "Work that can be used by a business or client",
+      description: "Work that can be used by a business or client"
     },
+    {
+      heading: "MaaS (Music as a Service)",
+      description:
+        " Music that can be used by a Company to integrate or sell within their product, app, world, game, etc."
+    }
   ];
 
   const commercialOptions = [
     {
       heading: "Web Only",
-      description: "Website, social media, web ads",
+      description: "Website, social media, web ads"
     },
     {
       heading: "Expanded Rights",
-      description: "Film, TV, VOD, Games, Apps",
-    },
+      description: "Film, TV, VOD, Games, Apps"
+    }
   ];
 
   const webOnlyOptions = [
     {
       heading: "Under 50 Employees",
-      description: "Commercial License",
+      description: "Commercial License"
     },
     {
       heading: "Over 50 Employees",
-      description: "Film, TV, VOD and other",
-    },
+      description: "Film, TV, VOD and other"
+    }
   ];
+
+  const maasOptions = [
+    {
+      heading: "Personal Rights",
+      description: "Personal Rights"
+    },
+    {
+      heading: "Commercial Rights",
+      description: "Commercial Rights"
+    }
+  ];
+
+  const personalRights = [
+    {
+      heading: "Under 5 Million Users",
+      description: "Or under 2.5 Million Revenue"
+    },
+    {
+      heading: "Over 5 Million Users",
+      description: "Or under 2.5 Million Revenue"
+    }
+  ];
+
   const handleBackClick = () => {
     dispatch(setOptionSelected(false));
     dispatch(setCommercialOption("Commercial"));
@@ -233,6 +261,7 @@ const Pricing: NextPage = () => {
                 </div>
               </>
             )}
+
           {optionSelected &&
             option == "Commercial" &&
             commercialOption == "Web Only" && (
@@ -258,10 +287,62 @@ const Pricing: NextPage = () => {
                 </div>
               </>
             )}
+
           {optionSelected &&
-            option == "Commercial" &&
-            (commercialOption == "Over 50 Employees" ||
-              commercialOption == "Expanded Rights") && (
+            option == "MaaS (Music as a Service)" &&
+            commercialOption == "Commercial" && (
+              <>
+                <div className={pricingStyles.planTypes}>
+                  <div className={pricingStyles.pricingLeftSec}>
+                    <p>What rights will you be granting to your users?</p>
+                  </div>
+                  <div className={pricingStyles.pricingRightSec}>
+                    <ul className={pricingStyles.plansList}>
+                      {maasOptions?.map((option) => {
+                        return (
+                          <CheckoutCard
+                            heading={option.heading}
+                            description={option.description}
+                            onClick={handleCommercialClick}
+                            key={option.heading}
+                          />
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              </>
+            )}
+
+          {optionSelected &&
+             option == "MaaS (Music as a Service)" &&
+            commercialOption == "Personal Rights" && (
+              <>
+                <div className={pricingStyles.planTypes}>
+                  <div className={pricingStyles.pricingLeftSec}>
+                    <p>What type of content are you creating?</p>
+                  </div>
+                  <div className={pricingStyles.pricingRightSec}>
+                    <ul className={pricingStyles.plansList}>
+                      {personalRights?.map((option) => {
+                        return (
+                          <CheckoutCard
+                            heading={option.heading}
+                            description={option.description}
+                            onClick={handleCommercialClick}
+                            key={option.heading}
+                          />
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              </>
+            )}
+
+          {optionSelected &&
+            ["Commercial", "MaaS (Music as a Service)" ].includes(option) &&
+            ["Over 50 Employees", "Expanded Rights", "Commercial Rights", "Over 5 Million Users"].includes(commercialOption) && (
               <div className={pricingStyles.enterprisePricing}>
                 <div className={pricingStyles.pricingLeftSec}>
                   <div className={pricingStyles.headingWithIcon}>
