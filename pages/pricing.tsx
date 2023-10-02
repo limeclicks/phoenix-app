@@ -24,6 +24,7 @@ import { getPlans } from "../store/services/checkout";
 import pricingStyles from "../styles/Pricing.module.scss";
 
 import LeftPanelPersonal from "../components/Pricing/LeftPanelPersonal";
+import LeftPanelMaaS from "../components/Pricing/LeftPanelMaaS";
 import RightPanelPersonal from "../components/Pricing/RightPanelPersonal";
 import CustomQoute from "../components/Contact/CustomQoute";
 import { Breadcrumb, Carousel } from "react-bootstrap";
@@ -55,9 +56,8 @@ const Pricing: NextPage = () => {
       description: "Work that can be used by a business or client"
     },
     {
-      heading: "MaaS (Music as a Service)",
-      description:
-        " Music that can be used by a Company to integrate or sell within their product, app, world, game, etc."
+      heading: "MaaS",
+      description: "Music as a Service"
     }
   ];
 
@@ -209,6 +209,43 @@ const Pricing: NextPage = () => {
                 </Breadcrumb>
               </div>
             )}
+
+          {optionSelected &&
+            option == "MaaS" &&
+            commercialOption != "Commercial Rights" &&
+            commercialOption != "Over 5 Million Users" && (
+              <div className="themeBreadcrumb inPricingWay mb-5">
+                <Breadcrumb>
+                  <Breadcrumb.Item
+                    href="#"
+                    className={commercialOption == "MaaS" ? "active" : ""}
+                    onClick={() => dispatch(setCommercialOption("MaaS"))}
+                  >
+                    MaaS
+                  </Breadcrumb.Item>
+                  {(commercialOption == "Personal Rights" ||
+                    commercialOption == "Under 5 Million Users") && (
+                    <Breadcrumb.Item
+                      href="#"
+                      className={commercialOption == "Personal Rights" ? "active" : ""}
+                      onClick={() => dispatch(setCommercialOption("Personal Rights"))}
+                    >
+                      Personal Rights
+                    </Breadcrumb.Item>
+                  )}
+                  {commercialOption == "Under 5 Million Users" && (
+                    <Breadcrumb.Item
+                      className={
+                        commercialOption == "Under 5 Million Users" ? "active" : ""
+                      }
+                    >
+                      Under 5 Million Users
+                    </Breadcrumb.Item>
+                  )}
+                </Breadcrumb>
+              </div>
+            )}
+
           {!optionSelected && (
             <div className={pricingStyles.planTypes}>
               <div className={pricingStyles.pricingLeftSec}>
@@ -289,7 +326,7 @@ const Pricing: NextPage = () => {
             )}
 
           {optionSelected &&
-            option == "MaaS (Music as a Service)" &&
+            option == "MaaS" &&
             commercialOption == "Commercial" && (
               <>
                 <div className={pricingStyles.planTypes}>
@@ -315,12 +352,12 @@ const Pricing: NextPage = () => {
             )}
 
           {optionSelected &&
-             option == "MaaS (Music as a Service)" &&
+            option == "MaaS" &&
             commercialOption == "Personal Rights" && (
               <>
                 <div className={pricingStyles.planTypes}>
                   <div className={pricingStyles.pricingLeftSec}>
-                    <p>What type of content are you creating?</p>
+                    <p>What is the size of your company?</p>
                   </div>
                   <div className={pricingStyles.pricingRightSec}>
                     <ul className={pricingStyles.plansList}>
@@ -341,8 +378,13 @@ const Pricing: NextPage = () => {
             )}
 
           {optionSelected &&
-            ["Commercial", "MaaS (Music as a Service)" ].includes(option) &&
-            ["Over 50 Employees", "Expanded Rights", "Commercial Rights", "Over 5 Million Users"].includes(commercialOption) && (
+            ["Commercial", "MaaS"].includes(option) &&
+            [
+              "Over 50 Employees",
+              "Expanded Rights",
+              "Commercial Rights",
+              "Over 5 Million Users"
+            ].includes(commercialOption) && (
               <div className={pricingStyles.enterprisePricing}>
                 <div className={pricingStyles.pricingLeftSec}>
                   <div className={pricingStyles.headingWithIcon}>
@@ -463,6 +505,16 @@ const Pricing: NextPage = () => {
                 <LeftPanelCommercial />
 
                 <RightPanelPersonal type={"commercial"} />
+              </div>
+            )}
+
+          {optionSelected &&
+            option == "MaaS" &&
+            commercialOption == "Under 5 Million Users" && (
+              <div className={pricingStyles.choosePlans}>
+                <LeftPanelMaaS />
+
+                <RightPanelPersonal type={"maas"} />
               </div>
             )}
         </div>
