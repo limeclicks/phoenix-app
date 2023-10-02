@@ -519,11 +519,11 @@ const Pricing: NextPage = () => {
             )}
         </div>
 
-        {(option == "Personal" || commercialOption == "Under 50 Employees") && (
+        {(option == "Personal" || ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption)) && (
           <Comparison />
         )}
 
-        {(option == "Personal" || commercialOption == "Under 50 Employees") && (
+        {(option == "Personal" || ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption)) && (
           <Sponsers />
         )}
 
@@ -601,7 +601,7 @@ const Pricing: NextPage = () => {
             </div>
           </section>
         ) : (
-          commercialOption == "Under 50 Employees" && (
+          ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption) && (
             <section className="testimonial">
               <div className="testimonialContainer">
                 <Carousel>
@@ -721,10 +721,10 @@ const Pricing: NextPage = () => {
           )
         )}
 
-        {(option == "Personal" || commercialOption == "Under 50 Employees") && (
+        {(option == "Personal" || ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption)) && (
           <Plans />
         )}
-        {(option == "Personal" || commercialOption == "Under 50 Employees") && (
+        {(option == "Personal" || ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption)) && (
           <Faq />
         )}
       </div>
