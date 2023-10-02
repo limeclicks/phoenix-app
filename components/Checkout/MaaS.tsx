@@ -10,7 +10,7 @@ import {
 import CheckoutCard from "./Card";
 import PurchaseOption from "./PurchaseOption";
 
-const headingsArr = ["Commercial", "Web Only", "Under 50 Employees"];
+const headingsArr = ["Commercial", "Personal Rights", "Under 5 Million Users"];
 
 const MaaS = () => {
   const { commercialOption } = useSelector(
@@ -43,9 +43,10 @@ const MaaS = () => {
             width: "521px",
             left: "-45px",
           }}
-          onClick={() => dispatch(setCommercialOption(heading))}
+          onClick={() => dispatch(setCommercialOption(commercialOption))}
         >
-          <p style={{ fontSize: 18, fontWeight: 600 }}>{heading}</p>
+          <p style={{ fontSize: 18, fontWeight: 600 }}>
+            { heading === "Commercial" ? 'MaaS' : heading}</p>
         </div>
       );
     });
