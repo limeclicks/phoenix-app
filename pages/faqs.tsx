@@ -112,6 +112,15 @@ const FAQs: NextPage = () => {
           </p>
 
           <h5>Can I use the same track in multiple projects?</h5>
+          <p>
+            You can use the same track multiple times, BUT you will need a new
+            license for each and every use of a track. Make sure to License Now
+            in checkout for each unique production or you will not legally have
+            the rights needed to use the media. A license is a legal document
+            that is tied to your use through a Project Title.
+          </p>
+
+          <h5>How to dispute a Content ID claim?</h5>
           <ul style={{ listStyle: 'decimal', marginBottom: '5px' }} >
             <li>Sign in to your YouTube Studio.</li>
             <li>From the left Menu, click Videos.</li>
@@ -137,15 +146,6 @@ const FAQs: NextPage = () => {
             as well so we can assist with speedy resolution.
           </p>
 
-          <h5>How to dispute a Content ID claim?</h5>
-          <p>
-            You can use the same track multiple times, BUT you will need a new
-            license for each and every use of a track. Make sure to License Now
-            in checkout for each unique production or you will not legally have
-            the rights needed to use the media. A license is a legal document
-            that is tied to your use through a Project Title.
-          </p>
-
           <h5>Is my Subscription good for TV?</h5>
           <p>
             No, Subscription licenses are only good for web. If you&apos;re
@@ -160,8 +160,7 @@ const FAQs: NextPage = () => {
           </h5>
           <p>
             As a subscriber, you will receive 20% off of any custom license
-            needed for broader rights. You simply submit this form and
-            we&apos;ll get back with you within one business day.
+            needed for broader rights. You simply submit <strong><a href='https://audiosocket.activehosted.com/f/31' target='_blank' >this form</a></strong> and we&apos;ll get back with you within one business day.
           </p>
 
           <h5>Have additional questions?</h5>
