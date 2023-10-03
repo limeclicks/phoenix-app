@@ -55,10 +55,10 @@ const Pricing: NextPage = () => {
       heading: "Commercial",
       description: "Work that can be used by a business or client"
     },
-    {
-      heading: "MaaS",
-      description: "Music as a Service"
-    }
+    // {
+    //   heading: "MaaS",
+    //   description: "Music as a Service"
+    // }
   ];
 
   const commercialOptions = [
