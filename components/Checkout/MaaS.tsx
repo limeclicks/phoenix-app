@@ -10,7 +10,7 @@ import {
 import CheckoutCard from "./Card";
 import PurchaseOption from "./PurchaseOption";
 
-const headingsArr = ["Commercial", "Personal Rights", "Under 5 Million Users"];
+const headingsArr = ["Commercial", "Personal Rights", "Small Business"];
 
 const MaaS = () => {
   const { commercialOption } = useSelector(
@@ -18,7 +18,7 @@ const MaaS = () => {
   );
   const dispatch = useDispatch();
   const handleClick = (heading: string) => {
-    if (heading == "Over 5 Million Users" || heading == "Commercial Rights") {
+    if (heading == "Medium / Large Business" || heading == "Commercial Rights") {
       dispatch(setContactPopup(true));
       dispatch(setDrawerStatus(false));
       return;
@@ -69,12 +69,12 @@ const MaaS = () => {
           </p>
           <CheckoutCard
             heading="Personal Rights"
-            description="Personal Rights"
+            description="Our users are individuals. They will only need rights for their personal media or streaming."
             onClick={handleClick}
           />
           <CheckoutCard
             heading="Commercial Rights"
-            description="Commercial Rights"
+            description="Our users may be businesses and /or they can use the music for business purposes."
             onClick={handleClick}
           />
         </>
@@ -92,18 +92,18 @@ const MaaS = () => {
             What is the size of your company?
           </p>
           <CheckoutCard
-            heading="Under 5 Million Users"
-            description="Or under 2.5 Million Revenue"
+            heading="Small Business"
+            description="The company makes less than 2.5 Million USD per year and has fewer than 5 million users."
             onClick={handleClick}
           />
           <CheckoutCard
-            heading="Over 5 Million Users"
-            description="Or under 2.5 Million Revenue"
+            heading="Medium / Large Business"
+            description="The company makes more than 2.5 Million USD per year AND / OR has more than 5 million users."
             onClick={handleClick}
           />
         </>
       )}
-      {commercialOption == "Under 5 Million Users" && (
+      {commercialOption == "Small Business" && (
         <>
           <div style={{ marginTop: 25 }}>
             <PurchaseOption type="maas" />

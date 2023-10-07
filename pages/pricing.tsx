@@ -86,22 +86,22 @@ const Pricing: NextPage = () => {
   const maasOptions = [
     {
       heading: "Personal Rights",
-      description: "Personal Rights"
+      description: "Our users are individuals. They will only need rights for their personal media or streaming."
     },
     {
       heading: "Commercial Rights",
-      description: "Commercial Rights"
+      description: "COur users may be businesses and /or they can use the music for business purposes."
     }
   ];
 
   const personalRights = [
     {
-      heading: "Under 5 Million Users",
-      description: "Or under 2.5 Million Revenue"
+      heading: "Small Business",
+      description: "The company makes less than 2.5 Million USD per year and has fewer than 5 million users."
     },
     {
-      heading: "Over 5 Million Users",
-      description: "Or under 2.5 Million Revenue"
+      heading: "Medium / Large Business",
+      description: "The company makes more than 2.5 Million USD per year AND / OR has more than 5 million users."
     }
   ];
 
@@ -213,7 +213,7 @@ const Pricing: NextPage = () => {
           {optionSelected &&
             option == "MaaS" &&
             commercialOption != "Commercial Rights" &&
-            commercialOption != "Over 5 Million Users" && (
+            commercialOption != "Medium / Large Business" && (
               <div className="themeBreadcrumb inPricingWay mb-5">
                 <Breadcrumb>
                   <Breadcrumb.Item
@@ -224,7 +224,7 @@ const Pricing: NextPage = () => {
                     MaaS
                   </Breadcrumb.Item>
                   {(commercialOption == "Personal Rights" ||
-                    commercialOption == "Under 5 Million Users") && (
+                    commercialOption == "Small Business") && (
                     <Breadcrumb.Item
                       href="#"
                       className={commercialOption == "Personal Rights" ? "active" : ""}
@@ -233,13 +233,13 @@ const Pricing: NextPage = () => {
                       Personal Rights
                     </Breadcrumb.Item>
                   )}
-                  {commercialOption == "Under 5 Million Users" && (
+                  {commercialOption == "Small Business" && (
                     <Breadcrumb.Item
                       className={
-                        commercialOption == "Under 5 Million Users" ? "active" : ""
+                        commercialOption == "Small Business" ? "active" : ""
                       }
                     >
-                      Under 5 Million Users
+                      Small Business
                     </Breadcrumb.Item>
                   )}
                 </Breadcrumb>
@@ -383,7 +383,7 @@ const Pricing: NextPage = () => {
               "Over 50 Employees",
               "Expanded Rights",
               "Commercial Rights",
-              "Over 5 Million Users"
+              "Medium / Large Business"
             ].includes(commercialOption) && (
               <div className={pricingStyles.enterprisePricing}>
                 <div className={pricingStyles.pricingLeftSec}>
@@ -510,7 +510,7 @@ const Pricing: NextPage = () => {
 
           {optionSelected &&
             option == "MaaS" &&
-            commercialOption == "Under 5 Million Users" && (
+            commercialOption == "Small Business" && (
               <div className={pricingStyles.choosePlans}>
                 <LeftPanelMaaS />
 
@@ -519,11 +519,11 @@ const Pricing: NextPage = () => {
             )}
         </div>
 
-        {(option == "Personal" || ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption)) && (
+        {(option == "Personal" || ["Under 50 Employees", "Small Business"].includes(commercialOption)) && (
           <Comparison />
         )}
 
-        {(option == "Personal" || ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption)) && (
+        {(option == "Personal" || ["Under 50 Employees", "Small Business"].includes(commercialOption)) && (
           <Sponsers />
         )}
 
@@ -601,7 +601,7 @@ const Pricing: NextPage = () => {
             </div>
           </section>
         ) : (
-          ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption) && (
+          ["Under 50 Employees", "Small Business"].includes(commercialOption) && (
             <section className="testimonial">
               <div className="testimonialContainer">
                 <Carousel>
@@ -721,10 +721,10 @@ const Pricing: NextPage = () => {
           )
         )}
 
-        {(option == "Personal" || ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption)) && (
+        {(option == "Personal" || ["Under 50 Employees", "Small Business"].includes(commercialOption)) && (
           <Plans />
         )}
-        {(option == "Personal" || ["Under 50 Employees", "Under 5 Million Users"].includes(commercialOption)) && (
+        {(option == "Personal" || ["Under 50 Employees", "Small Business"].includes(commercialOption)) && (
           <Faq />
         )}
       </div>
