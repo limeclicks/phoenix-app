@@ -53,10 +53,10 @@ const CheckoutDrawer = () => {
       heading: "Commercial",
       description: "Work that can be used by a business or client",
     },
-    // {
-    //   heading: "MaaS",
-    //   description: "Music as a Service",
-    // },
+    {
+      heading: "MaaS",
+      description: "Music that can be used by a Company to integrate or sell within their product, app, world, game, etc.",
+    },
   ];
   const header = (
     <>

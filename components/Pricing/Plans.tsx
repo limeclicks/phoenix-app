@@ -26,8 +26,8 @@ const Plans = () => {
                   href={{
                     pathname: "pricing",
                     query: {
-                      type: "personal",
-                    },
+                      type: "personal"
+                    }
                   }}
                 >
                   <a className="btn btnMainLarge">Learn More</a>
@@ -58,8 +58,8 @@ const Plans = () => {
                   href={{
                     pathname: "pricing",
                     query: {
-                      type: "commercial",
-                    },
+                      type: "commercial"
+                    }
                   }}
                 >
                   <a className="btn btnMainLarge">Learn More</a>
@@ -68,6 +68,32 @@ const Plans = () => {
             </div>
 
             <div className="plan enterprises">
+              <h4 className="planHeading">MaaS</h4>
+              <div className="planPrice">
+                <p className="planPriceText">Music-as-a-Service</p>
+              </div>
+              <p className="planDescription">
+                Do you need to integrate music into your apps, games, worlds or
+                tools? MaaS gives your Company the rights to build music into
+                your products.
+              </p>
+              <div className="PlanBtnContainer">
+                <Link
+                  legacyBehavior
+                  href={{
+                    pathname: "pricing",
+                    query: {
+                      type: "MaaS"
+                    }
+                  }}
+                >
+                  <a className="btn btnMainLarge">Learn More</a>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* <div className="plan enterprises">
               <h4 className="planHeading">enterprises</h4>
               <div className="planPrice">
                 <p className="planPriceText">
@@ -93,8 +119,7 @@ const Plans = () => {
                   <a className="btn btnMainLarge">Request a custom quote</a>
                 </Link>
               </div>
-            </div>
-          </div>
+            </div> */}
         </div>
       </div>
     </section>
