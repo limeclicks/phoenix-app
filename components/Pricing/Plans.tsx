@@ -70,7 +70,13 @@ const Plans = () => {
             <div className="plan enterprises">
               <h4 className="planHeading">MaaS</h4>
               <div className="planPrice">
-                <p className="planPriceText">Music-as-a-Service</p>
+              <p className="planPriceText">Plans starting at</p>
+                <p className="planPriceAmount">
+                  <span>
+                    $625
+                  </span>
+                  &nbsp;/Month
+                </p>
               </div>
               <p className="planDescription">
                 Do you need to integrate music into your apps, games, worlds or
@@ -92,8 +98,8 @@ const Plans = () => {
               </div>
             </div>
           </div>
-
-          {/* <div className="plan enterprises">
+          <div className="pricingPlans singleEnerprise">
+          <div className="plan enterprises">
               <h4 className="planHeading">enterprises</h4>
               <div className="planPrice">
                 <p className="planPriceText">
@@ -119,7 +125,11 @@ const Plans = () => {
                   <a className="btn btnMainLarge">Request a custom quote</a>
                 </Link>
               </div>
-            </div> */}
+            </div>
+
+          </div>
+
+
         </div>
       </div>
     </section>
