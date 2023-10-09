@@ -60,6 +60,7 @@ interface IAuth {
   faliure: boolean;
   redirect: boolean;
   subsCancelPopup: boolean;
+  currentStep: number;
 }
 
 const initialState = {
@@ -70,7 +71,8 @@ const initialState = {
   favorites: [],
   faliure: false,
   redirect: false,
-  subsCancelPopup: false
+  subsCancelPopup: false,
+  currentStep: 0
 } as IAuth;
 
 const authSlice = createSlice({
@@ -89,6 +91,9 @@ const authSlice = createSlice({
     },
     setSubsCancelPopupStatus(state, action: PayloadAction<boolean>) {
       state.subsCancelPopup = action.payload;
+    },
+    setCurrentStep(state, action: PayloadAction<number>) {
+      state.currentStep = action.payload;
     },
     logout(state, action: PayloadAction<boolean>) {
       delete state.user;
@@ -196,6 +201,7 @@ export const {
   setLoadingStatus,
   logout,
   setRedirect,
-  setSubsCancelPopupStatus
+  setSubsCancelPopupStatus,
+  setCurrentStep
 } = authSlice.actions;
 export default authSlice.reducer;

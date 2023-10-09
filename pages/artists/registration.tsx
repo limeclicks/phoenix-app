@@ -2,6 +2,8 @@ import React, { useEffect } from "react";
 import type { NextPage } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
+import { Row, Col } from "antd";
+import ArtisitForm from "../../components/Artists/Registration/ArtisitForm";
 
 const Resgistration: NextPage = () => {
   return (
@@ -15,7 +17,66 @@ const Resgistration: NextPage = () => {
 
       <div className="generalContent">
         <div className="fixed-container">
-          <h1 className="gCHeading">Join the Family</h1>
+          <h1 className="gCHeading" style={{ margin: 0 }}>
+            Join the Family
+          </h1>
+          <hr />
+          <p>
+            Looking to place your music in the Audiosocket catalog? Please
+            provide some basic information and upload four original songs (no
+            covers). If your music is a good fit for our current needs, we will
+            reach out with more information. We can&#39;t wait to hear your
+            work!
+          </p>
+          <Row gutter={16}>
+            <Col sm={12} xs={24}>
+              <ArtisitForm />
+              <h2 style={{ marginTop: "40px" }}>The Timeline</h2>
+              <p>
+                We&#39;ll get back to you within 90 days. We appreciate your
+                patience: We want to give your music the good, hard listening it
+                deserves.
+              </p>
+            </Col>
+            <Col sm={12} xs={24}>
+              <h2>The Deal</h2>
+              <ul style={{ listStyle: "disc" }}>
+                <li>
+                  We have two catalogs, Audiosocket and ASX (Audiosocket
+                  Exclusives). Please indicate if you&#39;re interested in being
+                  considered for an exclusive spot on our roster. The reason we
+                  have an exclusive catalog is because many higher end
+                  Film/TV/Ad Studios won&#39;t accept non-exclusive submissions.
+                  We give artists an opportunity to decide which makes the most
+                  sense for them when they audition. The exclusive roster is
+                  much smaller and includes additional benefits such as higher
+                  splits on sync fees, international sub-publishing and
+                  quarterly pitch reports. But to be clear, it means Audiosocket
+                  will represent the music you submit to us exclusively.
+                </li>
+                <li>
+                  The Non-exclusive Deal is 25/75. If you&#39;re offered a place
+                  on our non-exclusive roster, it means you can license your
+                  music to other companies or projects at any time. We
+                  commission 75% of the upfront fee (gross licensing fee) and
+                  publishing royalties and you receive 25% of the upfront fee
+                  and 100% of the writer&#39;s share of royalties.
+                </li>
+                <li>
+                  The Exclusive Deal is 50/50. If you&#39;re offered a place on
+                  our exclusive roster, we share equally in upfront licensing
+                  fees as well as backend royalties. You would work with
+                  Audiosocket exclusively to license your tracks. The music you
+                  submit would also be distributed globally via our network of
+                  sub-publishers.
+                </li>
+                <li>
+                  Have questions?{" "}
+                  <a href="mailto:artists@audiosocket.com">Contact us</a>.
+                </li>
+              </ul>
+            </Col>
+          </Row>
         </div>
       </div>
     </>
