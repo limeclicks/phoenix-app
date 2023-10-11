@@ -5,6 +5,7 @@ import { AppDispatch, RootState } from "../../../store";
 import { setCurrentStep } from "../../../store/authSlice";
 import AboutForm from "./AboutForm";
 import AdditionalForm from "./AdditionalForm";
+import ArtistInfoForm from "./ArtistInfoForm";
 
 const { Step } = Steps;
 
@@ -22,7 +23,7 @@ const ArtisitForm = () => {
     },
     {
       title: "Artist Info",
-      content: <>Arists</>
+      content: <ArtistInfoForm />
     },
     {
       title: "Additional Info",
@@ -41,7 +42,7 @@ const ArtisitForm = () => {
   };
 
   return (
-    <Form layout="inline" name="signup" form={form}>
+    <Form layout="vertical" name="signup" form={form} className="artists-registration" >
       <Steps labelPlacement="vertical" current={currentStep}>
         {steps.map((item) => (
           <Step key={item.title} title={item.title} />

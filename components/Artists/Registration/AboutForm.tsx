@@ -7,6 +7,7 @@ const AboutForm = () => {
       <Row gutter={12} className="mb-3" style={{ width: '100%' }} >
         <Col span={12}>
           <Form.Item
+            label="First Name"
             name="firstName"
             rules={[
               {
@@ -22,6 +23,7 @@ const AboutForm = () => {
         <Col span={12}>
           <Form.Item
             name="lastName"
+            label="Last Name"
             rules={[
               {
                 required: true,
@@ -39,6 +41,7 @@ const AboutForm = () => {
         <Col span={24}>
           <Form.Item
             name="email"
+            label="Email"
             rules={[
               {
                 type: "email",
