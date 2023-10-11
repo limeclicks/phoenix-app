@@ -30,19 +30,8 @@ const MusicInfoForm = () => {
                     >
                       <Input placeholder={`Track Link ${index + 1}`} />
                     </Form.Item>
-                    <MinusCircleOutlined onClick={() => remove(field.name)} />
                   </Space>
                 ))}
-                <Form.Item>
-                  <Button
-                    type="dashed"
-                    onClick={() => add()}
-                    block
-                    icon={<PlusOutlined />}
-                  >
-                    Add more
-                  </Button>
-                </Form.Item>
               </>
             )}
           </Form.List>
