@@ -6,6 +6,7 @@ import { setCurrentStep } from "../../../store/authSlice";
 import AboutForm from "./AboutForm";
 import AdditionalForm from "./AdditionalForm";
 import ArtistInfoForm from "./ArtistInfoForm";
+import MusicInfoForm from "./MusicInfoForm";
 
 const { Step } = Steps;
 
@@ -22,11 +23,15 @@ const ArtisitForm = () => {
       content: <AboutForm />
     },
     {
-      title: "Artist Info",
+      title: "Artist",
       content: <ArtistInfoForm />
     },
     {
-      title: "Additional Info",
+      title: "Music",
+      content: <MusicInfoForm />
+    },
+    {
+      title: "Additional",
       content: <AdditionalForm />
     }
   ];

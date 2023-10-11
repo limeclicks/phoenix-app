@@ -8742,4 +8742,13 @@ ul.pagination {
   .ant-form-item{
     margin-bottom: 0px !important;
   }
+
+  .track-link-space{
+    display: flex;
+    width: 100%;  
+    > :first-child {
+      flex: 9;
+    }
+  }
+
 }

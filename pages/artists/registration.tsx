@@ -31,12 +31,6 @@ const Resgistration: NextPage = () => {
           <Row gutter={16}>
             <Col sm={12} xs={24}>
               <ArtisitForm />
-              <h2 style={{ marginTop: "40px" }}>The Timeline</h2>
-              <p>
-                We&#39;ll get back to you within 90 days. We appreciate your
-                patience: We want to give your music the good, hard listening it
-                deserves.
-              </p>
             </Col>
             <Col sm={12} xs={24}>
               <h2>The Deal</h2>
@@ -75,6 +69,12 @@ const Resgistration: NextPage = () => {
                   <a href="mailto:artists@audiosocket.com">Contact us</a>.
                 </li>
               </ul>
+              <h2 style={{ marginTop: "40px" }}>The Timeline</h2>
+              <p>
+                We&#39;ll get back to you within 90 days. We appreciate your
+                patience: We want to give your music the good, hard listening it
+                deserves.
+              </p>
             </Col>
           </Row>
         </div>
