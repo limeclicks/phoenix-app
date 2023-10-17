@@ -19,7 +19,6 @@ import {
   localStoreGet,
   localStoreDelete
 } from "../../store/services/baseAxios";
-import ExistingUserNotice from "./ExistingUserNotice";
 
 function Header() {
   const router = useRouter();
@@ -193,7 +192,6 @@ function Header() {
             </Nav>
           </Navbar.Collapse>
         </Navbar>
-        <ExistingUserNotice />
       </div>
     </header>
   );
