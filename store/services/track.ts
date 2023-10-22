@@ -34,12 +34,14 @@ export const fetchTracks = createAsyncThunk(
           })
         );
       }
-      query = `&query=${JSON.stringify(reconstructQuery)}`;
     }
+    reconstructQuery['collections'] = evaluateVanityUrl();
+    query = `&query=${JSON.stringify(reconstructQuery)}`;
+
     // Adding isSFX to the query string
     let isSFX = window.location.pathname === "/sfx" ? "true" : "false";
     query = query + `&isSFX=${isSFX}`;
-    
+
     let response = await baseAxios.get(
       `/v1/tracks/?page=${search.page}&limit=${
         search.limit
@@ -57,6 +59,16 @@ export const fetchTracks = createAsyncThunk(
     return response.data;
   }
 );
+
+const evaluateVanityUrl = () => {
+  if (window.location.hostname.includes('watermelon')) {
+    return ['watermelon'];
+  }
+  if (window.location.hostname.includes('monster')) {
+    return ['audiosocket','monster'];
+  }
+  return ['audiosocket'];
+}
 
 
 export const fetchTrack = createAsyncThunk(
