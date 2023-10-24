@@ -8,6 +8,7 @@ export interface IMaps {
 }
 
 export interface IMapping {
+  _id: string;
   key: string,
   value: string,
   type: string,

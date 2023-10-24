@@ -13,6 +13,7 @@ export interface ISearch {
 }
 
 export interface IMapping {
+  _id: string;
   key: string;
   value: string;
   type: string;

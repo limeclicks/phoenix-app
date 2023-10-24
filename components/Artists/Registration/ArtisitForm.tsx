@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Form, Steps, Button, Row, Col } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
@@ -7,15 +7,24 @@ import AboutForm from "./AboutForm";
 import AdditionalForm from "./AdditionalForm";
 import ArtistInfoForm from "./ArtistInfoForm";
 import MusicInfoForm from "./MusicInfoForm";
+import { fetchMappings } from "../../../store/services/mappings";
+import ConditionallyRender from "../../General/ConditionallyRender";
+import { registerArtist } from "../../../store/services/auth";
 
 const { Step } = Steps;
 
-const ArtisitForm = () => {
+const ArtisitForm = ({ onRegistered }) => {
   const [form] = Form.useForm();
   const dispatch = useDispatch<AppDispatch>();
   const { loading, currentStep } = useSelector(
     (state: RootState) => state.auth
   );
+
+  const [artistDetails, setArtistDetails] = useState([]);
+
+  useEffect(() => {
+    dispatch(fetchMappings());
+  }, []);
 
   const steps = [
     {
@@ -38,6 +47,9 @@ const ArtisitForm = () => {
 
   const next = () => {
     form.validateFields().then((values) => {
+      const artist = [...artistDetails];
+      artist[currentStep] = values;
+      setArtistDetails(artist);
       dispatch(setCurrentStep(currentStep + 1));
     });
   };
@@ -45,6 +57,43 @@ const ArtisitForm = () => {
   const prev = () => {
     dispatch(setCurrentStep(currentStep - 1));
   };
+
+  const handleSubmit = () => {
+    const flattedDetails = artistDetails.reduce(
+      (obj, item) => Object.assign(obj, item), {});
+    
+    const { licensingCompanies, otherLicensing,tracks, ...rest } = flattedDetails;
+    let artist = rest;
+    artist = {
+      ...artist,
+      trackLink: tracks.map(t => t.text),
+      password: "12345678$",
+      role: 'artist',
+    }
+    
+    if (otherLicensing) {
+      artist = {
+        ...artist,
+        otherLicensing,
+        licensingCompanies: licensingCompanies.split(",").map((item) => item.trim()).filter(item => item !== '')
+      }
+    }
+
+    const body = {
+      artist,
+      onSuccess: onArtistRegistered,
+      onError: onError
+    }
+    dispatch(registerArtist(body))
+  };
+
+  const onArtistRegistered = (data) => {
+    onRegistered();
+  }
+
+  const onError = (error) => {
+    console.log("error:::", error);
+  }
 
   return (
     <Form layout="vertical" name="signup" form={form} className="artists-registration" >
@@ -63,11 +112,16 @@ const ArtisitForm = () => {
           )}
         </Col>
         <Col sm={12} xs={24} style={{ textAlign: "right" }}>
-          {currentStep < steps.length - 1 && (
+          <ConditionallyRender condition={currentStep < steps.length - 1} fallback={
+            <Button loading={loading} disabled={loading} type="primary" onClick={handleSubmit}>
+              Submit
+            </Button>
+          }>
             <Button type="primary" onClick={next}>
               Next
             </Button>
-          )}
+          </ConditionallyRender>
+          
         </Col>
       </Row>
     </Form>
