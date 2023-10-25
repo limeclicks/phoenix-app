@@ -35,7 +35,7 @@ const Resgistration: NextPage = () => {
           <Row gutter={16}>
             <Col sm={12} xs={24}>
               <ConditionallyRender condition={!showPostRegisterView} fallback={
-                <div>
+                <div className="mt-2">
                   <h4>Thanks!</h4>
                   <p>We can't wait to listen to your music, and we'll get back to you within 90 days.</p>
                   <Button type="primary" onClick={() => router.replace('/faqs')}>
