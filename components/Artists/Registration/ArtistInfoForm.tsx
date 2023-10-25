@@ -11,7 +11,7 @@ const ArtistInfoForm = () => {
   const options = useMemo(() => {
     return genres.map((genre) => ({
       label: genre.key,
-      value: genre._id
+      value: genre.value
     }));
   }, [genres]);
 
@@ -65,10 +65,10 @@ const ArtistInfoForm = () => {
             shouldUpdate={(prevValues, currentValues) => prevValues.otherLicensing 
               !== currentValues.otherLicensing}
             noStyle>
-            {({ getFieldsValue }) => {
-              return getFieldsValue().otherLicensing === true && (
+            {({ getFieldValue }) => {
+              return getFieldValue('otherLicensing') === true && (
                 <Form.Item
-                    label="licensing companies"
+                    label="Licensing companies"
                     name="licensingCompanies"
                     help="List comma separated company names"
                     rules={[
@@ -87,22 +87,6 @@ const ArtistInfoForm = () => {
           </Form.Item>
         </Col>
       </Row>
-      {/* <Col span={24}>
-        <Form.Item
-          label="Artist Name"
-          name="artistName"
-          help="If accepted, this cannot be changed."
-          rules={[
-            {
-              required: true,
-              message: "Please enter artist name!"
-            }
-          ]}
-          hasFeedback
-        >
-          <Input placeholder="First Name" />
-        </Form.Item>
-      </Col> */}
       <Row gutter={12} className="mb-3">
         <Col span={24}>
           <Form.Item
