@@ -1,6 +1,7 @@
 import React from "react";
 import { Row, Col, Form, Input, Button, Space } from "antd";
 import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
+import { regex } from "../../../utils/helpers";
 
 const MusicInfoForm = () => {
   return (
@@ -24,6 +25,10 @@ const MusicInfoForm = () => {
                         {
                           required: true,
                           message: `Track Link ${index + 1} Required`
+                        },
+                        {
+                          pattern: regex.linkValidationRegex,
+                          message: 'Link is not valid'
                         }
                       ]}
                       label={`Track Link ${index + 1}`}

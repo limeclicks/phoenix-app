@@ -8,7 +8,8 @@ import {
   fetchProfile,
   updateProfile,
   fetchFavorites,
-  updatePassword
+  updatePassword,
+  registerArtist
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
 
@@ -18,6 +19,15 @@ interface IStore {
   vanityUrl: string;
   active: boolean;
   primary?: boolean;
+}
+
+interface IArtist extends IUser {
+  tracks: Array<string>;
+  artistname: string;
+  genre: Array<string>;
+  isExclusiveArtist: boolean;
+  otherLicensing: boolean;
+  soundsLike: string;
 }
 
 interface IUser {
@@ -57,6 +67,7 @@ interface IAuth {
   error: string;
   favorites: Array<ITrack>;
   user?: IUser;
+  artist?: IArtist;
   faliure: boolean;
   redirect: boolean;
   subsCancelPopup: boolean;
@@ -110,6 +121,15 @@ const authSlice = createSlice({
         state.user = action.payload.user;
         state.error = "";
         state.status = "";
+      }
+      state.loading = false;
+    });
+
+    builder.addCase(registerArtist.fulfilled, (state, action: PayloadAction<any>) => {
+      if (action.payload.message) {
+        state.error = action.payload.message;
+      } else {
+        state.artist = action.payload.user;
       }
       state.loading = false;
     });

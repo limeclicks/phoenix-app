@@ -1,11 +1,15 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 import type { NextPage } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { Row, Col } from "antd";
+import { Row, Col, Button } from "antd";
 import ArtisitForm from "../../components/Artists/Registration/ArtisitForm";
+import ConditionallyRender from "../../components/General/ConditionallyRender";
 
 const Resgistration: NextPage = () => {
+  const [showPostRegisterView, setShowPostRegisterView] = useState(false);
+  const router = useRouter();
+
   return (
     <>
       <Head>
@@ -30,7 +34,17 @@ const Resgistration: NextPage = () => {
           </p>
           <Row gutter={16}>
             <Col sm={12} xs={24}>
-              <ArtisitForm />
+              <ConditionallyRender condition={!showPostRegisterView} fallback={
+                <div>
+                  <h4>Thanks!</h4>
+                  <p>We can't wait to listen to your music, and we'll get back to you within 90 days.</p>
+                  <Button type="primary" onClick={() => router.replace('/faqs')}>
+                    Read FAQ
+                  </Button>
+                </div>
+              }>
+              <ArtisitForm onRegistered={() => setShowPostRegisterView(true)} />
+              </ConditionallyRender>
             </Col>
             <Col sm={12} xs={24}>
               <h2>The Deal</h2>

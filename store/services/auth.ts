@@ -1,3 +1,4 @@
+import { setLoadingStatus } from '../authSlice';
 import baseAxios, { localStoreSave, localStoreGet } from './baseAxios'
 import {
   createAsyncThunk,
@@ -14,6 +15,21 @@ export const signUp = createAsyncThunk(
     return response.data
   }
 )
+
+export const registerArtist = createAsyncThunk('auth/registerArtist', async (input, {dispatch, rejectWithValue}) => {
+  dispatch(setLoadingStatus(true));
+  const { artist, onSuccess, onError } = input;
+  try {
+    const response = await baseAxios.post('/register', artist);
+    onSuccess(artist);
+    dispatch(setLoadingStatus(false));
+    return response.data;
+  } catch(err) {
+    dispatch(setLoadingStatus(false));
+    onError(err);
+    return rejectWithValue(err);
+  }
+})
 
 export const signIn = createAsyncThunk(
   'auth/signIn',
