@@ -3949,18 +3949,6 @@ section {
       }
 
       &.enterprises {
-        .planPrice {
-          .planPriceText {
-            font-size: 24px;
-            font-weight: 400;
-            line-height: 1.21;
-            letter-spacing: -0.6px;
-            text-align: left;
-            color: $headerColor;
-            max-width: 75%;
-          }
-        }
-
         &::before {
           content: "";
           background: url("../images/enterprisesIcon.svg") no-repeat #313438
@@ -3978,6 +3966,33 @@ section {
     color: $white;
     text-align: center;
     margin-block: 80px 25px;
+  }
+  .singleEnerprise{
+    margin-top: 40px;
+    .enterprises{
+      width: 100%;
+      max-width: 100%;
+      &::before {
+        content: "";
+        background: none !important;
+      }
+      .planPrice{
+        height: inherit;
+        margin-bottom: 0px;
+        .planPriceText {
+          font-size: 24px;
+          font-weight: 400;
+          line-height: 1.21;
+          letter-spacing: -0.6px;
+          text-align: left;
+          color: $headerColor;
+          max-width: 75%;
+        }
+      }
+      .planDescription{
+        height: inherit;
+      }
+    }
   }
 }
 
