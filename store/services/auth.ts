@@ -16,7 +16,7 @@ export const signUp = createAsyncThunk(
   }
 )
 
-export const registerArtist = createAsyncThunk('auth/registerArtist', async (input, {dispatch, rejectWithValue}) => {
+export const registerArtist = createAsyncThunk('auth/registerArtist', async (input: any, {dispatch, rejectWithValue}) => {
   dispatch(setLoadingStatus(true));
   const { artist, onSuccess, onError } = input;
   try {

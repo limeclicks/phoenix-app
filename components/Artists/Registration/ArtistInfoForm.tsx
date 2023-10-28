@@ -15,8 +15,6 @@ const ArtistInfoForm = () => {
     }));
   }, [genres]);
 
-  console.log("options::::::", options);
-
   return (
     <>
       <Row gutter={12} className="mb-3">

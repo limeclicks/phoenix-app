@@ -20,7 +20,7 @@ const ArtisitForm = ({ onRegistered }) => {
     (state: RootState) => state.auth
   );
 
-  const [artistDetails, setArtistDetails] = useState([]);
+  const [artistDetails, setArtistDetails] = useState(Array<any>);
 
   useEffect(() => {
     dispatch(fetchMappings());
@@ -84,6 +84,7 @@ const ArtisitForm = ({ onRegistered }) => {
       onSuccess: onArtistRegistered,
       onError: onError
     }
+    // @ts-ignore
     dispatch(registerArtist(body))
   };
 
