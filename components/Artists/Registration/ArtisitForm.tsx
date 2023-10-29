@@ -24,6 +24,8 @@ const ArtisitForm = ({ onRegistered }) => {
 
   useEffect(() => {
     dispatch(fetchMappings());
+    dispatch(setCurrentStep(0));
+    form.resetFields();
   }, []);
 
   const steps = [
@@ -106,11 +108,11 @@ const ArtisitForm = ({ onRegistered }) => {
       <div style={{ margin: "10px 0", width: '100%' }}>{steps[currentStep].content}</div>
       <Row>
         <Col sm={12} xs={24}>
-          {currentStep <= steps.length - 1 && (
+          <ConditionallyRender condition={currentStep <= steps.length - 1 && currentStep != 0}>
             <Button className="default-btn" type="default" onClick={prev}>
               Previouse
             </Button>
-          )}
+          </ConditionallyRender>
         </Col>
         <Col sm={12} xs={24} style={{ textAlign: "right" }}>
           <ConditionallyRender condition={currentStep < steps.length - 1} fallback={
@@ -122,7 +124,6 @@ const ArtisitForm = ({ onRegistered }) => {
               Next
             </Button>
           </ConditionallyRender>
-          
         </Col>
       </Row>
     </Form>
