@@ -1,7 +1,18 @@
 import React from "react";
 import { Row, Col, Form, Input } from "antd";
+import { validateEmail } from "../../../store/services/auth";
 
 const AboutForm = () => {
+  const validateEmailUniqueness = async (_, email: string): Promise<boolean> => {
+    const valid = await validateEmail(email);
+
+    if (!valid) {
+      return Promise.reject('');
+    }
+
+    return Promise.resolve(true);
+  };
+
   return (
     <>
       <Row gutter={12} className="mb-3" style={{ width: '100%' }} >
@@ -50,7 +61,8 @@ const AboutForm = () => {
               {
                 required: true,
                 message: "Please enter E-mail!"
-              }
+              },
+              { validator: validateEmailUniqueness, message: `This email is already associated to an account` }
             ]}
             hasFeedback
           >
