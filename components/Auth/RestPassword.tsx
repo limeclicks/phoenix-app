@@ -13,19 +13,27 @@ const RestPassword = () => {
   const dispatch = useDispatch<AppDispatch>()
   const router = useRouter()
 
+  const type = router.query.type;
+
   useEffect(() => {
     if (redirect) {
       dispatch(setRedirect(false))
-      router.push('/', undefined, { shallow: true })
+      if (type === 'artist') {
+        router.push('/artists/agreement', undefined, { shallow: true })  
+      } else {
+        router.push('/', undefined, { shallow: true })
+      }
     }
   }, [redirect])
+
 
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
     //@ts-ignore
     dispatch(reset({
       token: router.query.token,
-      password: values.password
+      password: values.password,
+      type
     }))
   };
 
@@ -34,7 +42,6 @@ const RestPassword = () => {
   };
 
   return (
-
     <div className={login.useEmail}>
       <div className={login.wrapper}>
         <Form
@@ -109,11 +116,10 @@ const RestPassword = () => {
               <Form.Item>
                 {/* @ts-ignore */}
                 <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
-                  Reset Password
+                  {type && type === 'artist' ? 'Create Password' : 'Reset Password'}
                 </Button>
               </Form.Item>
             </Col>
-
           </Row>
         </Form>
       </div>

@@ -84,8 +84,10 @@ export const forget = createAsyncThunk(
 export const reset = createAsyncThunk(
   'user/reset',
   async (body: any, thunkAPI) => {
+    console.log("password reset body::::", body);
     const response = await baseAxios.post('/reset_password', body)
-    return response.data
+    console.log("response:::::", response);
+    return {...response.data, type: body?.type}
   }
 )
 
@@ -96,3 +98,16 @@ export const updatePassword = createAsyncThunk(
     return response.data
   }
 )
+
+export const validateEmail =  async (email: string) => {
+  console.log("email::::", email);
+  try {
+    await baseAxios.post('http://localhost:3000/check_email', {
+        email
+    });
+  
+    return true;
+  } catch (error) {
+    return false;
+  }
+}

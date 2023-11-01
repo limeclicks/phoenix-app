@@ -1,8 +1,13 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import RestPassword from "../components/Auth/RestPassword";
+import { useRouter } from "next/router";
 
 const ResetPassword: NextPage = () => {
+  const router = useRouter()
+
+  const type = router.query.type;
+
   return (
     <>
       <Head>
@@ -14,7 +19,7 @@ const ResetPassword: NextPage = () => {
 
       <div className="generalContent">
         <div className="fixed-container">
-          <h1 className="gCHeading">Reset Password</h1>
+          <h1 className="gCHeading text-center">{type === 'artist' ? 'Create Password' : 'Reset Password'}</h1>
           <RestPassword />
         </div>
       </div>
