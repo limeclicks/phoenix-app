@@ -62,7 +62,7 @@ const AboutForm = () => {
                 required: true,
                 message: "Please enter E-mail!"
               },
-              { validator: validateEmailUniqueness, message: `This email is already associated to an account` }
+              // { validator: validateEmailUniqueness, message: `This email is already associated to an account` }
             ]}
             hasFeedback
           >

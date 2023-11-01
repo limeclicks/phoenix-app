@@ -79,7 +79,8 @@ const notificationSlice = createSlice({
       state.type = "success";
     });
     builder.addCase(reset.fulfilled, (state, action: PayloadAction<any>) => {
-      state.message = "Password Reset!";
+      console.log("action.payload::notification:::", action.payload);
+      state.message = action.payload?.type === 'artist' ? "New password created!" : "Password Reset!";
       state.description = `Please sign in with new password!`;
       state.type = "success";
     });

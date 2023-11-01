@@ -32,7 +32,8 @@ const RestPassword = () => {
     //@ts-ignore
     dispatch(reset({
       token: router.query.token,
-      password: values.password
+      password: values.password,
+      type
     }))
   };
 

@@ -84,9 +84,10 @@ export const forget = createAsyncThunk(
 export const reset = createAsyncThunk(
   'user/reset',
   async (body: any, thunkAPI) => {
+    console.log("password reset body::::", body);
     const response = await baseAxios.post('/reset_password', body)
     console.log("response:::::", response);
-    return response.data
+    return {...response.data, type: body?.type}
   }
 )
 
