@@ -12,6 +12,7 @@ import {
   registerArtist
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
+import { updateAgreementStatus } from "./services/artist";
 
 interface IStore {
   _id: string;
@@ -58,6 +59,32 @@ interface IUser {
   marketingEmail: boolean;
   planId: string;
   cancelSubDate?: string
+  artistStep?: number;
+  agreementStatus?: string;
+  avatar?: string;
+  banner?: string;
+  additionalImages?: Array<string>;
+  cpi?: string;
+  pro?: string;
+  agreement?: string;
+  bio?: string;
+  keyFacts?: string;
+  soundsLike?: string;
+  genre?: Array<string>;
+  tiktokLink?: string;
+  facebookLink?: string;
+  instagramLink?: string;
+  webLink?: string;
+  twitterLink?: string;
+  status?: string;
+  state?: string;
+  paymentDetails: {
+    payee?: string;
+    paypalEmail?: string;
+    bankName?: string;
+    routing?: string;
+    accountNumber?: string;
+  }
 }
 
 interface IAuth {
@@ -83,7 +110,7 @@ const initialState = {
   faliure: false,
   redirect: false,
   subsCancelPopup: false,
-  currentStep: 0
+  currentStep: 0,
 } as IAuth;
 
 const authSlice = createSlice({
@@ -159,6 +186,11 @@ const authSlice = createSlice({
     });
 
     builder.addCase(reset.fulfilled, (state, action: PayloadAction<any>) => {
+      const { type } = action.payload;
+      if (type === 'artist') {
+        state.token = action.payload.token;
+        state.user = action.payload.user;
+      }
       state.error = "";
       state.redirect = true;
       state.loading = false;
@@ -213,6 +245,25 @@ const authSlice = createSlice({
         state.loading = false;
       }
     );
+    builder.addCase(
+      updateAgreementStatus.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        state.user!.artistStep =  Number(state?.user?.artistStep) + 1;
+      }
+    );
+    builder.addCase(
+      updateAgreementStatus.pending,
+      (state, action: PayloadAction<any>) => {
+        state.loading = true;
+      }
+    )
+    builder.addCase(
+      updateAgreementStatus.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    )
   }
 });
 

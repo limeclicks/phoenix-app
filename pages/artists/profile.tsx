@@ -1,0 +1,56 @@
+import React, { useState } from 'react';
+import ArtistLayout from '../../components/Artists/layout/ArtistLayout';
+import { Tabs } from 'antd';
+import type { TabsProps } from 'antd';
+import ProfileInfo from '../../components/Artists/profile/ProfileInfo';
+import ContactInfo from '../../components/Artists/profile/ContactInfo';
+import PaymentInfo from '../../components/Artists/profile/PaymentInfo';
+import SocialMediaInfo from '../../components/Artists/profile/SocialMediaInfo';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../store';
+import { ProfileTabs, setActiveTab } from '../../store/artistSlice';
+import { useDispatch } from 'react-redux';
+
+
+
+const Profile = () => {
+  const dispatch = useDispatch();
+
+  const { activeTab } = useSelector((state: RootState) => state.artist);
+  const onChange = (key: string) => {
+    dispatch(setActiveTab(key));
+  };
+  
+  const items: TabsProps['items'] = [
+    {
+      key: ProfileTabs.Profile,
+      label: 'Profile Info',
+      children: <ProfileInfo />,
+    },
+    {
+      key: ProfileTabs.Social,
+      label: 'Social Info',
+      children: <SocialMediaInfo />,
+    },
+    {
+      key: ProfileTabs.Contact,
+      label: 'Contact Info',
+      children: <ContactInfo />,
+    },
+    {
+      key: ProfileTabs.Payment,
+      label: 'Payment Info',
+      children: <PaymentInfo />,
+    },
+  ];
+
+  return (
+    <ArtistLayout step={1} page='profile'>
+      <div>
+        <Tabs defaultActiveKey={ProfileTabs.Profile} items={items} onChange={onChange} size='large' activeKey={activeTab}/>
+      </div>
+    </ArtistLayout>
+  )
+};
+
+export default Profile;

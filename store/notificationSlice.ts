@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import { forget, reset, updatePassword } from "./services/auth";
+import { forget, reset, updateArtistProfile, updatePassword } from "./services/auth";
 import { create, update, remove } from "./services/playlist";
 import { createDownload, removeDownload } from "./services/download";
 import { createLicense } from "./services/license";
@@ -135,6 +135,14 @@ const notificationSlice = createSlice({
         state.message = "Request Failed";
         state.description = "This email is invalid or has already been used";
         state.type = "error";
+      }
+    );
+    builder.addCase(
+      updateArtistProfile.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.message = "Profile updated";
+        state.description = "Profile updated successfully";
+        state.type = "success";
       }
     );
   },
