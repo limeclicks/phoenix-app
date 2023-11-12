@@ -8,7 +8,7 @@ const Agreement = () => {
   const agreement = user?.agreement;
   return (
     <ConditionallyRender condition={!!agreement}>
-      <div dangerouslySetInnerHTML={{__html: agreement }} className='mt-5'></div>
+      <div dangerouslySetInnerHTML={{__html: agreement as string }} className='mt-5'></div>
     </ConditionallyRender>
   )
 };

@@ -72,7 +72,9 @@ const UploadImage = ({
       image.src = e.target.result;
 
       image.onload = function () {
+        //@ts-ignore
         const height = this.height;
+        //@ts-ignore
         const width = this.width;
 
         if (width >= minWidth && height >= minHeight) {
