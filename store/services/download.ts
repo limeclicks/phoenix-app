@@ -1,4 +1,6 @@
 import baseAxios from './baseAxios'
+import { saveAs } from 'file-saver';
+
 import {
   createAsyncThunk,
 } from '@reduxjs/toolkit';
@@ -40,5 +42,15 @@ export const bulkDownload = createAsyncThunk(
   async (payload: any, thunkAPI) => {
     const response = await baseAxios.post(`/downloads/bulk`, payload)
     return response.data
+  }
+)
+
+export const downloadAgreement = createAsyncThunk(
+  'download/agreement', async(payload: any, thunkAPI) => {
+    const response = await baseAxios.post('/users/pdf_download', payload);
+    console.log("response.data::::::", response.data);
+    var blob = new Blob([response.data], {type: "application/pdf"});
+    saveAs(blob, 'agreement.pdf');
+    return response.data;
   }
 )

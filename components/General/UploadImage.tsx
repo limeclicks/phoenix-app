@@ -1,0 +1,140 @@
+import { PlusOutlined } from "@ant-design/icons";
+import { Modal, UploadFile, Upload } from "antd";
+import type { UploadProps } from "antd";
+import { RcFile } from "antd/es/upload/interface";
+import { uniqueId } from "lodash";
+import NextImage from "next/image";
+import React, { useEffect, useState } from "react";
+
+const getBase64 = (file: RcFile): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = (error) => reject(error);
+  });
+
+const UploadImage = ({
+  multiple = false,
+  handleUpload,
+  form,
+  name,
+  minWidth = "353px",
+  minHeight = "353px",
+  initialValue
+}) => {
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewImage, setPreviewImage] = useState("");
+  const [previewTitle, setPreviewTitle] = useState("");
+  const [fileList, setFileList] = useState<UploadFile[]>([]);
+
+  const handleCancel = () => setPreviewOpen(false);
+
+  useEffect(() => {
+    if (initialValue?.length > 0 && fileList.length === 0) {
+      setFileList(initialValue)
+    }
+  }, [initialValue]);
+
+  const handlePreview = async (file: UploadFile) => {
+    if (!file.url && !file.preview) {
+      file.preview = await getBase64(file.originFileObj as RcFile);
+    }
+
+    setPreviewImage(file.url || (file.preview as string));
+    setPreviewOpen(true);
+    setPreviewTitle(
+      file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1)
+    );
+  };
+
+  const handleChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
+    setFileList(newFileList);
+  };
+
+  const beforeUpload = (file: RcFile) => {
+    form.setFields([{ name, errors: [] }]);
+    const isImage = file.type.includes("image/");
+    if (!isImage) {
+      form.setFields([{ name, errors: ["Invalid File!"] }]);
+    }
+    const isLt2M = file.size / 1024 / 1024 < 2;
+    if (!isLt2M) {
+      form.setFields([{ name, errors: ["Smaller than 2MB!"] }]);
+    }
+
+    // check for dimensions
+    var reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = (e) => {
+      const image = new Image();
+      //@ts-ignore
+      image.src = e.target.result;
+
+      image.onload = function () {
+        //@ts-ignore
+        const height = this.height;
+        //@ts-ignore
+        const width = this.width;
+
+        if (width >= minWidth && height >= minHeight) {
+          form.setFields([
+            {
+              name,
+              errors: ["Image size should be greater than 353px x 353px"],
+            },
+          ]);
+        }
+      };
+    };
+
+    return isImage && isLt2M;
+  };
+
+  const uploadButton = (
+    <div>
+      <PlusOutlined />
+      <div style={{ marginTop: 8 }}>Upload</div>
+    </div>
+  );
+
+  return (
+    <>
+      <Upload
+        listType="picture-card"
+        fileList={fileList}
+        beforeUpload={beforeUpload}
+        onPreview={handlePreview}
+        onChange={handleChange}
+        maxCount={!multiple ? 1 : 10}
+        customRequest={({ file, onError, onSuccess, onProgress }) =>
+          handleUpload(file, onError, onSuccess, onProgress)
+        }
+      >
+        {uploadButton}
+        {/* <Modal
+          open={previewOpen}
+          title={previewTitle}
+          footer={null}
+          onCancel={handleCancel}
+        >
+          <NextImage
+            alt="example"
+            style={{ width: "100%" }}
+            src={previewImage}
+            width={200}
+            height={200}
+          />
+        </Modal> */}
+      </Upload>
+    </>
+  );
+};
+
+UploadImage.defaultProps = {
+  minWidth: "353px",
+  minHeight: "353px",
+  multiple: false,
+};
+
+export default UploadImage;

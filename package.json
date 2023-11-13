@@ -23,6 +23,7 @@
     "antd-img-crop": "^4.5.2",
     "axios": "^1.2.0",
     "bootstrap": "^5.2.2",
+    "country-state-city": "^3.2.1",
     "file-saver": "^2.0.5",
     "http-proxy-middleware": "^2.0.6",
     "jquery": "^3.6.1",

@@ -1,0 +1,100 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { Col, ConfigProvider, Layout, Menu, Row } from "antd";
+import Button from "react-bootstrap/Button";
+import type { MenuProps } from "antd";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../store";
+import { useRouter } from "next/router";
+import AuthRequired from "../../Auth/AuthRequired";
+import ConditionallyRender from "../../General/ConditionallyRender";
+import AuthPopUp from "../../Auth/AuthPopUp";
+import { useDispatch } from "react-redux";
+import { setStatus } from "../../../store/authSlice";
+const { Sider, Content } = Layout;
+
+const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
+  const router = useRouter();
+  const auth = useSelector((state: RootState) => state.auth);
+  const dispatch = useDispatch();
+  const user = auth?.user;
+
+  useEffect(() => {
+    if(!user && !auth.loading && auth.faliure) {
+      setTimeout(() => {
+        dispatch(setStatus('in'));
+      }, 500);
+    }
+  }, [auth?.faliure, auth?.loading])
+
+  const redirects = {
+    0: "/artists/agreement",
+    1: "/artists/profile",
+  };
+
+  useEffect(() => {
+    if (user?.firstName) {
+      const artistStep = user?.artistStep ? user.artistStep : 1;
+      if (step > artistStep) {
+        router.push(redirects[artistStep]);
+      }
+    }
+  }, [user]);
+
+  const items = [
+    { label: "Agreement", path: "/artists/agreement" },
+    { label: "Artist", path: "/artists/profile" },
+  ].map((text, index) => ({
+    key: String(index),
+    label: text.label,
+    path: text.path,
+  }));
+
+  const handleRouteChange = (e) => {
+    const selecteItemPath = items.find((item) => item?.key === e.key)?.path;
+    window.location.href = selecteItemPath as string;
+  };
+
+  const selectedKeys = useMemo(() => {
+    switch (page) {
+      case "agreement":
+        return ["0"];
+      case "profile":
+        return ["1"];
+    }
+  }, []);
+
+  return (
+    <ConditionallyRender condition={!!user} fallback={
+      <>
+        <AuthPopUp type="in" />
+      </>
+    }>
+      <Layout style={{ paddingBottom: 0 }}>
+        <Sider width={250}>
+          <ConfigProvider
+            theme={{
+              components: {
+                Menu: {
+                  colorItemBgSelected: "#c1d72e",
+                  colorItemTextSelected: "#1a1c1d",
+                },
+              },
+            }}
+          >
+            <Menu
+              mode="inline"
+              defaultSelectedKeys={["0"]}
+              selectedKeys={selectedKeys}
+              style={{ height: "100%", paddingTop: 80 }}
+              items={items}
+              onClick={handleRouteChange}
+            />
+          </ConfigProvider>
+        </Sider>
+        <Content style={{ padding: "0 50px", backgroundColor: 'white' }}>{children}</Content>
+      </Layout>
+    </ConditionallyRender>
+  );
+};
+
+export default ArtistLayout;

@@ -7,10 +7,10 @@ export interface iFile {
   userId: string;
 }
 
-export const uploader = async (type: string, file: iFile) => {
+export const uploader = async (type: string, file: iFile, nameKey='playlists') => {
   const today = new Date().toDateString().toLocaleLowerCase().replace(/ /g, "_")
   const response = await baseAxios.post(`/signer`, {
-    filename: `playlists/${type}/${file.userId}/${today}/${file.filename}`,
+    filename: `${nameKey}/${type}/${file.userId}/${today}/${file.filename}`,
     filetype: file.filetype
   })
 

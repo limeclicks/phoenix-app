@@ -49,6 +49,7 @@ export const fetchProfile = createAsyncThunk(
     let response = { data: null }
     try {
       response = await baseAxios.get('/users/profile')
+      console.log("profile fetch response:::::::::", response);
     } catch (error) {
 
     }
@@ -61,6 +62,14 @@ export const updateProfile = createAsyncThunk(
   async (user: any, thunkAPI) => {
     const response = await baseAxios.patch('/users/profile', user)
     return response.data
+  }
+)
+
+export const updateArtistProfile = createAsyncThunk(
+  'artist/updateProfile',
+  async (user: any, thunkAPI) => {
+    const response = await baseAxios.patch('/users/artist/profile', user);
+    return response.data;
   }
 )
 
@@ -87,6 +96,10 @@ export const reset = createAsyncThunk(
     console.log("password reset body::::", body);
     const response = await baseAxios.post('/reset_password', body)
     console.log("response:::::", response);
+    if (body?.type === 'artist') {
+      localStoreSave('audioSocketToken', response.data.token)
+      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+    }
     return {...response.data, type: body?.type}
   }
 )

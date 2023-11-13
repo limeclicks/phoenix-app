@@ -19,7 +19,7 @@ const RestPassword = () => {
     if (redirect) {
       dispatch(setRedirect(false))
       if (type === 'artist') {
-        router.push('/artists/agreement', undefined, { shallow: true })  
+        router.push('/artists', undefined, { shallow: true })  
       } else {
         router.push('/', undefined, { shallow: true })
       }
