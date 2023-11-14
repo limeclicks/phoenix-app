@@ -27,8 +27,11 @@ const SocialMediaInfo = () => {
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
+      const input = {
+        user: values
+      }
       //@ts-ignore
-      dispatch(updateArtistProfile(values));
+      dispatch(updateArtistProfile(input));
     });
   };
 
@@ -47,6 +50,10 @@ const SocialMediaInfo = () => {
               pattern: regex.linkValidationRegex,
               message: "Link is not valid",
             },
+            {
+              pattern: regex.tiktok,
+              message: "Not a valid tiktok link",
+            },
           ]}
           label={`Tiktok Link`}
           hasFeedback
@@ -61,6 +68,10 @@ const SocialMediaInfo = () => {
             {
               pattern: regex.linkValidationRegex,
               message: "Link is not valid",
+            },
+            {
+              pattern: regex.twitter,
+              message: "Not a valid twitter link",
             },
           ]}
           label={`Twitter Link`}
@@ -79,8 +90,12 @@ const SocialMediaInfo = () => {
                 pattern: regex.linkValidationRegex,
                 message: "Facebook Link is not valid",
               },
+              {
+                pattern: regex.facebook,
+                message: "Not a valid facebook link",
+              },
             ]}
-            label={`Facebook Link Link`}
+            label={`Facebook Link`}
             hasFeedback
           >
             <Input placeholder={`Facebook Link`} />
@@ -94,8 +109,12 @@ const SocialMediaInfo = () => {
                 pattern: regex.linkValidationRegex,
                 message: "Instagram Link is not valid",
               },
+              {
+                pattern: regex.instagram,
+                message: "Not a valid instagram link",
+              },
             ]}
-            label={`Instagram Link Link`}
+            label={`Instagram Link`}
             hasFeedback
           >
             <Input placeholder={`Instagram Link`} />
@@ -105,14 +124,14 @@ const SocialMediaInfo = () => {
       <Row gutter={12}>
         <Col span={12}>
           <Form.Item
-            name="websiteLink"
+            name="webLink"
             rules={[
               {
                 pattern: regex.linkValidationRegex,
                 message: "Website Link is not valid",
               },
             ]}
-            label={`Website Link Link`}
+            label={`Website Link`}
             hasFeedback
           >
             <Input placeholder={`Website Link`} />

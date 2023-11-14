@@ -1,6 +1,6 @@
 import { Button, Col, Form, Input, Row, Select } from "antd";
 import React, { useEffect, useMemo, useState } from 'react';
-import { getCitiesByState, getCountries, getStateByCountryCode } from '../../../utils/helpers';
+import { getCitiesByState, getCountries, getStateByCountryCode, regex } from '../../../utils/helpers';
 import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
@@ -15,6 +15,7 @@ const ContactInfo = () => {
   });
   const dispatch = useDispatch();
   const [form] = Form.useForm();
+  const countryWatcher = Form.useWatch('country', form);
 
   useEffect(() => {
     if(user) {
@@ -33,8 +34,11 @@ const ContactInfo = () => {
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
+      const input = {
+        user: values
+      }
       //@ts-ignore
-      dispatch(updateArtistProfile(values));
+      dispatch(updateArtistProfile(input));
     });
   };
 
@@ -50,12 +54,21 @@ const ContactInfo = () => {
 
   const handleCountrySelect = (country) => {
     const found = countries.find(c => c.value === country);
+    form.setFieldValue('state', '');
+    form.setFieldValue('city', '');
+    form.setFieldValue('postal', '');
     setSelectedCountryCode(found?.code as string);
   }
 
   const handleStateSelect = (state) => {
     const found = states.find(c => c.value === state);
+    form.setFieldValue('city', '');
+    form.setFieldValue('postal', '');
     setSelectedStateCode(found?.code as string);
+  }
+
+  const handleCitySelect = (v) => {
+    form.setFieldValue('postal', '');
   }
 
   return (
@@ -106,8 +119,7 @@ const ContactInfo = () => {
                   required: true,
                   message: "Country is required",
                 },
-              ]} 
-              initialValue={"United States"}
+              ]}
               hasFeedback
               >
               <Select onSelect={(v) => handleCountrySelect(v)}  options={countries} />
@@ -135,7 +147,7 @@ const ContactInfo = () => {
             name="city"
             label="City"
           >
-            <Select options={cities} />
+            <Select options={cities} onSelect={(v) => handleCitySelect(v)}/>
           </Form.Item>
         </Col>
         <Col span={12}>

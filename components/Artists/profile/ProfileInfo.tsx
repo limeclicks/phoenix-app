@@ -175,8 +175,11 @@ const ProfileInfo = () => {
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
+      const input = {
+        user: values
+      }
       //@ts-ignore
-      dispatch(updateArtistProfile(values));
+      dispatch(updateArtistProfile(input));
     });
   };
 

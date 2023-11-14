@@ -1,15 +1,17 @@
-import { Button, Col, Form, Input, Row } from "antd";
+import { Alert, Button, Col, Form, Input, Row } from "antd";
 import React, { useEffect } from 'react';
 import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
+import { useRouter } from "next/router";
 
 const PaymentInfo = () => {
   const { user, loading } = useSelector((state: RootState) => {
     return state.auth;
   });
   const dispatch = useDispatch();
+  const router = useRouter();
   const [form] = Form.useForm();
 
   useEffect(() => {
@@ -27,14 +29,35 @@ const PaymentInfo = () => {
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
       const data = {
-        paymentDetails: values
+        user: {
+          paymentDetails: values,
+          artistStep: 2
+        },
+        onSuccess: handleOnSuccess
       }
       //@ts-ignore
       dispatch(updateArtistProfile(data));
     });
   };
 
+  const handleOnSuccess = () => {
+    router.push('/artists/partner');
+  }
+
   return (
+    <>
+    <Alert 
+      message=""
+      description={`
+      Please enter your US bank details if you're based in the USA, we offer payment via ACH/Direct Deposit.
+      If you're based internationally, please provide your PayPal address or your TransferWise bank details.
+      `}
+      type="warning"
+      style={{
+        width: '100%',
+        marginBottom: 30
+      }}
+    />
     <Form
       form={form}
       name="artist-contact-form"
@@ -131,6 +154,7 @@ const PaymentInfo = () => {
           </Button>
         </Form.Item>
     </Form>
+    </>
   )
 };
 

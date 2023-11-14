@@ -16,6 +16,53 @@ export const updateAgreementStatus = createAsyncThunk(
   }
 )
 
+export const addCollaborator = createAsyncThunk(
+  'auth/addCollaborator',
+  async (user, thunkAPI) => {
+    console.log("addCollaborator body:::::", user);
+    const response = await baseAxios.post('/register', user)
+    return response.data;
+  }
+)
+
+export const getCollaborators = createAsyncThunk(
+  'artist/getCollaborators',
+  async (user, thunkAPI) => {
+    const response = await baseAxios.get('/users/collaborators');
+
+    return response.data;
+  }
+)
+
+export const getPublishers = createAsyncThunk(
+  'artist/getPublishers',
+  async (user, thunkAPI) => {
+    const response = await baseAxios.get('/users/publishers');
+
+    return response.data;
+  }
+)
+
+export const updateCollaborator = createAsyncThunk(
+  'user/updateCollaborator',
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.patch(`/users/${input.id}`, input.body)
+    thunkAPI.dispatch(getPublishers());
+    thunkAPI.dispatch(getCollaborators());
+    return response.data
+  }
+)
+
+export const deleteCollaborator = createAsyncThunk(
+  'user/deleteCollaborator',
+  async (id: any, thunkAPI) => {
+    const response = await baseAxios.delete(`/users/${id}`)
+    thunkAPI.dispatch(getPublishers());
+    thunkAPI.dispatch(getCollaborators());
+    return response.data
+  }
+)
+
 export const uploadBannerImage = createAsyncThunk(
   'artist/uploadBannerImage',
   async (file: any, thunkAPI) => {

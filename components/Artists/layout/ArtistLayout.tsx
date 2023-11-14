@@ -29,11 +29,12 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   const redirects = {
     0: "/artists/agreement",
     1: "/artists/profile",
+    2: "/artists/partner",
   };
 
   useEffect(() => {
     if (user?.firstName) {
-      const artistStep = user?.artistStep ? user.artistStep : 1;
+      const artistStep = user?.artistStep ? user.artistStep : 0;
       if (step > artistStep) {
         router.push(redirects[artistStep]);
       }
@@ -43,6 +44,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   const items = [
     { label: "Agreement", path: "/artists/agreement" },
     { label: "Artist", path: "/artists/profile" },
+    { label: "Partner", path: "/artists/partner" },
   ].map((text, index) => ({
     key: String(index),
     label: text.label,
@@ -60,6 +62,8 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
         return ["0"];
       case "profile":
         return ["1"];
+      case "partner":
+        return ["2"];
     }
   }, []);
 

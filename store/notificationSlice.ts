@@ -5,6 +5,7 @@ import { create, update, remove } from "./services/playlist";
 import { createDownload, removeDownload } from "./services/download";
 import { createLicense } from "./services/license";
 import { createCustomQuote } from "./services/contact";
+import { addCollaborator, updateCollaborator } from "./services/artist";
 
 interface INotification {
   message: string;
@@ -142,6 +143,24 @@ const notificationSlice = createSlice({
       (state, action: PayloadAction<any>) => {
         state.message = "Profile updated";
         state.description = "Profile updated successfully";
+        state.type = "success";
+      }
+    );
+    builder.addCase(
+      updateCollaborator.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        const role = action.payload.role;
+        state.message = role === 'publisher' ? "Publisher updated" : "Invitation updated";
+        state.description = role === 'publisher' ? "Publisher updated successfully" : "Invitation has been updated successfully";
+        state.type = "success";
+      }
+    );
+    builder.addCase(
+      addCollaborator.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        const role = action.payload.role;
+        state.message = role === 'publisher' ? "Publisher added" : "Invitation sent";
+        state.description = role === 'publisher' ? "Publisher added successfully" : "Invitation has sent to the collaborator";
         state.type = "success";
       }
     );

@@ -67,8 +67,11 @@ export const updateProfile = createAsyncThunk(
 
 export const updateArtistProfile = createAsyncThunk(
   'artist/updateProfile',
-  async (user: any, thunkAPI) => {
-    const response = await baseAxios.patch('/users/artist/profile', user);
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.patch('/users/artist/profile', input.user);
+    if (input.onSuccess) {
+      input.onSuccess();
+    }
     return response.data;
   }
 )

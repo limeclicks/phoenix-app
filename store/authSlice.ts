@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, current } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import {
   signIn,
@@ -12,7 +12,7 @@ import {
   registerArtist
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
-import { updateAgreementStatus } from "./services/artist";
+import { addCollaborator, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator } from "./services/artist";
 
 interface IStore {
   _id: string;
@@ -85,6 +85,8 @@ interface IUser {
     routing?: string;
     accountNumber?: string;
   }
+  collaborators: [],
+  publishers: []
 }
 
 interface IAuth {
@@ -223,7 +225,7 @@ const authSlice = createSlice({
         }
       }
     );
-
+    
     builder.addCase(
       fetchFavorites.fulfilled,
       (state, action: PayloadAction<any>) => {
@@ -238,7 +240,7 @@ const authSlice = createSlice({
         state.loading = false;
       }
     );
-
+      
     builder.addCase(
       updatePassword.rejected,
       (state, action: PayloadAction<any>) => {
@@ -257,16 +259,91 @@ const authSlice = createSlice({
       (state, action: PayloadAction<any>) => {
         state.loading = true;
       }
-    )
+    );
     builder.addCase(
       updateAgreementStatus.rejected,
       (state, action: PayloadAction<any>) => {
         state.loading = false;
       }
-    )
+    );
+    builder.addCase(
+      updateCollaborator.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    );
+    builder.addCase(
+      addCollaborator.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          return updateCollaboratorState(state, action.payload.user);
+        }
+      }
+    );
+    builder.addCase(
+      getCollaborators.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          state.user!.collaborators = action.payload;
+        }
+      }
+    );
+    builder.addCase(
+      getPublishers.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          state.user!.publishers = action.payload.publishers;
+        }
+      }
+    );
   }
 });
 
+const updateCollaboratorState = (state, payload) => {
+  if (payload.role === 'publisher') {
+    let publishers = state.user.publishers ? state.user.publishers : [];
+    const publisher = {
+      _id: payload._id,
+      firstName: payload.firstName,
+      lastName: payload.lastName
+    };
+
+    publishers.unshift(publisher);
+
+    state.user = {
+      ...state.user,
+      publishers: publishers
+    }
+  } else if (payload.role === 'collaborator') {
+    let collaborators = state.user.collaborators ? state.user.collaborators : [];
+    
+    const collaborator = {
+      _id: payload._id,
+      firstName: payload.firstName,
+      lastName: payload.lastName,
+      canModify: payload.canModify,
+      pro: payload.pro,
+      cpi: payload.cpi
+    }
+    const invite = {
+      status: 'pending'
+    }
+  
+    collaborators.unshift({
+      collaborator,
+      invite
+    })
+
+    state.user = {
+      ...state.user,
+      collaborators: collaborators 
+    }
+  }
+}
+          
 export const {
   setStatus,
   setLoadingStatus,

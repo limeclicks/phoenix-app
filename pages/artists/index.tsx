@@ -11,7 +11,7 @@ const ArtistPortal = () => {
   const redirects = {
     0: '/artists/agreement',
     1: '/artists/profile',
-    2: '/artists/profile'
+    2: '/artists/partner'
   }
 
   useEffect(() => {

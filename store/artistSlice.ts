@@ -1,5 +1,5 @@
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
-import { uploadAdditionalImages, uploadBannerImage, uploadProfileImage } from "./services/artist";
+import { addCollaborator, updateCollaborator, uploadAdditionalImages, uploadBannerImage, uploadProfileImage } from "./services/artist";
 import { updateArtistProfile } from "./services/auth";
 
 export enum ProfileTabs {
@@ -12,14 +12,24 @@ interface IArtist {
   banner: string;
   avatar: string;
   additionalImages: Array<string>,
-  activeTab: ProfileTabs
+  activeTab: ProfileTabs,
+  showCollaboratorModal: boolean;
+  showPublisherModal: boolean;
+  loading: boolean;
+  updateId: string,
+  publisherUpdateId: string;
 }
 
-const initialState: IArtist = { 
+const initialState: IArtist = {
   banner: '',
   avatar: '',
   activeTab: ProfileTabs.Profile,
-  additionalImages: []
+  additionalImages: [],
+  showCollaboratorModal: false,
+  showPublisherModal: false,
+  loading: false,
+  updateId: '',
+  publisherUpdateId: ''
 }
 const artistSlice = createSlice({
   name: 'artistSlice',
@@ -27,6 +37,18 @@ const artistSlice = createSlice({
   reducers: {
     setActiveTab: (state, action) => {
       state.activeTab = action.payload;
+    },
+    setShowCollaboratorModal: (state, action) => {
+      state.showCollaboratorModal = action.payload;
+    },
+    setShowPublisherModal: (state, action) => {
+      state.showPublisherModal = action.payload;
+    },
+    setUpdateId: (state, action) => {
+      state.updateId = action.payload;
+    },
+    setPublisherUpdateId: (state, action) => {
+      state.publisherUpdateId = action.payload;
     }
   },
   extraReducers(builder) {
@@ -60,9 +82,51 @@ const artistSlice = createSlice({
         }
       }
     );
+    builder.addCase(
+      updateCollaborator.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        state.showCollaboratorModal = false;
+        state.showPublisherModal = false;
+      }
+    );
+    builder.addCase(
+      updateCollaborator.pending,
+      (state, action: PayloadAction<any>) => {
+        state.loading = true;
+      }
+    );
+    builder.addCase(
+      updateCollaborator.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    );
+    builder.addCase(
+      addCollaborator.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        state.showCollaboratorModal = false;
+        state.showPublisherModal = false;
+        state.updateId = '';
+        state.publisherUpdateId = '';
+      }
+    );
+    builder.addCase(
+      addCollaborator.pending,
+      (state, action: PayloadAction<any>) => {
+        state.loading = true;
+      }
+    );
+    builder.addCase(
+      addCollaborator.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    );
   },
 });
 
-export const { setActiveTab } = artistSlice.actions;
+export const { setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId } = artistSlice.actions;
 
 export default artistSlice.reducer;

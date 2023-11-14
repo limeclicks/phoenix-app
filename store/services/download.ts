@@ -47,10 +47,18 @@ export const bulkDownload = createAsyncThunk(
 
 export const downloadAgreement = createAsyncThunk(
   'download/agreement', async(payload: any, thunkAPI) => {
-    const response = await baseAxios.post('/users/pdf_download', payload);
+    const response = await baseAxios.post('/users/pdf_download', payload, {
+      responseType: 'arraybuffer',
+      headers: {
+        'Accept': "application/pdf"
+      }
+    });
     console.log("response.data::::::", response.data);
-    var blob = new Blob([response.data], {type: "application/pdf"});
-    saveAs(blob, 'agreement.pdf');
-    return response.data;
+    const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'agreement.pdf');
+      document.body.appendChild(link);
+      link.click();
   }
 )

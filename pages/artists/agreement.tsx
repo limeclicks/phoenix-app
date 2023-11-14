@@ -37,11 +37,11 @@ const Agreement = () => {
   return (
       <ArtistLayout step={0} page='agreement'>
         <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '22%', backgroundColor: 'white', padding: 30, overflow: 'scroll', alignSelf: 'center', marginTop: 40 }}>
-          {/* <div style={{ display: 'flex', alignSelf: 'flex-end'}}>
+          <div style={{ display: 'flex', alignSelf: 'flex-end'}}>
             <Button onClick={handleDownload} size='large' type='primary' icon={<DownloadOutlined />}> 
               Download
             </Button>
-          </div> */}
+          </div>
           <ArtistAgreement />
         </div>
         <ConditionallyRender condition={!user?.artistStep}>

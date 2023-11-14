@@ -14,12 +14,40 @@ import { useDispatch } from 'react-redux';
 
 
 const Profile = () => {
+  const { user } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   const { activeTab } = useSelector((state: RootState) => state.artist);
   const onChange = (key: string) => {
-    dispatch(setActiveTab(key));
+    if(canNavigate(key)) {
+      dispatch(setActiveTab(key));
+    }
   };
+
+  const canNavigate = (key) => {
+    switch(key) {
+      case ProfileTabs.Social: 
+        if (!(user?.email && user?.avatar)) {
+          return false;
+        }
+
+        return true;
+      case ProfileTabs.Contact:
+        if (!(user?.email && user?.avatar)) {
+          return false;
+        }
+        return true;
+
+      case ProfileTabs.Payment: 
+        if (!(user?.email && user?.avatar && user?.address && user?.country && user?.postal)) {
+          return false
+        }
+
+        return true;
+      default: 
+        return true;
+    }
+  }
   
   const items: TabsProps['items'] = [
     {
