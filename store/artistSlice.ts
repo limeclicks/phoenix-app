@@ -18,6 +18,7 @@ interface IArtist {
   loading: boolean;
   updateId: string,
   publisherUpdateId: string;
+  showAddMusicModal: boolean;
 }
 
 const initialState: IArtist = {
@@ -29,7 +30,8 @@ const initialState: IArtist = {
   showPublisherModal: false,
   loading: false,
   updateId: '',
-  publisherUpdateId: ''
+  publisherUpdateId: '',
+  showAddMusicModal: false
 }
 const artistSlice = createSlice({
   name: 'artistSlice',
@@ -49,6 +51,9 @@ const artistSlice = createSlice({
     },
     setPublisherUpdateId: (state, action) => {
       state.publisherUpdateId = action.payload;
+    },
+    setShowAddMusicModal: (state, action) => {
+      state.showAddMusicModal = action.payload;
     }
   },
   extraReducers(builder) {
@@ -127,6 +132,6 @@ const artistSlice = createSlice({
   },
 });
 
-export const { setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId } = artistSlice.actions;
+export const { setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId, setShowAddMusicModal } = artistSlice.actions;
 
 export default artistSlice.reducer;

@@ -11,6 +11,8 @@ import { RootState } from '../../store';
 import { useRouter } from 'next/router';
 import { DownloadOutlined } from '@ant-design/icons';
 import { downloadAgreement } from '../../store/services/download';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 const Agreement = () => {
   const dispatch = useDispatch();
@@ -27,11 +29,21 @@ const Agreement = () => {
   }
 
   const handleDownload = () => {
-    const body = {
-      content: user?.agreement
-    }
+    // const body = {
+    //   content: user?.agreement
+    // }
     //@ts-ignore
-    dispatch(downloadAgreement(body));
+    // dispatch(downloadAgreement(body));
+    const agreementElement = document.getElementById('agreement-content') as HTMLElement;
+    html2canvas(agreementElement)
+      .then((canvas) => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF();
+        pdf.addImage(imgData, 'JPEG', 0, 0);
+        // pdf.output('dataurlnewwindow');
+        pdf.save("download.pdf");
+      })
+    ;
   }
 
   return (
