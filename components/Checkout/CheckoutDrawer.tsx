@@ -47,15 +47,15 @@ const CheckoutDrawer = () => {
   const options = [
     {
       heading: "Personal",
-      description: "Personal Website, social media, student work",
+      description: "Unlimited music for creating and publishing videos on your personal channels.",
     },
     {
       heading: "Commercial",
-      description: "Work that can be used by a business or client",
+      description: "Unlimited music for businesses or freelancers.",
     },
     {
       heading: "MaaS",
-      description: "Music that can be used by a Company to integrate or sell within their product, app, world, game, etc.",
+      description: "Integrate music within your app, metaverse, game, or website.",
     },
   ];
   const header = (
