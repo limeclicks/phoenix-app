@@ -28,6 +28,7 @@ export interface ITrack {
   wavFile?: string;
   progress: 0;
   isSFX?: boolean;
+  musicalKey?: string;
 }
 
 export interface ICount {

@@ -1,4 +1,4 @@
-import { capitalize } from "lodash";
+import { capitalize, isEmpty } from "lodash";
 import React from "react";
 import { OverlayTrigger, Popover, Row, Col } from "react-bootstrap";
 import { IoIosInformationCircleOutline } from "react-icons/io";
@@ -81,6 +81,17 @@ const TrackInfo = ({ track }: ITrackProps) => {
                 </Col>
               </Row>
             )}
+            {!isEmpty(track.musicalKey) && (
+              <Row style={{ width: "350px" }}>
+                <Col xs={4}>
+                  <span className="trackPoper">Chords</span>
+                </Col>
+                <Col xs={8}>
+                  <p className="trackPara">{track.musicalKey}</p>
+                </Col>
+              </Row>
+            )}
+
             {track.instruments.length > 0 && (
               <Row style={{ width: "350px" }}>
                 <Col xs={4}>
@@ -109,7 +120,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
             fill: "rgb(156 157 159)",
             strokeWidth: "0px",
             position: "relative",
-            top: "3px",
+            top: "3px"
           }}
         />
       </a>
