@@ -55,10 +55,10 @@ const Pricing: NextPage = () => {
       heading: "Commercial",
       description: "Work that can be used by a business or client"
     },
-    // {
-    //   heading: "MaaS",
-    //   description: "Music as a Service"
-    // }
+    {
+      heading: "MaaS",
+      description: "Music that can be used by a Company to integrate or sell within their product, app, world, game, etc."
+    }
   ];
 
   const commercialOptions = [
@@ -135,6 +135,9 @@ const Pricing: NextPage = () => {
       } else if (router.query.type === "enterprise") {
         dispatch(setOption("Commercial"));
         dispatch(setCommercialOption("Expanded Rights"));
+      }else if (router.query.type === "MaaS") {
+        dispatch(setOption("MaaS"));
+        dispatch(setCommercialOption("Small Business"));
       }
     } else {
       dispatch(setOption(""));
@@ -331,7 +334,7 @@ const Pricing: NextPage = () => {
               <>
                 <div className={pricingStyles.planTypes}>
                   <div className={pricingStyles.pricingLeftSec}>
-                    <p>What rights will you be granting to your users?</p>
+                    <p>Which describes your company today?</p>
                   </div>
                   <div className={pricingStyles.pricingRightSec}>
                     <ul className={pricingStyles.plansList}>
