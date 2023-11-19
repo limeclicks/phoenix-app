@@ -334,7 +334,7 @@ const Pricing: NextPage = () => {
               <>
                 <div className={pricingStyles.planTypes}>
                   <div className={pricingStyles.pricingLeftSec}>
-                    <p>Which describes your company today?</p>
+                    <p>Which rights do you need for your end users?</p>
                   </div>
                   <div className={pricingStyles.pricingRightSec}>
                     <ul className={pricingStyles.plansList}>

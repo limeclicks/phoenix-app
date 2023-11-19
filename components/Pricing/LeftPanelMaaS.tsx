@@ -91,18 +91,18 @@ const LeftPanelMaaS = () => {
         <h3>MaaS Plan</h3>
       </div>
       <p className={pricingStyles.plansDesc}>
-        The MaaS Personal Rights Plan is perfect for companies which need to
-        integrate music into their tools, apps, games, worlds and sites. Our
-        music and sound effects (SFX) can be licensed for any personal use
-        within your tools, apps, games and virtual worlds for sync or stream. If
-        you need to give your users commercial rights (the right to use our
-        music in their products, media, etc) please use our custom form and we
-        will provide a custom quote.
+        The MaaS Personal Rights Plan is perfect for companies that need to
+        integrate music into their tools, apps, games, worlds and sites for
+        personal uses. Our music and sound effects (SFX) can be licensed for any
+        personal use within your tools, apps, games and virtual worlds for sync
+        or stream. If you need to give your users commercial rights (the right
+        to use our music in their business products, media, etc) please use our
+        custom form and we will provide a custom quote.
         <br />
         <br />
-        If you would like to access our ToolKit, which includes AI search and
-        playlisting, stemming, and precision editing & remixing features, please
-        use our custom form.
+        If you would like to access our MaaS ToolKit features, which includes AI
+        search and playlisting, stemming and precision editing & remixing
+        features, please use our custom form.
       </p>
       <div className={pricingStyles.plansFeatures}>
         <div className={pricingStyles.featureInclude}>
@@ -129,7 +129,7 @@ const LeftPanelMaaS = () => {
           </ul>
         </div>
         <div className={pricingStyles.featureNotInclude}>
-          <h4>What it&apos;s not for:</h4>
+          <h4>What it&apos;s not good for:</h4>
           <ul>
             <li>
               TV, Radio, Video On Demand (Netflix, Hulu, Amazon Prime etc)
@@ -139,6 +139,10 @@ const LeftPanelMaaS = () => {
               Commercial Synchronization in ads, games, web media or any other
               media created by or for a business (use custom form for commercial
               rights)
+            </li>
+            <li>
+              Audio-only products. This plan cannot be used to create a product
+              whose primary purpose is to stream audio.
             </li>
           </ul>
         </div>
