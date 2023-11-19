@@ -70,11 +70,9 @@ const Plans = () => {
             <div className="plan enterprises">
               <h4 className="planHeading">MaaS</h4>
               <div className="planPrice">
-              <p className="planPriceText">Plans starting at</p>
+                <p className="planPriceText">Plans starting at</p>
                 <p className="planPriceAmount">
-                  <span>
-                    $625
-                  </span>
+                  <span>$625</span>
                   &nbsp;/Month
                 </p>
               </div>
@@ -99,18 +97,18 @@ const Plans = () => {
             </div>
           </div>
           <div className="pricingPlans singleEnerprise">
-          <div className="plan enterprises">
-              <h4 className="planHeading">enterprises</h4>
+            <div className="plan enterprises">
+              {/* <h4 className="planHeading">enterprises</h4> */}
               <div className="planPrice">
                 <p className="planPriceText">
                   Customized quote to meet your needs.
                 </p>
               </div>
               <p className="planDescription">
-                Need a plan for a large business (more than 50 employees), a
-                team account with multiple seats, or TV, Film, Radio, VOD or
-                expanded media rights? Let us customize a license or a plan just
-                for you!
+                Our music is available to license for ALL MEDIA, GLOBALLY so
+                whether you need a commercial plan for a large business, a team
+                account with multiple seats, or TV, Film, Radio, VOD or expanded
+                media rights, we’ve got you covered. Just ask!
               </p>
               <div className="PlanBtnContainer">
                 <Link
@@ -118,18 +116,15 @@ const Plans = () => {
                   href={{
                     pathname: "pricing",
                     query: {
-                      type: "enterprise",
-                    },
+                      type: "enterprise"
+                    }
                   }}
                 >
                   <a className="btn btnMainLarge">Request a custom quote</a>
                 </Link>
               </div>
             </div>
-
           </div>
-
-
         </div>
       </div>
     </section>

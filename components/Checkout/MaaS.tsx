@@ -65,7 +65,7 @@ const MaaS = () => {
             }}
           >
             {" "}
-            Which describes your company today?
+            Which rights do you need for your end users?
           </p>
           <CheckoutCard
             heading="Personal Rights"
