@@ -53,8 +53,12 @@ const AddCollaboratorModal = () => {
         // @ts-ignore
         dispatch(updateCollaborator(input))
       } else {
+        const input = {
+          updateStep: user?.publishers?.length && user?.publishers?.length > 0,
+          body: body
+        }
         // @ts-ignore
-        dispatch(addCollaborator(body));
+        dispatch(addCollaborator(input));
       }
     })
   }

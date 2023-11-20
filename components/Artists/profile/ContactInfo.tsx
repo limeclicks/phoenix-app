@@ -1,6 +1,6 @@
 import { Button, Col, Form, Input, Row, Select } from "antd";
 import React, { useEffect, useMemo, useState } from 'react';
-import { getCitiesByState, getCountries, getStateByCountryCode, regex } from '../../../utils/helpers';
+import { getCountries, getStateByCountryCode, regex } from '../../../utils/helpers';
 import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
@@ -8,14 +8,12 @@ import { RootState } from "../../../store";
 
 const ContactInfo = () => {
   const [selectedCountryCode,setSelectedCountryCode] = useState('');
-  const [selectedStateCode, setSelectedStateCode] = useState('');
 
   const { user, loading } = useSelector((state: RootState) => {
     return state.auth;
   });
   const dispatch = useDispatch();
   const [form] = Form.useForm();
-  const countryWatcher = Form.useWatch('country', form);
 
   useEffect(() => {
     if(user) {
@@ -44,13 +42,6 @@ const ContactInfo = () => {
 
   const countries = useMemo(() => getCountries(), []);
   const states = useMemo(() => getStateByCountryCode(selectedCountryCode), [selectedCountryCode]);
-  const cities = useMemo(() => {
-    if (!(selectedStateCode && selectedStateCode)) {
-      return [];
-    }
-
-    return getCitiesByState(selectedCountryCode, selectedStateCode);
-  }, [selectedStateCode, selectedCountryCode ]);
 
   const handleCountrySelect = (country) => {
     const found = countries.find(c => c.value === country);
@@ -61,13 +52,7 @@ const ContactInfo = () => {
   }
 
   const handleStateSelect = (state) => {
-    const found = states.find(c => c.value === state);
     form.setFieldValue('city', '');
-    form.setFieldValue('postal', '');
-    setSelectedStateCode(found?.code as string);
-  }
-
-  const handleCitySelect = (v) => {
     form.setFieldValue('postal', '');
   }
 
@@ -147,7 +132,7 @@ const ContactInfo = () => {
             name="city"
             label="City"
           >
-            <Select options={cities} onSelect={(v) => handleCitySelect(v)}/>
+            <Input placeholder={`City`} />
           </Form.Item>
         </Col>
         <Col span={12}>

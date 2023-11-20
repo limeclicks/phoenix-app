@@ -48,8 +48,12 @@ const AddPublisherModal = () => {
         // @ts-ignore
         dispatch(updateCollaborator(input))
       } else {
+        const input = {
+          updateStep: user?.collaborators?.length && user?.collaborators?.length > 0,
+          body: body
+        }
         // @ts-ignore
-        dispatch(addCollaborator(body));
+        dispatch(addCollaborator(input));
       }
 
     })
@@ -72,7 +76,7 @@ const AddPublisherModal = () => {
               Cancel
             </Button>
             <Button disabled={loading} loading={loading} onClick={onAddCollaborator} type='primary' style={{ width: '45%' }}>
-              Send Invitation
+              {publisherUpdateId ? 'Update' : 'Create'}
             </Button>
           </div>
         }
