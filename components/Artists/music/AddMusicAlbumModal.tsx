@@ -1,27 +1,32 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Checkbox, Form, Input, Modal, Select} from 'antd';
+import { Button, Checkbox, DatePicker, Form, Input, Modal, Select} from 'antd';
 import ConditionallyRender from '../../General/ConditionallyRender';
 import { useDispatch } from 'react-redux';
 import { setShowAddMusicModal } from '../../../store/artistSlice';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
+import DropUploader from '../../General/DropUploader';
 
 const AddMusicAlbumModal = (updateId) => {
+  const { user } = useSelector((state: RootState) => state.auth);
   const { showAddMusicModal, loading } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [form] = Form.useForm();
 
   const onAddMusicAlbum = () => {
-
+    form.validateFields().then(values => {
+      console.log("values::::::", values);
+    })
   }
 
   const closeMusicModal = () => {
+    form.resetFields();
     dispatch(setShowAddMusicModal(false));
   }
 
   return (
     <Modal
-        title="Add Collaborator"
+        title={`New album for ${user?.firstName} ${user?.lastName}`}
         open={showAddMusicModal}
         onOk={onAddMusicAlbum}
         confirmLoading={false}
@@ -32,7 +37,7 @@ const AddMusicAlbumModal = (updateId) => {
               Cancel
             </Button>
             <Button disabled={loading} loading={loading} onClick={onAddMusicAlbum} type='primary' style={{ width: '45%' }}>
-              {!!updateId ? 'Update Invitation' : 'Send Invitation'}
+              Create Album
             </Button>
           </div>
         }
@@ -62,25 +67,19 @@ const AddMusicAlbumModal = (updateId) => {
             label={`Release Date`}
             hasFeedback
           >
-            <Input placeholder={`Release Date`} />
+            <DatePicker size='large' picker="date" style={{ width: '100%'}}/>
           </Form.Item>
           <Form.Item
-              label="Email"
-              name="email"
-              rules={[
-                {
-                  required: true,
-                  message: "Email is required",
-                },
-                {
-                  type: "email",
-                  message: "E-mail is not valid"
-                },
-              ]}
-              hasFeedback
-            >
-              <Input placeholder="Email" />
-            </Form.Item>
+            label="artwork"
+            name="artwork"
+            hasFeedback
+          >
+            <DropUploader 
+              multiple={false} 
+              handleUpload={() => console.log('')} 
+              description={'You can add the album artwork later Minimum required size for artwork is 350px x 350px and required shape is square'}
+            />
+          </Form.Item>
         </Form>
       </Modal>
   )

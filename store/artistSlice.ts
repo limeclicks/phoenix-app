@@ -1,5 +1,5 @@
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
-import { addCollaborator, updateCollaborator, uploadAdditionalImages, uploadBannerImage, uploadProfileImage } from "./services/artist";
+import { addCollaborator, sendfollowUpEmail, updateCollaborator, uploadAdditionalImages, uploadBannerImage, uploadProfileImage } from "./services/artist";
 import { updateArtistProfile } from "./services/auth";
 
 export enum ProfileTabs {
@@ -19,6 +19,7 @@ interface IArtist {
   updateId: string,
   publisherUpdateId: string;
   showAddMusicModal: boolean;
+  sendingFollowUp: boolean;
 }
 
 const initialState: IArtist = {
@@ -31,7 +32,8 @@ const initialState: IArtist = {
   loading: false,
   updateId: '',
   publisherUpdateId: '',
-  showAddMusicModal: false
+  showAddMusicModal: false,
+  sendingFollowUp: false,
 }
 const artistSlice = createSlice({
   name: 'artistSlice',
@@ -127,6 +129,24 @@ const artistSlice = createSlice({
       addCollaborator.rejected,
       (state, action: PayloadAction<any>) => {
         state.loading = false;
+      }
+    );
+    builder.addCase(
+      sendfollowUpEmail.pending,
+      (state, action: PayloadAction<any>) => {
+        state.sendingFollowUp = true;
+      }
+    );
+    builder.addCase(
+      sendfollowUpEmail.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.sendingFollowUp = false;
+      }
+    );
+    builder.addCase(
+      sendfollowUpEmail.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.sendingFollowUp = false;
       }
     );
   },

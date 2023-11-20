@@ -77,7 +77,7 @@ const FAQs: NextPage = () => {
     </p>
     }, 
     {
-      key: '6',
+      key: '7',
       label: 'Is an Audiosocket Subscription right for me?',
       children: <p>
         If you are consistently creating visual works that need music, or if
@@ -90,35 +90,34 @@ const FAQs: NextPage = () => {
         Subscription covers you!
       </p>
     }, 
-  
-        {
-          key: '7',
-          label: 'Can I cancel my Subscription?',
-          children: <p>
-            For monthly subscriptions, you can cancel at any time. For prepaid
-            annual subscriptions, you may cancel any time, however the effective
-            date would be at the end of your paid term and no refunds are given
-            if you cancel before the end of the term. Your prepaid subscription
-            will automatically renew at the end of the year unless you cancel it
-            with at least 30 days before the renewal date. You may cancel your
-            Subscription at any time by managing your Subscription settings in
-            your account.
-          </p>
-        },
-      {
-        key: '8',
-          label: 'What happens to my licenses if I cancel my Subscription?',
-          children: <p>
-            All of the licenses issued to you during your Subscription are
-            perpetual. That means they&apos;re good forever!* However, you
-            cannot create any new licenses from the songs you downloaded after
-            your Subscription has expired. You must click the License Now button
-            every time you use a track during your Subscription. *Please see our
-            Terms of Service for more info on cancellation.
-          </p>
+    {
+      key: '8',
+      label: 'Can I cancel my Subscription?',
+      children: <p>
+        For monthly subscriptions, you can cancel at any time. For prepaid
+        annual subscriptions, you may cancel any time, however the effective
+        date would be at the end of your paid term and no refunds are given
+        if you cancel before the end of the term. Your prepaid subscription
+        will automatically renew at the end of the year unless you cancel it
+        with at least 30 days before the renewal date. You may cancel your
+        Subscription at any time by managing your Subscription settings in
+        your account.
+      </p>
+    },
+    {
+      key: '0',
+        label: 'What happens to my licenses if I cancel my Subscription?',
+        children: <p>
+          All of the licenses issued to you during your Subscription are
+          perpetual. That means they&apos;re good forever!* However, you
+          cannot create any new licenses from the songs you downloaded after
+          your Subscription has expired. You must click the License Now button
+          every time you use a track during your Subscription. *Please see our
+          Terms of Service for more info on cancellation.
+        </p>
       },
       {
-        key: '9',
+        key: '10',
           label: 'Can I use the same track in multiple projects?',
           children: <p>
             You can use the same track multiple times, BUT you will need a new
@@ -128,9 +127,8 @@ const FAQs: NextPage = () => {
             that is tied to your use through a Project Title.
           </p>
       },
-  
       {
-        key: '10',
+        key: '11',
         label: 'How to dispute a Content ID claim?',
       children: <><ul style={{ listStyle: 'decimal', marginBottom: '5px' }} >
         <li>Sign in to your YouTube Studio.</li>
@@ -159,7 +157,7 @@ const FAQs: NextPage = () => {
       </>
       },
       {
-        key: '11',
+        key: '12',
         label: 'Is my Subscription good for TV?',
       children: <p>
         No, Subscription licenses are only good for web. If you&apos;re
@@ -167,24 +165,23 @@ const FAQs: NextPage = () => {
       </p>
       },
       {
-        key: '12',
+        key: '13',
         label: 'How often do you add new songs to your catalog?',
         children: <p>We add new songs every single week.</p>
       },
-        {
-          key: '13',
-          label: 'What if I need broader rights than those covered in my Subscription?',
+      {
+        key: '14',
+        label: 'What if I need broader rights than those covered in my Subscription?',
         children: <p>
-            As a subscriber, you will receive 20% off of any custom license
-            needed for broader rights. You simply submit <strong><a href='https://audiosocket.activehosted.com/f/31' target='_blank' >this form</a></strong> and we&apos;ll get back with you within one business day.
-          </p>
-          },
-  
-        {
-          key: '14',
-          label: 'Have additional questions?',
-          children: <p>Please contact us anytime via Email or at 206.701.7931.</p>
-        }
+          As a subscriber, you will receive 20% off of any custom license
+          needed for broader rights. You simply submit <strong><a href='https://audiosocket.activehosted.com/f/31' target='_blank' >this form</a></strong> and we&apos;ll get back with you within one business day.
+        </p>
+      },
+      {
+        key: '15',
+        label: 'Have additional questions?',
+        children: <p>Please contact us anytime via Email or at 206.701.7931.</p>
+      }
   
   ];
 
@@ -193,33 +190,26 @@ const FAQs: NextPage = () => {
   };
 
   return (
-    <>
-      <Head>
-        <title>Audiosocket - FAQs</title>
-        <meta name="description" content="Audiosocket - FAQ's" />
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-
-      <div className="generalContent">
-        <div className="fixed-container">
-          <h1 className="gCHeading">Frequently Asked Questions</h1>
-          <Collapse 
-            defaultActiveKey={['1']} 
-            onChange={onChange}
-            expandIconPosition={'end'}
-            collapsible="header"
-          >
-            {items.map((item) => (
-              <Panel header={item.label} key={item.key}>
-                {item.children}
-              </Panel>
-            )) 
-            }
-          </Collapse>
-        </div>
+    <div className="generalContent">
+      <div className="fixed-container">
+        <h1 className="gCHeading">Frequently Asked Questions</h1>
+        <Collapse
+          defaultActiveKey={['1']} 
+          onChange={onChange}
+          expandIconPosition={'end'}
+          collapsible="header"
+          size='large'
+          accordion
+        >
+          {items.map((item) => (
+            <Panel header={item.label} key={item.key}>
+              {item.children}
+            </Panel>
+          )) 
+          }
+        </Collapse>
       </div>
-    </>
+    </div>
   );
 };
 

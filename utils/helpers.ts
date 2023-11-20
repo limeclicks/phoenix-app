@@ -19,10 +19,3 @@ export const getStateByCountryCode = (code: string) => {
     label: s.name, value: s.name, code: s.isoCode
   }))
 }
-
-export const getCitiesByState = (countryCode: string, stateCode: string) => {
-  return City.getCitiesOfState(countryCode, stateCode).map((c) => ({
-    label: c.name,
-    value: c.name
-  }))
-}

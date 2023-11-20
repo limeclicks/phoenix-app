@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Popconfirm, Space, Table, Tag } from 'antd';
+import { Button, Popconfirm, Space, Spin, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
-import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, MailOutlined } from '@ant-design/icons';
 import { useDispatch } from 'react-redux';
 import { setShowCollaboratorModal, setUpdateId } from '../../../store/artistSlice';
-import { deleteCollaborator } from '../../../store/services/artist';
+import { deleteCollaborator, sendfollowUpEmail } from '../../../store/services/artist';
+import ConditionallyRender from '../../General/ConditionallyRender';
 
 interface DataType {
   name: string;
@@ -15,10 +16,12 @@ interface DataType {
   cpi: string;
   _id: string;
   status: string;
+  inviteId: string;
 }
 
 const CollaboratorsTable: React.FC = () => {
   const { user } = useSelector((state: RootState) => state.auth);
+  const { sendingFollowUp } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
 
@@ -32,7 +35,8 @@ const CollaboratorsTable: React.FC = () => {
           pro: collaborator.pro,
           cpi: collaborator.cpi,
           status: invite.status,
-          permissions: collaborator.canModify ? "read, write" : "read"
+          permissions: collaborator.canModify ? "read, write" : "read",
+          inviteId: invite._id
         }
       })
 
@@ -43,6 +47,11 @@ const CollaboratorsTable: React.FC = () => {
   const handleUpdate = (id: string) => {
     dispatch(setUpdateId(id))
     dispatch(setShowCollaboratorModal(true));
+  }
+
+  const followUpEmail = (id: string) => {
+    // @ts-ignore
+    dispatch(sendfollowUpEmail(id));
   }
 
   const columns: ColumnsType<DataType> = [
@@ -76,6 +85,13 @@ const CollaboratorsTable: React.FC = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
+          <ConditionallyRender condition={record.status === 'pending'}>
+            <ConditionallyRender condition={!sendingFollowUp} fallback={
+              <Spin />
+            }>
+              <Button onClick={() => followUpEmail(record.inviteId)} icon={<MailOutlined />}></Button>
+            </ConditionallyRender>
+          </ConditionallyRender>
           <Button onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
           <Popconfirm
             title="Delete this collaborator"
