@@ -29,13 +29,13 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     1: "/artists/profile",
     2: "/artists/partner",
     3: "/artists/music",
-    3: "/artists/faqs",
+    4: "/artists/faqs",
   };
 
   useEffect(() => {
     if (user?.firstName) {
       const artistStep = user?.artistStep ? user.artistStep : 0;
-      if (step > artistStep) {
+      if ((step > artistStep && step !== 4)) {
         router.push(redirects[artistStep]);
       }
     }
