@@ -11,13 +11,13 @@ const ArtistPortal = () => {
   const redirects = {
     0: '/artists/agreement',
     1: '/artists/profile',
-    2: '/artists/partner'
+    2: '/artists/partner',
+    3: '/artists/music'
   }
 
   useEffect(() => {
     if(user && !loading) {
       const step = user?.artistStep ? user?.artistStep : 0;
-      console.log('redirects[step]:::::', redirects[step]);
       window.location.href = redirects[step];
     } else {
       if(faliure) {

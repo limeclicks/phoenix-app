@@ -5,7 +5,7 @@ import { create, update, remove } from "./services/playlist";
 import { createDownload, removeDownload } from "./services/download";
 import { createLicense } from "./services/license";
 import { createCustomQuote } from "./services/contact";
-import { addCollaborator, updateCollaborator } from "./services/artist";
+import { addCollaborator, sendfollowUpEmail, updateCollaborator } from "./services/artist";
 
 interface INotification {
   message: string;
@@ -161,6 +161,15 @@ const notificationSlice = createSlice({
         const role = action.payload.role;
         state.message = role === 'publisher' ? "Publisher added" : "Invitation sent";
         state.description = role === 'publisher' ? "Publisher added successfully" : "Invitation has sent to the collaborator";
+        state.type = "success";
+      }
+    );
+    builder.addCase(
+      sendfollowUpEmail.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        const role = action.payload.role;
+        state.message = 'Email Sent';
+        state.description = 'Follow up email sent to the collaborator';
         state.type = "success";
       }
     );

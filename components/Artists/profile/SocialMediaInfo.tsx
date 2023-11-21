@@ -40,6 +40,7 @@ const SocialMediaInfo = () => {
       form={form}
       name="artist-profile"
       layout="vertical"
+      className="profile-form-vertical"
     >
       <Row gutter={12}>
         <Col span={12}>

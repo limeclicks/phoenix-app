@@ -1,5 +1,5 @@
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
-import { addCollaborator, updateCollaborator, uploadAdditionalImages, uploadBannerImage, uploadProfileImage } from "./services/artist";
+import { addCollaborator, sendfollowUpEmail, updateCollaborator, uploadAdditionalImages, uploadBannerImage, uploadProfileImage } from "./services/artist";
 import { updateArtistProfile } from "./services/auth";
 
 export enum ProfileTabs {
@@ -18,6 +18,9 @@ interface IArtist {
   loading: boolean;
   updateId: string,
   publisherUpdateId: string;
+  showAddMusicModal: boolean;
+  sendingFollowUp: boolean;
+  resetFormTrigger: number;
 }
 
 const initialState: IArtist = {
@@ -29,7 +32,10 @@ const initialState: IArtist = {
   showPublisherModal: false,
   loading: false,
   updateId: '',
-  publisherUpdateId: ''
+  publisherUpdateId: '',
+  showAddMusicModal: false,
+  sendingFollowUp: false,
+  resetFormTrigger: 1
 }
 const artistSlice = createSlice({
   name: 'artistSlice',
@@ -49,6 +55,14 @@ const artistSlice = createSlice({
     },
     setPublisherUpdateId: (state, action) => {
       state.publisherUpdateId = action.payload;
+    },
+    setShowAddMusicModal: (state, action) => {
+      state.showAddMusicModal = action.payload;
+    },
+    fireResetForm: (state) => {
+      state.resetFormTrigger += 1;
+      state.updateId = '';
+      state.publisherUpdateId = ''
     }
   },
   extraReducers(builder) {
@@ -124,9 +138,27 @@ const artistSlice = createSlice({
         state.loading = false;
       }
     );
+    builder.addCase(
+      sendfollowUpEmail.pending,
+      (state, action: PayloadAction<any>) => {
+        state.sendingFollowUp = true;
+      }
+    );
+    builder.addCase(
+      sendfollowUpEmail.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.sendingFollowUp = false;
+      }
+    );
+    builder.addCase(
+      sendfollowUpEmail.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.sendingFollowUp = false;
+      }
+    );
   },
 });
 
-export const { setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId } = artistSlice.actions;
+export const { setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId, setShowAddMusicModal, fireResetForm } = artistSlice.actions;
 
 export default artistSlice.reducer;

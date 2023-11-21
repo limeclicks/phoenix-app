@@ -62,6 +62,7 @@ const PaymentInfo = () => {
       form={form}
       name="artist-contact-form"
       layout="vertical"
+      className="profile-form-vertical"
     >
       <Row gutter={12}>
         <Col span={12}>

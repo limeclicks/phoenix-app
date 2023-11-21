@@ -1,6 +1,8 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import baseAxios from "./baseAxios";
 import { uploader } from "./uploader";
+import { updateArtistProfile } from "./auth";
+import { fireResetForm } from "../artistSlice";
 
 export const updateAgreementStatus = createAsyncThunk(
   'artist/updateAgreementStatus',
@@ -18,9 +20,14 @@ export const updateAgreementStatus = createAsyncThunk(
 
 export const addCollaborator = createAsyncThunk(
   'auth/addCollaborator',
-  async (user, thunkAPI) => {
-    console.log("addCollaborator body:::::", user);
-    const response = await baseAxios.post('/register', user)
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.post('/register', input?.body);
+    thunkAPI.dispatch(fireResetForm());
+    if (input.updateStep) {
+      thunkAPI.dispatch(updateArtistProfile({
+        user: { artistStep: 3 }
+      }))
+    }
     return response.data;
   }
 )
@@ -47,6 +54,7 @@ export const updateCollaborator = createAsyncThunk(
   'user/updateCollaborator',
   async (input: any, thunkAPI) => {
     const response = await baseAxios.patch(`/users/${input.id}`, input.body)
+    thunkAPI.dispatch(fireResetForm());
     thunkAPI.dispatch(getPublishers());
     thunkAPI.dispatch(getCollaborators());
     return response.data
@@ -87,5 +95,14 @@ export const uploadAdditionalImages = createAsyncThunk(
     // @ts-ignore
     const upload = await uploader('additionalImages', file, 'artist')
     return upload
+  }
+)
+
+export const sendfollowUpEmail = createAsyncThunk(
+  'artist/sendFollowUpEmail',
+  async (inviteId: string, thunkAPI) => {
+    // @ts-ignore
+    const response = await baseAxios.post(`/users/collaborator/${inviteId}`);
+    return response.data;
   }
 )
