@@ -22,24 +22,6 @@ const MusicTable: React.FC = () => {
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
 
-  useEffect(() => {
-    if (user?.collaborators && user?.collaborators.length > 0) {
-      const collaborators = user.collaborators.map((c) => {
-        const { collaborator, invite }: { collaborator: any, invite: any } = c;
-        return {
-          _id: collaborator._id,
-          name: collaborator?.firstName + " " + collaborator.lastName,
-          pro: collaborator.pro,
-          cpi: collaborator.cpi,
-          status: invite.status,
-          permissions: collaborator.canModify ? "read, write" : "read"
-        }
-      })
-
-      setData(collaborators);
-    }
-  }, [user?.collaborators])
-
   const handleUpdate = (id: string) => {
     dispatch(setUpdateId(id))
     dispatch(setShowCollaboratorModal(true));

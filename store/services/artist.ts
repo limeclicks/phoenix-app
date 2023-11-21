@@ -2,6 +2,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import baseAxios from "./baseAxios";
 import { uploader } from "./uploader";
 import { updateArtistProfile } from "./auth";
+import { fireResetForm } from "../artistSlice";
 
 export const updateAgreementStatus = createAsyncThunk(
   'artist/updateAgreementStatus',
@@ -21,6 +22,7 @@ export const addCollaborator = createAsyncThunk(
   'auth/addCollaborator',
   async (input: any, thunkAPI) => {
     const response = await baseAxios.post('/register', input?.body);
+    thunkAPI.dispatch(fireResetForm());
     if (input.updateStep) {
       thunkAPI.dispatch(updateArtistProfile({
         user: { artistStep: 3 }
@@ -52,6 +54,7 @@ export const updateCollaborator = createAsyncThunk(
   'user/updateCollaborator',
   async (input: any, thunkAPI) => {
     const response = await baseAxios.patch(`/users/${input.id}`, input.body)
+    thunkAPI.dispatch(fireResetForm());
     thunkAPI.dispatch(getPublishers());
     thunkAPI.dispatch(getCollaborators());
     return response.data

@@ -55,7 +55,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
 
   const handleRouteChange = (e) => {
     const selecteItemPath = items.find((item) => item?.key === e.key)?.path;
-    window.location.href = selecteItemPath as string;
+    router.push(selecteItemPath as string);
   };
 
   const selectedKeys = useMemo(() => {

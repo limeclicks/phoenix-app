@@ -5,17 +5,19 @@ import { RootState } from '../../../store';
 import { addCollaborator, updateCollaborator } from '../../../store/services/artist';
 import ConditionallyRender from '../../General/ConditionallyRender';
 import { useDispatch } from 'react-redux';
-import { setShowCollaboratorModal } from '../../../store/artistSlice';
+import { setShowCollaboratorModal, setUpdateId } from '../../../store/artistSlice';
 import proOptions from "../../../utils/pro.json";
 
 const AddCollaboratorModal = () => {
-  const [hasOtherName, setHasOtherName] = useState(false);
   const { user } = useSelector((state: RootState) => state.auth);
-  const { showCollaboratorModal, loading, updateId } = useSelector((state: RootState) => state.artist);
+  const { showCollaboratorModal, loading, updateId, resetFormTrigger } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
 
   const [collaboratorForm] = Form.useForm()
   const proField = Form.useWatch('pro', collaboratorForm);
+  const hasOtherName = Form.useWatch('hasDifferentName', collaboratorForm);
+  const shouldAgree = Form.useWatch('shouldAgree', collaboratorForm);
+  const canModify = Form.useWatch('canModify', collaboratorForm);
 
   useEffect(() => {
     if(updateId) {
@@ -30,7 +32,7 @@ const AddCollaboratorModal = () => {
         canModify: collaborator.canModify,
         shouldAgree: collaborator.shouldAgree,
         otherName: collaborator.otherName,
-        hasOtherName: collaborator.hasOtherName,
+        hasOtherName: collaborator.hasDifferentName,
         cpi: collaborator.cpi,
         email: collaborator.email
       })
@@ -39,7 +41,8 @@ const AddCollaboratorModal = () => {
 
   const onAddCollaborator = () => {
     collaboratorForm.validateFields().then(values => {
-      const body = {...values, role: 'collaborator', artistId: user?._id }
+      const body = {...values, role: 'collaborator', artistId: user?._id, hasDifferentName: hasOtherName, shouldAgree, canModify }
+      console.log("body------->", body);
       if(values.pro === 'Other') {
         body.pro = values.pro_name
       }
@@ -47,7 +50,7 @@ const AddCollaboratorModal = () => {
       if(!!updateId) {
         const input = {
           id: updateId,
-          body: body
+          body: body,
         }
 
         // @ts-ignore
@@ -65,6 +68,8 @@ const AddCollaboratorModal = () => {
 
   const closeCollaboratorModal = () => {
     dispatch(setShowCollaboratorModal(false));
+    collaboratorForm.resetFields();
+    dispatch(setUpdateId(''));
   }
 
   return (
@@ -85,7 +90,7 @@ const AddCollaboratorModal = () => {
           </div>
         }
       >
-        <Form name='add-collaborator-form' form={collaboratorForm} layout='vertical' style={{ maxHeight: 550, overflow: "scroll" }}>
+        <Form className="profile-form-vertical" name='add-collaborator-form' form={collaboratorForm} layout='vertical' style={{ maxHeight: 550, overflow: "scroll" }}>
           <Form.Item
             name="firstName"
             rules={[
@@ -175,12 +180,13 @@ const AddCollaboratorModal = () => {
               </Form.Item>
             </ConditionallyRender>
             <Form.Item
-              name="hasOtherName"
+              name="hasDifferentName"
+              valuePropName="checked"
               className='mt-3'
             >
               <Checkbox 
                 checked={hasOtherName}
-                onChange={() => setHasOtherName(!hasOtherName)}
+                onChange={(e) => collaboratorForm.setFieldValue('hasDifferentName', e.target.checked)}
               >
                 My PRO knows me by a different registered name, please list full middle last name as registered with your PRO
               </Checkbox>
@@ -205,18 +211,22 @@ const AddCollaboratorModal = () => {
             }
             <Form.Item
               name="shouldAgree"
+              valuePropName="checked"
             >
               <Checkbox 
-                value={collaboratorForm.getFieldValue('shouldAgree')}
+                value={shouldAgree}
+                onChange={(e) => collaboratorForm.setFieldValue('shouldAgree', e.target.checked)}
               >
                 This person will be logging into this artist portal and/or they need to accept the Audiosocket license agreement
               </Checkbox>
             </Form.Item>
             <Form.Item
               name="canModify"
+              valuePropName="checked"
             >
               <Checkbox 
-                value={collaboratorForm.getFieldValue('canModify')}
+                value={canModify}
+                onChange={(e) => collaboratorForm.setFieldValue('canModify', e.target.checked)}
               >
                 Allow this person to update artist information, edit/create tracks and add/remove collaborators.
               </Checkbox>

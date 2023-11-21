@@ -5,13 +5,12 @@ import { RootState } from '../../../store';
 import { addCollaborator, updateCollaborator } from '../../../store/services/artist';
 import ConditionallyRender from '../../General/ConditionallyRender';
 import { useDispatch } from 'react-redux';
-import { setShowPublisherModal } from '../../../store/artistSlice';
+import { setPublisherUpdateId, setShowPublisherModal, setUpdateId } from '../../../store/artistSlice';
 import proOptions from "../../../utils/pro.json";
 
 const AddPublisherModal = () => {
-  const [hasOtherName, setHasOtherName] = useState(false);
   const { user } = useSelector((state: RootState) => state.auth);
-  const { showPublisherModal, loading, publisherUpdateId } = useSelector((state: RootState) => state.artist);
+  const { showPublisherModal, loading, publisherUpdateId, resetFormTrigger } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
 
   const [collaboratorForm] = Form.useForm()
@@ -55,12 +54,13 @@ const AddPublisherModal = () => {
         // @ts-ignore
         dispatch(addCollaborator(input));
       }
-
     })
   }
 
   const closeCollaboratorModal = () => {
     dispatch(setShowPublisherModal(false));
+    collaboratorForm.resetFields();
+    dispatch(setPublisherUpdateId(''));
   }
 
   return (
