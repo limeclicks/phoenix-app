@@ -89,7 +89,7 @@ const LeftPanelMaaS = () => {
             </g>
           </svg>
         </span>
-        <h3>MaaS Plan</h3>
+        <h3>MaaS Integration Plan (Available on Dec. 7) </h3>
       </div>
       <p className={pricingStyles.plansDesc}>
         The MaaS Personal Rights Plan is perfect for companies that need to
@@ -97,13 +97,13 @@ const LeftPanelMaaS = () => {
         personal uses. Our music and sound effects (SFX) can be licensed for any
         personal use within your products. If you need to give your users
         commercial rights (the right to use our music in their business
-        products, media, etc) please use our custom form and we will provide a
+        products, media, etc) please use our <Link href="/pricing?type=enterprise" style={{ textDecoration: 'underline' }} >custom form</Link> and we will provide a
         custom quote.
         <br />
         <br />
         If you would like to access our MaaS ToolKit features, which includes AI
         search and playlisting, stemming and precision editing & remixing
-        features, please use our custom form.
+        features, please use our <Link href="/pricing?type=enterprise" style={{ textDecoration: 'underline' }} >custom form</Link>.
       </p>
       <div className={pricingStyles.plansFeatures}>
         <div className={pricingStyles.featureInclude}>

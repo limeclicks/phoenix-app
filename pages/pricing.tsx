@@ -252,7 +252,7 @@ const Pricing: NextPage = () => {
           {!optionSelected && (
             <div className={pricingStyles.planTypes}>
               <div className={pricingStyles.pricingLeftSec}>
-                <p>Pick the perfect plan for your needs?</p>
+                <p>Pick the perfect plan for your needs</p>
               </div>
               <div className={pricingStyles.pricingRightSec}>
                 <ul className={pricingStyles.plansList}>
