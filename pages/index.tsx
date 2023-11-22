@@ -38,6 +38,9 @@ import mood3 from "../images/mood3.jpg";
 import mood4 from "../images/mood4.jpg";
 import curveGrey from "../images/top-curve-brown.png"
 import trending from "../images/trending.jpg"
+// import artist from "../images/artist.png"
+import arrowsSlide from "../images/arrows-slide.png"
+import fire from "../images/3d-fire.png"
 import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
@@ -56,6 +59,7 @@ import { random } from "lodash";
 import { curated } from "../store/services/playlist";
 import LinkSearch from "../components/Search/LinkSearch";
 import Plans from "../components/Pricing/Plans";
+import Solutions from "../components/Solutions/Solutions";
 const imagess = [Sample1, Sample2, Sample3, mood1, mood2, mood4];
 const images = [
   slick001,
@@ -357,7 +361,7 @@ const Home: NextPage = () => {
         </div>
         <div className="fixed-container">
           <div className="row">
-            <div className="col-md-12 col-lg-6">
+            <div className="col-md-12 col-lg-6 col-one">
               <div className="textContent">
                 <h1>For the love of art & loyalty to its creators.</h1>
                 <span></span>
@@ -371,13 +375,41 @@ const Home: NextPage = () => {
                 </button>
               </div>
             </div>
-            <div className="col-md-12 col-lg-6">
+            <div className="col-md-12 col-lg-6 col-two">
               <div className="imgDiv">
                 <Image src={trending} alt="trending"/>
               </div>
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="featureArtistSection">
+          <div className="container-fluid">
+            <div className="row">
+              <div className="col-lg-6 p-0">
+                <div className="imgDiv">
+                      Image
+                      {/* <Image src={artist} alt="artist" className="imgArtist"/> */}
+                      <Image src={arrowsSlide} alt="arrows" className="imgArrows"/>
+                </div>
+              </div>
+              <div className="col-lg-6 p-0">
+                <div className="textContent">
+                      <Image src={fire} alt="fire" className="imgFire"/>
+                      <h1>Featured Artist</h1>
+                      <span className="blueBar"></span>
+                      <p>A short intro to an artist here.
+                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard
+                        dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+                          It has survived not only five centuries.</p>
+                      <button className="btn">
+                        Dive Deeper
+                      </button>
+                </div>
+              </div>
+            </div>
+          </div>
       </section>
 
       <section className="howToUse">
@@ -1169,6 +1201,8 @@ const Home: NextPage = () => {
           </Link>
         </div>
       </section>
+
+      <Solutions />
 
       <Plans />
 

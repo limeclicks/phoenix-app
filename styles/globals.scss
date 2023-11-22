@@ -3516,7 +3516,7 @@ section {
 .trendingSection {
   position: relative;
   min-height: 550px;
-  padding: 100px 0;
+  padding: 140px 0;
   background-color: #CAC1B6;
     
     .curveUp {
@@ -3551,10 +3551,10 @@ section {
       }
 
       button {
-        border: 5px solid #252324;
+        border: 7px solid #252324;
         border-radius: 14px;
         padding: 16px 30px;
-        font-size: 20px;
+        font-size: 24px;
         font-weight: 600;
         background-color: #DE308F;
       }
@@ -3569,6 +3569,105 @@ section {
         border-radius: 15px;
       }
     }
+}
+
+/***************** Feature Artist *************/
+.featureArtistSection {
+  .imgDiv {
+    position: relative;
+
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+
+    .imgArtist {
+      width: 100%;
+    }
+
+    .imgArrows {
+      position: absolute;
+      right: 0px;
+      height: 100%;
+      width: 10%;
+    }
+  }
+
+  .textContent {
+      position: relative;
+      background-color: #C1D72D;
+      height: 100%;
+      padding-left: 20px;
+
+      padding-bottom: 80px;
+
+      .imgFire {
+        position: absolute;
+        top: -78px;
+        right: 218px;
+        transform: rotate(11deg);
+      }
+
+      h1 {
+        font-size: 56px;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1;
+        padding-top: 165px;
+      }
+
+      span {
+        display: inline-block;
+        width: 70px;
+        height: 18px;
+        background-color: #3B5EE0;
+        margin-top: 5px;
+        margin-bottom: 30px;
+      }
+
+      p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        padding-right: 275px;
+      }
+
+      button {
+        border: 7px solid #3B5EE0;
+        color: #3B5EE0;
+        border-radius: 14px;
+        padding: 10px 20px;
+        font-size: 20px;
+        font-weight: 600;
+        background-color: #C1D72D;
+      }
+  }
+}
+
+@media screen and (max-width: 1600px) {
+  .featureArtistSection {
+    .imgDiv {
+      .imgArrows {
+        display: none;
+      }
+    }
+
+    .textContent {
+      padding-bottom: 50px;
+
+      .imgFire {
+        display: none;
+      }
+
+      h1 {
+        padding-top: 50px;
+      }
+
+      p {
+        padding-right: 20px;
+      }
+    }
+  }
 }
 
 /***************** How to use ****************/
@@ -4051,6 +4150,50 @@ section {
       .planDescription{
         height: inherit;
       }
+    }
+  }
+}
+
+/******************* Solutions ****************/
+.SolutionSection {
+  position: relative;
+  min-height: 550px;
+  padding: 100px 0;
+  background-color: #CAC1B6;
+
+  .curveUp {
+    position: absolute;
+    top: -80px;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  .curveDown {
+    position: absolute;
+    bottom: -111px;
+    z-index: 2;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  h1 {
+    margin-bottom: 5rem;
+    text-align: center;
+    color: #DE308F;
+    font-size: 56px;
+    font-weight: 600;
+  }
+
+  .audioItem {
+  text-align: center;
+
+    .imgDiv {
+      width: 200px;
+      height: 200px;
     }
   }
 }
@@ -5950,7 +6093,6 @@ input[type="number"]::-webkit-outer-spin-button {
       text-align: center;
     }
   }
-
 }
 
 @media #{$tab-landscape} {
@@ -6031,6 +6173,25 @@ input[type="number"]::-webkit-outer-spin-button {
   section {
     h2 {
       font-size: 32px;
+    }
+  }
+
+  .trendingSection {
+    .col-one {
+      order: 2;
+    }
+
+    .col-two {
+      order: 1;
+    }
+
+    h1 {
+      font-size: 36px !important;
+    }
+
+    .imgDiv {
+      padding-left: 0;
+      margin-bottom: 50px;
     }
   }
 
