@@ -94,16 +94,23 @@ const LeftPanelMaaS = () => {
       <p className={pricingStyles.plansDesc}>
         The MaaS Personal Rights Plan is perfect for companies that need to
         integrate music into their tools, apps, games, worlds and sites for
-        personal uses. Our music and sound effects (SFX) can be licensed for any
-        personal use within your products. If you need to give your users
-        commercial rights (the right to use our music in their business
-        products, media, etc) please use our <Link href="/pricing?type=enterprise" style={{ textDecoration: 'underline' }} >custom form</Link> and we will provide a
-        custom quote.
+        personal uses by their end users. Our music and sound effects (SFX) can
+        be used for sync or stream. If you need to give your users commercial
+        rights (the right to use our music by businesses or in your end users
+        business products, media, etc.) please use our custom form and we will
+        provide a quote.
         <br />
         <br />
         If you would like to access our MaaS ToolKit features, which includes AI
         search and playlisting, stemming and precision editing & remixing
-        features, please use our <Link href="/pricing?type=enterprise" style={{ textDecoration: 'underline' }} >custom form</Link>.
+        features, please use our{" "}
+        <Link
+          href="/pricing?type=enterprise"
+          style={{ textDecoration: "underline" }}
+        >
+          custom form
+        </Link>{" "}
+        to inquire.
       </p>
       <div className={pricingStyles.plansFeatures}>
         <div className={pricingStyles.featureInclude}>
@@ -133,7 +140,8 @@ const LeftPanelMaaS = () => {
           <h4>What it&apos;s not good for:</h4>
           <ul>
             <li>
-              TV, Radio, Films, Video On Demand (Netflix, Hulu, Amazon Prime etc)
+              TV, Radio, Films, Video On Demand (Netflix, Hulu, Amazon Prime
+              etc)
             </li>
             <li>Theatrical release</li>
             <li>
@@ -144,6 +152,11 @@ const LeftPanelMaaS = () => {
             <li>
               Audio-only products. This plan cannot be used to create a product
               whose primary purpose is to stream audio.
+            </li>
+            <li>
+              This plan cannot be used for companies who have more than 500,000
+              users or make more than 2.5 Million USD gross annual revenue for
+              the year.
             </li>
           </ul>
         </div>
