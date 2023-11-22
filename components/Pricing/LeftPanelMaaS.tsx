@@ -1,5 +1,6 @@
 import React from "react";
 import pricingStyles from "../../styles/Pricing.module.scss";
+import Link from "next/link";
 
 const LeftPanelMaaS = () => {
   return (
@@ -94,10 +95,10 @@ const LeftPanelMaaS = () => {
         The MaaS Personal Rights Plan is perfect for companies that need to
         integrate music into their tools, apps, games, worlds and sites for
         personal uses. Our music and sound effects (SFX) can be licensed for any
-        personal use within your tools, apps, games and virtual worlds for sync
-        or stream. If you need to give your users commercial rights (the right
-        to use our music in their business products, media, etc) please use our
-        custom form and we will provide a custom quote.
+        personal use within your products. If you need to give your users
+        commercial rights (the right to use our music in their business
+        products, media, etc) please use our custom form and we will provide a
+        custom quote.
         <br />
         <br />
         If you would like to access our MaaS ToolKit features, which includes AI
@@ -132,7 +133,7 @@ const LeftPanelMaaS = () => {
           <h4>What it&apos;s not good for:</h4>
           <ul>
             <li>
-              TV, Radio, Video On Demand (Netflix, Hulu, Amazon Prime etc)
+              TV, Radio, Films, Video On Demand (Netflix, Hulu, Amazon Prime etc)
             </li>
             <li>Theatrical release</li>
             <li>

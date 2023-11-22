@@ -70,9 +70,9 @@ const Plans = () => {
             <div className="plan enterprises">
               <h4 className="planHeading">MaaS</h4>
               <div className="planPrice">
-                <p className="planPriceText">Plans starting at</p>
+                <p className="planPriceText">Coming soon...</p>
                 <p className="planPriceAmount">
-                  <span>$625</span>
+                  <span>TBD</span>
                   &nbsp;/Month
                 </p>
               </div>
