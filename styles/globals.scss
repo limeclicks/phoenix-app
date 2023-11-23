@@ -256,11 +256,11 @@ ol {
   }
 }
 
-.testimonialContainer {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+// .testimonialContainer {
+//   max-width: 1280px;
+//   margin: 0 auto;
+//   padding: 0 20px;
+// }
 
 #__next {
   @include flexbox;
@@ -269,7 +269,7 @@ ol {
 
   .content-area {
     flex: 1;
-    padding: 70px 0 0;
+    // padding: 70px 0 0;
     background-color: #fff;
   }
 }
@@ -1525,9 +1525,11 @@ footer {
   position: relative;
 
   .form-control {
-    background-color: $white;
-    border-radius: 30px;
-    height: 45px;
+    color: $white !important;
+    border: 7px solid $white;
+    background-color: transparent;
+    border-radius: 14px;
+    height: 55px;
     font-size: 16px;
     font-weight: 400;
     line-height: 1.19;
@@ -1535,17 +1537,31 @@ footer {
     color: $middleGrey;
     padding-inline: 20px 118px;
     padding-block: 13px 10px;
-    &:focus {
-      transition: all 0.3s ease-in-out;
-      box-shadow: 0 0 5px $green-light;
-      border: 1px solid $green-light;
-    }
+
+    // &:focus {
+    //   transition: all 0.3s ease-in-out;
+    //   box-shadow: 0 0 5px $green-light;
+    //   border: 1px solid $green-light;
+    // }
   }
 
   .stickyBtn {
     position: absolute;
     top: 0;
     right: 0;
+    height: 55px;
+    background-color: transparent !important;
+    color: $white;
+    border: 7px solid $white;
+    border-radius: 14px;
+
+    &:hover {
+      color: $white;
+    }
+
+    &:focus {
+      color: $white;
+    }
   }
 
   &.largeStuff {
@@ -1557,6 +1573,8 @@ footer {
     .stickyBtn {
       height: 55px;
       padding-inline: 33px;
+      font-weight: 600;
+      border: 7px solid $white;
     }
   }
 
@@ -3436,45 +3454,46 @@ hr {
 
 /******************** Home page styling *******************/
 .heroSection {
-  background: url("../images/homeBG2.png") no-repeat $hero-dark;
+  background: url("../images/home-banner.jpg") no-repeat $hero-dark;
   background-size: cover;
   overflow: hidden;
-  min-height: 700px;
-  height: 45vw;
-  max-height: 850px;
-  background-position: center bottom;
-  background-color: #1b1d1d;
+  height: 100vh;
+  background-position: center;
+  padding-top: 15em;
 
   .heroContent {
-    padding-block: 120px 80px;
+    text-align: center;
     height: 100%;
     @include flexbox;
     @include justify-content(center);
-    @include align-items(center);
+    // @include align-items(center);
 
     h1 {
-      font-size: 64px;
-      font-weight: 400;
+      font-size: 56px;  
+      font-weight: 600;
       line-height: 1.2;
       letter-spacing: normal;
-      text-align: left;
       color: $white;
+      margin-bottom: 30px;
     }
 
     p {
-      max-width: 585px;
       width: 100%;
-      font-size: 22px;
-      line-height: 1.18;
-      letter-spacing: -0.55px;
-      text-align: left;
-      color: $nav-link;
-      margin-bottom: 65px;
+      font-size: 18px;
+      padding: 0 21%;
+      line-height: 1.5;
+      color: $white;
+      margin-bottom: 40px;
     }
 
     .heroForm {
       max-width: 580px;
       width: 100%;
+    }
+
+    .searchFormMain {
+      width: 530px;
+      display: inline-block;
     }
   }
 }
@@ -3485,7 +3504,8 @@ hr {
   @include align-items(center);
   flex-wrap: wrap;
   gap: 25px;
-  margin-top: 8em;
+  margin-bottom: 6em;
+  padding: 0 60px;
 
   h2 {
     font-size: 22px;
@@ -3575,15 +3595,10 @@ section {
 .featureArtistSection {
   .imgDiv {
     position: relative;
-
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 26px;
-
+    
     .imgArtist {
       width: 100%;
+      height: 100%;
     }
 
     .imgArrows {
@@ -3599,8 +3614,6 @@ section {
       background-color: #C1D72D;
       height: 100%;
       padding-left: 20px;
-
-      padding-bottom: 80px;
 
       .imgFire {
         position: absolute;
@@ -3674,7 +3687,7 @@ section {
 /***************** How to use ****************/
 .howToUse {
   background-color: $headerColor;
-  padding-block: 77px 89px;
+  padding: 140px 0 190px 0;
 
   h2 {
     color: $white;
@@ -3978,6 +3991,10 @@ section {
       }
     }
   }
+
+  .searchFormMain {
+    width: auto !important;
+  }
 }
 
 /******************* Pricing ****************/
@@ -4243,7 +4260,7 @@ section {
         color: #DE308F;
         border-radius: 14px;
         padding: 10px 20px;
-        font-size: 20px;
+        font-size: 24px;
         font-weight: 600;
         background-color: transparent;
       }
@@ -4354,31 +4371,34 @@ section {
 /******************** Mood Slider ********************/
 .moodSlider {
   background-color: #313438;
-  padding-block: 90px 106px;
+  padding: 40px 0 160px 0;
 
   .moodContent {
     @include flexbox;
     @include justify-content(space-between);
-    @include align-items(flex-end);
-    max-width: 1100px;
+    // @include align-items(flex-end);
+    // max-width: 1100px;
     width: 100%;
     margin: 0 auto;
 
     .moodText {
-      max-width: 380px;
+      max-width: 470px;
       width: 100%;
 
       h2 {
+        font-size: 56px;
+        font-weight: 600;
+        color: $white;
         text-align: left;
-        margin-bottom: 30px;
+        margin-bottom: 15px;
       }
 
       p {
-        font-size: 22px;
+        font-size: 18px;
         font-weight: 400;
-        line-height: 1.23;
+        // line-height: 1.23;
         letter-spacing: -0.55px;
-        color: $textClr;
+        color: $white;
       }
     }
 
@@ -4388,8 +4408,20 @@ section {
       @include justify-content(flex-end);
       @include align-items(center);
       gap: 30px;
-      margin-bottom: 40px;
+      // margin-bottom: 40px;
     }
+
+    .btnMainOutline {
+      background-color: transparent !important;
+      border: 7px solid $white;
+      color: $white;
+      border-radius: 14px;
+      padding: 15px 30px;
+      font-size: 24px;
+      font-weight: 600;
+      background-color: transparent;
+      height: auto;
+  }
 
     .MoodFilterDropdown {
       display: none;
@@ -4486,6 +4518,17 @@ section {
   .ViewPlaylist {
     text-align: center;
     margin-top: 40px;
+
+    .btn {
+      border: 7px solid #c1d72e;
+      color: #c1d72e;
+      border-radius: 14px;
+      padding: 16px 30px;
+      font-size: 24px;
+      font-weight: 600;
+      background-color: transparent !important;
+      height: auto;
+    }
   }
 }
 
@@ -6196,25 +6239,25 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .heroSection {
-    min-height: 685px;
+    // min-height: 685px;
 
     .heroContent {
       padding-block: 50px 30px;
 
       h1 {
-        font-size: 48px;
+        font-size: 36px;
       }
 
       p {
         font-size: 18px;
         line-height: 1.4;
         margin-bottom: 45px;
+        padding: 0px;
       }
     }
   }
 
   .brandsStrip {
-    margin-top: 8em;
     gap: 20px;
     @include justify-content(center);
 
@@ -6684,6 +6727,14 @@ input[type="number"]::-webkit-outer-spin-button {
   /************** Mood Slider ***********/
   .moodSlider {
     padding-block: 65px 80px;
+  }
+
+  .heroSection {
+    padding-top: 5em;
+  }
+
+  .searchFormMain {
+    width: 300px !important;
   }
 }
 
@@ -7316,45 +7367,32 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .stickySearch:not(.discountCode) {
-    .form-control {
-      height: 32px;
-      font-size: 13px;
-      padding-inline: 10px;
-    }
+    // .form-control {
+    //   height: 32px;
+    //   font-size: 13px;
+    //   padding-inline: 10px;
+    // }
 
-    .stickyBtn {
-      position: absolute;
-      top: 42px;
-      height: 30px;
-      font-size: 14px;
-      padding: 8px 16px;
-      line-height: 14px;
-      width: 100%;
-    }
+    // .stickyBtn {
+    //   position: absolute;
+    //   top: 42px;
+    //   height: 30px;
+    //   font-size: 14px;
+    //   padding: 8px 16px;
+    //   line-height: 14px;
+    //   width: 100%;
+    // }
   }
 
   .heroSection {
-    min-height: 575px;
+    // min-height: 575px;
 
     .heroContent {
       padding-block: 50px 30px;
-
-      h1 {
-        font-size: 32px;
-        width: 80%;
-        margin-bottom: 15px;
-      }
-
-      p {
-        font-size: 18px;
-        line-height: 1.4;
-        margin-bottom: 33px;
-      }
     }
   }
 
   .brandsStrip {
-    margin-top: 7em;
     gap: 10px;
     @include justify-content(center);
 

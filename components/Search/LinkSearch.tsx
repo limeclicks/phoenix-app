@@ -69,7 +69,7 @@ const LinkSearch = ({
 
   return (
     <Form
-      className="stickySearch"
+      className="stickySearch searchFormMain"
       onSubmit={(e) => {
         e.preventDefault();
       }}

@@ -38,7 +38,7 @@ import mood3 from "../images/mood3.jpg";
 import mood4 from "../images/mood4.jpg";
 import curveGrey from "../images/top-curve-brown.png"
 import trending from "../images/trending.jpg"
-// import artist from "../images/artist.png"
+import artist from "../images/artist.jpeg"
 import arrowsSlide from "../images/arrows-slide.png"
 import fire from "../images/3d-fire.png"
 import testimonialAvatar from "../images/avatar.png";
@@ -329,29 +329,179 @@ const Home: NextPage = () => {
       <section className="heroSection">
         <div className="heroContent">
           <div className="fixed-container">
-            <h1>A Musical Journey Awaits.</h1>
+            <h1>Find and license great music, simply.</h1>
             <p>
-              Audiosocket makes finding and licensing great music simple. Use
-              our Search Guides below to start your journey or get started now.
+              Some verbiage about how great Audiosocket artists are right here
+              to lead them into our offerings. Lorem Ipsum is simply dummy text of the printing and typesetting industry
+               text of the printing and typesetting industry.
             </p>
-            <div style={{ maxWidth: 580 }}>
+            <div>
               <LinkSearch />
             </div>
-            <div className="brandsStrip">
-              <h2>Built for creators, trusted by world-class brands.</h2>
-              <Image src={amazon} alt="Amazon" className="heroBrand" />
-              <Image
-                src={mailchimp}
-                alt="Mailchimp"
-                className="heroBrand mailChimp"
-              />
-              <Image src={disnep} alt="Disnep" className="heroBrand" />
-              <Image src={hbo} alt="HBO" className="heroBrand" />
-              <Image src={netflix} alt="NETFLIX" className="heroBrand" />
-              <Image src={nbc} alt="NBC" className="heroBrand" />
-              <Image src={vice} alt="VICE" className="heroBrand" />
+          </div>
+        </div>
+      </section>
+
+      <section className="moodSlider">
+        <div className="fixed-container">
+          <div className="brandsStrip">
+            {/* <h2>Built for creators, trusted by world-class brands.</h2> */}
+            <Image src={amazon} alt="Amazon" className="heroBrand" />
+            <Image
+              src={mailchimp}
+              alt="Mailchimp"
+              className="heroBrand mailChimp"
+            />
+            <Image src={disnep} alt="Disnep" className="heroBrand" />
+            <Image src={hbo} alt="HBO" className="heroBrand" />
+            <Image src={netflix} alt="NETFLIX" className="heroBrand" />
+            <Image src={nbc} alt="NBC" className="heroBrand" />
+            <Image src={vice} alt="VICE" className="heroBrand" />
+          </div>
+
+          <div className="testimonialContainer">
+          <div className="moodContent">
+            <div className="moodText">
+              <h2>Curated Playlists</h2>
+              <p>
+                Flip through some of our most popular playlists to listen to the
+                high-quality tracks we offer.
+              </p>
+            </div>
+            <div className="moodFilters hideOntablet">
+              {/* <Link legacyBehavior href="/playlist/creatorKits">
+                <a className="btn btnMainOutline">Creator Kits</a>
+              </Link> */}
+              <Link href="/playlists/list/mood" className="btn btnMainOutline">
+                Moods
+              </Link>
+              <Link
+                href="/playlists/list/genres"
+                className="btn btnMainOutline"
+              >
+                Genres
+              </Link>
+              <Link
+                href="/playlists/list/themes"
+                className="btn btnMainOutline"
+              >
+                Themes
+              </Link>
+            </div>
+            <div className="MoodFilterDropdown ShowOntablet">
+              <Form>
+                <div className="roundedForm">
+                  <select
+                    aria-label="Default select example"
+                    className="form-control circularInput"
+                    onChange={(event) => {
+                      if (!isEmpty(event.target.value)) {
+                        router.push(
+                          `/playlists/list/${event.target.value}`,
+                          undefined,
+                          {
+                            shallow: true,
+                          }
+                        );
+                      }
+                    }}
+                  >
+                    {/* <option>Creator Kits</option> */}
+                    <option value="">Select...</option>
+                    <option value="mood">Moods</option>
+                    <option value="genre">Genres</option>
+                    <option value="theme">Themes</option>
+                  </select>
+                  <div className="circularBtn">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="13.328"
+                      height="16.414"
+                      viewBox="0 0 13.328 16.414"
+                    >
+                      <g id="icon-arrow-down" transform="translate(1.414 1)">
+                        <path
+                          id="Shape_1938"
+                          data-name="Shape 1938"
+                          d="M334.432,2393.5v14"
+                          transform="translate(-329.182 -2393.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        />
+                        <path
+                          id="Shape_1939"
+                          data-name="Shape 1939"
+                          d="M337.432,2402.5l-5.25-5.25"
+                          transform="translate(-332.182 -2388.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        />
+                        <path
+                          id="Shape_1940"
+                          data-name="Shape 1940"
+                          d="M334.432,2402.5l5.25-5.25"
+                          transform="translate(-329.182 -2388.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        />
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </Form>
             </div>
           </div>
+
+          <Carousel
+            responsive={responsive}
+            itemsToShow={4}
+            renderPagination={() => <></>}
+            ref={carouselRef}
+            onPrevStart={onPrevStart}
+            onNextStart={onNextStart}
+            disableArrowsOnEnd={false}
+          >
+            {filter(playlists, (playlist) => {
+              return playlist.showOnHomePage;
+            }).map((playlist) => {
+              return (
+                <Link
+                  href={`/playlist/music/${playlist._id}`}
+                  key={`featured-${playlist._id}`}
+                >
+                  <div className="moodSlide">
+                    <div>
+                      <img
+                        src={playlist.thumbnail}
+                        alt={playlist.title}
+                        style={{
+                          height: "275px",
+                          maxWidth: "100%",
+                          minHeight: "100%",
+                        }}
+                      />
+                    </div>
+                    <span className="moodOverlayText">{playlist.title}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </Carousel>
+        </div>
+        <div className="ViewPlaylist">
+          <Link href="/playlists/list/all" className="btn btnMainLarge">
+            View All Playlists
+          </Link>
+        </div>
         </div>
       </section>
 
@@ -389,8 +539,7 @@ const Home: NextPage = () => {
             <div className="row">
               <div className="col-lg-6 p-0">
                 <div className="imgDiv">
-                      Image
-                      {/* <Image src={artist} alt="artist" className="imgArtist"/> */}
+                      <Image src={artist} alt="artist" className="imgArtist"/>
                       <Image src={arrowsSlide} alt="arrows" className="imgArrows"/>
                 </div>
               </div>
@@ -1053,152 +1202,6 @@ const Home: NextPage = () => {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="moodSlider">
-        <div className="testimonialContainer">
-          <div className="moodContent">
-            <div className="moodText">
-              <h2>Curated playlists to fit your project.</h2>
-              <p>
-                Flip through some of our most popular playlists to listen to the
-                high-quality tracks we offer.
-              </p>
-            </div>
-            <div className="moodFilters hideOntablet">
-              {/* <Link legacyBehavior href="/playlist/creatorKits">
-                <a className="btn btnMainOutline">Creator Kits</a>
-              </Link> */}
-              <Link href="/playlists/list/mood" className="btn btnMainOutline">
-                Moods
-              </Link>
-              <Link
-                href="/playlists/list/genres"
-                className="btn btnMainOutline"
-              >
-                Genres
-              </Link>
-              <Link
-                href="/playlists/list/themes"
-                className="btn btnMainOutline"
-              >
-                Themes
-              </Link>
-            </div>
-            <div className="MoodFilterDropdown ShowOntablet">
-              <Form>
-                <div className="roundedForm">
-                  <select
-                    aria-label="Default select example"
-                    className="form-control circularInput"
-                    onChange={(event) => {
-                      if (!isEmpty(event.target.value)) {
-                        router.push(
-                          `/playlists/list/${event.target.value}`,
-                          undefined,
-                          {
-                            shallow: true,
-                          }
-                        );
-                      }
-                    }}
-                  >
-                    {/* <option>Creator Kits</option> */}
-                    <option value="">Select...</option>
-                    <option value="mood">Moods</option>
-                    <option value="genre">Genres</option>
-                    <option value="theme">Themes</option>
-                  </select>
-                  <div className="circularBtn">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="13.328"
-                      height="16.414"
-                      viewBox="0 0 13.328 16.414"
-                    >
-                      <g id="icon-arrow-down" transform="translate(1.414 1)">
-                        <path
-                          id="Shape_1938"
-                          data-name="Shape 1938"
-                          d="M334.432,2393.5v14"
-                          transform="translate(-329.182 -2393.497)"
-                          fill="none"
-                          stroke="#313438"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                        />
-                        <path
-                          id="Shape_1939"
-                          data-name="Shape 1939"
-                          d="M337.432,2402.5l-5.25-5.25"
-                          transform="translate(-332.182 -2388.497)"
-                          fill="none"
-                          stroke="#313438"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                        />
-                        <path
-                          id="Shape_1940"
-                          data-name="Shape 1940"
-                          d="M334.432,2402.5l5.25-5.25"
-                          transform="translate(-329.182 -2388.497)"
-                          fill="none"
-                          stroke="#313438"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                        />
-                      </g>
-                    </svg>
-                  </div>
-                </div>
-              </Form>
-            </div>
-          </div>
-
-          <Carousel
-            responsive={responsive}
-            itemsToShow={4}
-            renderPagination={() => <></>}
-            ref={carouselRef}
-            onPrevStart={onPrevStart}
-            onNextStart={onNextStart}
-            disableArrowsOnEnd={false}
-          >
-            {filter(playlists, (playlist) => {
-              return playlist.showOnHomePage;
-            }).map((playlist) => {
-              return (
-                <Link
-                  href={`/playlist/music/${playlist._id}`}
-                  key={`featured-${playlist._id}`}
-                >
-                  <div className="moodSlide">
-                    <div>
-                      <img
-                        src={playlist.thumbnail}
-                        alt={playlist.title}
-                        style={{
-                          height: "275px",
-                          maxWidth: "100%",
-                          minHeight: "100%",
-                        }}
-                      />
-                    </div>
-                    <span className="moodOverlayText">{playlist.title}</span>
-                  </div>
-                </Link>
-              );
-            })}
-          </Carousel>
-        </div>
-        <div className="ViewPlaylist">
-          <Link href="/playlists/list/all" className="btn btnMainLarge">
-            View All Playlists
-          </Link>
         </div>
       </section>
 
