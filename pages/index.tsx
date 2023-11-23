@@ -36,6 +36,8 @@ import mood1 from "../images/mood1.png";
 import mood2 from "../images/mood2.png";
 import mood3 from "../images/mood3.jpg";
 import mood4 from "../images/mood4.jpg";
+import curveGrey from "../images/top-curve-brown.png"
+import trending from "../images/trending.jpg"
 import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
@@ -344,6 +346,35 @@ const Home: NextPage = () => {
               <Image src={netflix} alt="NETFLIX" className="heroBrand" />
               <Image src={nbc} alt="NBC" className="heroBrand" />
               <Image src={vice} alt="VICE" className="heroBrand" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="trendingSection">
+        <div className="curveUp">
+          <Image src={curveGrey} alt="curve-brown"/>
+        </div>
+        <div className="fixed-container">
+          <div className="row">
+            <div className="col-md-12 col-lg-6">
+              <div className="textContent">
+                <h1>For the love of art & loyalty to its creators.</h1>
+                <span></span>
+                <p>Info on latest album/ why it matters. 
+                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard
+                   dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+                    It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. 
+                    It was popularised in the 1960s with the release of Letraset sheets.</p>
+                <button className="btn">
+                  Explore _____ in our catalogue
+                </button>
+              </div>
+            </div>
+            <div className="col-md-12 col-lg-6">
+              <div className="imgDiv">
+                <Image src={trending} alt="trending"/>
+              </div>
             </div>
           </div>
         </div>
