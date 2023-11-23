@@ -17,6 +17,10 @@ const AddPublisherModal = () => {
   const proField = Form.useWatch('pro', collaboratorForm);
 
   useEffect(() => {
+    collaboratorForm.resetFields();
+  }, [resetFormTrigger]);
+
+  useEffect(() => {
     if(publisherUpdateId) {
       const publisher: any = user?.publishers.find((c: any) => publisherUpdateId === c?._id);
       const proIsOther = proOptions.filter(p => p.value === publisher.pro);
@@ -160,7 +164,7 @@ const AddPublisherModal = () => {
                 name="cpi"
                 rules={[
                   {
-                    required: true ,
+                    required: proField !== 'NS (no society)',
                     message: "CAE/IPI is required",
                   },
                 ]}

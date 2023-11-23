@@ -5,8 +5,9 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { useDispatch } from 'react-redux';
-import { setShowCollaboratorModal, setUpdateId } from '../../../store/artistSlice';
-import { deleteCollaborator } from '../../../store/services/artist';
+import { setShowAddMusicModal, setShowCollaboratorModal, setUpdateId } from '../../../store/artistSlice';
+import { deleteAlbum, deleteCollaborator } from '../../../store/services/artist';
+import dayjs from 'dayjs';
 
 interface DataType {
   name: string;
@@ -22,9 +23,15 @@ const MusicTable: React.FC = () => {
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
 
+  useEffect(() => {
+    if(user?.musicAlbums && user.musicAlbums.length > 0) {
+      setData(user?.musicAlbums)
+    }
+  }, [user?.musicAlbums])
+
   const handleUpdate = (id: string) => {
     dispatch(setUpdateId(id))
-    dispatch(setShowCollaboratorModal(true));
+    dispatch(setShowAddMusicModal(true));
   }
 
   const columns: ColumnsType<DataType> = [
@@ -37,6 +44,9 @@ const MusicTable: React.FC = () => {
       title: 'Release Date',
       dataIndex: 'releaseDate',
       key: 'releaseDate',
+      render: (record) => {
+        return dayjs(record.releaseDate).format('YYYY - MM - DD');
+      }
     },
     {
       title: 'Action',
@@ -61,7 +71,7 @@ const MusicTable: React.FC = () => {
 
   const confirm = (id: string) => {
     // @ts-ignore
-    dispatch(deleteCollaborator(id));
+    dispatch(deleteAlbum(id));
   }
 
   const cancel = () => {

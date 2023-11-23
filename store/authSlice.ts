@@ -9,10 +9,11 @@ import {
   updateProfile,
   fetchFavorites,
   updatePassword,
-  registerArtist
+  registerArtist,
+  updateArtistProfile
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
-import { addCollaborator, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator } from "./services/artist";
+import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator } from "./services/artist";
 
 interface IStore {
   _id: string;
@@ -29,6 +30,13 @@ interface IArtist extends IUser {
   isExclusiveArtist: boolean;
   otherLicensing: boolean;
   soundsLike: string;
+}
+
+export interface IMusicAlbum {
+  _id: string;
+  name: string;
+  releaseDate: string;
+  cover: string;
 }
 
 interface IUser {
@@ -87,6 +95,7 @@ interface IUser {
   }
   collaborators: [],
   publishers: []
+  musicAlbums: IMusicAlbum[]
 }
 
 interface IAuth {
@@ -101,6 +110,7 @@ interface IAuth {
   redirect: boolean;
   subsCancelPopup: boolean;
   currentStep: number;
+  profileRedirect: number;
 }
 
 const initialState = {
@@ -113,6 +123,7 @@ const initialState = {
   redirect: false,
   subsCancelPopup: false,
   currentStep: 0,
+  profileRedirect: 0
 } as IAuth;
 
 const authSlice = createSlice({
@@ -139,6 +150,9 @@ const authSlice = createSlice({
       delete state.user;
       state.token = "";
       state.faliure = true;
+    },
+    updateArtistStep(state, action) {
+      state.user!.artistStep = action.payload;
     }
   },
   extraReducers: (builder) => {
@@ -225,6 +239,15 @@ const authSlice = createSlice({
         }
       }
     );
+    builder.addCase(
+      updateArtistProfile.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          state.user = action.payload;
+        }
+      }
+    );
     
     builder.addCase(
       fetchFavorites.fulfilled,
@@ -276,9 +299,9 @@ const authSlice = createSlice({
       addCollaborator.fulfilled,
       (state, action: PayloadAction<any>) => {
         state.loading = false;
-        if (action.payload) {
-          return updateCollaboratorState(state, action.payload.user);
-        }
+        // if (action.payload) {
+        //   return updateCollaboratorState(state, action.payload);
+        // }
       }
     );
     builder.addCase(
@@ -299,10 +322,20 @@ const authSlice = createSlice({
         }
       }
     );
+    builder.addCase(
+      getAllAlbum.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          state.user!.musicAlbums = action.payload;
+        }
+      }
+    );
   }
 });
 
 const updateCollaboratorState = (state, payload) => {
+
   if (payload.role === 'publisher') {
     let publishers = state.user.publishers ? state.user.publishers : [];
     const publisher = {
@@ -350,6 +383,7 @@ export const {
   logout,
   setRedirect,
   setSubsCancelPopupStatus,
-  setCurrentStep
+  setCurrentStep,
+  updateArtistStep
 } = authSlice.actions;
 export default authSlice.reducer;

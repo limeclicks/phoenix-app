@@ -1,10 +1,13 @@
-import { PlusOutlined } from "@ant-design/icons";
+import { InboxOutlined, PlusOutlined } from "@ant-design/icons";
 import { Modal, UploadFile, Upload } from "antd";
 import type { UploadProps } from "antd";
 import { RcFile } from "antd/es/upload/interface";
 import { uniqueId } from "lodash";
 import NextImage from "next/image";
 import React, { useEffect, useState } from "react";
+import ConditionallyRender from "./ConditionallyRender";
+
+const { Dragger } = Upload;
 
 const getBase64 = (file: RcFile): Promise<string> =>
   new Promise((resolve, reject) => {
@@ -21,7 +24,9 @@ const UploadImage = ({
   name,
   minWidth = "353px",
   minHeight = "353px",
-  initialValue
+  initialValue,
+  dropbox = false,
+  description = ''
 }) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
@@ -99,7 +104,26 @@ const UploadImage = ({
   );
 
   return (
-    <>
+    <ConditionallyRender condition={!dropbox} fallback={
+      <Dragger 
+        fileList={fileList}
+        beforeUpload={beforeUpload}
+        onPreview={handlePreview}
+        onChange={handleChange}
+        maxCount={!multiple ? 1 : 10}
+        customRequest={({ file, onError, onSuccess, onProgress }) =>
+          handleUpload(file, onError, onSuccess, onProgress)
+        }
+      >
+        <p className="ant-upload-drag-icon">
+          <InboxOutlined />
+        </p>
+        <p className="ant-upload-text">Click or drag file to this area to upload</p>
+        <p className="ant-upload-hint">
+          {description}
+        </p>
+      </Dragger>
+    }>
       <Upload
         listType="picture-card"
         fileList={fileList}
@@ -111,23 +135,9 @@ const UploadImage = ({
           handleUpload(file, onError, onSuccess, onProgress)
         }
       >
-        {uploadButton}
-        {/* <Modal
-          open={previewOpen}
-          title={previewTitle}
-          footer={null}
-          onCancel={handleCancel}
-        >
-          <NextImage
-            alt="example"
-            style={{ width: "100%" }}
-            src={previewImage}
-            width={200}
-            height={200}
-          />
-        </Modal> */}
+        { !multiple && fileList.length === 1 ? null : uploadButton}
       </Upload>
-    </>
+    </ConditionallyRender>
   );
 };
 

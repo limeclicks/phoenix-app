@@ -4,9 +4,11 @@ import { RootState } from '../../store';
 import { InfinitySpin } from "react-loader-spinner";
 import { useDispatch } from 'react-redux';
 import { setStatus } from '../../store/authSlice';
+import { useRouter } from 'next/router';
 
 const ArtistPortal = () => {
   const { user, loading, faliure } = useSelector((state: RootState) => { return state.auth });
+  const router = useRouter();
   const dispatch = useDispatch();
   const redirects = {
     0: '/artists/agreement',
@@ -18,7 +20,7 @@ const ArtistPortal = () => {
   useEffect(() => {
     if(user && !loading) {
       const step = user?.artistStep ? user?.artistStep : 0;
-      window.location.href = redirects[step];
+      router.push(redirects[step]);
     } else {
       if(faliure) {
         dispatch(setStatus('in'))

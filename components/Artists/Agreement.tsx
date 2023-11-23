@@ -6,11 +6,14 @@ import { Button, Col, Row } from 'antd';
 import { DownloadOutlined } from '@ant-design/icons';
 import html2pdf from 'html2pdf.js';
 import { useRouter } from 'next/router';
+import { useDispatch } from 'react-redux';
+import { updateAgreementStatus } from '../../store/services/artist';
 
 const Agreement = () => {
   const router = useRouter();
   const user = useSelector((state: RootState)=> state.auth.user);
   const agreement = user?.agreement;
+  const dispatch = useDispatch();
 
   const changeAgreementStatus = (status: string) => {
     // @ts-ignore
