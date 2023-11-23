@@ -384,7 +384,7 @@ const Home: NextPage = () => {
         </div>
       </section>
 
-      <section class="featureArtistSection">
+      <section className="featureArtistSection">
           <div className="container-fluid">
             <div className="row">
               <div className="col-lg-6 p-0">

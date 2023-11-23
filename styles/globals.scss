@@ -3661,6 +3661,7 @@ section {
 
       h1 {
         padding-top: 50px;
+        font-size: 36px;
       }
 
       p {
@@ -4170,6 +4171,19 @@ section {
     }
   }
 
+  .starOrbit {
+    position: absolute;
+    top: -130px;
+    width: 100%;
+
+    img {
+      display: block;
+      margin: 0 auto;
+      width: 13%;
+      height: 12%;
+    }
+  }
+
   .curveDown {
     position: absolute;
     bottom: -111px;
@@ -4181,7 +4195,8 @@ section {
   }
 
   h1 {
-    margin-bottom: 5rem;
+    margin-top: 1em;
+    margin-bottom: 1em;
     text-align: center;
     color: #DE308F;
     font-size: 56px;
@@ -4189,11 +4204,49 @@ section {
   }
 
   .audioItem {
-  text-align: center;
+    text-align: center;
 
     .imgDiv {
-      width: 200px;
-      height: 200px;
+      width: 80%;
+      height: 100px;
+      margin: 0 auto;
+
+      img {
+        width: 100%;
+      }
+
+      .maas-img {
+        width: 60%;
+        height: 57%;
+      }      
+    }
+
+    .contentArea {
+      padding: 0 80px;
+
+      div {
+        min-height: 130px;
+
+        h6 {
+          font-weight: 600;
+          font-size: 18px;
+          margin-bottom: 10px;
+        }
+
+        p {
+          font-size: 16px;
+        }
+      }
+
+      button {
+        border: 7px solid #DE308F;
+        color: #DE308F;
+        border-radius: 14px;
+        padding: 10px 20px;
+        font-size: 20px;
+        font-weight: 600;
+        background-color: transparent;
+      }
     }
   }
 }
@@ -6185,6 +6238,10 @@ input[type="number"]::-webkit-outer-spin-button {
       order: 1;
     }
 
+    .curveUp {
+      display: none;
+    }
+
     h1 {
       font-size: 36px !important;
     }
@@ -6194,6 +6251,41 @@ input[type="number"]::-webkit-outer-spin-button {
       margin-bottom: 50px;
     }
   }
+
+  
+  .SolutionSection {
+    .curveUp, .starOrbit, .curveDown {
+      display: none;
+    }
+  
+    h1 {
+      font-size: 36px;
+    }
+  
+    .audioItem {
+      margin-bottom: 80px;
+
+      .imgDiv {
+        img {
+          width: 70%;
+        }
+
+        .maas-img {
+          width: 40%;
+          height: 50%;
+        }
+      }
+
+      .contentArea {
+        padding: 0 0;
+
+        div {
+          min-height: 100px;
+        }
+      }
+    }
+  }
+
 
   .howToUse {
     .tabsContainer {
