@@ -84,7 +84,7 @@ ol {
   &::-webkit-scrollbar-thumb {
     border-radius: 10px;
     -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-    background-color: #c1d72e;
+    background-color: $green-light;
   }
 }
 
@@ -631,14 +631,17 @@ header {
       }
 
       .headerAccount {
-        font-weight: 400;
-        padding: 0 13px;
-        height: 30px;
-        font-size: 14px;
-        line-height: 28px;
         margin-inline: 15px;
         min-width: auto;
-        color: $headerColor;
+        color: #1a1c1d;
+        border: 5px solid $green-light;
+        color: $green-light;
+        border-radius: 14px;
+        padding: 8px 16px;
+        font-size: 16px;
+        font-weight: 600;
+        background-color: transparent !important;
+        height: auto;
 
         .dropdown-toggle {
           line-height: normal !important;
@@ -699,7 +702,7 @@ header {
           height: 17px;
           display: inline-block;
           padding: 3px 3px 3px 2px;
-          background: #c1d72e;
+          background: $green-light;
           color: #1a1c1d;
           border-radius: 50px;
           font-size: 11px;
@@ -727,7 +730,7 @@ header {
 /************** Footer ***************/
 footer {
   padding: 88px 0 35px;
-  background-color: $headerColor;
+  // background-color: $headerColor;
   color: $white;
   position: relative;
   isolation: isolate;
@@ -822,18 +825,21 @@ footer {
   }
 
   &:after {
-    content: "";
-    background: url("../images/homeBg23.png") no-repeat;
-    background-size: cover;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    top: max(170px, 20vh);
+    // content: "";
+    background: url("../images/charcoal-bg.jpg");
+    background-position: center;
+    // position: absolute;
+    // inset: 0;
+    // z-index: -1;
+    // top: max(170px, 20vh);
   }
 }
 
 /************** New theme checkbox **************/
 .newThemeRadio {
+  margin: 10px 0;
+  padding-left: 110px;
+
   /* Base for label styling */
   [type="radio"]:not(:checked),
   [type="radio"]:checked {
@@ -843,34 +849,37 @@ footer {
 
     & + label {
       position: relative;
-      padding-left: 32px;
-      font-size: 16px;
+      padding-left: 42px;
+      padding-top: 3px;
+      font-size: 20px;
       line-height: normal;
       letter-spacing: -0.4px;
       cursor: pointer;
       height: 18px;
       vertical-align: middle;
-      margin-bottom: 12px;
+      margin-bottom: 24px;
 
       &:before {
         content: "";
         position: absolute;
         left: 0;
         top: 0;
-        width: 18px;
-        height: 18px;
-        opacity: 0.5;
+        width: 30px;
+        height: 30px;
         border-radius: 4px;
-        background-color: $white;
+        background-color: transparent;
         @include transition(all 0.25s ease-in-out);
+        border: 7px solid #ffffff;
       }
 
       &:after {
         content: "";
         background: url(../images/check.svg) no-repeat center;
-        background-size: 11px;
-        width: 18px;
-        height: 18px;
+        background-size: 22px;
+        background-color: #c1d72e;
+        width: 30px;
+        height: 30px;
+        border-radius: 4px;
         position: absolute;
         top: 0;
         left: 0;
@@ -3507,23 +3516,16 @@ hr {
   margin-bottom: 6em;
   padding: 0 60px;
 
+  img {
+    width: 12%;
+  }
+
   h2 {
     font-size: 22px;
     max-width: 100%;
     flex: 1 1 100%;
     margin-bottom: 0;
     text-align: left;
-    color: $white;
-  }
-}
-
-section {
-  h2 {
-    font-size: 36px;
-    font-weight: 400;
-    line-height: 1.19;
-    letter-spacing: -0.9px;
-    text-align: center;
     color: $white;
   }
 }
@@ -3686,18 +3688,33 @@ section {
 
 /***************** How to use ****************/
 .howToUse {
+  background: url("../images/blue-bg.jpg");
+  background-position: center;
+  background-attachment: fixed;
   background-color: $headerColor;
   padding: 140px 0 190px 0;
 
   h2 {
     color: $white;
+    font-size: 56px;
+    font-weight: 600;
+    text-align: center;
     margin-bottom: 60px;
+    padding: 0 150px;
   }
 
   .tabsContainer {
     position: relative;
     padding: 100px 0;
-    min-height: 1100px;
+    min-height: 1365px;
+
+    .rounded-top-left {
+      border-top-left-radius: 10px; 
+    }
+
+    .rounded-bottom-left {
+      border-bottom-left-radius: 10px; 
+    }
 
     .tabs {
       @include flexbox;
@@ -3707,17 +3724,20 @@ section {
         @include flexbox;
         @include justify-content(flex-start);
         @include align-items(center);
-        padding: 30px 15px;
+        padding: 30px 30px;
         border-top: 1px solid rgba(255, 255, 255, 0.1);
         border-inline: 0;
         max-width: 36%;
-        width: 100%;
+        width: 35%;
         cursor: pointer;
-        will-change: background-color, color;
+        // will-change: background-color, color;
         @include transition(all 0.25s ease-in-out);
+        background-color: $hoverBG;
+        border-color: $hoverBG;
+        margin-bottom: 10px;
 
         .tabImg {
-          margin-right: 15px;
+          margin-right: 30px;
 
           svg {
             width: 32px;
@@ -3726,7 +3746,7 @@ section {
 
             path,
             line {
-              stroke: $green-light;
+              stroke: #3C5FE1;
             }
           }
         }
@@ -3737,15 +3757,17 @@ section {
 
           h3 {
             font-size: 22px;
-            font-weight: 400;
+            font-weight: 600;
             line-height: 1.18;
             letter-spacing: -0.55px;
+            color: #3C5FE1;
             text-align: left;
             @include transition(all 0.25s ease-in-out);
           }
 
           p {
-            font-size: 14px;
+            font-size: 18px;
+            color: $white;
             font-weight: 400;
             line-height: 1.21;
             letter-spacing: -0.35px;
@@ -3756,22 +3778,22 @@ section {
         }
 
         &.tabSelected {
-          background-color: $hoverBG;
-          border-color: $hoverBG;
+          // background-color: $hoverBG;
+          // border-color: $hoverBG;
           position: relative;
 
           .tabImg {
             svg {
               path,
               line {
-                stroke: $white;
+                stroke: $green-light;
               }
             }
           }
 
           .tabHeading {
             h3 {
-              color: $white;
+              color: $green-light;
             }
           }
 
@@ -3811,13 +3833,13 @@ section {
         @include transition(all 0.3s ease-in-out);
 
         .tabsInnerContent {
-          max-width: 530px;
+          max-width: 660px;
           width: 100%;
           margin: 0 auto;
 
           h5 {
-            font-size: 18px;
-            font-weight: 500;
+            font-size: 22px;
+            font-weight: 600;
             line-height: 1.28;
             letter-spacing: -0.45px;
             text-align: left;
@@ -3826,7 +3848,7 @@ section {
           }
 
           p {
-            font-size: 16px;
+            font-size: 20px;
             line-height: 1.3;
             letter-spacing: 0.6px;
             text-align: left;
@@ -3854,17 +3876,18 @@ section {
 
           .searchvideoSection {
             p {
-              font-size: 16px;
+              font-size: 26px;
+              font-weight: 600;
               line-height: 1.19;
               letter-spacing: normal;
               text-align: center;
               color: $white;
-              margin-bottom: 12px;
+              margin-bottom: 20px;
             }
 
             .videoContainer {
-              max-width: 374px;
-              height: 211px;
+              max-width: 655px;
+              height: 330px;
               border-radius: 20px;
               width: 100%;
               margin: 0 auto;
@@ -3896,6 +3919,17 @@ section {
             .catalogBtn-block {
               margin-top: 21px;
               text-align: center;
+              
+              .btn-green {
+                border: 7px solid $green-light;
+                color: $green-light;
+                border-radius: 14px;
+                padding: 12px 20px;
+                margin-top: 20px;
+                font-size: 18px;
+                background-color: transparent !important;
+                height: auto;
+              }
             }
           }
 
@@ -3921,13 +3955,16 @@ section {
           }
 
           .stepsWrapper {
-            @include flexbox;
-            @include justify-content(flex-start);
-            @include align-items(flex-start);
+            // @include flexbox;
+            // @include justify-content(flex-start);
+            // @include align-items(flex-start);
 
             .stepSection {
-              max-width: 175px;
+              // max-width: 175px;
               width: 100%;
+              @include flexbox;
+              @include align-items(baseline);
+              gap: 40px
             }
 
             .stepContent {
@@ -3945,13 +3982,13 @@ section {
               }
             }
 
-            .roundedForm {
-              max-width: 275px;
-            }
+            // .roundedForm {
+            //   max-width: 275px;
+            // }
           }
 
           & > div {
-            border-bottom: 1px solid rgb(240 242 244 / 10%);
+            border-bottom: 3px dotted rgb(240 242 244 / 10%);
             padding: 27px 0 28px;
 
             &:last-child {
@@ -3962,26 +3999,26 @@ section {
         }
       }
 
-      &:hover {
-        .tab {
-          background-color: $hoverBG;
+      // &:hover {
+      //   .tab {
+      //     background-color: $hoverBG;
 
-          .tabImg {
-            svg {
-              path,
-              line {
-                stroke: $white;
-              }
-            }
-          }
+      //     .tabImg {
+      //       svg {
+      //         path,
+      //         line {
+      //           stroke: $white;
+      //         }
+      //       }
+      //     }
 
-          .tabHeading {
-            h3 {
-              color: $white;
-            }
-          }
-        }
-      }
+      //     .tabHeading {
+      //       h3 {
+      //         color: $white;
+      //       }
+      //     }
+      //   }
+      // }
 
       .tab.tabSelected {
         & + .tabsContent {
@@ -4006,10 +4043,11 @@ section {
 }
 
 .pricing {
-  background: url("../images/homeBG2.png") no-repeat $headerColor bottom 50px
-    center;
-  background-size: contain;
-  padding-block: 90px;
+  // background: url("../images/homeBG2.png") no-repeat $headerColor bottom 50px
+  //   center;
+  background: url("../images/charcoal-bg.jpg");
+  background-position: center;
+  padding: 170px 0 140px 0;
   position: relative;
 
   h2 {
@@ -4372,6 +4410,8 @@ section {
 .moodSlider {
   background-color: #313438;
   padding: 40px 0 160px 0;
+  background: url("../images/charcoal-bg.jpg");
+  background-position: center;
 
   .moodContent {
     @include flexbox;
@@ -4394,7 +4434,7 @@ section {
       }
 
       p {
-        font-size: 18px;
+        font-size: 20px;
         font-weight: 400;
         // line-height: 1.23;
         letter-spacing: -0.55px;
@@ -4520,8 +4560,8 @@ section {
     margin-top: 40px;
 
     .btn {
-      border: 7px solid #c1d72e;
-      color: #c1d72e;
+      border: 7px solid $green-light;
+      color: $green-light;
       border-radius: 14px;
       padding: 16px 30px;
       font-size: 24px;
@@ -5080,7 +5120,7 @@ input[type="file"]::file-selector-button {
   input {
     &:checked {
       & + label {
-        background: #c1d72e;
+        background: $green-light;
 
         &:after {
           left: calc(100% - 5px);
@@ -5396,7 +5436,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /******************** General Content ******************/
 .generalContent {
-  padding-block: 60px;
+  padding-block: 100px;
   color: $headerColor;
 
   /**** Note! (gC stands for General Content) ****/
@@ -6347,15 +6387,15 @@ input[type="number"]::-webkit-outer-spin-button {
           }
         }
 
-        .tabsContent {
-          .tabsInnerContent {
-            .stepsWrapper {
-              .stepSection {
-                max-width: 100px;
-              }
-            }
-          }
-        }
+        // .tabsContent {
+        //   .tabsInnerContent {
+        //     .stepsWrapper {
+        //       .stepSection {
+        //         max-width: 100px;
+        //       }
+        //     }
+        //   }
+        // }
       }
     }
   }
@@ -6869,8 +6909,8 @@ input[type="number"]::-webkit-outer-spin-button {
   /************** How to use ************/
   .howToUse {
     h2 {
-      max-width: 90%;
-      margin-inline: auto;
+      font-size: 36px;
+      padding: 0;
     }
 
     .tabsContainer {
@@ -6882,6 +6922,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
         .tab {
           padding: 30px 20px;
+          width: inherit;
           max-width: 100%;
 
           .tabHeading {
@@ -6965,16 +7006,6 @@ input[type="number"]::-webkit-outer-spin-button {
                 margin-bottom: 0;
               }
             }
-
-            .stepsWrapper {
-              .stepSection {
-                max-width: 85px;
-              }
-
-              .roundedForm {
-                max-width: 275px;
-              }
-            }
           }
         }
 
@@ -6989,12 +7020,16 @@ input[type="number"]::-webkit-outer-spin-button {
             display: flex;
           }
         }
-
-        &:hover {
-          .tab:not(.tabSelected) {
-            background: none;
-          }
+        
+        .tab:not(.tabSelected) {
+          margin-top: 10px;
         }
+
+        // &:hover {
+        //   .tab:not(.tabSelected) {
+        //     background: none;
+        //   }
+        // }
       }
     }
   }
@@ -7393,8 +7428,13 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .brandsStrip {
+    padding: 0px;
     gap: 10px;
     @include justify-content(center);
+
+    img {
+      width: 25%;
+    }
 
     & > div {
       width: 20vw;
@@ -7429,6 +7469,7 @@ input[type="number"]::-webkit-outer-spin-button {
         text-align: left;
 
         h2 {
+          font-size: 36px;
           text-align: left;
           margin-bottom: 15px;
         }
@@ -8043,7 +8084,7 @@ ul.pagination {
   }
 
   .durationHeading {
-    color: #c1d72e;
+    color: $green-light;
     padding-left: 50px;
     padding-top: 10px;
     font-weight: 700;
@@ -9037,7 +9078,7 @@ ul.pagination {
   height: 150px;
   padding: 30px 0px;
   border-radius: 100vmax;
-  background-color: #c1d72e;
+  background-color: $green-light;
   margin: 0 auto 50px;
   position: relative;
   -webkit-animation: bounce-in-top 1.1s both;
