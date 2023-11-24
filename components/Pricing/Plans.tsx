@@ -6,19 +6,19 @@ const Plans = () => {
     <section className="pricing">
       <div className="bgWave">
         <div className="pricingContainer">
-          <h2>Priced to fit your needs.</h2>
+          <h2>Unlimited Music, One Subscription.</h2>
           <div className="pricingPlans">
             <div className="plan personal">
               <h4 className="planHeading">personal</h4>
               <div className="planPrice">
-                <p className="planPriceText">Plans starting at</p>
+                <p className="planPriceText">Starting at $10/mo</p>
                 <p className="planPriceAmount">
                   <span>$10</span>&nbsp;/Month
                 </p>
               </div>
               <p className="planDescription">
-                Perfect if you’re creating and publishing videos or podcasts on
-                your personal web channels. This is a single user account.
+              Perfect if you’re creating and publishing videos or podcasts on your
+               personal web channels. This is a single user account.
               </p>
               <div className="PlanBtnContainer">
                 <Link
@@ -38,7 +38,7 @@ const Plans = () => {
             <div className="plan commercial">
               <h4 className="planHeading">commercial</h4>
               <div className="planPrice">
-                <p className="planPriceText">Plans starting at</p>
+                <p className="planPriceText">Starting at $33.25/mo</p>
                 <p className="planPriceAmount">
                   <span>
                     $33
@@ -48,9 +48,8 @@ const Plans = () => {
                 </p>
               </div>
               <p className="planDescription">
-                Perfect for the freelancer or business with up to 50 employees
-                creating web media for commercial purposes. This is a single
-                user account.
+              Perfect for the freelancer or business with up to 50 employees creating
+               web media for commercial purposes. This is a single user account.
               </p>
               <div className="PlanBtnContainer">
                 <Link
@@ -77,9 +76,8 @@ const Plans = () => {
                 </p>
               </div>
               <p className="planDescription">
-                Do you need to integrate music into your apps, games, worlds or
-                tools? MaaS gives your Company the rights to build music into
-                your products.
+              Need a plan for a large business (more than 50 employees), a team account
+               with multiple seats, or TV, Film, Radio, VOD or expanded media rights?
               </p>
               <div className="PlanBtnContainer">
                 <Link
@@ -101,14 +99,12 @@ const Plans = () => {
               {/* <h4 className="planHeading">enterprises</h4> */}
               <div className="planPrice">
                 <p className="planPriceText">
-                  Customized quote to meet your needs.
+                  Music-as-a-Service (MaaS)™ Integration Plan
                 </p>
               </div>
               <p className="planDescription">
-                Our music is available to license for ALL MEDIA, GLOBALLY so
-                whether you need a commercial plan for a large business, a team
-                account with multiple seats, or TV, Film, Radio, VOD or expanded
-                media rights, we’ve got you covered. Just ask!
+              Tap into our vast commercial catalog of globally-cleared audio
+               to power your app, game, creator platform, virtual world, metaverse, and more.
               </p>
               <div className="PlanBtnContainer">
                 <Link

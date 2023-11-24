@@ -329,11 +329,10 @@ const Home: NextPage = () => {
       <section className="heroSection">
         <div className="heroContent">
           <div className="fixed-container">
-            <h1>Find and license great music, simply.</h1>
+            <h1>Find & easily license great music.</h1>
             <p>
-              Some verbiage about how great Audiosocket artists are right here
-              to lead them into our offerings. Lorem Ipsum is simply dummy text of the printing and typesetting industry
-               text of the printing and typesetting industry.
+            Bring your visions to life with access to over 100,000 songs and sound effects used by the world’s biggest brands, influencers
+             and top Hollywood studios. Your musical journey awaits.  
             </p>
             <div>
               <LinkSearch />
@@ -513,13 +512,11 @@ const Home: NextPage = () => {
           <div className="row">
             <div className="col-md-12 col-lg-6 col-one">
               <div className="textContent">
-                <h1>For the love of art & loyalty to its creators.</h1>
+                <h1>Every song has a story, together, we bring them to life</h1>
                 <span></span>
-                <p>Info on latest album/ why it matters. 
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard
-                   dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-                    It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. 
-                    It was popularised in the 1960s with the release of Letraset sheets.</p>
+                <p>Dive into a world where music truly matters. Our artists boast millions of streams
+                   across TikTok, Spotify, and YouTube, capturing the pulse of today's trends. This isn't stock music; it's a high-quality,
+                    emotive powerhouse designed to elevate your creative vision. Check out our “Trending & Viral” playlist to hear the latest.</p>
                 <button className="btn">
                   Explore _____ in our catalogue
                 </button>
@@ -546,12 +543,10 @@ const Home: NextPage = () => {
               <div className="col-lg-6 p-0">
                 <div className="textContent">
                       <Image src={fire} alt="fire" className="imgFire"/>
-                      <h1>Featured Artist</h1>
+                      <h1>Featured Artists</h1>
                       <span className="blueBar"></span>
-                      <p>A short intro to an artist here.
-                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard
-                        dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-                          It has survived not only five centuries.</p>
+                      <p>Artists are the heartbeat of Audiosocket. Every strum, beat, rhyme, and melody is
+                         our lifeblood, igniting creativity and connection. Join us in celebrating and supporting the diverse voices behind the sounds.</p>
                       <button className="btn">
                         Dive Deeper
                       </button>
@@ -566,7 +561,7 @@ const Home: NextPage = () => {
           <h2>Learn how to use our search tools to find tracks quickly.</h2>
           <div className="tabsContainer">
             <div className="tabs">
-              <div className="tab tabSelected" onClick={toggleClass}>
+              <div className="tab rounded-top-left tabSelected" onClick={toggleClass}>
                 <div className="tabImg">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -658,7 +653,7 @@ const Home: NextPage = () => {
                       className="catalogBtn-block"
                       onClick={handleSearchCatalog}
                     >
-                      <button className="btn btnMainLarge">
+                      <button className="btn btnMainLarge btn-green">
                         Search the catalog
                       </button>
                     </div>
@@ -674,12 +669,16 @@ const Home: NextPage = () => {
                   <div className="stepsWrapper">
                     <div className="stepSection">
                       <h5>Step 1 :</h5>
+
+                      <p className="stepsLabel">
+                          Select Genre : <span>{genre}</span>
+                      </p>
                     </div>
                     <div className="stepContent selectOption">
                       <Form>
-                        <Form.Label className="stepsLabel">
+                        {/* <Form.Label className="stepsLabel">
                           Select Genre : <span>{genre}</span>
-                        </Form.Label>
+                        </Form.Label> */}
                         <div className="roundedForm">
                           <select
                             aria-label="Default select example"
@@ -752,12 +751,16 @@ const Home: NextPage = () => {
                   <div className="stepsWrapper">
                     <div className="stepSection">
                       <h5>Step 2 :</h5>
+
+                      <p className="stepsLabel">
+                        Select Vocals : <span>{vocal}</span>
+                      </p>
                     </div>
                     <div className="stepContent">
                       <Form className="newThemeRadio">
-                        <Form.Label className="stepsLabel">
+                        {/* <Form.Label className="stepsLabel">
                           Select Vocals : <span>{vocal}</span>
-                        </Form.Label>
+                        </Form.Label> */}
                         {["radio"].map((type) => (
                           <div key={`inline-${type}`}>
                             {vocalsArray.map((filter) => (
@@ -779,11 +782,12 @@ const Home: NextPage = () => {
                   <div className="stepsWrapper">
                     <div className="stepSection">
                       <h5>Step 3 :</h5>
-                    </div>
-                    <div className="stepContent">
+
                       <p className="stepsLabel">
                         Add “David Guetta”” in keyword search.
                       </p>
+                    </div>
+                    <div className="stepContent">
                       <div className="roundedForm" style={{ minWidth: 300 }}>
                         <LinkSearch
                           placeholder="David Guetta"
@@ -905,7 +909,7 @@ const Home: NextPage = () => {
                       className="catalogBtn-block text-center mt-5"
                       onClick={handleSearchPlaylists}
                     >
-                      <button className="btn btnMainLarge">
+                      <button className="btn btnMainLarge btn-green">
                         Go to Playlists
                       </button>
                     </div>
@@ -922,7 +926,7 @@ const Home: NextPage = () => {
                       className="catalogBtn-block text-center mt-5"
                       onClick={handleCreatorKits}
                     >
-                      <button className="btn btnMainLarge">
+                      <button className="btn btnMainLarge btn-green">
                         Go to Creator Kits
                       </button>
                     </div>
@@ -1038,7 +1042,7 @@ const Home: NextPage = () => {
                       className="catalogBtn-block"
                       onClick={handleSearchCatalog}
                     >
-                      <button className="btn btnMainLarge">
+                      <button className="btn btnMainLarge btn-green">
                         Search catalog
                       </button>
                     </div>
@@ -1063,7 +1067,7 @@ const Home: NextPage = () => {
             </div>
 
             <div className="tabs">
-              <div className="tab" onClick={toggleClass}>
+              <div className="tab rounded-bottom-left" onClick={toggleClass}>
                 <div className="tabImg">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -1181,7 +1185,7 @@ const Home: NextPage = () => {
                       className="catalogBtn-block"
                       onClick={handleSearchCatalog}
                     >
-                      <button className="btn btnMainLarge">
+                      <button className="btn btnMainLarge btn-green">
                         Search catalog
                       </button>
                     </div>
