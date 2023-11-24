@@ -39,7 +39,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
         router.push(redirects[artistStep]);
       }
     }
-  }, [user]);
+  }, [user?.artistStep, user]);
 
   const items = [
     { label: "Agreement", path: "/artists/agreement" },

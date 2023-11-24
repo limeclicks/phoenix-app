@@ -19,6 +19,10 @@ const AddCollaboratorModal = () => {
   const shouldAgree = Form.useWatch('shouldAgree', collaboratorForm);
   const canModify = Form.useWatch('canModify', collaboratorForm);
 
+    useEffect(() => {
+      collaboratorForm.resetFields();
+    }, [resetFormTrigger]);
+
   useEffect(() => {
     if(updateId) {
       const collaborators: any = user?.collaborators.find((c: any) => updateId === c?.collaborator?._id);

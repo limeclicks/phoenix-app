@@ -1,5 +1,5 @@
-import { PayloadAction, createSlice } from "@reduxjs/toolkit";
-import { addCollaborator, sendfollowUpEmail, updateCollaborator, uploadAdditionalImages, uploadBannerImage, uploadProfileImage } from "./services/artist";
+import { PayloadAction, createSlice, isAnyOf } from "@reduxjs/toolkit";
+import { addCollaborator, addMusicAlbum, sendfollowUpEmail, updateCollaborator, updateMusicAlbum, uploadAdditionalImages, uploadArtworkImage, uploadBannerImage, uploadProfileImage } from "./services/artist";
 import { updateArtistProfile } from "./services/auth";
 
 export enum ProfileTabs {
@@ -9,6 +9,7 @@ export enum ProfileTabs {
   Payment = '4',
 }
 interface IArtist {
+  cover: string;
   banner: string;
   avatar: string;
   additionalImages: Array<string>,
@@ -35,7 +36,8 @@ const initialState: IArtist = {
   publisherUpdateId: '',
   showAddMusicModal: false,
   sendingFollowUp: false,
-  resetFormTrigger: 1
+  resetFormTrigger: 1,
+  cover: '',
 }
 const artistSlice = createSlice({
   name: 'artistSlice',
@@ -66,6 +68,12 @@ const artistSlice = createSlice({
     }
   },
   extraReducers(builder) {
+    builder.addCase(
+      uploadArtworkImage.fulfilled,
+      (state, action: PayloadAction<string>) => {
+        state.cover = action.payload;
+      }
+    );
     builder.addCase(
       uploadBannerImage.fulfilled,
       (state, action: PayloadAction<string>) => {
@@ -154,6 +162,31 @@ const artistSlice = createSlice({
       sendfollowUpEmail.fulfilled,
       (state, action: PayloadAction<any>) => {
         state.sendingFollowUp = false;
+      }
+    );
+    builder.addMatcher(
+      isAnyOf(
+        addMusicAlbum.fulfilled, 
+        updateMusicAlbum.fulfilled
+        ), 
+        (state, action) => {
+      state.loading = false;
+      state.showAddMusicModal = false;
+      state.updateId = '';
+    })
+    builder.addMatcher(
+      isAnyOf(addMusicAlbum.pending, updateMusicAlbum.pending),
+      (state, action: PayloadAction<any>) => {
+        state.loading = true;
+      }
+    );
+    builder.addMatcher(
+      isAnyOf(
+        addMusicAlbum.rejected,
+        updateMusicAlbum.rejected,
+      ),
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
       }
     );
   },

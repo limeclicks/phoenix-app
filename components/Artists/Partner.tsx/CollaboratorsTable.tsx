@@ -8,6 +8,7 @@ import { useDispatch } from 'react-redux';
 import { setShowCollaboratorModal, setUpdateId } from '../../../store/artistSlice';
 import { deleteCollaborator, sendfollowUpEmail } from '../../../store/services/artist';
 import ConditionallyRender from '../../General/ConditionallyRender';
+import { useRouter } from 'next/router';
 
 interface DataType {
   name: string;
@@ -20,6 +21,7 @@ interface DataType {
 }
 
 const CollaboratorsTable: React.FC = () => {
+  const router = useRouter();
   const { user } = useSelector((state: RootState) => state.auth);
   const { sendingFollowUp } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
@@ -30,13 +32,13 @@ const CollaboratorsTable: React.FC = () => {
       const collaborators = user.collaborators.map((c) => {
         const { collaborator, invite }: { collaborator: any, invite: any } = c;
         return {
-          _id: collaborator._id,
-          name: collaborator?.firstName + " " + collaborator.lastName,
-          pro: collaborator.pro,
-          cpi: collaborator.cpi,
-          status: invite.status,
-          permissions: collaborator.canModify ? "read, write" : "read",
-          inviteId: invite._id
+          _id: collaborator?._id,
+          name: collaborator?.firstName + " " + collaborator?.lastName,
+          pro: collaborator?.pro,
+          cpi: collaborator?.cpi,
+          status: invite?.status,
+          permissions: collaborator?.canModify ? "read, write" : "read",
+          inviteId: invite?._id
         }
       })
 
@@ -86,11 +88,7 @@ const CollaboratorsTable: React.FC = () => {
       render: (_, record) => (
         <Space size="middle">
           <ConditionallyRender condition={record.status === 'pending'}>
-            <ConditionallyRender condition={!sendingFollowUp} fallback={
-              <Spin />
-            }>
               <Button onClick={() => followUpEmail(record.inviteId)} icon={<MailOutlined />}></Button>
-            </ConditionallyRender>
           </ConditionallyRender>
           <Button onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
           <Popconfirm

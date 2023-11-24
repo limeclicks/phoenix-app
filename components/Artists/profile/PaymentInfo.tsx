@@ -31,7 +31,7 @@ const PaymentInfo = () => {
       const data = {
         user: {
           paymentDetails: values,
-          artistStep: 2
+          artistStep: 2,
         },
         onSuccess: handleOnSuccess
       }

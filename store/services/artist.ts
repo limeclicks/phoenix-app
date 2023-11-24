@@ -22,12 +22,15 @@ export const addCollaborator = createAsyncThunk(
   'auth/addCollaborator',
   async (input: any, thunkAPI) => {
     const response = await baseAxios.post('/register', input?.body);
+    console.log("response::::", response);
     thunkAPI.dispatch(fireResetForm());
     if (input.updateStep) {
       thunkAPI.dispatch(updateArtistProfile({
         user: { artistStep: 3 }
       }))
     }
+    thunkAPI.dispatch(getPublishers());
+    thunkAPI.dispatch(getCollaborators());
     return response.data;
   }
 )
@@ -103,6 +106,54 @@ export const sendfollowUpEmail = createAsyncThunk(
   async (inviteId: string, thunkAPI) => {
     // @ts-ignore
     const response = await baseAxios.post(`/users/collaborator/${inviteId}`);
+    return response.data;
+  }
+)
+
+export const uploadArtworkImage = createAsyncThunk(
+  'artist/uploadArtworkImage',
+  async (file: any, thunkAPI) => {
+    // @ts-ignore
+    const upload = await uploader('albumArtwork', file, 'artist')
+    return upload
+  }
+)
+
+export const addMusicAlbum = createAsyncThunk(
+  'artist/AddMusicAlbum',
+  async (body: any, thunkAPI) => {
+    // @ts-ignore
+    const response = await baseAxios.post(`/users/album`, body);
+    thunkAPI.dispatch(getAllAlbum());
+    return response.data;
+  }
+)
+
+export const updateMusicAlbum = createAsyncThunk(
+  'artist/UpdateMusicAlbum',
+  async (body: any, thunkAPI) => {
+    // @ts-ignore
+    const response = await baseAxios.patch(`/users/album/${body._id}`, body);
+    thunkAPI.dispatch(getAllAlbum());
+    return response.data;
+  }
+)
+
+export const getAllAlbum = createAsyncThunk(
+  'artist/GetMusicAlbum',
+  async (_, thunkAPI) => {
+    // @ts-ignore
+    const response = await baseAxios.get(`/users/albums/`);
+    return response.data;
+  }
+)
+
+export const deleteAlbum = createAsyncThunk(
+  'artist/DeleteMusicAlbum',
+  async (albumId: string, thunkAPI) => {
+    // @ts-ignore
+    const response = await baseAxios.delete(`/users/album/${albumId}`);
+    thunkAPI.dispatch(getAllAlbum());
     return response.data;
   }
 )

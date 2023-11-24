@@ -9,7 +9,7 @@ import { RootState } from "../../../store";
 const ContactInfo = () => {
   const [selectedCountryCode,setSelectedCountryCode] = useState('');
 
-  const { user, loading } = useSelector((state: RootState) => {
+  const { user } = useSelector((state: RootState) => {
     return state.auth;
   });
   const dispatch = useDispatch();
@@ -27,6 +27,10 @@ const ContactInfo = () => {
         phone: user.phone,
         city: user.city,
       });
+      if (user.country) {
+        const found = countries.find(c => c.value === user.country);
+        setSelectedCountryCode(found?.code as string);
+      }
     }
   }, [user]);
 
@@ -54,6 +58,10 @@ const ContactInfo = () => {
   const handleStateSelect = (state) => {
     form.setFieldValue('city', '');
     form.setFieldValue('postal', '');
+  }
+
+  const handleSearch = (text:string) => {
+    console.log('search::::', text);
   }
 
   return (
@@ -108,7 +116,7 @@ const ContactInfo = () => {
               ]}
               hasFeedback
               >
-              <Select onSelect={(v) => handleCountrySelect(v)}  options={countries} />
+              <Select onSearch={handleSearch} onSelect={(v) => handleCountrySelect(v)}  options={countries} />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -123,7 +131,7 @@ const ContactInfo = () => {
               ]} 
               hasFeedback
             >
-              <Select onSelect={v => handleStateSelect(v)} options={states} />
+              <Select filterOption={false} onSelect={v => handleStateSelect(v)} options={states} />
             </Form.Item>
           </Col>
         </Row>
