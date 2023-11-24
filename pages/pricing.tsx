@@ -57,7 +57,7 @@ const Pricing: NextPage = () => {
     },
     {
       heading: "MaaS",
-      description: "Integrate music within your app, metaverse, game, or website."
+      description: "Integrate music within your app, tool, metaverse, game, or website."
     }
   ];
 
@@ -97,11 +97,11 @@ const Pricing: NextPage = () => {
   const personalRights = [
     {
       heading: "Small Business",
-      description: "The company makes less than 2.5 Million USD per year and has fewer than 5 million users."
+      description: "The company makes less than 2.5 Million USD per year and has fewer than 500,000 users."
     },
     {
       heading: "Medium / Large Business",
-      description: "The company makes more than 2.5 Million USD per year AND / OR has more than 5 million users."
+      description: "The company makes more than 2.5 Million USD per year AND / OR has more than 500,000 users."
     }
   ];
 
@@ -252,7 +252,7 @@ const Pricing: NextPage = () => {
           {!optionSelected && (
             <div className={pricingStyles.planTypes}>
               <div className={pricingStyles.pricingLeftSec}>
-                <p>What type of content are you creating?</p>
+                <p>Pick the perfect plan for your needs</p>
               </div>
               <div className={pricingStyles.pricingRightSec}>
                 <ul className={pricingStyles.plansList}>
@@ -360,7 +360,7 @@ const Pricing: NextPage = () => {
               <>
                 <div className={pricingStyles.planTypes}>
                   <div className={pricingStyles.pricingLeftSec}>
-                    <p>What is the size of your company?</p>
+                    <p>What is the size of your company today?</p>
                   </div>
                   <div className={pricingStyles.pricingRightSec}>
                     <ul className={pricingStyles.plansList}>
