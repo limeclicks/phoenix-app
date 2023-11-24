@@ -515,7 +515,7 @@ const Home: NextPage = () => {
                 <h1>Every song has a story, together, we bring them to life</h1>
                 <span></span>
                 <p>Dive into a world where music truly matters. Our artists boast millions of streams
-                   across TikTok, Spotify, and YouTube, capturing the pulse of today's trends. This isn't stock music; it's a high-quality,
+                   across TikTok, Spotify, and YouTube, capturing the pulse of today&#39;s trends. This isn&#39;t stock music; it&#39;s a high-quality,
                     emotive powerhouse designed to elevate your creative vision. Check out our “Trending & Viral” playlist to hear the latest.</p>
                 <button className="btn">
                   Explore _____ in our catalogue
