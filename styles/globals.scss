@@ -256,12 +256,6 @@ ol {
   }
 }
 
-// .testimonialContainer {
-//   max-width: 1280px;
-//   margin: 0 auto;
-//   padding: 0 20px;
-// }
-
 #__next {
   @include flexbox;
   @include flex-direction(column);
@@ -729,6 +723,8 @@ header {
 
 /************** Footer ***************/
 footer {
+  background: url("../images/charcoal-bg.jpg");
+  background-position: center;
   padding: 88px 0 35px;
   // background-color: $headerColor;
   color: $white;
@@ -744,8 +740,8 @@ footer {
       margin-bottom: 30px;
 
       .footer-heading {
-        font-size: 18px;
-        font-weight: 700;
+        font-size: 20px;
+        font-weight: 600;
         line-height: 1.28;
         letter-spacing: -0.45px;
         color: $green-light;
@@ -766,7 +762,7 @@ footer {
               font-weight: 400;
               line-height: 1.28;
               letter-spacing: -0.45px;
-              color: #979da2;
+              color: $white;
               text-transform: capitalize;
               text-decoration: none;
 
@@ -781,27 +777,32 @@ footer {
           display: flex;
           flex-wrap: wrap;
           gap: 10px;
-          max-width: 75%;
 
           li {
             padding: 0;
+
+            svg {
+              width: 15px;
+            }
           }
 
           .socialLinks {
-            display: inline-block;
-            min-width: 45px;
-            max-width: 45px;
-            min-height: 45px;
-            min-height: 45px;
+            min-width: 60px;
+            max-width: 60px;
+            min-height: 60px;
+            min-height: 60px;
             border-radius: 100px;
-            background-color: #313438;
+            background-color: #343434;
+            border: 5px solid #ccc1b7;
             display: flex;
             justify-content: center;
             align-items: center;
+            transition: all 0.25s ease-in-out;
             @include transition(all 0.25s ease-in-out);
 
             &:hover {
               background-color: $green-light;
+              border-color: $green-light;
 
               svg {
                 path {
@@ -824,14 +825,27 @@ footer {
     margin-top: 35px;
   }
 
-  &:after {
-    // content: "";
-    background: url("../images/charcoal-bg.jpg");
-    background-position: center;
-    // position: absolute;
-    // inset: 0;
-    // z-index: -1;
-    // top: max(170px, 20vh);
+  .footerForm {
+    .roundedForm {
+      .circularInput {
+        border: 5px solid #ccc1b7;
+        background-color: transparent;
+        border-radius: 14px;
+        height: 55px;
+        color: #ccc1b7;
+        padding-left: 12px;
+      }
+
+      .circularBtn {
+        background-color: transparent;
+    
+        svg {
+          path {
+            stroke: #ccc1b7;
+          }
+        }
+      }
+    }
   }
 }
 
@@ -4261,6 +4275,39 @@ hr {
   }
 }
 
+/******************* Featured Placements ****************/
+.featuredPlacementSection {
+  position: relative;
+  padding: 100px 0;
+  background: rgb(193,215,45);
+  background: -moz-linear-gradient(90deg, rgba(193,215,45,1) 41%, rgba(229,222,58,1) 100%);
+  background: -webkit-linear-gradient(90deg, rgba(193,215,45,1) 41%, rgba(229,222,58,1) 100%);
+  background: linear-gradient(90deg, rgba(193,215,45,1) 41%, rgba(229,222,58,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#c1d72d",endColorstr="#e5de3a",GradientType=1);
+
+  .stars {
+    position: absolute;
+    top: -113px;
+    width: 100%;
+
+    img {
+      display: block;
+      margin: 0 auto;
+      width: 11%;
+      height: 12%;
+      transform: rotate(187deg);
+    }
+  }
+
+  h2 {
+    color: $white !important;
+    font-size: 56px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+}
+
 /******************* Solutions ****************/
 .SolutionSection {
   position: relative;
@@ -4349,7 +4396,7 @@ hr {
         color: #DE308F;
         border-radius: 14px;
         padding: 10px 20px;
-        font-size: 24px;
+        font-size: 20px;
         font-weight: 600;
         background-color: transparent;
       }
@@ -4866,6 +4913,7 @@ hr {
           border-radius: 20px;
           width: 240px;
           height: 360px;
+          border: 7px solid $white;
         }
       }
     }
@@ -6557,6 +6605,17 @@ input[type="number"]::-webkit-outer-spin-button {
           }
         }
       }
+    }
+  }
+
+  /*********** Featured Placement *********/
+  .featuredPlacementSection {
+    h2 {
+      font-size: 36px;
+    }
+
+    .stars {
+      display: none;
     }
   }
 
