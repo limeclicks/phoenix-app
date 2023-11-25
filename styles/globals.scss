@@ -6891,7 +6891,18 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .searchFormMain {
-    width: 300px !important;
+    width: 340px !important;
+
+    .form-control {
+      padding-left: 10px;
+      padding-right: 10px;
+      font-size: 14px;
+    }
+
+    .btn {
+      position: unset;
+      margin-top: 12px;
+    }
   }
 
   .newThemeRadio {
