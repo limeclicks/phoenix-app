@@ -17,8 +17,8 @@ const Plans = () => {
                 </p>
               </div>
               <p className="planDescription">
-              Perfect if you&#39;re creating and publishing videos or podcasts on your
-               personal web channels. This is a single user account.
+                Perfect if you&#39;re creating and publishing videos or podcasts
+                on your personal web channels. This is a single user account.
               </p>
               <div className="PlanBtnContainer">
                 <Link
@@ -48,8 +48,9 @@ const Plans = () => {
                 </p>
               </div>
               <p className="planDescription">
-              Perfect for the freelancer or business with up to 50 employees creating
-               web media for commercial purposes. This is a single user account.
+                Perfect for the freelancer or business with up to 50 employees
+                creating web media for commercial purposes. This is a single
+                user account.
               </p>
               <div className="PlanBtnContainer">
                 <Link
@@ -69,15 +70,15 @@ const Plans = () => {
             <div className="plan enterprises">
               <h4 className="planHeading">MaaS Integration - Coming Dec. 7</h4>
               <div className="planPrice">
-                <p className="planPriceText needs-text">Customized quote to meet your needs.</p>
-                {/* <p className="planPriceAmount">
+                <p className="planPriceAmount">
                   <span>$625</span>
                   &nbsp;/Month
-                </p> */}
+                </p>
               </div>
               <p className="planDescription">
-              Need a plan for a large business (more than 50 employees), a team account
-               with multiple seats, or TV, Film, Radio, VOD or expanded media rights?
+                Do you need to integrate music into your apps, games, worlds or
+                tools? MaaS gives your Company the rights to build music into
+                your products.
               </p>
               <div className="PlanBtnContainer">
                 <Link
@@ -99,11 +100,14 @@ const Plans = () => {
               {/* <h4 className="planHeading">enterprises</h4> */}
               <div className="planPrice">
                 <p className="planPriceText">
-                  Music-as-a-Service (MaaS)™ Integration Plan
+                  Customized quote to meet your needs
                 </p>
               </div>
               <p className="planDescription">
-              Tap into our vast commercial catalog of globally-cleared audio to power your app, game, creator platform, virtual world, metaverse, and more.
+                Our music is available to license for ALL MEDIA, GLOBALLY so
+                whether you need a commercial plan for a large business, a team
+                account with multiple seats, or TV, Film, Radio, VOD or expanded
+                media rights, we&apos;ve got you covered. Just ask!
               </p>
               <div className="PlanBtnContainer">
                 <Link
