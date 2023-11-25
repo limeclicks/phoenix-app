@@ -41,6 +41,7 @@ import trending from "../images/trending.jpg"
 import artist from "../images/artist.jpeg"
 import arrowsSlide from "../images/arrows-slide.png"
 import fire from "../images/3d-fire.png"
+import stars from "../images/3d-stars.png"
 import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
@@ -515,7 +516,7 @@ const Home: NextPage = () => {
                 <h1>Every song has a story, together, we bring them to life</h1>
                 <span></span>
                 <p>Dive into a world where music truly matters. Our artists boast millions of streams
-                   across TikTok, Spotify, and YouTube, capturing the pulse of today&#39;s trends. This isn&#39;t stock music; it&#39;s a high-quality,
+                across TikTok, Spotify, and YouTube, capturing the pulse of today&#39;s trends. This isn&#39;t stock music; it&#39;s a high-quality,
                     emotive powerhouse designed to elevate your creative vision. Check out our “Trending & Viral” playlist to hear the latest.</p>
                 <button className="btn">
                   Explore _____ in our catalogue
@@ -1213,16 +1214,20 @@ const Home: NextPage = () => {
 
       <Plans />
 
-      <section className="slickSlider">
-        <div className="testimonialContainer">
+      <section className="slickSlider p-0">
+        <div className="featuredPlacementSection">
+          <div className="stars">
+            <Image src={stars} alt="stars" />
+          </div>
+
           <div className="slickContent">
-            <h2>Built for creators, blockbuster approved.</h2>
-            <p>
+            <h2>Featured Placements</h2>
+            {/* <p>
               A strong storyline and script can move us, but the soundtrack
               transports us. If you love cinema as much as us, check out some of
               our featured placements. <br />
               Let the music inspire your next masterpiece!
-            </p>
+            </p> */}
           </div>
           <Slider {...settings2}>
             {images.map((img: StaticImageData, idx) => (

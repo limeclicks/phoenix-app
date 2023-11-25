@@ -11,13 +11,13 @@ const Plans = () => {
             <div className="plan personal">
               <h4 className="planHeading">personal</h4>
               <div className="planPrice">
-                <p className="planPriceText">Starting at $10/mo</p>
+                <p className="planPriceText">Starting at</p>
                 <p className="planPriceAmount">
                   <span>$10</span>&nbsp;/Month
                 </p>
               </div>
               <p className="planDescription">
-              Perfect if you’re creating and publishing videos or podcasts on your
+              Perfect if you&#39;re creating and publishing videos or podcasts on your
                personal web channels. This is a single user account.
               </p>
               <div className="PlanBtnContainer">
@@ -38,11 +38,11 @@ const Plans = () => {
             <div className="plan commercial">
               <h4 className="planHeading">commercial</h4>
               <div className="planPrice">
-                <p className="planPriceText">Starting at $33.25/mo</p>
+                <p className="planPriceText">Starting at</p>
                 <p className="planPriceAmount">
                   <span>
-                    $33
-                    <small className="index-very-small-amount">.25</small>
+                    $33.25
+                    {/* <small className="index-very-small-amount">.25</small> */}
                   </span>
                   &nbsp;/Month
                 </p>
@@ -69,11 +69,11 @@ const Plans = () => {
             <div className="plan enterprises">
               <h4 className="planHeading">MaaS Integration - Coming Dec. 7</h4>
               <div className="planPrice">
-                <p className="planPriceText">Plans starting at</p>
-                <p className="planPriceAmount">
+                <p className="planPriceText needs-text">Customized quote to meet your needs.</p>
+                {/* <p className="planPriceAmount">
                   <span>$625</span>
                   &nbsp;/Month
-                </p>
+                </p> */}
               </div>
               <p className="planDescription">
               Need a plan for a large business (more than 50 employees), a team account
@@ -89,7 +89,7 @@ const Plans = () => {
                     }
                   }}
                 >
-                  <a className="btn btnMainLarge">Learn More</a>
+                  <a className="btn btnMainLarge">Request a Custom Quote</a>
                 </Link>
               </div>
             </div>
@@ -103,8 +103,7 @@ const Plans = () => {
                 </p>
               </div>
               <p className="planDescription">
-              Tap into our vast commercial catalog of globally-cleared audio
-               to power your app, game, creator platform, virtual world, metaverse, and more.
+              Tap into our vast commercial catalog of globally-cleared audio to power your app, game, creator platform, virtual world, metaverse, and more.
               </p>
               <div className="PlanBtnContainer">
                 <Link
@@ -116,7 +115,7 @@ const Plans = () => {
                     }
                   }}
                 >
-                  <a className="btn btnMainLarge">Request a custom quote</a>
+                  <a className="btn btnMainLarge">Request a Custom Quote</a>
                 </Link>
               </div>
             </div>
