@@ -269,7 +269,7 @@ ol {
 
   .content-area {
     flex: 1;
-    // padding: 70px 0 0;
+    padding: 70px 0 0;
     background-color: #fff;
   }
 }
@@ -1545,7 +1545,11 @@ footer {
     letter-spacing: -0.4px;
     color: $middleGrey;
     padding-inline: 20px 118px;
-    padding-block: 13px 10px;
+    padding-block: 10px 10px;
+
+    &::placeholder {
+      color: $white;
+    }
 
     // &:focus {
     //   transition: all 0.3s ease-in-out;
@@ -3468,7 +3472,7 @@ hr {
   overflow: hidden;
   height: 100vh;
   background-position: center;
-  padding-top: 15em;
+  padding-top: 13em;
 
   .heroContent {
     text-align: center;
@@ -3706,7 +3710,7 @@ hr {
   .tabsContainer {
     position: relative;
     padding: 100px 0;
-    min-height: 1365px;
+    min-height: 1380px;
 
     .rounded-top-left {
       border-top-left-radius: 10px; 
@@ -3972,8 +3976,21 @@ hr {
 
               &.selectOption {
                 .circularInput {
-                  appearance: none;
-                  color: #979da2;
+                  border: 7px solid $white;
+                  background-color: transparent;
+                  border-radius: 14px;
+                  height: 55px;
+                  font-size: 16px;
+                  font-weight: 400;
+                  line-height: 1.19;
+                  letter-spacing: -0.4px;
+                  color: $white;
+                  padding-inline: 20px 118px;
+                  padding-block: 10px 10px;
+
+                  option {
+                    color: #6e7377;
+                  }
                 }
 
                 .circularBtn {
@@ -4040,6 +4057,14 @@ hr {
   width: 100%;
   padding-inline: 15px;
   margin-inline: auto;
+
+  h2 {
+    color: $white;
+    font-size: 56px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 80px;
+  }
 }
 
 .pricing {
@@ -4050,10 +4075,6 @@ hr {
   padding: 170px 0 140px 0;
   position: relative;
 
-  h2 {
-    margin-bottom: 10rem;
-  }
-
   .pricingPlans {
     @include flexbox;
     @include justify-content(space-between);
@@ -4061,8 +4082,9 @@ hr {
 
     .plan {
       max-width: 372px;
-      background-color: $white;
-      border-radius: 20px;
+      background-color: #252324;
+      border: 7px solid $white;
+      border-radius: 14px;
       padding: 60px 40px;
       position: relative;
       @include flexbox;
@@ -4070,9 +4092,9 @@ hr {
       @include flex-direction(column);
 
       .planHeading {
-        font-size: 18px;
-        font-weight: bold;
-        color: $headerColor;
+        font-size: 22px;
+        font-weight: 600;
+        color: #DE308F;
         line-height: 1.28;
         letter-spacing: -0.45px;
         text-transform: capitalize;
@@ -4080,61 +4102,78 @@ hr {
       }
 
       .planPrice {
-        height: 110px;
-        margin-bottom: 20px;
         @include flexbox;
         @include flex-direction(column);
         @include justify-content(center);
 
         .planPriceText {
-          font-size: 16px;
+          font-size: 20px;
           font-weight: 400;
           line-height: 1.19;
           letter-spacing: -0.4px;
-          color: $middleGrey;
+          color: $white;
           margin-bottom: 10px;
         }
 
+        .needs-text {
+          color: $green-light;
+          font-size: 24px;
+          font-weight: 600;
+        }
+
         .planPriceAmount {
-          font-size: 18px;
+          font-size: 20px;
           font-weight: 400;
           line-height: 1.28;
           letter-spacing: -0.45px;
-          color: $textClr;
+          color: $white;
           margin-bottom: 0;
+          margin-top: 15px;
 
           span {
-            font-size: 72px;
-            font-weight: 400;
+            font-size: 70px;
+            font-weight: 600;
             line-height: 1.19;
             letter-spacing: -1.44px;
             text-align: left;
-            color: #1a1c1d;
+            color: $green-light;
           }
         }
       }
 
       .planDescription {
-        font-size: 16px;
+        font-size: 20px;
         font-weight: 400;
         line-height: 1.5;
         letter-spacing: -0.4px;
-        color: $middleGrey;
-        height: 100px;
+        color: $white;
         margin-bottom: 25px;
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        margin-top: 20px;
+        // display: -webkit-box;
+        // -webkit-line-clamp: 4;
+        // -webkit-box-orient: vertical;
+        // overflow: hidden;
       }
 
       .PlanBtnContainer {
         text-align: center;
+
+        .btn {
+          border: 7px solid $green-light;
+          color: $green-light;
+          border-radius: 14px;
+          padding: 13px 20px;
+          font-size: 19px;
+          font-weight: 600;
+          background-color: transparent !important;
+          height: auto;
+          width: 100%;
+        }
       }
 
       &:before {
         content: "";
-        display: block;
+        display: none;
         width: 95px;
         height: 95px;
         border-radius: 100px;
@@ -4153,7 +4192,7 @@ hr {
         transform: translate(-50%, -50%);
         box-shadow: 0 3px 6px 0 rgb(0 0 0 / 16%);
         z-index: 999;
-        height: 507px;
+        height: 640px;
 
         &::before {
           content: "";
@@ -4183,9 +4222,16 @@ hr {
   }
   .singleEnerprise{
     margin-top: 40px;
+    text-align: center;
+
     .enterprises{
       width: 100%;
       max-width: 100%;
+      border: none;
+      background: transparent;
+      padding-bottom: 0;
+      max-width: unset !important;
+
       &::before {
         content: "";
         background: none !important;
@@ -4194,17 +4240,22 @@ hr {
         height: inherit;
         margin-bottom: 0px;
         .planPriceText {
-          font-size: 24px;
-          font-weight: 400;
-          line-height: 1.21;
           letter-spacing: -0.6px;
-          text-align: left;
-          color: $headerColor;
-          max-width: 75%;
+          text-align: center;
+          color: $green-light;
+          font-size: 24px;
+          font-weight: 600;
         }
       }
       .planDescription{
         height: inherit;
+        padding: 0 210px;
+        margin-bottom: 30px;
+      }
+      .PlanBtnContainer {
+        .btn {
+          width: 285px;
+        }
       }
     }
   }
@@ -4214,7 +4265,7 @@ hr {
 .SolutionSection {
   position: relative;
   min-height: 550px;
-  padding: 100px 0;
+  padding: 70px 0;
   background-color: #CAC1B6;
 
   .curveUp {
@@ -4983,7 +5034,7 @@ input[type="file"]::file-selector-button {
     background-color: $green-light;
     position: absolute;
     top: 50%;
-    right: 4px;
+    right: 16px;
     transform: translateY(-50%);
 
     svg {
@@ -4991,6 +5042,10 @@ input[type="file"]::file-selector-button {
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
+
+      path {
+        stroke: $white;
+      }
     }
 
     &:hover {
@@ -6426,7 +6481,6 @@ input[type="number"]::-webkit-outer-spin-button {
 
       .MoodFilterDropdown {
         display: block;
-        max-width: 330px;
         width: 100%;
         margin: 20px 0 0;
       }
@@ -6459,7 +6513,7 @@ input[type="number"]::-webkit-outer-spin-button {
     padding-block: 60px;
 
     h2 {
-      margin-bottom: 90px;
+      font-size: 36px
     }
 
     .pricingPlans {
@@ -6479,7 +6533,7 @@ input[type="number"]::-webkit-outer-spin-button {
         .planPrice {
           .planPriceAmount {
             span {
-              font-size: 64px;
+              font-size: 40px;
             }
           }
         }
@@ -6496,6 +6550,10 @@ input[type="number"]::-webkit-outer-spin-button {
 
           .planPrice {
             height: 90px;
+          }
+
+          .planDescription {
+            padding: unset;
           }
         }
       }
@@ -6775,6 +6833,10 @@ input[type="number"]::-webkit-outer-spin-button {
 
   .searchFormMain {
     width: 300px !important;
+  }
+
+  .newThemeRadio {
+    padding-left: 90px;
   }
 }
 
@@ -7463,9 +7525,6 @@ input[type="number"]::-webkit-outer-spin-button {
       @include align-items(flex-start);
 
       .moodText {
-        max-width: 330px;
-        width: 100%;
-        margin: initial;
         text-align: left;
 
         h2 {
@@ -7485,7 +7544,6 @@ input[type="number"]::-webkit-outer-spin-button {
 
       .MoodFilterDropdown {
         display: block;
-        max-width: 330px;
         width: 100%;
         margin: 20px 0 0;
       }
@@ -8278,7 +8336,7 @@ ul.pagination {
     letter-spacing: -0.4px;
     color: $middleGrey;
     padding-inline: 20px 50px;
-    padding-block: 13px 10px;
+    padding-block: 10px 10px;
     border: 1px solid $grey-border;
 
     &:focus {
