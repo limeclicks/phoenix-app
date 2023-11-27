@@ -36,12 +36,12 @@ import mood1 from "../images/mood1.png";
 import mood2 from "../images/mood2.png";
 import mood3 from "../images/mood3.jpg";
 import mood4 from "../images/mood4.jpg";
-import curveGrey from "../images/top-curve-brown.png"
-import trending from "../images/trending.jpg"
-import artist from "../images/artist.jpeg"
-import arrowsSlide from "../images/arrows-slide.png"
-import fire from "../images/3d-fire.png"
-import stars from "../images/3d-stars.png"
+import curveGrey from "../images/top-curve-brown.png";
+import trending from "../images/trending.jpg";
+import artist from "../images/artist.jpeg";
+import arrowsSlide from "../images/arrows-slide.png";
+import fire from "../images/3d-fire.png";
+import stars from "../images/3d-stars.png";
 import testimonialAvatar from "../images/avatar.png";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
@@ -76,7 +76,7 @@ const images = [
   slick011,
   slick012,
   slick013,
-  slick014,
+  slick014
 ];
 
 function toggleClass(e: {
@@ -119,14 +119,14 @@ const Home: NextPage = () => {
     { id: 3, value: "Bluegras" },
     { id: 4, value: "Blues" },
     { id: 5, value: "Cajun" },
-    { id: 6, value: "Electronic" },
+    { id: 6, value: "Electronic" }
   ];
   let vocalsArray = [
     { id: 1, value: "A Cappella" },
     { id: 2, value: "Background" },
     { id: 3, value: "Choral" },
     { id: 4, value: "Female" },
-    { id: 5, value: "Male" },
+    { id: 5, value: "Male" }
   ];
 
   const [step1, setStep1] = useState("");
@@ -211,10 +211,10 @@ const Home: NextPage = () => {
     responsive: [
       { breakpoint: 1200, settings: { slidesToShow: 5, slidesToScroll: 2 } },
       { breakpoint: 768, settings: { slidesToShow: 3 } },
-      { breakpoint: 550, settings: { slidesToShow: 1, centerPadding: "70px" } },
+      { breakpoint: 550, settings: { slidesToShow: 1, centerPadding: "70px" } }
     ],
     beforeChange: (current: any, next: SetStateAction<number>) =>
-      setImageIndex(next),
+      setImageIndex(next)
   };
   var settings = {
     // infinite: true,
@@ -227,8 +227,8 @@ const Home: NextPage = () => {
     responsive: [
       { breakpoint: 550, settings: { slidesToShow: 1 } },
       { breakpoint: 768, settings: { slidesToShow: 2 } },
-      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } },
-    ],
+      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } }
+    ]
   };
   var settings3 = {
     speed: 500,
@@ -241,8 +241,8 @@ const Home: NextPage = () => {
       { breakpoint: 476, settings: { slidesToShow: 2 } },
       { breakpoint: 550, settings: { slidesToShow: 2 } },
       { breakpoint: 768, settings: { slidesToShow: 2 } },
-      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } },
-    ],
+      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } }
+    ]
   };
 
   const handleSearchCatalog = async () => {
@@ -263,20 +263,20 @@ const Home: NextPage = () => {
     superLargeDesktop: {
       // the naming can be any, depends on you.
       breakpoint: { max: 4000, min: 3000 },
-      items: 5,
+      items: 5
     },
     desktop: {
       breakpoint: { max: 3000, min: 1024 },
-      items: 3,
+      items: 3
     },
     tablet: {
       breakpoint: { max: 1024, min: 464 },
-      items: 2,
+      items: 2
     },
     mobile: {
       breakpoint: { max: 464, min: 0 },
-      items: 1,
-    },
+      items: 1
+    }
   };
 
   const handleGenreChange = async (e) => {
@@ -332,8 +332,9 @@ const Home: NextPage = () => {
           <div className="fixed-container">
             <h1>Find & easily license great music.</h1>
             <p>
-            Bring your visions to life with access to over 100,000 songs and sound effects used by the world’s biggest brands, influencers
-             and top Hollywood studios. Your musical journey awaits.  
+              Bring your visions to life with access to over 100,000 songs and
+              sound effects used by the world’s biggest brands, influencers and
+              top Hollywood studios. Your musical journey awaits.
             </p>
             <div>
               <LinkSearch />
@@ -364,15 +365,18 @@ const Home: NextPage = () => {
               <div className="moodText">
                 <h2>Curated Playlists</h2>
                 <p>
-                  Flip through some of our most popular playlists to listen to the
-                  high-quality tracks we offer.
+                  Flip through some of our most popular playlists to listen to
+                  the high-quality tracks we offer.
                 </p>
               </div>
               <div className="moodFilters hideOntablet">
                 {/* <Link legacyBehavior href="/playlist/creatorKits">
                   <a className="btn btnMainOutline">Creator Kits</a>
                 </Link> */}
-                <Link href="/playlists/list/mood" className="btn btnMainOutline">
+                <Link
+                  href="/playlists/list/mood"
+                  className="btn btnMainOutline"
+                >
                   Moods
                 </Link>
                 <Link
@@ -400,7 +404,7 @@ const Home: NextPage = () => {
                             `/playlists/list/${event.target.value}`,
                             undefined,
                             {
-                              shallow: true,
+                              shallow: true
                             }
                           );
                         }
@@ -486,7 +490,7 @@ const Home: NextPage = () => {
                           style={{
                             height: "275px",
                             maxWidth: "100%",
-                            minHeight: "100%",
+                            minHeight: "100%"
                           }}
                         />
                       </div>
@@ -496,18 +500,18 @@ const Home: NextPage = () => {
                 );
               })}
             </Carousel>
-        </div>
-        <div className="ViewPlaylist">
-          <Link href="/playlists/list/all" className="btn btnMainLarge">
-            View All Playlists
-          </Link>
-        </div>
+          </div>
+          <div className="ViewPlaylist">
+            <Link href="/playlists/list/all" className="btn btnMainLarge">
+              View All Playlists
+            </Link>
+          </div>
         </div>
       </section>
 
       <section className="trendingSection">
         <div className="curveUp">
-          <Image src={curveGrey} alt="curve-brown"/>
+          <Image src={curveGrey} alt="curve-brown" />
         </div>
         <div className="fixed-container">
           <div className="row">
@@ -515,17 +519,25 @@ const Home: NextPage = () => {
               <div className="textContent">
                 <h1>Every song has a story, together, we bring them to life</h1>
                 <span></span>
-                <p>Dive into a world where music truly matters. Our artists boast millions of streams
-                across TikTok, Spotify, and YouTube, capturing the pulse of today&#39;s trends. This isn&#39;t stock music; it&#39;s a high-quality,
-                    emotive powerhouse designed to elevate your creative vision. Check out our “Trending & Viral” playlist to hear the latest.</p>
-                <button className="btn">
+                <p>
+                  Dive into a world where music truly matters. Our artists boast
+                  millions of streams across TikTok, Spotify, and YouTube,
+                  capturing the pulse of today&#39;s trends. This isn&#39;t
+                  stock music; it&#39;s a high-quality, emotive powerhouse
+                  designed to elevate your creative vision. Check out our
+                  “Trending & Viral” playlist to hear the latest.
+                </p>
+                <Link
+                  href="/playlist/all/64e644b7bc4be85e8b483f8f"
+                  className="btn"
+                >
                   Explore _____ in our catalogue
-                </button>
+                </Link>
               </div>
             </div>
             <div className="col-md-12 col-lg-6 col-two">
               <div className="imgDiv">
-                <Image src={trending} alt="trending"/>
+                <Image src={trending} alt="trending" />
               </div>
             </div>
           </div>
@@ -533,28 +545,30 @@ const Home: NextPage = () => {
       </section>
 
       <section className="featureArtistSection">
-          <div className="container-fluid">
-            <div className="row">
-              <div className="col-lg-6 p-0">
-                <div className="imgDiv">
-                      <Image src={artist} alt="artist" className="imgArtist"/>
-                      <Image src={arrowsSlide} alt="arrows" className="imgArrows"/>
-                </div>
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-lg-6 p-0">
+              <div className="imgDiv">
+                <Image src={artist} alt="artist" className="imgArtist" />
+                <Image src={arrowsSlide} alt="arrows" className="imgArrows" />
               </div>
-              <div className="col-lg-6 p-0">
-                <div className="textContent">
-                      <Image src={fire} alt="fire" className="imgFire"/>
-                      <h1>Featured Artists</h1>
-                      <span className="blueBar"></span>
-                      <p>Artists are the heartbeat of Audiosocket. Every strum, beat, rhyme, and melody is
-                         our lifeblood, igniting creativity and connection. Join us in celebrating and supporting the diverse voices behind the sounds.</p>
-                      <button className="btn">
-                        Dive Deeper
-                      </button>
-                </div>
+            </div>
+            <div className="col-lg-6 p-0">
+              <div className="textContent">
+                <Image src={fire} alt="fire" className="imgFire" />
+                <h1>Featured Artists</h1>
+                <span className="blueBar"></span>
+                <p>
+                  Artists are the heartbeat of Audiosocket. Every strum, beat,
+                  rhyme, and melody is our lifeblood, igniting creativity and
+                  connection. Join us in celebrating and supporting the diverse
+                  voices behind the sounds.
+                </p>
+                <button className="btn">Dive Deeper</button>
               </div>
             </div>
           </div>
+        </div>
       </section>
 
       <section className="howToUse">
@@ -562,7 +576,10 @@ const Home: NextPage = () => {
           <h2>Learn how to use our search tools to find tracks quickly.</h2>
           <div className="tabsContainer">
             <div className="tabs">
-              <div className="tab rounded-top-left tabSelected" onClick={toggleClass}>
+              <div
+                className="tab rounded-top-left tabSelected"
+                onClick={toggleClass}
+              >
                 <div className="tabImg">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -672,7 +689,7 @@ const Home: NextPage = () => {
                       <h5>Step 1 :</h5>
 
                       <p className="stepsLabel">
-                          Select Genre : <span>{genre}</span>
+                        Select Genre : <span>{genre}</span>
                       </p>
                     </div>
                     <div className="stepContent selectOption">
