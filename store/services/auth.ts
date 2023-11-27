@@ -116,9 +116,8 @@ export const updatePassword = createAsyncThunk(
 )
 
 export const validateEmail =  async (email: string) => {
-  console.log("email::::", email);
   try {
-    await baseAxios.post('http://localhost:3000/check_email', {
+    await baseAxios.post('/check_email', {
         email
     });
   

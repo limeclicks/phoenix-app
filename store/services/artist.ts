@@ -48,7 +48,6 @@ export const getPublishers = createAsyncThunk(
   'artist/getPublishers',
   async (user, thunkAPI) => {
     const response = await baseAxios.get('/users/publishers');
-
     return response.data;
   }
 )
@@ -124,6 +123,7 @@ export const addMusicAlbum = createAsyncThunk(
   async (body: any, thunkAPI) => {
     // @ts-ignore
     const response = await baseAxios.post(`/users/album`, body);
+    thunkAPI.dispatch(fireResetForm());
     thunkAPI.dispatch(getAllAlbum());
     return response.data;
   }
@@ -134,6 +134,7 @@ export const updateMusicAlbum = createAsyncThunk(
   async (body: any, thunkAPI) => {
     // @ts-ignore
     const response = await baseAxios.patch(`/users/album/${body._id}`, body);
+    thunkAPI.dispatch(fireResetForm());
     thunkAPI.dispatch(getAllAlbum());
     return response.data;
   }

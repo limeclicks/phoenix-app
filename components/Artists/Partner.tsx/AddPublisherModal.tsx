@@ -22,7 +22,7 @@ const AddPublisherModal = () => {
 
   useEffect(() => {
     if(publisherUpdateId) {
-      const publisher: any = user?.publishers.find((c: any) => publisherUpdateId === c?._id);
+      const publisher: any = user?.publishers.find((c: any) => publisherUpdateId === c?.publisherId);
       const proIsOther = proOptions.filter(p => p.value === publisher.pro);
       collaboratorForm.setFieldsValue({
         pro: proIsOther.length > 0 ? publisher.pro : 'Other',

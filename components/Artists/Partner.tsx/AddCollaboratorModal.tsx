@@ -27,17 +27,18 @@ const AddCollaboratorModal = () => {
     if(updateId) {
       const collaborators: any = user?.collaborators.find((c: any) => updateId === c?.collaborator?._id);
       const collaborator = collaborators?.collaborator;
-      const proIsOther = proOptions.filter(p => p.value === collaborator.pro);
+      const invite = collaborators?.invite;
+      const proIsOther = proOptions.filter(p => p.value === invite.pro);
       collaboratorForm.setFieldsValue({
-        pro: proIsOther.length > 0 ? collaborator.pro : 'Other',
+        pro: proIsOther.length > 0 ? invite.pro : 'Other',
         pro_name: proIsOther.length > 0 ? proIsOther[0].value : '',
         firstName: collaborator.firstName,
         lastName: collaborator.lastName,
-        canModify: collaborator.canModify,
-        shouldAgree: collaborator.shouldAgree,
+        canModify: invite.canModify,
+        shouldAgree: invite.shouldAgree,
         otherName: collaborator.otherName,
         hasOtherName: collaborator.hasDifferentName,
-        cpi: collaborator.cpi,
+        cpi: invite.cpi,
         email: collaborator.email
       })
     }
@@ -46,7 +47,6 @@ const AddCollaboratorModal = () => {
   const onAddCollaborator = () => {
     collaboratorForm.validateFields().then(values => {
       const body = {...values, role: 'collaborator', artistId: user?._id, hasDifferentName: hasOtherName, shouldAgree, canModify }
-      console.log("body------->", body);
       if(values.pro === 'Other') {
         body.pro = values.pro_name
       }
