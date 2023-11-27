@@ -44,7 +44,6 @@ const FileInput: React.FC<FileInputProps> = ({ onFileUploaded }) => {
       <Input
         placeholder="Upload Audio File"
         value={file?.name || ''}
-        onClick={() => document.querySelector('.ant-upload input')?.click()}
         readOnly
         style={{ width: '100%' }}
         addonAfter={
