@@ -17,7 +17,6 @@ const Search = ({ searchQuery, setSearchQuery, performSearch }) => {
         value={searchQuery}
         style={{
           backgroundColor: "rgb(49, 52, 56)",
-          borderColor: "rgb(110, 115, 119)",
         }}
       />
       <Button
