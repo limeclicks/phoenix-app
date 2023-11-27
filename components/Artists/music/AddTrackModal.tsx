@@ -8,21 +8,8 @@ import { addMusicAlbum, updateMusicAlbum, uploadArtworkImage } from '../../../st
 import { uniqueId } from 'lodash';
 import dayjs from 'dayjs';
 import ConditionallyRender from '../../General/ConditionallyRender';
+import FileInput from './trackUploader';
 
-const data = [
-  {
-    title: 'Ant Design Title 1',
-  },
-  {
-    title: 'Ant Design Title 2',
-  },
-  {
-    title: 'Ant Design Title 3',
-  },
-  {
-    title: 'Ant Design Title 4',
-  },
-];
 
 const AddTrackModal = () => {
   const [defaultArtwork, setDefaultArtwork] = useState<Array<UploadFile>>();
@@ -65,7 +52,6 @@ const AddTrackModal = () => {
   }, [cover]);
 
  
-
   const onAddMusicAlbum = () => {
     form.validateFields().then(values => {
       const body = {
@@ -146,6 +132,18 @@ const AddTrackModal = () => {
         }
       >
         <Form className="profile-form-vertical" name='add-collaborator-form' form={form} layout='vertical' style={{ maxHeight: 550, overflow: "scroll" }}>
+          <Form.Item
+           name="musicFile"
+           rules={[
+             {
+               required: true ,
+               message: "Music Track is required",
+             },
+           ]}
+           label={`Select Music`}
+           hasFeedback>
+            <FileInput/>
+          </Form.Item>
           <Form.Item
             name="title"
             rules={[
