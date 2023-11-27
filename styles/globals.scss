@@ -69,6 +69,10 @@ ol {
   list-style: none;
 }
 
+.bg-none {
+  background: none !important;
+}
+
 @mixin scrollbar {
   &::-webkit-scrollbar-track {
     -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
@@ -5471,6 +5475,10 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .curatedPlaylistGlobal {
+  form {
+    margin-right: 0px !important;
+  }
+
   .mobileFilters {
     width: calc(100vw - 40px);
     margin-top: 20px;
@@ -8891,14 +8899,13 @@ ul.pagination {
     color: #fff;
     font-weight: 400;
     width: 100%;
-    padding-inline: 15px;
     margin-inline: auto;
     margin-bottom: 20px;
   }
 
   .filterBar {
     background-color: #313438;
-    max-width: 576px;
+    // max-width: 576px;
     width: 100%;
     border-radius: 29px;
     padding-inline: 11px;
@@ -8930,6 +8937,10 @@ ul.pagination {
       padding-left: 8px !important;
     }
   }
+}
+
+.playlistsMoodSlider {
+  padding: 40px 0 40px !important;
 }
 
 .ant-collapse-content-box {
