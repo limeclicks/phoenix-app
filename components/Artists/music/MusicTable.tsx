@@ -3,11 +3,12 @@ import { Button, Popconfirm, Space, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
-import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
 import { useDispatch } from 'react-redux';
-import { setShowAddMusicModal, setShowCollaboratorModal, setUpdateId } from '../../../store/artistSlice';
-import { deleteAlbum, deleteCollaborator } from '../../../store/services/artist';
+import { setShowAddMusicModal, setUpdateId } from '../../../store/artistSlice';
+import { deleteAlbum } from '../../../store/services/artist';
 import dayjs from 'dayjs';
+import { useRouter } from 'next/router';
 
 interface DataType {
   name: string;
@@ -19,6 +20,7 @@ interface DataType {
 }
 
 const MusicTable: React.FC = () => {
+  const router = useRouter();
   const { user } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
@@ -53,6 +55,7 @@ const MusicTable: React.FC = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
+          <Button onClick={() => router.push('/artists/tracks')} icon={<EyeOutlined />}></Button>
           <Button onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
           <Popconfirm
             title="Delete this album"
