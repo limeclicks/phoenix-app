@@ -229,7 +229,7 @@ const AddTrackModal = () => {
               }
             </div>
           </ConditionallyRender>
-          <Form.Item>
+          <Form.Item className='pt-3'>
             <Row gutter={12}>
               <Col span={16}>
                 Does this track have lyrics?

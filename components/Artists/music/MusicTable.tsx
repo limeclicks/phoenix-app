@@ -26,7 +26,7 @@ const MusicTable: React.FC = () => {
   const [data, setData] = useState<any>();
 
   useEffect(() => {
-    if(user?.musicAlbums && user.musicAlbums.length > 0) {
+    if(user?.musicAlbums) {
       setData(user?.musicAlbums)
     }
   }, [user?.musicAlbums])
