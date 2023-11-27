@@ -564,7 +564,12 @@ const Home: NextPage = () => {
                   connection. Join us in celebrating and supporting the diverse
                   voices behind the sounds.
                 </p>
-                <button className="btn">Dive Deeper</button>
+                <Link
+                  href='/search?query=[{"SFXcount":0,"_id":"63e4bbe6b05506976ec4a22d","key":"REYNA","value":"reyna","type":"performedBy","count":20,"meta":[],"__v":0}]&sort={"featured":-1,"createdAt":-1}'
+                  className="btn"
+                >
+                  Dive Deeper
+                </Link>
               </div>
             </div>
           </div>
