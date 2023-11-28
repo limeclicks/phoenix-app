@@ -241,7 +241,7 @@ const ProfileInfo = () => {
               initialValue={"United States"}
               hasFeedback
               >
-              <Select  options={countries} />
+              <Select showSearch  options={countries} />
             </Form.Item>
           </Col>
           {/* <Col span={12}>

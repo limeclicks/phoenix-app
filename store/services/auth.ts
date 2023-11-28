@@ -126,3 +126,13 @@ export const validateEmail =  async (email: string) => {
     return false;
   }
 }
+
+export const validateEmailUniqueness = async (_, email: string): Promise<boolean> => {
+  const valid = await validateEmail(email);
+
+  if (!valid) {
+    return Promise.reject('');
+  }
+
+  return Promise.resolve(true);
+};

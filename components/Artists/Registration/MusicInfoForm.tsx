@@ -1,6 +1,5 @@
 import React from "react";
-import { Row, Col, Form, Input, Button, Space } from "antd";
-import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
+import { Row, Col, Form, Input, Space } from "antd";
 import { regex } from "../../../utils/helpers";
 
 const MusicInfoForm = () => {
@@ -23,13 +22,22 @@ const MusicInfoForm = () => {
                       name={[field.name, "text"]}
                       rules={[
                         {
-                          required: true,
-                          message: `Track Link ${index + 1} Required`
-                        },
-                        {
                           pattern: regex.linkValidationRegex,
                           message: 'Link is not valid'
-                        }
+                        },
+                        ({ getFieldValue }) => ({
+                          validator: (_, value) => {
+                            const validatorArray = getFieldValue('tracks').filter((track) => track.text === value);
+                            
+                            if(!value) {
+                              return Promise.reject(`Track Link ${index + 1} Required`)
+                            } else if(value && validatorArray.length > 1) {
+                              return Promise.reject("Track already added")
+                            } else {
+                              return Promise.resolve();
+                            }
+                          }
+                        })
                       ]}
                       label={`Track Link ${index + 1}`}
                     >

@@ -111,7 +111,6 @@ const AddTrackModal = () => {
   const selectedPublisher = useMemo(() =>  publisherOptions?.filter((c: any) => publisherValues?.includes(c.value)), [publisherValues])
   const selectedCollaborator = useMemo(() =>  collaboratorOptions?.filter((c: any) => collaboratorValues?.includes(c.value)), [collaboratorValues])
 
-  console.log("value::",  collaboratorValues)
 
   return (
     <Modal
@@ -123,10 +122,10 @@ const AddTrackModal = () => {
         footer={
           <div style={{ width: '100%', paddingTop: 10 }}>
             <Button onClick={closeMusicModal} type='text' style={{ width: '45%' }}>
-              Cancel
+              Save as Draft
             </Button>
             <Button disabled={loading} loading={loading} onClick={onAddMusicAlbum} type='primary' style={{ width: '45%' }}>
-              { updateId ? 'Update Track' : 'Add new Track' }
+              { updateId ? 'Update Track' : 'Submit For Classification' }
             </Button>
           </div>
         }
@@ -242,24 +241,18 @@ const AddTrackModal = () => {
               </Col>
             </Row>
           </Form.Item>
-          <Form.Item>
-          <Checkbox >Explicit Track</Checkbox>
-          <Checkbox >Public Domain</Checkbox>
-          </Form.Item>
-          <Form.Item
-            label="Track"
-            name="track"
-            help="Select file (WAV or AIFF)*"
-            hasFeedback
-          >
-            <UploadImage
-              form={form}
-              name={"cover"}
-              handleUpload={uploadArtwork}
-              initialValue={defaultArtwork}
-              description={''}
-            />
-          </Form.Item>
+          <Row>
+            <Col span={8}>
+              <Form.Item>
+                <Checkbox >Explicit Track</Checkbox>
+              </Form.Item>
+            </Col>
+            <Col span={8}>
+            <Form.Item>
+              <Checkbox >Public Domain</Checkbox>
+            </Form.Item>
+            </Col>
+          </Row>
         </Form>
       </Modal>
   )
