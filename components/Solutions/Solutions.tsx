@@ -23,7 +23,7 @@ const Solutions = () => {
         <h1>Solutions tailored to you</h1>
 
         <div className="row">
-          <div className="col-lg-4">
+          <div className="col-xs-6 col-sm-6 col-lg-4">
             <div className="audioItem">
               <div className="imgDiv">
                 <Image src={audioSocket} alt="audioSocket" />
@@ -39,7 +39,7 @@ const Solutions = () => {
               </div>
             </div>
           </div>
-          <div className="col-lg-4">
+          <div className="col-xs-6 col-sm-6 col-lg-4">
             <div className="audioItem">
               <div className="imgDiv">
                 <Image src={asx} alt="asx" />
@@ -62,7 +62,7 @@ const Solutions = () => {
               </div>
             </div>
           </div>
-          <div className="col-lg-4">
+          <div className="col-xs-6 col-sm-6 col-lg-4">
             <div className="audioItem">
               <div className="imgDiv">
                 <Image src={maas} alt="maas" className="maas-img" />
