@@ -34,8 +34,8 @@ const CollaboratorsTable: React.FC = () => {
         return {
           _id: collaborator?._id,
           name: collaborator?.firstName + " " + collaborator?.lastName,
-          pro: collaborator?.pro,
-          cpi: collaborator?.cpi,
+          pro: invite?.pro,
+          cpi: invite?.cpi,
           status: invite?.status,
           permissions: collaborator?.canModify ? "read, write" : "read",
           inviteId: invite?._id

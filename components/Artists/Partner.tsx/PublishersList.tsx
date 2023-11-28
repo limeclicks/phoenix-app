@@ -38,13 +38,13 @@ const PublishersList: React.FC = () => {
               <h6 style={{ marginBottom: 0}}>{`${item.firstName} ${item.lastName}` }</h6>
             </Col>
             <Col span={3}>
-              <Button onClick={() => handleUpdate(item._id)} icon={<EditOutlined />} />
+              <Button onClick={() => handleUpdate(item.publisherId)} icon={<EditOutlined />} />
             </Col>
             <Col span={3}>
             <Popconfirm
               title="Delete this publisher"
               description="Are you sure to delete this publisher?"
-              onConfirm={() => confirm(item._id)}
+              onConfirm={() => confirm(item.publisherId)}
               onCancel={cancel}
               okText="Yes"
               cancelText="No"

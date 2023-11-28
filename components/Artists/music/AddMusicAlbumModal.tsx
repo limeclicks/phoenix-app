@@ -11,10 +11,14 @@ import dayjs from 'dayjs';
 const AddMusicAlbumModal = () => {
   const [defaultArtwork, setDefaultArtwork] = useState<Array<UploadFile>>();
   const { user } = useSelector((state: RootState) => state.auth);
-  const { cover, updateId, showAddMusicModal, loading } = useSelector((state: RootState) => state.artist);
+  const { cover, updateId, showAddMusicModal, loading, resetFormTrigger } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [form] = Form.useForm();
   const { setFieldValue } = form;
+
+  useEffect(() => {
+    form.resetFields();
+  }, [resetFormTrigger]);
 
   useEffect(() => {
     if(updateId) {

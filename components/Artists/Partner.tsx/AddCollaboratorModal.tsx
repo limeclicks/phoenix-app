@@ -7,8 +7,10 @@ import ConditionallyRender from '../../General/ConditionallyRender';
 import { useDispatch } from 'react-redux';
 import { setShowCollaboratorModal, setUpdateId } from '../../../store/artistSlice';
 import proOptions from "../../../utils/pro.json";
+import { validateEmailUniqueness } from '../../../store/services/auth';
 
 const AddCollaboratorModal = () => {
+  const [currentCollaborator, setCurrentCollaborator] = useState<any>();
   const { user } = useSelector((state: RootState) => state.auth);
   const { showCollaboratorModal, loading, updateId, resetFormTrigger } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
@@ -27,17 +29,19 @@ const AddCollaboratorModal = () => {
     if(updateId) {
       const collaborators: any = user?.collaborators.find((c: any) => updateId === c?.collaborator?._id);
       const collaborator = collaborators?.collaborator;
-      const proIsOther = proOptions.filter(p => p.value === collaborator.pro);
+      const invite = collaborators?.invite;
+      const proIsOther = proOptions.filter(p => p.value === invite.pro);
+      setCurrentCollaborator(collaborator);
       collaboratorForm.setFieldsValue({
-        pro: proIsOther.length > 0 ? collaborator.pro : 'Other',
+        pro: proIsOther.length > 0 ? invite.pro : 'Other',
         pro_name: proIsOther.length > 0 ? proIsOther[0].value : '',
         firstName: collaborator.firstName,
         lastName: collaborator.lastName,
-        canModify: collaborator.canModify,
-        shouldAgree: collaborator.shouldAgree,
+        canModify: invite.canModify,
+        shouldAgree: invite.shouldAgree,
         otherName: collaborator.otherName,
         hasOtherName: collaborator.hasDifferentName,
-        cpi: collaborator.cpi,
+        cpi: invite.cpi,
         email: collaborator.email
       })
     }
@@ -46,7 +50,6 @@ const AddCollaboratorModal = () => {
   const onAddCollaborator = () => {
     collaboratorForm.validateFields().then(values => {
       const body = {...values, role: 'collaborator', artistId: user?._id, hasDifferentName: hasOtherName, shouldAgree, canModify }
-      console.log("body------->", body);
       if(values.pro === 'Other') {
         body.pro = values.pro_name
       }
@@ -133,6 +136,18 @@ const AddCollaboratorModal = () => {
                   type: "email",
                   message: "E-mail is not valid"
                 },
+                {
+                  validator: (_, value) => {
+                    if (updateId) {
+                      if (value === currentCollaborator?.email) {
+                        return Promise.resolve();
+                      }
+                    }
+
+                    return validateEmailUniqueness(_, value);
+                  },
+                  message: "This email is already associated to an account"
+                }
               ]}
               hasFeedback
             >

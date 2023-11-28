@@ -7,8 +7,10 @@ import ConditionallyRender from '../../General/ConditionallyRender';
 import { useDispatch } from 'react-redux';
 import { setPublisherUpdateId, setShowPublisherModal, setUpdateId } from '../../../store/artistSlice';
 import proOptions from "../../../utils/pro.json";
+import { validateEmailUniqueness } from '../../../store/services/auth';
 
 const AddPublisherModal = () => {
+  const [currentPublisher, setCurrentPublisher] = useState<any>();
   const { user } = useSelector((state: RootState) => state.auth);
   const { showPublisherModal, loading, publisherUpdateId, resetFormTrigger } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
@@ -22,8 +24,9 @@ const AddPublisherModal = () => {
 
   useEffect(() => {
     if(publisherUpdateId) {
-      const publisher: any = user?.publishers.find((c: any) => publisherUpdateId === c?._id);
+      const publisher: any = user?.publishers.find((c: any) => publisherUpdateId === c?.publisherId);
       const proIsOther = proOptions.filter(p => p.value === publisher.pro);
+      setCurrentPublisher(publisher);
       collaboratorForm.setFieldsValue({
         pro: proIsOther.length > 0 ? publisher.pro : 'Other',
         pro_name: proIsOther.length > 0 ? proIsOther[0].value : '',
@@ -47,7 +50,6 @@ const AddPublisherModal = () => {
           id: publisherUpdateId,
           body: body
         }
-
         // @ts-ignore
         dispatch(updateCollaborator(input))
       } else {
@@ -69,7 +71,7 @@ const AddPublisherModal = () => {
 
   return (
     <Modal
-        title="Add Publisher"
+        title={publisherUpdateId ? "Update Publisher" :  "Add Publisher"}
         open={showPublisherModal}
         onOk={onAddCollaborator}
         confirmLoading={false}
@@ -85,7 +87,7 @@ const AddPublisherModal = () => {
           </div>
         }
       >
-        <Form name='add-publisher-form' form={collaboratorForm} layout='vertical' style={{ maxHeight: 550, overflow: "scroll" }}>
+        <Form className="profile-form-vertical" name='add-publisher-form' form={collaboratorForm} layout='vertical' style={{ maxHeight: 550, overflow: "scroll" }}>
           <Form.Item
             name="firstName"
             rules={[
@@ -124,6 +126,18 @@ const AddPublisherModal = () => {
                   type: "email",
                   message: "E-mail is not valid"
                 },
+                {
+                  validator: (_, value) => {
+                    if (publisherUpdateId) {
+                      if (value === currentPublisher?.email) {
+                        return Promise.resolve();
+                      }
+                    }
+
+                    return validateEmailUniqueness(_, value);
+                  },
+                  message: "This email is already associated to an account"
+                }
               ]}
               hasFeedback
             >
