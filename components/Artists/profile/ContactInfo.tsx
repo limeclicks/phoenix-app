@@ -60,10 +60,6 @@ const ContactInfo = () => {
     form.setFieldValue('postal', '');
   }
 
-  const handleSearch = (text:string) => {
-    console.log('search::::', text);
-  }
-
   return (
     <Form
       form={form}
@@ -116,7 +112,7 @@ const ContactInfo = () => {
               ]}
               hasFeedback
               >
-              <Select onSearch={handleSearch} onSelect={(v) => handleCountrySelect(v)}  options={countries} />
+              <Select showSearch onSelect={(v) => handleCountrySelect(v)}  options={countries} />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -131,7 +127,7 @@ const ContactInfo = () => {
               ]} 
               hasFeedback
             >
-              <Select filterOption={false} onSelect={v => handleStateSelect(v)} options={states} />
+              <Select showSearch  onSelect={v => handleStateSelect(v)} options={states} />
             </Form.Item>
           </Col>
         </Row>

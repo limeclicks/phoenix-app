@@ -7,8 +7,10 @@ import ConditionallyRender from '../../General/ConditionallyRender';
 import { useDispatch } from 'react-redux';
 import { setShowCollaboratorModal, setUpdateId } from '../../../store/artistSlice';
 import proOptions from "../../../utils/pro.json";
+import { validateEmailUniqueness } from '../../../store/services/auth';
 
 const AddCollaboratorModal = () => {
+  const [currentCollaborator, setCurrentCollaborator] = useState<any>();
   const { user } = useSelector((state: RootState) => state.auth);
   const { showCollaboratorModal, loading, updateId, resetFormTrigger } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
@@ -29,6 +31,7 @@ const AddCollaboratorModal = () => {
       const collaborator = collaborators?.collaborator;
       const invite = collaborators?.invite;
       const proIsOther = proOptions.filter(p => p.value === invite.pro);
+      setCurrentCollaborator(collaborator);
       collaboratorForm.setFieldsValue({
         pro: proIsOther.length > 0 ? invite.pro : 'Other',
         pro_name: proIsOther.length > 0 ? proIsOther[0].value : '',
@@ -133,6 +136,18 @@ const AddCollaboratorModal = () => {
                   type: "email",
                   message: "E-mail is not valid"
                 },
+                {
+                  validator: (_, value) => {
+                    if (updateId) {
+                      if (value === currentCollaborator?.email) {
+                        return Promise.resolve();
+                      }
+                    }
+
+                    return validateEmailUniqueness(_, value);
+                  },
+                  message: "This email is already associated to an account"
+                }
               ]}
               hasFeedback
             >
