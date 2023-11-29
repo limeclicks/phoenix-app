@@ -6591,7 +6591,7 @@ input[type="number"]::-webkit-outer-spin-button {
       gap: 40px;
 
       .plan {
-        max-width: 335px;
+        max-width: 315px;
         margin-bottom: 45px;
         padding: 60px 20px 50px;
 
@@ -6912,7 +6912,7 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .searchFormMain {
-    width: 340px !important;
+    width: 322px !important;
 
     .form-control {
       padding-left: 10px;
@@ -8547,6 +8547,75 @@ ul.pagination {
     font-size: 12px;
   }
 }
+
+// extra small screen below 350px
+@media #{$phone-xs} {
+  .heroSection .heroContent h1 {
+    font-size: 24px;
+  }
+
+  .searchFormMain {
+    width: auto !important;
+  }
+
+  .brandsStrip img {
+    width: 40%;
+  }
+
+  .moodSlider .ViewPlaylist .btn {
+    font-size: 16px;
+  }
+
+  .howToUse {
+    .stepContent {
+      .roundedForm {
+        min-width: auto !important;
+      }
+    }
+
+    .tabsContent .tabsInnerContent {
+      h5 {
+        font-size: 11px !important;
+      }
+
+      .stepsLabel {
+        font-size: 10px !important;
+      }
+
+      .stepsWrapper .stepSection {
+        gap: 24px;
+      }
+    } 
+
+    .newThemeRadio {
+      padding-left: 65px;
+    }
+  }
+
+  .trendingSection .textContent a {
+    font-size: 16px;
+  }
+
+  .SolutionSection .audioItem .imgDiv {
+    img, .maas-img {
+      height: 46%;
+    }
+  } 
+
+  .pricing .pricingPlans .plan {
+    max-width: 270px;
+    width: 100%;
+  }
+
+  .pricing .pricingPlans .plan .PlanBtnContainer .btn {
+    font-size: 12px;
+  }
+
+  .pricing .singleEnerprise .enterprises .PlanBtnContainer .btn {
+    width: auto;
+  }
+}
+
 @media #{$phone-port-mid} {
   .w-100 > span {
     font-size: 11px;
