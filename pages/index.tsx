@@ -543,8 +543,10 @@ const Home: NextPage = () => {
           <div className="row">
             <div className="col-lg-6 p-0">
               <div className="imgDiv">
-                <Image src={artist} alt="artist" className="imgArtist" />
+                <Image src={artist} alt="artist" className="imgArtistMob" />
+                <div className="artists-area">
                 <Image src={arrowsSlide} alt="arrows" className="imgArrows" />
+                </div>
               </div>
             </div>
             <div className="col-lg-6 p-0">

@@ -3613,19 +3613,27 @@ hr {
 
 /***************** Feature Artist *************/
 .featureArtistSection {
+  .artists-area {
+    background: url("../images/artist.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+  }
+
+  .imgArtistMob {
+    display: none;
+  }
+
   .imgDiv {
     position: relative;
-    
-    .imgArtist {
-      width: 100%;
-      height: 100%;
-    }
+    height: 100%;
 
     .imgArrows {
       position: absolute;
       right: 0px;
       height: 100%;
-      width: 10%;
+      width: 100px;
     }
   }
 
@@ -3633,13 +3641,17 @@ hr {
       position: relative;
       background-color: #C1D72D;
       height: 100%;
+      height: 100%;
       padding-left: 20px;
+      padding-bottom: 80px;
 
       .imgFire {
         position: absolute;
-        top: -78px;
-        right: 218px;
+        top: -65px;
+        right: 245px;
         transform: rotate(11deg);
+        width: 225px;
+        height: 207px;
       }
 
       h1 {
@@ -3674,33 +3686,6 @@ hr {
         font-weight: 600;
         background-color: #C1D72D;
       }
-  }
-}
-
-@media screen and (max-width: 1600px) {
-  .featureArtistSection {
-    .imgDiv {
-      .imgArrows {
-        display: none;
-      }
-    }
-
-    .textContent {
-      padding-bottom: 50px;
-
-      .imgFire {
-        display: none;
-      }
-
-      h1 {
-        padding-top: 50px;
-        font-size: 36px;
-      }
-
-      p {
-        padding-right: 20px;
-      }
-    }
   }
 }
 
@@ -6170,6 +6155,41 @@ input[type="number"]::-webkit-outer-spin-button {
     .staffWrapper {
       grid-template-columns: repeat(4, 1fr);
       grid-gap: 20px;
+    }
+  }
+
+  .featureArtistSection {
+    .artists-area {
+      background: none;
+    }
+
+    .imgArtistMob {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .imgDiv {
+      .imgArrows {
+        display: none;
+      }
+    }
+
+    .textContent {
+      padding-bottom: 50px;
+
+      .imgFire {
+        display: none;
+      }
+
+      h1 {
+        padding-top: 50px;
+        font-size: 36px;
+      }
+
+      p {
+        padding-right: 20px;
+      }
     }
   }
 
