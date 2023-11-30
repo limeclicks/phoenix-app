@@ -2,8 +2,6 @@ import { InboxOutlined, PlusOutlined } from "@ant-design/icons";
 import { Modal, UploadFile, Upload, Input, Space, Spin, Button } from "antd";
 import type { UploadProps } from "antd";
 import { RcFile } from "antd/es/upload/interface";
-import { uniqueId } from "lodash";
-import NextImage from "next/image";
 import React, { useEffect, useState } from "react";
 import ConditionallyRender from "./ConditionallyRender";
 
@@ -164,6 +162,9 @@ const UploadImage = ({
       >
         { !multiple && fileList.length === 1 ? null : uploadButton}
       </Upload>
+         <Modal open={previewOpen} title={previewTitle} footer={null} onCancel={handleCancel}>
+        <img alt="example" style={{ width: '100%' }} src={previewImage} />
+      </Modal>
     </ConditionallyRender>
   );
 };

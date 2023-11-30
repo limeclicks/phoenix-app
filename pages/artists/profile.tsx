@@ -63,7 +63,7 @@ const Profile = () => {
     {
       key: ProfileTabs.Contact,
       label: 'Contact Info',
-      children: <ContactInfo />,
+      children: <ContactInfo activeTab={activeTab}/>,
     },
     {
       key: ProfileTabs.Payment,

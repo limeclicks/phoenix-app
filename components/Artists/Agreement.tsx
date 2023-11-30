@@ -52,7 +52,7 @@ const Agreement = () => {
         <div className="mt-5 mb-5">
           <Row justify={'center'}>
             <Col>
-              <Button onClick={() => changeAgreementStatus('declined')} type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black'}}>
+              <Button onClick={() => changeAgreementStatus('declined')} type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black'}}>
                 Decline
               </Button>
             </Col>

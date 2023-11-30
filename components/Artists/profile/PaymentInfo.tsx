@@ -71,7 +71,7 @@ const PaymentInfo = () => {
           rules={[
             {
               required: true,
-              message: "Payee nname is required",
+              message: "Payee name is required",
             },
           ]}
           label={`Payee Name`}
