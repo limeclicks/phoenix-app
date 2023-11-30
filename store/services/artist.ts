@@ -113,8 +113,32 @@ export const uploadArtworkImage = createAsyncThunk(
   'artist/uploadArtworkImage',
   async (file: any, thunkAPI) => {
     // @ts-ignore
+    const upload = await uploader('albums/tracks', file, 'artist')
+    return upload
+  }
+)
+
+export const uploadTrackAsync = createAsyncThunk(
+  'artist/uploadTrack',
+  async (file: any, thunkAPI) => {
+    // @ts-ignore
     const upload = await uploader('albumArtwork', file, 'artist')
     return upload
+  }
+)
+
+export const saveTrackAsync = createAsyncThunk(
+  'artist/saveTrack',
+  async (body: any, thunkAPI) => {
+    // @ts-ignore
+    return body
+  }
+)
+
+export const deleteTrackAsync = createAsyncThunk(
+  'artist/DeleteTrack',
+  async (trackId: string, thunkAPI) => {
+    return trackId;
   }
 )
 

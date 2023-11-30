@@ -1,5 +1,7 @@
 import { PayloadAction, createSlice, isAnyOf } from "@reduxjs/toolkit";
-import { addCollaborator, addMusicAlbum, sendfollowUpEmail, updateCollaborator, updateMusicAlbum, uploadAdditionalImages, uploadArtworkImage, uploadBannerImage, uploadProfileImage } from "./services/artist";
+import { addCollaborator, addMusicAlbum, sendfollowUpEmail, updateCollaborator,
+   updateMusicAlbum, uploadAdditionalImages, uploadArtworkImage, uploadBannerImage, 
+   uploadProfileImage, uploadTrackAsync, saveTrackAsync, deleteTrackAsync } from "./services/artist";
 import { updateArtistProfile } from "./services/auth";
 
 export enum ProfileTabs {
@@ -23,6 +25,9 @@ interface IArtist {
   sendingFollowUp: boolean;
   resetFormTrigger: number;
   showAddTrackModal: boolean;
+  track: string;
+  trackUploading: boolean;
+  trackList: Array<Object>;
 }
 
 const initialState: IArtist = {
@@ -39,7 +44,10 @@ const initialState: IArtist = {
   sendingFollowUp: false,
   resetFormTrigger: 1,
   cover: '',
-  showAddTrackModal: false
+  showAddTrackModal: false,
+  track: '',
+  trackUploading: false,
+  trackList: []
 }
 const artistSlice = createSlice({
   name: 'artistSlice',
@@ -169,6 +177,28 @@ const artistSlice = createSlice({
         state.sendingFollowUp = false;
       }
     );
+    builder.addCase(
+      uploadTrackAsync.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.track = action.payload;
+        state.trackUploading = false;
+      }
+    );
+    builder.addCase(
+      saveTrackAsync.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.trackList = [...state.trackList, action.payload];
+        state.showAddTrackModal = false;
+      }
+    );
+    builder.addCase( 
+      deleteTrackAsync.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        const afterDelete = state.trackList?.filter(track => track?._id != action.payload)
+        state.trackList = afterDelete;
+        state.showAddTrackModal = false;
+      }
+    );
     builder.addMatcher(
       isAnyOf(
         addMusicAlbum.fulfilled, 
@@ -192,6 +222,15 @@ const artistSlice = createSlice({
       ),
       (state, action: PayloadAction<any>) => {
         state.loading = false;
+      }
+    );
+    builder.addMatcher(
+      isAnyOf(
+        uploadTrackAsync.pending,
+        uploadTrackAsync.rejected,
+      ),
+      (state, action: PayloadAction<any>) => {
+        state.trackUploading = false;
       }
     );
   },
