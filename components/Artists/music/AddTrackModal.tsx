@@ -36,7 +36,7 @@ const AddTrackModal = () => {
       });
 
       if (currentAlbum?.cover) {
-        setDefaultArtwork([{
+        setDefaultTrack([{
           uid: uniqueId(),
           name: `cover`,
           url: currentAlbum.cover,
@@ -139,7 +139,7 @@ const AddTrackModal = () => {
            ]}
            label={`Select Music`}
            hasFeedback>
-            <UploadImage handleUpload={handleUploadTrack} initialValue={defaultTrack} uploaderType='audio'/>
+            <UploadImage name={'musicFile'} form={form} handleUpload={handleUploadTrack} initialValue={defaultTrack} uploaderType='audio'/>
           </Form.Item>
           <Form.Item
             name="title"

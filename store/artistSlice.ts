@@ -194,7 +194,7 @@ const artistSlice = createSlice({
     builder.addCase( 
       deleteTrackAsync.fulfilled,
       (state, action: PayloadAction<any>) => {
-        const afterDelete = state.trackList?.filter(track => track?._id != action.payload)
+        const afterDelete = state.trackList?.filter((track: any) => track?._id != action.payload)
         state.trackList = afterDelete;
         state.showAddTrackModal = false;
       }
