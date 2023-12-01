@@ -517,15 +517,16 @@ const Home: NextPage = () => {
                   Dive into a world where music truly matters. Our artists boast
                   millions of streams across TikTok, Spotify, and YouTube,
                   capturing the pulse of today&#39;s trends. This isn&#39;t
-                  stock music; it&#39;s a high-quality, emotive powerhouse
-                  designed to elevate your creative vision. Check out our
-                  “Trending & Viral” playlist to hear the latest.
+                  stock music, our catalog is an emotive mix of expertly-curated
+                  songs that span 250 genres designed to elevate your creative
+                  vision. Check out our &#34;Trending & Viral&#34; playlist to
+                  hear the latest.
                 </p>
                 <Link
                   href="/playlist/all/64e644b7bc4be85e8b483f8f"
                   className="btn"
                 >
-                  Explore _____ in our catalogue
+                  Listen to &#34;Trending & Viral&#34;
                 </Link>
               </div>
             </div>
@@ -545,26 +546,25 @@ const Home: NextPage = () => {
               <div className="imgDiv">
                 <Image src={artist} alt="artist" className="imgArtistMob" />
                 <div className="artists-area">
-                <Image src={arrowsSlide} alt="arrows" className="imgArrows" />
+                  <Image src={arrowsSlide} alt="arrows" className="imgArrows" />
                 </div>
               </div>
             </div>
             <div className="col-lg-6 p-0">
               <div className="textContent">
                 <Image src={fire} alt="fire" className="imgFire" />
-                <h1>Featured Artists</h1>
+                <h1>Artists are the heartbeat of Audiosocket.</h1>
                 <span className="blueBar"></span>
                 <p>
-                  Artists are the heartbeat of Audiosocket. Every strum, beat,
-                  rhyme, and melody is our lifeblood, igniting creativity and
-                  connection. Join us in celebrating and supporting the diverse
-                  voices behind the sounds.
+                  Every strum, beat, rhyme, and melody is our lifeblood,
+                  igniting creativity and connection. Join us in celebrating and
+                  supporting the diverse voices behind the sounds.
                 </p>
                 <Link
-                  href='/search?query=[{"SFXcount":0,"_id":"63e4bbe6b05506976ec4a22d","key":"REYNA","value":"reyna","type":"performedBy","count":20,"meta":[],"__v":0}]&sort={"featured":-1,"createdAt":-1}'
+                  href='/search'
                   className="btn"
                 >
-                  Dive Deeper
+                  Start Your Search
                 </Link>
               </div>
             </div>
