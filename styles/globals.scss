@@ -69,6 +69,10 @@ ol {
   list-style: none;
 }
 
+.bg-none {
+  background: none !important;
+}
+
 @mixin scrollbar {
   &::-webkit-scrollbar-track {
     -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
@@ -3613,19 +3617,27 @@ hr {
 
 /***************** Feature Artist *************/
 .featureArtistSection {
+  .artists-area {
+    background: url("../images/artist.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+  }
+
+  .imgArtistMob {
+    display: none;
+  }
+
   .imgDiv {
     position: relative;
-    
-    .imgArtist {
-      width: 100%;
-      height: 100%;
-    }
+    height: 100%;
 
     .imgArrows {
       position: absolute;
       right: 0px;
       height: 100%;
-      width: 10%;
+      width: 100px;
     }
   }
 
@@ -3633,13 +3645,17 @@ hr {
       position: relative;
       background-color: #C1D72D;
       height: 100%;
+      height: 100%;
       padding-left: 20px;
+      padding-bottom: 80px;
 
       .imgFire {
         position: absolute;
-        top: -78px;
-        right: 218px;
+        top: -65px;
+        right: 245px;
         transform: rotate(11deg);
+        width: 225px;
+        height: 207px;
       }
 
       h1 {
@@ -3674,33 +3690,6 @@ hr {
         font-weight: 600;
         background-color: #C1D72D;
       }
-  }
-}
-
-@media screen and (max-width: 1600px) {
-  .featureArtistSection {
-    .imgDiv {
-      .imgArrows {
-        display: none;
-      }
-    }
-
-    .textContent {
-      padding-bottom: 50px;
-
-      .imgFire {
-        display: none;
-      }
-
-      h1 {
-        padding-top: 50px;
-        font-size: 36px;
-      }
-
-      p {
-        padding-right: 20px;
-      }
-    }
   }
 }
 
@@ -5486,6 +5475,10 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .curatedPlaylistGlobal {
+  form {
+    margin-right: 0px !important;
+  }
+
   .mobileFilters {
     width: calc(100vw - 40px);
     margin-top: 20px;
@@ -6173,6 +6166,41 @@ input[type="number"]::-webkit-outer-spin-button {
     }
   }
 
+  .featureArtistSection {
+    .artists-area {
+      background: none;
+    }
+
+    .imgArtistMob {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .imgDiv {
+      .imgArrows {
+        display: none;
+      }
+    }
+
+    .textContent {
+      padding-bottom: 50px;
+
+      .imgFire {
+        display: none;
+      }
+
+      h1 {
+        padding-top: 50px;
+        font-size: 36px;
+      }
+
+      p {
+        padding-right: 20px;
+      }
+    }
+  }
+
   .pricing {
     .pricingPlans {
       .plan {
@@ -6563,7 +6591,7 @@ input[type="number"]::-webkit-outer-spin-button {
       gap: 40px;
 
       .plan {
-        max-width: 335px;
+        max-width: 315px;
         margin-bottom: 45px;
         padding: 60px 20px 50px;
 
@@ -6884,7 +6912,7 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .searchFormMain {
-    width: 340px !important;
+    width: 322px !important;
 
     .form-control {
       padding-left: 10px;
@@ -8519,6 +8547,75 @@ ul.pagination {
     font-size: 12px;
   }
 }
+
+// extra small screen below 350px
+@media #{$phone-xs} {
+  .heroSection .heroContent h1 {
+    font-size: 24px;
+  }
+
+  .searchFormMain {
+    width: auto !important;
+  }
+
+  .brandsStrip img {
+    width: 40%;
+  }
+
+  .moodSlider .ViewPlaylist .btn {
+    font-size: 16px;
+  }
+
+  .howToUse {
+    .stepContent {
+      .roundedForm {
+        min-width: auto !important;
+      }
+    }
+
+    .tabsContent .tabsInnerContent {
+      h5 {
+        font-size: 11px !important;
+      }
+
+      .stepsLabel {
+        font-size: 10px !important;
+      }
+
+      .stepsWrapper .stepSection {
+        gap: 24px;
+      }
+    } 
+
+    .newThemeRadio {
+      padding-left: 65px;
+    }
+  }
+
+  .trendingSection .textContent a {
+    font-size: 16px;
+  }
+
+  .SolutionSection .audioItem .imgDiv {
+    img, .maas-img {
+      height: 46%;
+    }
+  } 
+
+  .pricing .pricingPlans .plan {
+    max-width: 270px;
+    width: 100%;
+  }
+
+  .pricing .pricingPlans .plan .PlanBtnContainer .btn {
+    font-size: 12px;
+  }
+
+  .pricing .singleEnerprise .enterprises .PlanBtnContainer .btn {
+    width: auto;
+  }
+}
+
 @media #{$phone-port-mid} {
   .w-100 > span {
     font-size: 11px;
@@ -8871,14 +8968,13 @@ ul.pagination {
     color: #fff;
     font-weight: 400;
     width: 100%;
-    padding-inline: 15px;
     margin-inline: auto;
     margin-bottom: 20px;
   }
 
   .filterBar {
     background-color: #313438;
-    max-width: 576px;
+    // max-width: 576px;
     width: 100%;
     border-radius: 29px;
     padding-inline: 11px;
@@ -8910,6 +9006,10 @@ ul.pagination {
       padding-left: 8px !important;
     }
   }
+}
+
+.playlistsMoodSlider {
+  padding: 40px 0 40px !important;
 }
 
 .ant-collapse-content-box {
