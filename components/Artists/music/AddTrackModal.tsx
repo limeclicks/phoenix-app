@@ -3,18 +3,18 @@ import { Button, Form, Input, Modal, Select, UploadFile, Radio, Checkbox, Col, R
 import { useDispatch, useSelector } from 'react-redux';
 import { setUpdateId, setShowAddTrackModal } from '../../../store/artistSlice';
 import { RootState } from '../../../store';
-import UploadImage from '../../General/UploadImage';
-import { addMusicAlbum, updateMusicAlbum, uploadArtworkImage } from '../../../store/services/artist';
+import {  saveTrackAsync, uploadTrackAsync } from '../../../store/services/artist';
 import { uniqueId } from 'lodash';
 import dayjs from 'dayjs';
 import ConditionallyRender from '../../General/ConditionallyRender';
-import FileInput from './trackUploader';
+import UploadImage from '../../General/UploadImage';
+import { writer } from 'repl';
 
 
 const AddTrackModal = () => {
-  const [defaultArtwork, setDefaultArtwork] = useState<Array<UploadFile>>();
+  const [defaultTrack, setDefaultTrack] = useState<Array<UploadFile>>();
   const { user } = useSelector((state: RootState) => state.auth);
-  const { cover, updateId, showAddTrackModal, loading } = useSelector((state: RootState) => state.artist);
+  const { cover, updateId, showAddTrackModal, loading , track} = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [form] = Form.useForm();
   const { setFieldValue, getFieldsValue, getFieldValue } = form;
@@ -52,20 +52,18 @@ const AddTrackModal = () => {
   }, [cover]);
 
  
-  const onAddMusicAlbum = () => {
+  const handleSubmit = () => {
     form.validateFields().then(values => {
+      const writesArray = collaboratorOptions?.filter(item => values?.collaborator?.includes(item.value))?.map(item => item?.label)
       const body = {
-        ...values,
-        releaseDate: new Date(values.releaseDate).toISOString() 
-      }
-      if (updateId) {
-        body._id = updateId;
-        // @ts-ignore
-        dispatch(updateMusicAlbum(body))
-        return;
-      }
+         _id: new Date().toISOString(),
+         title: values.title,
+         writers: writesArray?.join(", "),
+         track: track
+      } 
       // @ts-ignore
-      dispatch(addMusicAlbum(body))
+      dispatch(saveTrackAsync(body))
+      form.resetFields();
     })
   }
 
@@ -76,7 +74,8 @@ const AddTrackModal = () => {
   }
 
   // @ts-ignore
-  const uploadArtwork = async (file, onError, onSuccess, onProgress) => {
+  const handleUploadTrack = async (file, onError, onSuccess, onProgress) => {
+    console.log("handle UPload::::::", file);
     const fileName = file.name
       .toLocaleLowerCase()
       .replaceAll("[^A-Za-z0-9]", "")
@@ -84,7 +83,7 @@ const AddTrackModal = () => {
 
       dispatch(
         // @ts-ignore
-        uploadArtworkImage({
+        uploadTrackAsync({
           filename: fileName,
           filetype: file.type,
           src: file,
@@ -101,7 +100,6 @@ const AddTrackModal = () => {
     value: c?.collaborator._id
   })), [user?.collaborators])
 
-  console.log("values:::::", getFieldsValue());
 
   const publisherOptions = useMemo(() =>  user?.publishers?.map((c: any) => ({
     label: c.firstName + " " + c.lastName,
@@ -116,7 +114,7 @@ const AddTrackModal = () => {
     <Modal
         title={updateId ? `Updating tracks for ${user?.firstName} ${user?.lastName}` : `New tracks for ${user?.firstName} ${user?.lastName}`}
         open={showAddTrackModal}
-        onOk={onAddMusicAlbum}
+        onOk={handleSubmit}
         confirmLoading={false}
         onCancel={closeMusicModal}
         footer={
@@ -124,7 +122,7 @@ const AddTrackModal = () => {
             <Button onClick={closeMusicModal} type='text' style={{ width: '45%' }}>
               Save as Draft
             </Button>
-            <Button disabled={loading} loading={loading} onClick={onAddMusicAlbum} type='primary' style={{ width: '45%' }}>
+            <Button disabled={loading} loading={loading} onClick={handleSubmit} type='primary' style={{ width: '45%' }}>
               { updateId ? 'Update Track' : 'Submit For Classification' }
             </Button>
           </div>
@@ -135,13 +133,13 @@ const AddTrackModal = () => {
            name="musicFile"
            rules={[
              {
-               required: true ,
+               required: false ,
                message: "Music Track is required",
              },
            ]}
            label={`Select Music`}
            hasFeedback>
-            <FileInput/>
+            <UploadImage handleUpload={handleUploadTrack} initialValue={defaultTrack} uploaderType='audio'/>
           </Form.Item>
           <Form.Item
             name="title"
@@ -228,7 +226,10 @@ const AddTrackModal = () => {
               }
             </div>
           </ConditionallyRender>
-          <Form.Item className='pt-3'>
+          <Form.Item 
+            className='pt-3'
+            name="haveLyrics" 
+          >
             <Row gutter={12}>
               <Col span={16}>
                 Does this track have lyrics?

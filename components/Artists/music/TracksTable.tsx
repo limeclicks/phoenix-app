@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Popconfirm, Space, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useSelector } from 'react-redux';
@@ -6,8 +6,7 @@ import { RootState } from '../../../store';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { useDispatch } from 'react-redux';
 import { setShowAddMusicModal, setUpdateId } from '../../../store/artistSlice';
-import { deleteAlbum } from '../../../store/services/artist';
-import dayjs from 'dayjs';
+import { deleteTrackAsync } from '../../../store/services/artist';
 
 interface DataType {
   name: string;
@@ -20,6 +19,8 @@ interface DataType {
 
 const TracksTable: React.FC = () => {
   const { user } = useSelector((state: RootState) => state.auth);
+  const { trackList} = useSelector((state: RootState) => state.artist);
+
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
 
@@ -27,6 +28,10 @@ const TracksTable: React.FC = () => {
     dispatch(setUpdateId(id))
     dispatch(setShowAddMusicModal(true));
   }
+
+  useEffect(() => {
+   setData(trackList)
+  }, [trackList])
 
   const columns: ColumnsType<DataType> = [
     {
@@ -38,9 +43,13 @@ const TracksTable: React.FC = () => {
       title: 'Track',
       dataIndex: 'track',
       key: 'track',
-      render: (record) => {
-        return dayjs(record.releaseDate).format('YYYY - MM - DD');
-      }
+      render: (record) => (
+        <Space size="middle">
+          <audio controls>
+            <source src={record} type="audio/mpeg" />
+          </audio>
+        </Space>
+      )
     },
     {
       title: 'Writers',
@@ -70,7 +79,7 @@ const TracksTable: React.FC = () => {
 
   const confirm = (id: string) => {
     // @ts-ignore
-    dispatch(deleteAlbum(id));
+    dispatch(deleteTrackAsync(id));
   }
 
   const cancel = () => {

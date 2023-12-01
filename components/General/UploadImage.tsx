@@ -1,5 +1,5 @@
 import { InboxOutlined, PlusOutlined } from "@ant-design/icons";
-import { Modal, UploadFile, Upload } from "antd";
+import { Modal, UploadFile, Upload, Input, Space, Spin, Button } from "antd";
 import type { UploadProps } from "antd";
 import { RcFile } from "antd/es/upload/interface";
 import { uniqueId } from "lodash";
@@ -26,7 +26,8 @@ const UploadImage = ({
   minHeight = "353px",
   initialValue,
   dropbox = false,
-  description = ''
+  description = '',
+  uploaderType = 'image'
 }) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
@@ -102,6 +103,32 @@ const UploadImage = ({
       <div style={{ marginTop: 8 }}>Upload</div>
     </div>
   );
+
+  if (uploaderType === "audio") {
+    return (
+      <Space direction="vertical" style={{ width: '100%' }}>
+        <Input
+          placeholder="Upload Audio File"
+          value={fileList?.[0]?.name || ''}
+          readOnly
+          style={{ width: '100%' }}
+          addonAfter={
+            <Upload
+              onChange={handleChange}
+              maxCount={1}
+              customRequest={({ file, onError, onSuccess, onProgress }) =>
+                handleUpload(file, onError, onSuccess, onProgress)
+              }
+            >
+              <Button style={{ paddingLeft: 0, paddingRight: 0 }} type="text">
+                  Select Music
+              </Button>
+            </Upload>
+          }
+        />
+    </Space>
+    )
+  }
 
   return (
     <ConditionallyRender condition={!dropbox} fallback={
