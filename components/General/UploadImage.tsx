@@ -25,7 +25,8 @@ const UploadImage = ({
   initialValue,
   dropbox = false,
   description = '',
-  uploaderType = 'image'
+  uploaderType = 'image',
+  onRemove = () => {},
 }) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
@@ -135,6 +136,7 @@ const UploadImage = ({
         beforeUpload={beforeUpload}
         onPreview={handlePreview}
         onChange={handleChange}
+        onRemove={onRemove}
         maxCount={!multiple ? 1 : 10}
         customRequest={({ file, onError, onSuccess, onProgress }) =>
           handleUpload(file, onError, onSuccess, onProgress)
@@ -159,6 +161,7 @@ const UploadImage = ({
         customRequest={({ file, onError, onSuccess, onProgress }) =>
           handleUpload(file, onError, onSuccess, onProgress)
         }
+        onRemove={onRemove}
       >
         { !multiple && fileList.length === 1 ? null : uploadButton}
       </Upload>

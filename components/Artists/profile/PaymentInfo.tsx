@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
 import { useRouter } from "next/router";
 
-const PaymentInfo = () => {
+const PaymentInfo = ({activeTab}) => {
   const { user, loading } = useSelector((state: RootState) => {
     return state.auth;
   });
@@ -24,7 +24,7 @@ const PaymentInfo = () => {
         accountNumber: user.paymentDetails?.accountNumber,
       });
     }
-  }, [user]);
+  }, [user, activeTab]);
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
