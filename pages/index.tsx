@@ -7,13 +7,12 @@ import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import Collapse from "react-bootstrap/Collapse";
 import Image, { StaticImageData } from "next/image";
-import amazon from "../images/brands/amazon.svg";
+// import canva from "../images/brands/canva.svg";
 import disnep from "../images/brands/disney.svg";
 import hbo from "../images/brands/hbo.svg";
-import mailchimp from "../images/brands/mailchimp.svg";
-import nbc from "../images/brands/nbc.svg";
+import espn from "../images/brands/espn.svg";
 import netflix from "../images/brands/netflix.svg";
-import vice from "../images/brands/vice.svg";
+import cocacola from "../images/brands/coca-cola.svg";
 import Slider, { CustomArrowProps } from "react-slick";
 import slick001 from "../images/slick001.png";
 import slick002 from "../images/slick002.png";
@@ -347,17 +346,12 @@ const Home: NextPage = () => {
         <div className="fixed-container">
           <div className="brandsStrip">
             {/* <h2>Built for creators, trusted by world-class brands.</h2> */}
-            <Image src={amazon} alt="Amazon" className="heroBrand" />
+            {/* <Image src={canva} alt="Canva" className="heroBrand" /> */}
             <Image src={disnep} alt="Disnep" className="heroBrand" />
             <Image src={hbo} alt="HBO" className="heroBrand" />
-            <Image
-              src={mailchimp}
-              alt="Mailchimp"
-              className="heroBrand mailChimp"
-            />
-            <Image src={nbc} alt="NBC" className="heroBrand" />
+            <Image src={espn} alt="HBO" className="heroBrand" />
             <Image src={netflix} alt="NETFLIX" className="heroBrand" />
-            <Image src={vice} alt="VICE" className="heroBrand" />
+            <Image src={cocacola} alt="Cocacola" className="heroBrand" />
           </div>
 
           <div className="testimonialContainer">
