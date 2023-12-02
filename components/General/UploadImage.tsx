@@ -2,8 +2,6 @@ import { InboxOutlined, PlusOutlined } from "@ant-design/icons";
 import { Modal, UploadFile, Upload, Input, Space, Spin, Button } from "antd";
 import type { UploadProps } from "antd";
 import { RcFile } from "antd/es/upload/interface";
-import { uniqueId } from "lodash";
-import NextImage from "next/image";
 import React, { useEffect, useState } from "react";
 import ConditionallyRender from "./ConditionallyRender";
 
@@ -27,7 +25,8 @@ const UploadImage = ({
   initialValue,
   dropbox = false,
   description = '',
-  uploaderType = 'image'
+  uploaderType = 'image',
+  onRemove = () => {},
 }) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
@@ -137,6 +136,7 @@ const UploadImage = ({
         beforeUpload={beforeUpload}
         onPreview={handlePreview}
         onChange={handleChange}
+        onRemove={onRemove}
         maxCount={!multiple ? 1 : 10}
         customRequest={({ file, onError, onSuccess, onProgress }) =>
           handleUpload(file, onError, onSuccess, onProgress)
@@ -161,9 +161,13 @@ const UploadImage = ({
         customRequest={({ file, onError, onSuccess, onProgress }) =>
           handleUpload(file, onError, onSuccess, onProgress)
         }
+        onRemove={onRemove}
       >
         { !multiple && fileList.length === 1 ? null : uploadButton}
       </Upload>
+         <Modal open={previewOpen} title={previewTitle} footer={null} onCancel={handleCancel}>
+        <img alt="example" style={{ width: '100%' }} src={previewImage} />
+      </Modal>
     </ConditionallyRender>
   );
 };

@@ -53,22 +53,22 @@ const Profile = () => {
     {
       key: ProfileTabs.Profile,
       label: 'Profile Info',
-      children: <ProfileInfo />,
+      children: <ProfileInfo activeTab={activeTab}/>,
     },
     {
       key: ProfileTabs.Social,
       label: 'Social Info',
-      children: <SocialMediaInfo />,
+      children: <SocialMediaInfo activeTab={activeTab}/>,
     },
     {
       key: ProfileTabs.Contact,
       label: 'Contact Info',
-      children: <ContactInfo />,
+      children: <ContactInfo activeTab={activeTab}/>,
     },
     {
       key: ProfileTabs.Payment,
       label: 'Payment Info',
-      children: <PaymentInfo />,
+      children: <PaymentInfo activeTab={activeTab}/>,
     },
   ];
 

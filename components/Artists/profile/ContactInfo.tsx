@@ -6,7 +6,7 @@ import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
 
-const ContactInfo = () => {
+const ContactInfo = ({activeTab}) => {
   const [selectedCountryCode,setSelectedCountryCode] = useState('');
 
   const { user } = useSelector((state: RootState) => {
@@ -32,7 +32,7 @@ const ContactInfo = () => {
         setSelectedCountryCode(found?.code as string);
       }
     }
-  }, [user]);
+  }, [user, activeTab]);
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
@@ -52,6 +52,7 @@ const ContactInfo = () => {
     form.setFieldValue('state', '');
     form.setFieldValue('city', '');
     form.setFieldValue('postal', '');
+    form.setFieldValue('phone', '')
     setSelectedCountryCode(found?.code as string);
   }
 

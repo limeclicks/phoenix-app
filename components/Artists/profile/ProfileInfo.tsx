@@ -19,7 +19,7 @@ import { getCountries } from "../../../utils/helpers";
 
 const { TextArea } = Input;
 
-const ProfileInfo = () => {
+const ProfileInfo = ({activeTab}) => {
   const dispatch = useDispatch();
   const [form] = Form.useForm();
   const { user, loading } = useSelector((state: RootState) => {
@@ -82,7 +82,7 @@ const ProfileInfo = () => {
         setDefaultAdditionalImages(images);
       }
     }
-  }, [user])
+  }, [user,activeTab])
 
   useEffect(() => {
     if(avatar) {
@@ -183,6 +183,16 @@ const ProfileInfo = () => {
     });
   };
 
+  const removeAvatar = () => {
+    setDefaultProfileImage([]);
+    setFieldValue('avatar', '');
+  }
+
+  const removeBanner = () => {
+    setDefaultBannerImage([]);
+    setFieldValue('banner', '');
+  }
+
   return (
     <div>
       <Form
@@ -244,23 +254,6 @@ const ProfileInfo = () => {
               <Select showSearch  options={countries} />
             </Form.Item>
           </Col>
-          {/* <Col span={12}>
-            <Form.Item
-              name="pro"
-              label="PRO"
-              help="Note: If you are not registered with PRO. Please select NS from the dropdown (no society)"
-              rules={[
-                {
-                  required: true,
-                  message: "PRO is required",
-                },
-              ]} 
-              initialValue={"United States"}
-              hasFeedback
-            >
-              <Select options={proOptions} />
-            </Form.Item>
-          </Col> */}
           <Col span={12}>
             <Form.Item
               name="soundsLike"
@@ -270,41 +263,6 @@ const ProfileInfo = () => {
             </Form.Item>
           </Col>
         </Row>
-        {/* <Row gutter={12}> */}
-          {/* <Col span={12}>
-            <Form.Item
-              name="cpi"
-              className="pt-4"
-              label="CAE/IPI"
-              help="An CAE/IPI # is not the same as a member number, its the 9-11 digit number that appears on the statements from your PRO"
-              rules={[
-                {
-                  required: true,
-                  message: "CAE/IPI is required",
-                },
-              ]} 
-              hasFeedback
-            >
-              <Input placeholder="CAE/IPI" />
-            </Form.Item>
-          </Col> */}
-          {/* <Col span={12}>
-            <Form.Item
-              label="Genre"
-              name="genre"
-              className="pt-4"
-            >
-              <Select
-                mode="multiple"
-                allowClear
-                style={{ width: "100%" }}
-                placeholder="Please select"
-                onChange={() => {}}
-                options={options}
-              />
-            </Form.Item>
-          </Col> */}
-        {/* </Row> */}
         <Row gutter={12}>
           <Col span={6}>
             <Form.Item
@@ -323,6 +281,7 @@ const ProfileInfo = () => {
                 name={"avatar"}
                 handleUpload={uploadProfile}
                 initialValue={defaultProfileImage}
+                onRemove={removeAvatar}
               />
             </Form.Item>
           </Col>
@@ -345,6 +304,7 @@ const ProfileInfo = () => {
                 minHeight="448px"
                 handleUpload={uploadBanner}
                 initialValue={defaultBannerImage}
+                onRemove={removeBanner}
               />
             </Form.Item>
           </Col>
@@ -368,7 +328,6 @@ const ProfileInfo = () => {
         <Form.Item name='additionalImages' label="Additional Images" className='mt-4'>
           <UploadImage name={'additionalImages'} handleUpload={uploadAdditional} form={form} multiple initialValue={defaultAdditionalImages} />
         </Form.Item>
-
         <Row gutter={12}>
           <Col span={12}>
             <Form.Item name="bio" label="bio">
