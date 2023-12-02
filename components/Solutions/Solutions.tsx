@@ -15,9 +15,9 @@ const Solutions = () => {
         <Image src={curveUp} alt="curveUp" />
       </div>
 
-      <div className="starOrbit">
+      {/* <div className="starOrbit">
         <Image src={starOrbit} alt="starOrbit" />
-      </div>
+      </div> */}
 
       <div className="fixed-container">
         <h1>Solutions tailored to you</h1>
@@ -31,10 +31,14 @@ const Solutions = () => {
               <div className="contentArea">
                 <div>
                   <h6>Audiosocket</h6>
-                  <p>Web subs for personal users and small businesses.</p>
+                  <p>
+                    Audiosocket is a music licensing company that makes finding
+                    , licensing great music simple via its intuitive search,
+                    , unlimited music subscriptions.
+                  </p>
                 </div>
-                <Link href="/pricing" className="btn">
-                  Learn more
+                <Link href="/search" className="btn">
+                  Start Your Search
                 </Link>
               </div>
             </div>
@@ -48,16 +52,17 @@ const Solutions = () => {
                 <div>
                   <h6>ASX</h6>
                   <p>
-                    Media professionals needing expanded rights for Film / TV /
-                    Ads / Games / VOD / etc.
+                    ASX is Audiosocket’s premium music catalog for ad agencies,
+                    trailer houses, film/tv studios, music supervisors,
+                    networks, brands, and more.
                   </p>
                 </div>
                 <a
-                  href="https://www.asxmusic.com/"
+                  href="/pricing?type=enterprise"
                   target="_blank"
                   className="btn"
                 >
-                  Learn more
+                  Request Access
                 </a>
               </div>
             </div>
@@ -71,7 +76,9 @@ const Solutions = () => {
                 <div>
                   <h6>MaaS</h6>
                   <p>
-                    Developer or Company needing a music integration solution.
+                    Deliver high-quality music to your end-users with our robust
+                    APIs, developer tools, white-label solutions and
+                    globally-cleared catalog.
                   </p>
                 </div>
 

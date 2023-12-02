@@ -552,7 +552,7 @@ const Home: NextPage = () => {
             </div>
             <div className="col-lg-6 p-0">
               <div className="textContent">
-                <Image src={fire} alt="fire" className="imgFire" />
+                {/* <Image src={fire} alt="fire" className="imgFire" /> */}
                 <h1>Artists are the heartbeat of Audiosocket.</h1>
                 <span className="blueBar"></span>
                 <p>
@@ -1234,9 +1234,9 @@ const Home: NextPage = () => {
 
       <section className="slickSlider p-0">
         <div className="featuredPlacementSection">
-          <div className="stars">
+          {/* <div className="stars">
             <Image src={stars} alt="stars" />
-          </div>
+          </div> */}
 
           <div className="slickContent">
             <h2>Featured Placements</h2>
