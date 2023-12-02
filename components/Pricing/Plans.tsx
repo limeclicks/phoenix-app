@@ -91,7 +91,12 @@ const Plans = () => {
                     }
                   }}
                 >
-                  <a className="btn btnMainLarge">Request a Custom Quote</a>
+                  <a
+                    className="btn btnMainLarge"
+                    style={{ borderColor: "#ccc", color: "#ccc" }}
+                  >
+                    Coming Dec. 7
+                  </a>
                 </Link>
               </div>
             </div>
