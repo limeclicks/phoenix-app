@@ -258,25 +258,12 @@ const Home: NextPage = () => {
   };
   const [open, setOpen] = useState(false);
 
-  const responsive = {
-    superLargeDesktop: {
-      // the naming can be any, depends on you.
-      breakpoint: { max: 4000, min: 3000 },
-      items: 5
-    },
-    desktop: {
-      breakpoint: { max: 3000, min: 1024 },
-      items: 3
-    },
-    tablet: {
-      breakpoint: { max: 1024, min: 464 },
-      items: 2
-    },
-    mobile: {
-      breakpoint: { max: 464, min: 0 },
-      items: 1
-    }
-  };
+  const breakPoints = [
+    { width: 1, itemsToShow: 1 },
+    { width: 550, itemsToShow: 2},
+    { width: 768, itemsToShow: 4 },
+    { width: 1200, itemsToShow: 5 },
+  ];
 
   const handleGenreChange = async (e) => {
     setGenre(e.target.value);
@@ -460,13 +447,15 @@ const Home: NextPage = () => {
             </div>
 
             <Carousel
-              responsive={responsive}
+              breakPoints={breakPoints}
+              enableAutoPlay
+              autoPlaySpeed={3000}
               itemsToShow={4}
               renderPagination={() => <></>}
               ref={carouselRef}
               onPrevStart={onPrevStart}
               onNextStart={onNextStart}
-              disableArrowsOnEnd={false}
+              // disableArrowsOnEnd={false}
             >
               {filter(playlists, (playlist) => {
                 return playlist.showOnHomePage;
@@ -478,15 +467,16 @@ const Home: NextPage = () => {
                   >
                     <div className="moodSlide">
                       <div>
-                        <img
-                          src={playlist.thumbnail}
-                          alt={playlist.title}
-                          style={{
-                            height: "275px",
-                            maxWidth: "100%",
-                            minHeight: "100%"
-                          }}
-                        />
+                      <img
+                        src={playlist.thumbnail}
+                        alt={playlist.title}
+                        style={{
+                          height: "275px",
+                          maxWidth: "100%",
+                          objectFit: "cover",
+                          maxHeight: "100%",
+                        }}
+                      />
                       </div>
                       <span className="moodOverlayText">{playlist.title}</span>
                     </div>
