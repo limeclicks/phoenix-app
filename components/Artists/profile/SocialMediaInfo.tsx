@@ -6,7 +6,7 @@ import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
 
-const SocialMediaInfo = () => {
+const SocialMediaInfo = ({activeTab}) => {
   const { user, loading } = useSelector((state: RootState) => {
     return state.auth;
   });
@@ -23,7 +23,7 @@ const SocialMediaInfo = () => {
         webLink: user.webLink
       });
     }
-  }, [user]);
+  }, [user, activeTab]);
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {

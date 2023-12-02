@@ -19,7 +19,6 @@ const Subscription = () => {
   const { user } = useSelector((state: RootState) => state.auth);
   const router = useRouter();
   const handlePurchaseSubscription = async () => {
-    debugger
     try {
       setLoading(true);
       const subscription = await baseAxios.get(
