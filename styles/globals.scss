@@ -3566,6 +3566,7 @@ hr {
     .curveUp {
       position: absolute;
       top: -80px;
+      width: 100%;
 
       img {
         width: 100%;
@@ -3664,6 +3665,7 @@ hr {
         color: #ffffff;
         line-height: 1;
         padding-top: 165px;
+        padding-right: 175px;
       }
 
       span {
@@ -4282,8 +4284,8 @@ hr {
     img {
       display: block;
       margin: 0 auto;
-      width: 11%;
-      height: 12%;
+      width: 200px;
+      height: 200px;
       transform: rotate(187deg);
     }
   }
@@ -4307,6 +4309,7 @@ hr {
   .curveUp {
     position: absolute;
     top: -80px;
+    width: 100%;
 
     img {
       width: 100%;
@@ -4321,8 +4324,8 @@ hr {
     img {
       display: block;
       margin: 0 auto;
-      width: 13%;
-      height: 12%;
+      width: 200px;
+      height: 200px;
     }
   }
 
@@ -4330,6 +4333,7 @@ hr {
     position: absolute;
     bottom: -111px;
     z-index: 2;
+    width: 100%;
 
     img {
       width: 100%;
