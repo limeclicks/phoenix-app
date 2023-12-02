@@ -15,9 +15,9 @@ const Solutions = () => {
         <Image src={curveUp} alt="curveUp" />
       </div>
 
-      <div className="starOrbit">
+      {/* <div className="starOrbit">
         <Image src={starOrbit} alt="starOrbit" />
-      </div>
+      </div> */}
 
       <div className="fixed-container">
         <h1>Solutions tailored to you</h1>
