@@ -141,11 +141,13 @@ function Header() {
                     : "menuDrop"
                 }
               >
-                <NavDropdown.Item>
-                  <Link href="/playlists/list/all">
-                    <span>Curated Playlists</span>
-                  </Link>
-                </NavDropdown.Item>
+                {store && !store.vanityUrl.includes("watermelon") && (
+                  <NavDropdown.Item>
+                    <Link href="/playlists/list/all">
+                      <span>Curated Playlists</span>
+                    </Link>
+                  </NavDropdown.Item>
+                )}
                 <NavDropdown.Item>
                   {user ? (
                     <Link
