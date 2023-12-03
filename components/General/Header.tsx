@@ -176,18 +176,19 @@ function Header() {
                     </NavDropdown.Item>
                   } */}
               </NavDropdown>
-              <Nav.Link
-                eventKey="4"
-                onClick={() => {
-                  router.push("/pricing", undefined, { shallow: true });
-                }}
-                className={`${
-                  router.pathname.toLowerCase() === "/pricing" ? "active" : ""
-                }`}
-              >
-                Pricing
-              </Nav.Link>
-
+              {store?.primary && (
+                <Nav.Link
+                  eventKey="4"
+                  onClick={() => {
+                    router.push("/pricing", undefined, { shallow: true });
+                  }}
+                  className={`${
+                    router.pathname.toLowerCase() === "/pricing" ? "active" : ""
+                  }`}
+                >
+                  Pricing
+                </Nav.Link>
+              )}
               <AuthControl />
             </Nav>
           </Navbar.Collapse>
