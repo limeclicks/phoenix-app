@@ -14,7 +14,7 @@ import { writer } from 'repl';
 const AddTrackModal = () => {
   const [defaultTrack, setDefaultTrack] = useState<Array<UploadFile>>();
   const { user } = useSelector((state: RootState) => state.auth);
-  const { cover, updateId, showAddTrackModal, loading , track} = useSelector((state: RootState) => state.artist);
+  const { cover, updateId, showAddTrackModal, loading , track, trackList} = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [form] = Form.useForm();
   const { setFieldValue, getFieldsValue, getFieldValue } = form;
@@ -24,24 +24,13 @@ const AddTrackModal = () => {
   
   useEffect(() => {
     if(updateId) {
-      const musicAlbums = user?.musicAlbums || [];
-      if (musicAlbums.length <= 0) return;
+      console.log("trackList::", trackList)
+      if (trackList.length <= 0) return;
+      const currentTrack = trackList.find((c: any) => c._id === updateId);
 
-      const currentAlbum = musicAlbums.find((c: any) => c._id === updateId);
-
-      form.setFieldsValue({
-        name: currentAlbum?.name,
-        releaseDate: dayjs(currentAlbum?.releaseDate),
-        cover: currentAlbum?.cover
-      });
-
-      if (currentAlbum?.cover) {
-        setDefaultTrack([{
-          uid: uniqueId(),
-          name: `cover`,
-          url: currentAlbum.cover,
-        }]);
-      }
+      // form.setFieldsValue({
+      //   title: currentTrack?.title,
+      // });
     }
   }, [updateId])
 
@@ -59,7 +48,11 @@ const AddTrackModal = () => {
          _id: new Date().toISOString(),
          title: values.title,
          writers: writesArray?.join(", "),
-         track: track
+         track: track,
+         ExplicitTrack: values.ExplicitTrack,
+         PublicDomain: values?.PublicDomain,
+         haveLyrics: values?.haveLyrics
+
       } 
       // @ts-ignore
       dispatch(saveTrackAsync(body))
@@ -67,6 +60,17 @@ const AddTrackModal = () => {
     })
   }
 
+  const handleExpicitTrack = (e) => {
+    setFieldValue("ExplicitTrack", e.target.checked)
+  } 
+
+  const handlePublicDomain = (e) => {
+    setFieldValue("PublicDomain", e.target.checked)
+  }
+  const handleHaveLyrics = (e) => {
+    setFieldValue("haveLyrics", e.target.checked)
+  }
+  
   const closeMusicModal = () => {
     form.resetFields();
     dispatch(setShowAddTrackModal(false));
@@ -172,7 +176,7 @@ const AddTrackModal = () => {
                       </Col>
                       <Col span={8}>
                         <Form.Item
-                          name={item.label}
+                          name={item && item?.label?.replace(/\s/g, '')}
                           rules={[
                             {
                               required: true ,
@@ -208,7 +212,7 @@ const AddTrackModal = () => {
                     </Col>
                     <Col span={8}>
                       <Form.Item
-                        name={item.label}
+                        name={item && item?.label?.replace(/\s/g, '') }
                         rules={[
                           {
                             required: true ,
@@ -227,7 +231,6 @@ const AddTrackModal = () => {
             </div>
           </ConditionallyRender>
           <Form.Item 
-            className='pt-3'
             name="haveLyrics" 
           >
             <Row gutter={12}>
@@ -235,22 +238,26 @@ const AddTrackModal = () => {
                 Does this track have lyrics?
               </Col>
               <Col span={8}>
-                <Radio.Group name="radiogroup" defaultValue={1}>
-                  <Radio.Button value={1}>Yes</Radio.Button>
-                  <Radio.Button value={2}>No</Radio.Button>
+                <Radio.Group name="radiogroup" defaultValue={true} onChange={handleHaveLyrics}>
+                  <Radio.Button value={true}>Yes</Radio.Button>
+                  <Radio.Button value={false}>No</Radio.Button>
                 </Radio.Group>
               </Col>
             </Row>
           </Form.Item>
           <Row>
+          <Form.Item 
+            name="ExplicitTrack" 
+          >
             <Col span={8}>
               <Form.Item>
-                <Checkbox >Explicit Track</Checkbox>
+                <Checkbox onChange={handleExpicitTrack}>Explicit Track</Checkbox>
               </Form.Item>
             </Col>
+          </Form.Item>
             <Col span={8}>
-            <Form.Item>
-              <Checkbox >Public Domain</Checkbox>
+            <Form.Item name="PublicDomain">
+              <Checkbox onChange={handlePublicDomain}>Public Domain</Checkbox>
             </Form.Item>
             </Col>
           </Row>
