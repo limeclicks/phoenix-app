@@ -33,25 +33,12 @@ const Playlists = () => {
   const [viewType, setViewType] = useState("list");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const responsive = {
-    superLargeDesktop: {
-      // the naming can be any, depends on you.
-      breakpoint: { max: 4000, min: 3000 },
-      items: 5,
-    },
-    desktop: {
-      breakpoint: { max: 3000, min: 1024 },
-      items: 3,
-    },
-    tablet: {
-      breakpoint: { max: 1024, min: 464 },
-      items: 2,
-    },
-    mobile: {
-      breakpoint: { max: 464, min: 0 },
-      items: 1,
-    },
-  };
+  const responsive = [
+    { width: 1, itemsToShow: 1 },
+    { width: 550, itemsToShow: 2},
+    { width: 768, itemsToShow: 4 },
+    { width: 1200, itemsToShow: 5 },
+  ];
 
   useEffect(() => {
     if (router.query.subtype) {
@@ -303,7 +290,9 @@ const Playlists = () => {
                 <div className="fixed-container">
                   <h2 className="featuredPlay">Featured Playlists</h2>
                   <Carousel
-                    responsive={responsive}
+                    breakPoints={responsive}
+                    enableAutoPlay
+                    autoPlaySpeed={3000}
                     itemsToShow={4}
                     renderPagination={() => {
                       return <></>;
@@ -311,7 +300,7 @@ const Playlists = () => {
                     ref={carouselRef}
                     onPrevStart={onPrevStart}
                     onNextStart={onNextStart}
-                    disableArrowsOnEnd={false}
+                    // disableArrowsOnEnd={false}
                   >
                     {filter(filterPlaylists, (playlist) => {
                       return playlist.featured;
@@ -326,7 +315,11 @@ const Playlists = () => {
                               <img
                                 src={playlist.thumbnail}
                                 alt={playlist.title}
-                                style={{ width: "100%" }}
+                                style={{  
+                                height: "275px",
+                                maxWidth: "100%",
+                                objectFit: "cover",
+                                maxHeight: "100%", }}
                               />
                             </div>
                             <span className="moodOverlayText">
