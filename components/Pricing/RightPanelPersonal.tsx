@@ -70,7 +70,6 @@ const RightPanelPersonal = ({ type }) => {
                 Monthly
               </label>
             </div>
-            <em>Save 33% with an annual plan</em>
           </div>
           <div className={pricingStyles.planSelect}>
             <p className={pricingStyles.selectText}>Select:</p>
