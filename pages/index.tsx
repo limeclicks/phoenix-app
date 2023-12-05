@@ -114,18 +114,16 @@ const Home: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   let genresArray = [
-    { id: 1, value: "Ambient" },
-    { id: 3, value: "Bluegras" },
-    { id: 4, value: "Blues" },
-    { id: 5, value: "Cajun" },
-    { id: 6, value: "Electronic" }
+    { id: 1, value: "Cinematic" },
+    { id: 3, value: "Electronic" },
+    { id: 4, value: "Hip Hop" },
+    { id: 5, value: "Pop" },
+    { id: 6, value: "Rock" }
   ];
   let vocalsArray = [
-    { id: 1, value: "A Cappella" },
-    { id: 2, value: "Background" },
-    { id: 3, value: "Choral" },
-    { id: 4, value: "Female" },
-    { id: 5, value: "Male" }
+    { id: 1, value: "Female" },
+    { id: 2, value: "Male" },
+    { id: 3, value: "No Vocals" }
   ];
 
   const [step1, setStep1] = useState("");
