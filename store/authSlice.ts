@@ -13,7 +13,7 @@ import {
   updateArtistProfile
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
-import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator } from "./services/artist";
+import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator, getArtistsList, becomeArtist} from "./services/artist";
 
 interface IStore {
   _id: string;
@@ -111,6 +111,8 @@ interface IAuth {
   subsCancelPopup: boolean;
   currentStep: number;
   profileRedirect: number;
+  collaborator?: object;
+  artistList?: Array<any>
 }
 
 const initialState = {
@@ -328,6 +330,26 @@ const authSlice = createSlice({
         state.loading = false;
         if (action.payload) {
           state.user!.musicAlbums = action.payload;
+        }
+      }
+    );
+    builder.addCase(
+      becomeArtist.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          state.user = action.payload?.user;
+          state.token = action.payload.token;
+          state.collaborator = action.payload.collaborator;
+        }
+      }
+    );
+    builder.addCase(
+      getArtistsList.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          state.artistList = action.payload.artist
         }
       }
     );

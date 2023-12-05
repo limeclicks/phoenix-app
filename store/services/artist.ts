@@ -182,3 +182,18 @@ export const deleteAlbum = createAsyncThunk(
     return response.data;
   }
 )
+
+export const getArtistsList = createAsyncThunk(
+  'artist/getArtistsList',
+  async (_, thunkAPI) => {
+    const response = await baseAxios.get(`/users/list_artists`)
+    return response.data
+  }
+)
+export const becomeArtist = createAsyncThunk(
+  'artist/becomeArtist',
+  async (id: string, thunkAPI) => {
+    const response = await baseAxios.get(`/users/become_artist/${id}`)
+    return response.data
+  }
+)

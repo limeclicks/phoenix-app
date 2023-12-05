@@ -41,9 +41,6 @@ const Tracks = () => {
       <div className='mb-5'>
         <div className={PartnerStyles.header}>
           <h1>Tracks</h1>
-          <Button onClick={() => router.push(`/artists/tracks/bulk-upload`)}  type='primary'>
-            Bulk Upload
-          </Button>
           <Button onClick={openTrackModal} type='primary'>
             Add Track
           </Button>

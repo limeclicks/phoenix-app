@@ -12,7 +12,9 @@ import { writer } from 'repl';
 
 
 const AddTrackModal = () => {
-  const [defaultTrack, setDefaultTrack] = useState<Array<UploadFile>>();
+  const [ defaultTrack, setDefaultTrack] = useState<Array<UploadFile>>();
+  const [publisher, setPublisher] = useState(null); 
+  const [collaborator, setCollaborator] = useState(null);
   const { user } = useSelector((state: RootState) => state.auth);
   const { cover, updateId, showAddTrackModal, loading , track, trackList} = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
@@ -20,17 +22,20 @@ const AddTrackModal = () => {
   const { setFieldValue, getFieldsValue, getFieldValue } = form;
   const collaboratorValues = Form.useWatch('collaborator', form); 
   const publisherValues = Form.useWatch('publisher', form);
+  const haveLyrics = Form.useWatch('haveLyrics', form);
+  const explicitTrack = Form.useWatch('ExplicitTrack', form);
+  const publicDomain = Form.useWatch('PublicDomain', form);
 
   
   useEffect(() => {
     if(updateId) {
-      console.log("trackList::", trackList)
-      if (trackList.length <= 0) return;
-      const currentTrack = trackList.find((c: any) => c._id === updateId);
-
-      // form.setFieldsValue({
-      //   title: currentTrack?.title,
-      // });
+      const currentTrack = trackList.find((c: any) => c._id === updateId);  
+      setDefaultTrack([{
+        uid: uniqueId(),
+        name: 'track',
+        url: currentTrack?.track
+      }]);
+      form.setFieldsValue(currentTrack);
     }
   }, [updateId])
 
@@ -45,14 +50,15 @@ const AddTrackModal = () => {
     form.validateFields().then(values => {
       const writesArray = collaboratorOptions?.filter(item => values?.collaborator?.includes(item.value))?.map(item => item?.label)
       const body = {
-         _id: new Date().toISOString(),
-         title: values.title,
-         writers: writesArray?.join(", "),
-         track: track,
-         ExplicitTrack: values.ExplicitTrack,
-         PublicDomain: values?.PublicDomain,
-         haveLyrics: values?.haveLyrics
-
+        ...values,
+        _id: new Date().toISOString(),
+        title: values.title,
+        writers: writesArray?.join(", "),
+        track: track,
+        ExplicitTrack: !!values.ExplicitTrack,
+        PublicDomain: !!values?.PublicDomain,
+        haveLyrics: !!(+values?.haveLyrics)
+        
       } 
       // @ts-ignore
       dispatch(saveTrackAsync(body))
@@ -67,9 +73,6 @@ const AddTrackModal = () => {
   const handlePublicDomain = (e) => {
     setFieldValue("PublicDomain", e.target.checked)
   }
-  const handleHaveLyrics = (e) => {
-    setFieldValue("haveLyrics", e.target.checked)
-  }
   
   const closeMusicModal = () => {
     form.resetFields();
@@ -79,7 +82,6 @@ const AddTrackModal = () => {
 
   // @ts-ignore
   const handleUploadTrack = async (file, onError, onSuccess, onProgress) => {
-    console.log("handle UPload::::::", file);
     const fileName = file.name
       .toLocaleLowerCase()
       .replaceAll("[^A-Za-z0-9]", "")
@@ -110,9 +112,8 @@ const AddTrackModal = () => {
     value: c._id
   })), [user?.publishers])
 
-  const selectedPublisher = useMemo(() =>  publisherOptions?.filter((c: any) => publisherValues?.includes(c.value)), [publisherValues])
+  const selectedPublisher =  useMemo(() =>  publisherOptions?.filter((c: any) => publisherValues?.includes(c.value)), [publisherValues])
   const selectedCollaborator = useMemo(() =>  collaboratorOptions?.filter((c: any) => collaboratorValues?.includes(c.value)), [collaboratorValues])
-
 
   return (
     <Modal
@@ -231,33 +232,35 @@ const AddTrackModal = () => {
             </div>
           </ConditionallyRender>
           <Form.Item 
-            name="haveLyrics" 
+            name="haveLyrics"
           >
             <Row gutter={12}>
               <Col span={16}>
                 Does this track have lyrics?
               </Col>
               <Col span={8}>
-                <Radio.Group name="radiogroup" defaultValue={true} onChange={handleHaveLyrics}>
-                  <Radio.Button value={true}>Yes</Radio.Button>
-                  <Radio.Button value={false}>No</Radio.Button>
+                <Radio.Group 
+                  name="haveLyrics" 
+                  onChange={(e) => setFieldValue('haveLyrics', e.target.value)} 
+                  optionType='button'
+                  defaultValue={0}
+                  value={haveLyrics ? 1 : 0}
+                >
+                  <Radio.Button value={1}>Yes</Radio.Button>
+                  <Radio.Button value={0}>No</Radio.Button>
                 </Radio.Group>
               </Col>
             </Row>
           </Form.Item>
           <Row>
-          <Form.Item 
-            name="ExplicitTrack" 
-          >
             <Col span={8}>
-              <Form.Item>
-                <Checkbox onChange={handleExpicitTrack}>Explicit Track</Checkbox>
+              <Form.Item name="ExplicitTrack">
+                <Checkbox onChange={handleExpicitTrack}  value={explicitTrack} checked={explicitTrack}>Explicit Track</Checkbox>
               </Form.Item>
             </Col>
-          </Form.Item>
             <Col span={8}>
             <Form.Item name="PublicDomain">
-              <Checkbox onChange={handlePublicDomain}>Public Domain</Checkbox>
+              <Checkbox onChange={handlePublicDomain}  value={publicDomain} checked={publicDomain}>Public Domain</Checkbox>
             </Form.Item>
             </Col>
           </Row>
