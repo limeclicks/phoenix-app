@@ -69,7 +69,7 @@ const AuthControl = () => {
                       : "profile"
                   }
                 >
-                  <Link href="/user/edit">
+                  <Link href={user?.role == 'artist' ? "/artists/profile" : "/user/edit"}>
                     <span>Profile</span>
                   </Link>
                 </NavDropdown.Item>

@@ -9,6 +9,7 @@ export enum ProfileTabs {
   Social = '2',
   Contact = '3',
   Payment = '4',
+  Security = "5"
 }
 interface IArtist {
   cover: string;
