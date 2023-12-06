@@ -4894,35 +4894,40 @@ hr {
     }
   }
 
-  .slick-list {
-    max-width: 1210px;
-    width: 100%;
-    margin: 0 auto;
-  }
+  // .slick-list {
+  //   max-width: 1210px;
+  //   width: 100%;
+  //   margin: 0 auto;
+  // }
 
   .slick-slide {
     .slide {
+      margin: 0 50px !important;
+
       .slickSlides {
         img {
-          transform: scale(0.8);
-          transition: transform 300ms;
-          opacity: 1;
+          // transform: scale(0.8);
+          // transition: transform 300ms;
+          // opacity: 1;
           border-radius: 20px;
-          width: 240px;
-          height: 360px;
+          // width: 240px;
+          // height: 360px;
+          width: 90%;
+          height: 100%;
           border: 7px solid $white;
+          margin: 0 50px !important;
         }
       }
     }
 
-    .activeSlide {
-      .slickSlides {
-        img {
-          transform: scale(1);
-          opacity: 1;
-        }
-      }
-    }
+    // .activeSlide {
+    //   .slickSlides {
+    //     img {
+    //       transform: scale(1);
+    //       opacity: 1;
+    //     }
+    //   }
+    // }
   }
 
   .arrow {
@@ -6244,9 +6249,7 @@ input[type="number"]::-webkit-outer-spin-button {
   .slickSlider {
     padding-block: 60px;
 
-    .arrow {
-      display: none;
-    }
+
   }
 
   /************** Search page ****************/
@@ -6937,6 +6940,20 @@ input[type="number"]::-webkit-outer-spin-button {
   .newThemeRadio {
     padding-left: 85px;
   }
+
+  .slickSlider {
+    .slick-slide {
+      .slide {
+        margin: 0 auto !important;
+  
+        .slickSlides {
+          img {
+            margin: 0 auto !important;
+          }
+        }
+      }
+    }
+  }
 }
 
 @media #{$tablet-above} {
@@ -7617,6 +7634,18 @@ input[type="number"]::-webkit-outer-spin-button {
       text-align: left;
       margin-inline: initial;
     }
+  }
+
+  .slickSlider .slick-slide .slide .slickSlides img {
+    width: 50%
+  }
+
+  .slickSlider .arrow.prev {
+    left: 20px
+  }
+
+  .slickSlider .arrow.next {
+    right: 20px
   }
 
   .moodSlider {
@@ -8609,6 +8638,10 @@ ul.pagination {
       height: 46%;
     }
   } 
+
+  .SolutionSection .audioItem .imgDiv {
+    width: auto;
+  }
 
   .pricing .pricingPlans .plan {
     max-width: 270px;

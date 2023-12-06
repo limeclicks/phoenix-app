@@ -199,20 +199,33 @@ const Home: NextPage = () => {
   };
 
   const settings2 = {
-    speed: 300,
-    slidesToShow: 4,
+    className: "center",
     centerMode: true,
-    centerPadding: "0",
-    nextArrow: <NextArrow />,
-    prevArrow: <PrevArrow />,
+    infinite: true,
+    centerPadding: "160px",
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    arrows: false,
+    autoplay: true,
+    autoplaySpeed: 3000,
     responsive: [
-      { breakpoint: 1200, settings: { slidesToShow: 5, slidesToScroll: 2 } },
-      { breakpoint: 768, settings: { slidesToShow: 3 } },
-      { breakpoint: 550, settings: { slidesToShow: 1, centerPadding: "70px" } }
+      {
+        breakpoint: 1200,
+        settings: { slidesToShow: 4, slidesToScroll: 1, centerMode: false, centerPadding: "0px" }
+      },
+      {
+        breakpoint: 768,
+        settings: { slidesToShow: 2, slidesToScroll: 2, centerMode: false, centerPadding: "0px" }
+      },
+      {
+        breakpoint: 550,
+        settings: { slidesToShow: 1, slidesToScroll: 1, centerMode: false, centerPadding: "0px", arrows: true ,nextArrow: <NextArrow />, 
+        prevArrow: <PrevArrow /> }
+      }
     ],
-    beforeChange: (current: any, next: SetStateAction<number>) =>
-      setImageIndex(next)
+    beforeChange: (current: any, next: SetStateAction<number>) => setImageIndex(next)
   };
+
   var settings = {
     // infinite: true,
     speed: 300,
