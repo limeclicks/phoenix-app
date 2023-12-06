@@ -73,7 +73,7 @@ const Profile = () => {
     },
     {
       key: ProfileTabs.Security,
-      label: 'Reset Password',
+      label: 'Security',
       children: <div style={{width: "600px", margin: "auto" }}><Security/></div>,
     },
   ];
