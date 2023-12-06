@@ -651,10 +651,10 @@ header {
             filter: invert(80%) sepia(61%) saturate(568%) hue-rotate(14deg) brightness(99%) contrast(82%);
           }
 
-          &:hover,
-          &:active {
-            color: $headerColor;
-          }
+          // &:hover,
+          // &:active {
+          //   color: $headerColor;
+          // }
         }
 
         .dropdown-menu {
