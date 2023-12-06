@@ -648,7 +648,7 @@ header {
             background-size: 10px;
             width: 10px;
             height: 11px;
-            filter: invert(0);
+            filter: invert(80%) sepia(61%) saturate(568%) hue-rotate(14deg) brightness(99%) contrast(82%);
           }
 
           &:hover,
