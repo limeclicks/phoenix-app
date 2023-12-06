@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import baseAxios from "./baseAxios";
+import baseAxios, { localStoreSave } from "./baseAxios";
 import { uploader } from "./uploader";
 import { updateArtistProfile } from "./auth";
 import { fireResetForm } from "../artistSlice";
@@ -192,8 +192,15 @@ export const getArtistsList = createAsyncThunk(
 )
 export const becomeArtist = createAsyncThunk(
   'artist/becomeArtist',
-  async (id: string, thunkAPI) => {
-    const response = await baseAxios.get(`/users/become_artist/${id}`)
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.get(`/users/become_artist/${input.artistId}`);
+    if (response.data.token) {
+      localStoreSave('audioSocketToken', response.data.token)
+      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+    }
+    if(input.onSuccess) {
+      input.onSuccess();
+    }
     return response.data
   }
 )

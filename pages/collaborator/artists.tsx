@@ -2,8 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Avatar, List, Button } from 'antd';
 import { EyeOutlined } from '@ant-design/icons';
 import { useDispatch } from 'react-redux';
-import { getArtistsList } from '../../store/services/artist';
+import { becomeArtist, getArtistsList } from '../../store/services/artist';
 import { useSelector } from 'react-redux';
+import { RootState } from '../../store';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { setLoadingStatus } from '../../store/authSlice';
+import { fetchProfile } from '../../store/services/auth';
 
 
 interface DataType {
@@ -22,16 +27,32 @@ interface DataType {
   nat: string;
 }
 
-const App: React.FC = () => {
-  const [loading, setLoading] = useState(false);
+const ArtistList: React.FC = () => {
   const dispatch = useDispatch();
-  const { artistList } = useSelector((state: RootState) => {
-    return state.auth;
-  });
+  const { artistList, user } = useSelector((state: RootState) => state.auth);
+  const router = useRouter();
+
 
   useEffect(() => {
+    dispatch(setLoadingStatus(true));
+    // @ts-ignore
+    dispatch(fetchProfile());
+    // @ts-ignore
     dispatch(getArtistsList());
   }, [])
+
+  const onSelectArtist = (id) => {
+    const input = {
+      onSuccess: handleSuccess,
+      artistId: id,
+    }
+    // @ts-ignore
+    dispatch(becomeArtist(input));
+  }
+
+  const handleSuccess = () => {
+    router.push('/artists', undefined, { shallow: true });
+  }
 
   return (
     <div
@@ -55,12 +76,12 @@ const App: React.FC = () => {
             <List.Item key={item._id}>
               <List.Item.Meta
                 avatar={<Avatar />}
-                title={<a href="">{`${item.firstName} ${item.lastName}`}</a>}
+                title={<Link onClick={() => onSelectArtist(item._id)} href="javscript();">{`${item.firstName} ${item.lastName}`}</Link>}
                 description={item.email}
               />
-              <div>          
+              {/* <div>          
                 <Button icon={<EyeOutlined />}></Button>
-              </div>
+              </div> */}
             </List.Item>
           )}
         />
@@ -68,4 +89,4 @@ const App: React.FC = () => {
   );
 };
 
-export default App;
+export default ArtistList;

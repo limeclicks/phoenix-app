@@ -338,9 +338,12 @@ const authSlice = createSlice({
       (state, action: PayloadAction<any>) => {
         state.loading = false;
         if (action.payload) {
-          state.user = action.payload?.user;
           state.token = action.payload.token;
-          state.collaborator = action.payload.collaborator;
+          state.user = action.payload.user;
+          state.collaborator = action.payload.collaborator
+          state.error = "";
+          state.status = "";
+          state.loading = false;
         }
       }
     );
