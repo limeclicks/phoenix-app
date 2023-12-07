@@ -89,7 +89,7 @@ const LeftPanelMaaS = () => {
             </g>
           </svg>
         </span>
-        <h3>MaaS Integration Plan (Available on Dec. 7) </h3>
+        <h3>MaaS Integration Plan </h3>
       </div>
       <p className={pricingStyles.plansDesc}>
         The MaaS Personal Rights Plan is perfect for companies that need to
