@@ -605,6 +605,18 @@ header {
         }
       }
 
+      .account-menu {
+        .dropdown-menu {
+          left: 16px;
+        }
+        
+        .signout-area {
+          span {
+            padding-left: 3px;
+          }
+        }
+      }
+
       .nav-link,
       .dropdown:not(.headerAccount) {
         display: inherit;
@@ -629,19 +641,19 @@ header {
       }
 
       .headerAccount {
-        margin-inline: 15px;
         min-width: auto;
         color: #1a1c1d;
-        border: 5px solid $green-light;
+        border: none;
         color: $green-light;
-        border-radius: 14px;
-        padding: 8px 16px;
         font-size: 16px;
         font-weight: 600;
         background-color: transparent !important;
         height: auto;
 
         .dropdown-toggle {
+          border: 5px solid $green-light;
+          border-radius: 14px;
+          padding: 8px 16px;
           line-height: normal !important;
 
           &:after {
@@ -689,6 +701,12 @@ header {
             }
           }
         }
+      }
+
+      .sign-up-btn {
+        border: 5px solid $green-light;
+        border-radius: 14px;
+        padding: 8px 16px;
       }
 
       .cartItem {
@@ -7825,6 +7843,27 @@ input[type="number"]::-webkit-outer-spin-button {
 
       button {
         width: auto !important;
+      }
+    }
+
+    .playlist-menu-container {
+      .toggle-playlist-col {
+        div {
+          float: right;
+          margin-top: 25px;
+        }
+      }
+    }
+  
+    .account-menu {
+      .dropdown-menu {
+        margin-top: 10px;
+      }
+    }
+  
+    .curatedPlaylistGlobal {
+      form {
+        margin-bottom: 35px;
       }
     }
   }
