@@ -71,7 +71,7 @@ const UploadTrack = () => {
         <>
           <Button
             type="primary"
-            className="upload-track-search"
+            className="upload-track-search upload-track-width"
             loading={loading}
             onClick={showModal}
           >

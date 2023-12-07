@@ -6371,6 +6371,15 @@ input[type="number"]::-webkit-outer-spin-button {
       text-align: center;
     }
   }
+
+  .mob-flex-center {
+    display: flex;
+    justify-content: center;
+  }
+
+  .upload-track-width {
+    width: 180px !important;
+  }
 }
 
 @media #{$tab-landscape} {
@@ -7806,6 +7815,18 @@ input[type="number"]::-webkit-outer-spin-button {
         justify-content: center;
       }
     }
+
+    .auto-suggest-drop-down .txt-search-btn {
+      margin-left: 0 !important;
+    }
+
+    .mob-flex-center {
+      margin-top: 20px;
+
+      button {
+        width: auto !important;
+      }
+    }
   }
 
   @media #{$mid-point-tablet} {
@@ -8655,6 +8676,10 @@ ul.pagination {
   .pricing .singleEnerprise .enterprises .PlanBtnContainer .btn {
     width: auto;
   }
+
+  .auto-suggest-drop-down .ant-btn-primary {
+    font-size: 11px;
+  }
 }
 
 @media #{$phone-port-mid} {
@@ -8707,13 +8732,13 @@ ul.pagination {
   .slick-prev {
     visibility: hidden;
   }
-  .auto-suggest-drop-down .txt-search-btn {
-    width: 90px;
-    float: right;
-    position: relative;
-    bottom: 45px !important;
-    margin-right: 1px;
-  }
+  // .auto-suggest-drop-down .txt-search-btn {
+  //   width: 90px;
+  //   float: right;
+  //   position: relative;
+  //   bottom: 45px !important;
+  //   margin-right: 1px;
+  // }
   .ant-upload-select {
     display: flex !important;
     justify-content: center !important;
@@ -9131,6 +9156,10 @@ ul.pagination {
   .ant-upload-list-item-container {
     display: none;
   }
+}
+
+.upload-track-width {
+  width: 196px;
 }
 
 .single-track-container {
