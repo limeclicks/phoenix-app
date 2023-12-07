@@ -7,6 +7,7 @@ import ConditionallyRender from "../../General/ConditionallyRender";
 import AuthPopUp from "../../Auth/AuthPopUp";
 import { useDispatch } from "react-redux";
 import { setStatus } from "../../../store/authSlice";
+import { fetchProfile } from "../../../store/services/auth";
 
 const { Sider, Content } = Layout;
 
@@ -15,6 +16,17 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   const auth = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
   const user = auth?.user;
+
+  // ts-ignore
+  useEffect(() => {
+    dispatch(fetchProfile())
+  }, [])
+
+  useEffect(() => {
+    if(user && user?.role === "collaborator"){
+      router.push("/collaborator/artists")
+    }
+  }, [user?.role])
 
   useEffect(() => {
     if(!user && !auth.loading && auth.faliure) {

@@ -223,8 +223,15 @@ const authSlice = createSlice({
       fetchProfile.fulfilled,
       (state, action: PayloadAction<any>) => {
         if (action.payload) {
-          state.user = action.payload;
-          state.faliure = false;
+          if(action.payload?.user) {
+            state.user = action.payload.user;
+            state.faliure = false;
+            if(action.payload?.collaborator) {
+              state.collaborator = action.payload.collaborator
+            }
+          } else {
+            state.user = action.payload;
+          }
         } else {
           state.faliure = true;
         }

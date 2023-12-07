@@ -7,7 +7,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
 
 const SocialMediaInfo = ({activeTab}) => {
-  const { user, loading } = useSelector((state: RootState) => {
+  const { user, loading, collaborator } = useSelector((state: RootState) => {
     return state.auth;
   });
   const dispatch = useDispatch();
@@ -41,6 +41,7 @@ const SocialMediaInfo = ({activeTab}) => {
       name="artist-profile"
       layout="vertical"
       className="profile-form-vertical"
+      disabled={collaborator ? !collaborator?.invite?.canModify : false}
     >
       <Row gutter={12}>
         <Col span={12}>
@@ -140,7 +141,7 @@ const SocialMediaInfo = ({activeTab}) => {
         </Col>
       </Row>
       <Form.Item>
-          <Button type="primary" onClick={handleOnFinish}>
+          <Button type="primary" onClick={handleOnFinish} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false}>
             Save
           </Button>
         </Form.Item>

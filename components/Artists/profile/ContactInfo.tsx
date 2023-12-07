@@ -9,7 +9,7 @@ import { RootState } from "../../../store";
 const ContactInfo = ({activeTab}) => {
   const [selectedCountryCode,setSelectedCountryCode] = useState('');
 
-  const { user } = useSelector((state: RootState) => {
+  const { user, loading, collaborator } = useSelector((state: RootState) => {
     return state.auth;
   });
   const dispatch = useDispatch();
@@ -67,6 +67,7 @@ const ContactInfo = ({activeTab}) => {
       name="artist-contact-form"
       layout="vertical"
       className="profile-form-vertical"
+      disabled={collaborator ? !collaborator?.invite?.canModify : false}
     >
       <Row gutter={12}>
         <Col span={12}>
@@ -194,7 +195,7 @@ const ContactInfo = ({activeTab}) => {
         </Col>
       </Row>
       <Form.Item>
-          <Button type="primary" onClick={handleOnFinish}>
+          <Button type="primary" onClick={handleOnFinish} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false}>
             Save
           </Button>
         </Form.Item>

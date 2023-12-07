@@ -5,7 +5,7 @@ import { AppDispatch, RootState } from "../../store";
 import { setLoadingStatus } from "../../store/authSlice";
 import { updatePassword } from "../../store/services/auth";
 
-const Security = () => {
+const Security = ({disabled}) => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading } = useSelector((state: RootState) => state.auth);
   const [form] = Form.useForm()
@@ -27,6 +27,7 @@ const Security = () => {
       autoComplete="off"
       onFinish={onFinish}
       onFinishFailed={onFinishFailed}
+      disabled={disabled}
     >
       <Row gutter={12} className="mb-3">
         <h4 className="profileInput">Current Password</h4>
@@ -97,6 +98,7 @@ const Security = () => {
                 htmlType="submit"
                 className="pop-up-submit"
                 loading={loading}
+                disabled={loading || disabled}
               >
                 Update Password
               </Button>

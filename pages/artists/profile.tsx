@@ -15,7 +15,7 @@ import { useDispatch } from 'react-redux';
 
 
 const Profile = () => {
-  const { user } = useSelector((state: RootState) => state.auth);
+  const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   const { activeTab } = useSelector((state: RootState) => state.artist);
@@ -74,7 +74,7 @@ const Profile = () => {
     {
       key: ProfileTabs.Security,
       label: 'Security',
-      children: <div style={{width: "600px", margin: "auto" }}><Security/></div>,
+      children: <div style={{width: "600px", margin: "auto" }}><Security disabled={collaborator ? !collaborator?.invite?.canModify : false}/></div>,
     },
   ];
 
