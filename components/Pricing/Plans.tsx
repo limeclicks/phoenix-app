@@ -68,7 +68,7 @@ const Plans = () => {
             </div>
 
             <div className="plan enterprises">
-              <h4 className="planHeading">MaaS Integration - Coming Dec. 7</h4>
+              <h4 className="planHeading">MaaS Integration </h4>
               <div className="planPrice">
                 <p className="planPriceText">Starting at</p>
                 <p className="planPriceAmount">
@@ -93,9 +93,8 @@ const Plans = () => {
                 >
                   <a
                     className="btn btnMainLarge"
-                    style={{ borderColor: "#ccc", color: "#ccc" }}
                   >
-                    Coming Dec. 7
+                    Learn More
                   </a>
                 </Link>
               </div>
