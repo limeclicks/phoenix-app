@@ -7866,6 +7866,33 @@ input[type="number"]::-webkit-outer-spin-button {
         margin-bottom: 35px;
       }
     }
+
+    /********** MASS *******/
+
+    .maasSection {
+      .get-started-btn {
+        margin-bottom: 50px;
+      }
+    }
+
+    .faq-section-main {
+      .accordion-area {
+        display: block !important;
+
+        .accordion-item {
+          padding: 0 15px;
+
+          .accordion-title {
+            max-width: unset;
+            width: 290px;
+          }
+
+          .border-line {
+            margin-right: 0;
+          }
+        }
+      }
+    }
   }
 
   @media #{$mid-point-tablet} {

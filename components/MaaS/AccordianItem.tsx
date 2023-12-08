@@ -76,6 +76,7 @@ export default function AccordionItem({ title, content }) {
         </div>
       )}
       <div
+        className="border-line"
         style={{ borderBottom: "1px solid #f3f3f3", marginRight: 20 }}
       ></div>
     </div>
