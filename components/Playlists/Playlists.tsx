@@ -125,27 +125,27 @@ const Playlists = () => {
             {router.query.subtype === "my" ? (
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <Row>
-                  <Col xs={10}>
+                  <Col xs={24} md={10}>
                     <div>
                       <h1 style={{ margin: "0px", paddingBottom: "20px" }}>
                         My Playlists
                       </h1>
                     </div>
                   </Col>
-                  <Col xs={14}>
+                  <Col xs={24} md={14}>
                     <Row
                       className={playlistStyles.filterSearch}
                       style={{ display: "flex", alignItems: "center" }}
                     >
-                      <Col xs={16}>
+                      <Col xs={24} md={16}>
                         <Search
                           searchQuery={searchQuery}
                           setSearchQuery={setSearchQuery}
                           performSearch={performSearch}
                         />
                       </Col>
-                      <Col xs={4}></Col>
-                      <Col xs={4}>
+                      <Col xs={0} md={4}></Col>
+                      <Col xs={24} md={4} className="toggle-playlist-col">
                         <GirdListToggle
                           value={viewType}
                           onChange={handleViewChange}
