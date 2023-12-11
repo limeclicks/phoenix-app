@@ -209,7 +209,7 @@ export const updateArtistInvite = createAsyncThunk(
   'artist/updateArtistInvite',
   async (input: any, thunkAPI) => {
     const response = await baseAxios.patch(`/users/invite/${input._id}`, input);
-    return response;
+    return response.data;
   }
 )
 

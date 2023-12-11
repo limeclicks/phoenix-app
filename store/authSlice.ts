@@ -153,6 +153,8 @@ const authSlice = createSlice({
     },
     logout(state, action: PayloadAction<boolean>) {
       delete state.user;
+      delete state.collaborator;
+      delete state.artistList;
       state.token = "";
       state.faliure = true;
     },

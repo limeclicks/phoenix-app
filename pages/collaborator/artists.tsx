@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, List, Button, Modal,  Col, Row  } from 'antd';
+import { Avatar, List, Button, Modal,  Col, Row, Tag } from 'antd';
 import { useDispatch } from 'react-redux';
 import { becomeArtist, getArtistsList, updateArtistInvite } from '../../store/services/artist';
 import { useSelector } from 'react-redux';
@@ -9,6 +9,10 @@ import { useRouter } from 'next/router';
 import { setLoadingStatus } from '../../store/authSlice';
 import { fetchProfile } from '../../store/services/auth';
 import ConditionallyRender from '../../components/General/ConditionallyRender';
+import {
+  CheckCircleOutlined,
+  CloseCircleOutlined,
+} from '@ant-design/icons';
 
 
 interface DataType {
@@ -29,9 +33,9 @@ interface DataType {
 
 const ArtistList: React.FC = () => {
   const [open, setOpen] = useState(false);
-  const [currentSelection, setCurrentSelection] = useState(null);
+  const [currentSelection, setCurrentSelection] = useState<any>(null);
   const dispatch = useDispatch();
-  const { artistList, user } = useSelector((state: RootState) => state.auth);
+  const { artistList, user, loading } = useSelector((state: RootState) => state.auth);
   const router = useRouter();
 
 
@@ -101,10 +105,29 @@ const ArtistList: React.FC = () => {
               /> {       
                 item?.invite?.status == "pending" ?
                 <div className='invite-artist'>          
-                  <Button type='primary' className='ant-btn-error me-4' onClick={() => handleInviteStatus({_id: item?.invite?._id, status: "rejected"})}>Reject</Button>
-                  <Button type='primary' onClick={() => handleInviteStatus({_id: item?.invite?._id, status: "accepted"})}>Accept</Button>
+                  <Button 
+                    type='primary' className='ant-btn-error me-4' 
+                    onClick={() => handleInviteStatus({_id: item?.invite?._id, status: "rejected"})}
+                    loading={loading}
+                    disabled={loading}
+                    >
+                      Reject
+                    </Button>
+                  <Button type='primary'
+                   onClick={() => handleInviteStatus({_id: item?.invite?._id, 
+                   status: "accepted"})}
+                   loading={loading}
+                   disabled={loading}
+                   >
+                    Accept
+                   </Button>
                 </div> : 
-                <Button type='primary' className={item?.invite?.status == "rejected" ? 'ant-btn-error' : ""} disabled>{item?.invite?.status}</Button>
+                <Tag 
+                  color={item?.invite?.status == "rejected" ? 'error' : "success"} 
+                  style={{textTransform: "capitalize"}}
+                  icon={item?.invite?.status == "rejected" ? <CloseCircleOutlined/> : <CheckCircleOutlined /> }>
+                    {item?.invite?.status}
+                  </Tag>
               }
             </List.Item>
           )}
@@ -121,18 +144,24 @@ const ArtistList: React.FC = () => {
             overflowY: "scroll"
           }}
         >
-         <ConditionallyRender condition={currentSelection && !!currentSelection?.agreement}>
+         <ConditionallyRender condition={!!currentSelection && !!currentSelection?.agreement}>
           <div id="agreement-content" dangerouslySetInnerHTML={{__html: currentSelection?.agreement as string }} className='mt-5 px-5'></div>
         </ConditionallyRender>
         <div className="mt-5 mb-5">
           <Row justify={'center'}>
             <Col>
-              <Button onClick={() => handleInviteStatus({_id: currentSelection?.invite?._id, agreementStatus: "declined"})} type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black'}}>
+              <Button 
+                onClick={() => handleInviteStatus({_id: currentSelection?.invite?._id, agreementStatus: "declined"})} 
+                type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black'}}
+                loading={loading}>
                 Decline
               </Button>
             </Col>
             <Col>
-              <Button style={{ marginLeft: 20 }} type="primary" onClick={() => handleInviteStatus({_id: currentSelection?.invite?._id, agreementStatus: "accepted"})}>
+              <Button 
+                style={{ marginLeft: 20 }} type="primary" 
+                onClick={() => handleInviteStatus({_id: currentSelection?.invite?._id, agreementStatus: "accepted"})}
+                loading={loading}>
                 Accept
               </Button>
             </Col>
