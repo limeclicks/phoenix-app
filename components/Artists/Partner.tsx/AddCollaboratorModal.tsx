@@ -136,18 +136,6 @@ const AddCollaboratorModal = () => {
                   type: "email",
                   message: "E-mail is not valid"
                 },
-                {
-                  validator: (_, value) => {
-                    if (updateId) {
-                      if (value === currentCollaborator?.email) {
-                        return Promise.resolve();
-                      }
-                    }
-
-                    return validateEmailUniqueness(_, value);
-                  },
-                  message: "This email is already associated to an account"
-                }
               ]}
               hasFeedback
             >

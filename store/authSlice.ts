@@ -13,7 +13,7 @@ import {
   updateArtistProfile
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
-import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator, getArtistsList, becomeArtist} from "./services/artist";
+import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator, getArtistsList, becomeArtist, updateArtistInvite, switchArtist} from "./services/artist";
 
 interface IStore {
   _id: string;
@@ -38,6 +38,8 @@ export interface IMusicAlbum {
   releaseDate: string;
   cover: string;
 }
+
+export interface ICollaborator extends IUser {}
 
 interface IUser {
   _id: string;
@@ -93,9 +95,10 @@ interface IUser {
     routing?: string;
     accountNumber?: string;
   }
-  collaborators: [],
-  publishers: []
-  musicAlbums: IMusicAlbum[]
+  collaborators?: [];
+  publishers: [];
+  musicAlbums: IMusicAlbum[];
+  artistName?: string;
 }
 
 interface IAuth {
@@ -111,7 +114,7 @@ interface IAuth {
   subsCancelPopup: boolean;
   currentStep: number;
   profileRedirect: number;
-  collaborator?: object;
+  collaborator?: ICollaborator;
   artistList?: Array<any>
 }
 
@@ -363,6 +366,48 @@ const authSlice = createSlice({
         }
       }
     );
+    builder.addCase(
+      updateArtistInvite.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading =  false;
+        if(action.payload) {
+          const artistList = state.artistList;
+          const updatedList = artistList?.map((list => {
+            if (list.invite._id === action.payload._id) {
+              list.invite = action.payload;
+            }
+            return list;
+          }));
+
+          state.artistList = updatedList;
+        }
+      }
+    );
+    builder.addCase(
+      updateArtistInvite.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    );
+    builder.addCase(
+      updateArtistInvite.pending,
+      (state, action: PayloadAction<any>) => {
+        state.loading = true;
+      }
+    );
+    builder.addCase(switchArtist.pending, (state, action: PayloadAction<any>) => {
+      state.loading = true;
+    });
+    builder.addCase(switchArtist.rejected, (state, action: PayloadAction<any>) => {
+      state.loading = false;
+    });
+    builder.addCase(switchArtist.fulfilled, (state, action: PayloadAction<any>) => {
+      state.token = action.payload.token;
+      state.user = action.payload.user;
+      state.error = "";
+      state.status = "";
+      state.loading = false;
+    });
   }
 });
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from "react";
-import { ConfigProvider, Layout, Menu } from "antd";
+import { ConfigProvider, Layout, Menu, Row } from "antd";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
 import { useRouter } from "next/router";
@@ -8,6 +8,8 @@ import AuthPopUp from "../../Auth/AuthPopUp";
 import { useDispatch } from "react-redux";
 import { setStatus } from "../../../store/authSlice";
 import { fetchProfile } from "../../../store/services/auth";
+import { AiOutlineUserSwitch } from "react-icons/ai";
+import { switchArtist } from "../../../store/services/artist";
 
 const { Sider, Content } = Layout;
 
@@ -16,15 +18,17 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   const auth = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
   const user = auth?.user;
+  const collaborator = auth?.collaborator;
 
   // ts-ignore
   useEffect(() => {
+    // @ts-ignore
     dispatch(fetchProfile())
   }, [])
 
   useEffect(() => {
-    if(user && user?.role === "collaborator"){
-      router.push("/collaborator/artists")
+    if(user && user?.role === "collaborator" && !auth?.faliure){
+      router.push("/collaborator/artists");
     }
   }, [user?.role])
 
@@ -85,13 +89,26 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     }
   }, []);
 
+  const handleSwitchArtist = () => {
+    // @ts-ignore
+    dispatch(switchArtist({
+      onSuccess: handleSuccess
+    }));
+  }
+
+  const handleSuccess = (redirectTo) => {
+    if(redirectTo) {
+      router.push(redirectTo);
+    }
+  }
+
   return (
     <ConditionallyRender condition={!!user} fallback={
       <>
         <AuthPopUp type="in" />
       </>
     }>
-      <Layout style={{ paddingBottom: 0 }}>
+      <Layout style={{ paddingBottom: 0 }}> 
         <Sider width={250}>
           <ConfigProvider
             theme={{
@@ -103,12 +120,19 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
               },
             }}
           >
+            <ConditionallyRender condition={collaborator?.role === 'collaborator'}>
+              <div style={{ display: 'flex', backgroundColor: 'white', paddingTop: 20, paddingLeft: 30, paddingRight: 20 }}>
+                <h5 style={{display: 'flex', flex: 1}}>{user?.artistName}</h5>
+                <AiOutlineUserSwitch  size={20} style={{ cursor: 'pointer' }} onClick={handleSwitchArtist}/>
+              </div>
+            </ConditionallyRender>
             <Menu
               mode="inline"
               defaultSelectedKeys={["0"]}
               selectedKeys={selectedKeys}
-              style={{ height: "100%", paddingTop: 80 }}
+              style={{ height: "100%", paddingTop: 40 }}
               items={items}
+              theme="light"
               onClick={handleRouteChange}
             />
           </ConfigProvider>
