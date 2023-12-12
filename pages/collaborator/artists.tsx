@@ -48,7 +48,9 @@ const ArtistList: React.FC = () => {
   }, [])
 
   const onSelectArtist = (event, id) => {
-    event.preventDefault();
+    if(event) {
+      event.preventDefault();
+    }
     const input = {
       onSuccess: handleSuccess,
       artistId: id,
@@ -63,7 +65,14 @@ const ArtistList: React.FC = () => {
 
   const handleInviteStatus = (status) => {
     // @ts-ignore
-    dispatch(updateArtistInvite(status));
+    dispatch(updateArtistInvite({...status, onSuccess: (agreementStatus) => handleInviteSuccess(agreementStatus)}));
+  }
+
+  const handleInviteSuccess = (agreementStatus: string) => {
+    setOpen(false);
+    if(agreementStatus === 'accepted') {
+      onSelectArtist(null, currentSelection._id);
+    }
   }
 
   const handleModal = (item) => {
@@ -95,7 +104,7 @@ const ArtistList: React.FC = () => {
                 avatar={<Avatar />}
                 title={item?.invite?.status == "accepted" ? 
                 <Link  href="#" type='text' onClick={(event) => {
-                  // item?.invite?.shouldAgree && item?.invite?.agreementStatus == "pending" ? handleModal(item) :
+                  item?.invite?.shouldAgree && item?.invite?.agreementStatus == "pending" ? handleModal(item) :
                     onSelectArtist(event, item._id)}}>
                   {`${item.firstName} ${item.lastName}`}
                   </Link> :
@@ -137,36 +146,34 @@ const ArtistList: React.FC = () => {
           centered
           open={open}
           onCancel={() => setOpen(false)}
-          footer={null}
+          bodyStyle={{ maxHeight: 500, overflow: 'scroll'}}
+          footer={(
+            <div className="mt-5 mb-5">
+              <Row justify={'center'}>
+                <Col>
+                  <Button 
+                    onClick={() => handleInviteStatus({_id: currentSelection?.invite?._id, agreementStatus: "declined", artistId: currentSelection._id})} 
+                    type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black'}}
+                    loading={loading}>
+                    Decline
+                  </Button>
+                </Col>
+                <Col>
+                  <Button 
+                    style={{ marginLeft: 20 }} type="primary" 
+                    onClick={() => handleInviteStatus({_id: currentSelection?.invite?._id, agreementStatus: "accepted", artistId: currentSelection._id})}
+                    loading={loading}>
+                    Accept
+                  </Button>
+                </Col>
+              </Row>
+            </div>
+          )}
           width={1000}
-          style={{
-            maxHeight: 800,
-            overflowY: "scroll"
-          }}
         >
          <ConditionallyRender condition={!!currentSelection && !!currentSelection?.agreement}>
-          <div id="agreement-content" dangerouslySetInnerHTML={{__html: currentSelection?.agreement as string }} className='mt-5 px-5'></div>
+            <div id="agreement-content" dangerouslySetInnerHTML={{__html: currentSelection?.agreement as string }} className='mt-5 px-5'></div>
         </ConditionallyRender>
-        <div className="mt-5 mb-5">
-          <Row justify={'center'}>
-            <Col>
-              <Button 
-                onClick={() => handleInviteStatus({_id: currentSelection?.invite?._id, agreementStatus: "declined"})} 
-                type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black'}}
-                loading={loading}>
-                Decline
-              </Button>
-            </Col>
-            <Col>
-              <Button 
-                style={{ marginLeft: 20 }} type="primary" 
-                onClick={() => handleInviteStatus({_id: currentSelection?.invite?._id, agreementStatus: "accepted"})}
-                loading={loading}>
-                Accept
-              </Button>
-            </Col>
-          </Row>
-        </div>
         </Modal>
     </div>
   );
