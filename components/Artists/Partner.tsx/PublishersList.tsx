@@ -8,7 +8,7 @@ import { setPublisherUpdateId, setShowPublisherModal, setUpdateId } from '../../
 import { deleteCollaborator } from '../../../store/services/artist';
 
 const PublishersList: React.FC = () => {
-  const { user } = useSelector((state: RootState) => state.auth);
+  const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   const data: any = user?.publishers ? user?.publishers : [];
@@ -38,7 +38,7 @@ const PublishersList: React.FC = () => {
               <h6 style={{ marginBottom: 0}}>{`${item.firstName} ${item.lastName}` }</h6>
             </Col>
             <Col span={3}>
-              <Button onClick={() => handleUpdate(item.publisherId)} icon={<EditOutlined />} />
+              <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(item.publisherId)} icon={<EditOutlined />} />
             </Col>
             <Col span={3}>
             <Popconfirm
@@ -49,7 +49,7 @@ const PublishersList: React.FC = () => {
               okText="Yes"
               cancelText="No"
             >
-              <Button icon={<DeleteOutlined />}></Button>
+              <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} icon={<DeleteOutlined />}></Button>
             </Popconfirm>
             </Col>
           </Row>

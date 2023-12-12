@@ -39,7 +39,11 @@ export interface IMusicAlbum {
   cover: string;
 }
 
-export interface ICollaborator extends IUser {}
+export interface ICollaborator extends IUser {
+  invite?: {
+    canModify: boolean;
+  }
+}
 
 interface IUser {
   _id: string;
@@ -99,6 +103,7 @@ interface IUser {
   publishers: [];
   musicAlbums: IMusicAlbum[];
   artistName?: string;
+  loginAsCollaborator?: boolean;
 }
 
 interface IAuth {

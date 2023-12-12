@@ -16,7 +16,7 @@ import PublishersList from './PublishersList';
 
 
 const Partner = () => {
-  const { user } = useSelector((state: RootState) => state.auth);
+  const { collaborator } = useSelector((state: RootState) => state.auth);
 
   const dispatch = useDispatch();
 
@@ -51,7 +51,7 @@ const Partner = () => {
       <div className='mb-5'>
         <div className={PartnerStyles.header}>
           <h1>Collaborators</h1>
-          <Button onClick={openCollaboratorModal} type='primary'>
+          <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openCollaboratorModal} type='primary'>
             Add Collaborators
           </Button>
         </div>
@@ -63,7 +63,7 @@ const Partner = () => {
 
       <div className={PartnerStyles.header}>
         <h1>Publishers</h1>
-        <Button onClick={openPublisherModal} type='primary'>
+        <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openPublisherModal} type='primary'>
           Add Publishers
         </Button>
       </div>
