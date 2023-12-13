@@ -1,11 +1,14 @@
-import React from "react";
+import React, { FC } from "react";
 import { Form, Row, Col, Input, Button } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import { setLoadingStatus } from "../../store/authSlice";
 import { updatePassword } from "../../store/services/auth";
 
-const Security = ({disabled}) => {
+interface ISecurityProps {
+  disabled?: boolean;
+}
+const Security: FC<ISecurityProps> = ({disabled}) => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading } = useSelector((state: RootState) => state.auth);
   const [form] = Form.useForm()

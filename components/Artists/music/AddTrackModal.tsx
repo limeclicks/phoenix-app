@@ -29,7 +29,7 @@ const AddTrackModal = () => {
   
   useEffect(() => {
     if(updateId) {
-      const currentTrack = trackList.find((c: any) => c._id === updateId);  
+      const currentTrack = trackList.find((c: any) => c._id === updateId) as any;  
       setDefaultTrack([{
         uid: uniqueId(),
         name: 'track',

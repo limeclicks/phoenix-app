@@ -27,7 +27,7 @@ const AddCollaboratorModal = () => {
 
   useEffect(() => {
     if(updateId) {
-      const collaborators: any = user?.collaborators.find((c: any) => updateId === c?.collaborator?._id);
+      const collaborators: any = user?.collaborators?.find((c: any) => updateId === c?.collaborator?._id);
       const collaborator = collaborators?.collaborator;
       const invite = collaborators?.invite;
       const proIsOther = proOptions.filter(p => p.value === invite.pro);
