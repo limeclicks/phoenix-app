@@ -22,9 +22,10 @@ const { TextArea } = Input;
 const ProfileInfo = ({activeTab}) => {
   const dispatch = useDispatch();
   const [form] = Form.useForm();
-  const { user, loading } = useSelector((state: RootState) => {
+  const { user, loading, collaborator } = useSelector((state: RootState) => {
     return state.auth;
   });
+  console.log("collaab::", collaborator, user)
   const { banner, avatar, additionalImages } = useSelector((state: RootState) => state.artist);
   const [defaultProfileImage, setDefaultProfileImage] = useState<Array<UploadFile>>([]);
   const [defaultBannerImage, setDefaultBannerImage] = useState<Array<UploadFile>>([]);
@@ -200,6 +201,7 @@ const ProfileInfo = ({activeTab}) => {
         name="artist-profile"
         layout="vertical"
         style={{ width: '100%' }}
+        disabled={collaborator ? !collaborator?.invite?.canModify : false}
       >
         <Row gutter={12}>
           <Col span={12}>
@@ -341,7 +343,7 @@ const ProfileInfo = ({activeTab}) => {
           </Col>
         </Row>
         <Form.Item>
-          <Button loading={loading} disabled={loading} type="primary" onClick={handleOnFinish}>
+          <Button loading={loading} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false} type="primary" onClick={handleOnFinish}>
             Save
           </Button>
         </Form.Item>

@@ -13,7 +13,7 @@ import {
   updateArtistProfile
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
-import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator } from "./services/artist";
+import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator, getArtistsList, becomeArtist, updateArtistInvite, switchArtist} from "./services/artist";
 
 interface IStore {
   _id: string;
@@ -37,6 +37,12 @@ export interface IMusicAlbum {
   name: string;
   releaseDate: string;
   cover: string;
+}
+
+export interface ICollaborator extends IUser {
+  invite?: {
+    canModify: boolean;
+  }
 }
 
 interface IUser {
@@ -93,9 +99,11 @@ interface IUser {
     routing?: string;
     accountNumber?: string;
   }
-  collaborators: [],
-  publishers: []
-  musicAlbums: IMusicAlbum[]
+  collaborators?: [];
+  publishers: [];
+  musicAlbums: IMusicAlbum[];
+  artistName?: string;
+  loginAsCollaborator?: boolean;
 }
 
 interface IAuth {
@@ -111,6 +119,8 @@ interface IAuth {
   subsCancelPopup: boolean;
   currentStep: number;
   profileRedirect: number;
+  collaborator?: ICollaborator;
+  artistList?: Array<any>
 }
 
 const initialState = {
@@ -148,6 +158,8 @@ const authSlice = createSlice({
     },
     logout(state, action: PayloadAction<boolean>) {
       delete state.user;
+      delete state.collaborator;
+      delete state.artistList;
       state.token = "";
       state.faliure = true;
     },
@@ -221,8 +233,15 @@ const authSlice = createSlice({
       fetchProfile.fulfilled,
       (state, action: PayloadAction<any>) => {
         if (action.payload) {
-          state.user = action.payload;
-          state.faliure = false;
+          if(action.payload?.user) {
+            state.user = action.payload.user;
+            state.faliure = false;
+            if(action.payload?.collaborator) {
+              state.collaborator = action.payload.collaborator
+            }
+          } else {
+            state.user = action.payload;
+          }
         } else {
           state.faliure = true;
         }
@@ -331,6 +350,71 @@ const authSlice = createSlice({
         }
       }
     );
+    builder.addCase(
+      becomeArtist.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          state.token = action.payload.token;
+          state.user = action.payload.user;
+          state.collaborator = action.payload.collaborator
+          state.error = "";
+          state.status = "";
+          state.loading = false;
+        }
+      }
+    );
+    builder.addCase(
+      getArtistsList.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          state.artistList = action.payload.artist
+        }
+      }
+    );
+    builder.addCase(
+      updateArtistInvite.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading =  false;
+        if(action.payload) {
+          const artistList = state.artistList;
+          const updatedList = artistList?.map((list => {
+            if (list.invite._id === action.payload._id) {
+              list.invite = action.payload;
+            }
+            return list;
+          }));
+
+          state.artistList = updatedList;
+        }
+      }
+    );
+    builder.addCase(
+      updateArtistInvite.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    );
+    builder.addCase(
+      updateArtistInvite.pending,
+      (state, action: PayloadAction<any>) => {
+        state.loading = true;
+      }
+    );
+    builder.addCase(switchArtist.pending, (state, action: PayloadAction<any>) => {
+      state.loading = true;
+    });
+    builder.addCase(switchArtist.rejected, (state, action: PayloadAction<any>) => {
+      state.loading = false;
+    });
+    builder.addCase(switchArtist.fulfilled, (state, action: PayloadAction<any>) => {
+      state.token = action.payload.token;
+      state.user = action.payload.user;
+      state.error = "";
+      state.status = "";
+      state.loading = false;
+    });
   }
 });
 

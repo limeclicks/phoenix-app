@@ -22,7 +22,7 @@ interface DataType {
 
 const CollaboratorsTable: React.FC = () => {
   const router = useRouter();
-  const { user } = useSelector((state: RootState) => state.auth);
+  const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const { sendingFollowUp } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
@@ -88,9 +88,9 @@ const CollaboratorsTable: React.FC = () => {
       render: (_, record) => (
         <Space size="middle">
           <ConditionallyRender condition={record.status === 'pending'}>
-              <Button onClick={() => followUpEmail(record.inviteId)} icon={<MailOutlined />}></Button>
+              <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => followUpEmail(record.inviteId)} icon={<MailOutlined />}></Button>
           </ConditionallyRender>
-          <Button onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
+          <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
           <Popconfirm
             title="Delete this collaborator"
             description="Are you sure to delete this collaborator?"
@@ -99,7 +99,7 @@ const CollaboratorsTable: React.FC = () => {
             okText="Yes"
             cancelText="No"
           >
-            <Button icon={<DeleteOutlined />}></Button>
+            <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} icon={<DeleteOutlined />}></Button>
           </Popconfirm>
         </Space>
       ),

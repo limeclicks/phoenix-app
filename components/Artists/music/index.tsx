@@ -9,10 +9,13 @@ import { setShowAddMusicModal } from '../../../store/artistSlice';
 import MusicTable from './MusicTable';
 import AddMusicAlbumModal from './AddMusicAlbumModal';
 import { getAllAlbum } from '../../../store/services/artist';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../../store';
 
 
 const Music = () => {
   const dispatch = useDispatch();
+  const { collaborator } = useSelector((state: RootState) => state.auth);
 
   useEffect(() => {
     // @ts-ignore
@@ -38,7 +41,7 @@ const Music = () => {
       <div className='mb-5'>
         <div className={PartnerStyles.header}>
           <h1>Albums</h1>
-          <Button onClick={openMusicAlbumModal} type='primary'>
+          <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openMusicAlbumModal} type='primary'>
             Create an album
           </Button>
         </div>

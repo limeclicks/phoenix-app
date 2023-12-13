@@ -1,9 +1,8 @@
 import { Button, Divider } from 'antd';
 import React, { useEffect } from 'react';
 import PartnerStyles from '../../../styles/Parner.module.scss';
-
 import { useDispatch } from 'react-redux';
-
+import { useRouter } from 'next/router';
 import { setShowAddTrackModal } from '../../../store/artistSlice';
 import { getAllAlbum, getCollaborators, getPublishers } from '../../../store/services/artist';
 import AlertBox from '../../General/AlertBox';
@@ -11,8 +10,10 @@ import TracksTable from './TracksTable';
 import AddTrackModal from './AddTrackModal';
 
 
+
 const Tracks = () => {
   const dispatch = useDispatch();
+  const router = useRouter();
 
   useEffect(() => {
 

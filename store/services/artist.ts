@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import baseAxios from "./baseAxios";
+import baseAxios, { localStoreSave } from "./baseAxios";
 import { uploader } from "./uploader";
 import { updateArtistProfile } from "./auth";
 import { fireResetForm } from "../artistSlice";
@@ -180,5 +180,54 @@ export const deleteAlbum = createAsyncThunk(
     const response = await baseAxios.delete(`/users/album/${albumId}`);
     thunkAPI.dispatch(getAllAlbum());
     return response.data;
+  }
+)
+
+export const getArtistsList = createAsyncThunk(
+  'artist/getArtistsList',
+  async (_, thunkAPI) => {
+    const response = await baseAxios.get(`/users/list_artists`)
+    return response.data
+  }
+)
+export const becomeArtist = createAsyncThunk(
+  'artist/becomeArtist',
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.get(`/users/become_artist/${input.artistId}`);
+    if (response.data.token) {
+      localStoreSave('audioSocketToken', response.data.token)
+      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+    }
+    if(input.onSuccess) {
+      input.onSuccess();
+    }
+    return response.data
+  }
+);
+
+export const updateArtistInvite = createAsyncThunk(
+  'artist/updateArtistInvite',
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.patch(`/users/invite/${input._id}`, input);
+    if(input.onSuccess) {
+      input.onSuccess(input.agreementStatus);
+    }
+    return response.data;
+  }
+)
+
+export const switchArtist = createAsyncThunk(
+  'artist/switchArtist',
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.get(`/users/switch_collaborator_back`);
+    if (response.data.token) {
+      localStoreSave('audioSocketToken', response.data.token)
+      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+    }
+
+    if(response.data?.user.role === 'collaborator') {
+      input.onSuccess('/collaborator/artists');
+    }
+    return response;
   }
 )

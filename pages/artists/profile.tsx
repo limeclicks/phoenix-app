@@ -5,6 +5,7 @@ import type { TabsProps } from 'antd';
 import ProfileInfo from '../../components/Artists/profile/ProfileInfo';
 import ContactInfo from '../../components/Artists/profile/ContactInfo';
 import PaymentInfo from '../../components/Artists/profile/PaymentInfo';
+import Security from '../../components/profile/Security';
 import SocialMediaInfo from '../../components/Artists/profile/SocialMediaInfo';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store';
@@ -14,7 +15,7 @@ import { useDispatch } from 'react-redux';
 
 
 const Profile = () => {
-  const { user } = useSelector((state: RootState) => state.auth);
+  const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   const { activeTab } = useSelector((state: RootState) => state.artist);
@@ -69,6 +70,11 @@ const Profile = () => {
       key: ProfileTabs.Payment,
       label: 'Payment Info',
       children: <PaymentInfo activeTab={activeTab}/>,
+    },
+    {
+      key: ProfileTabs.Security,
+      label: 'Security',
+      children: <div style={{width: "600px", margin: "auto" }}><Security disabled={collaborator ? !collaborator?.invite?.canModify : false}/></div>,
     },
   ];
 

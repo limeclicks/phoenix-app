@@ -38,6 +38,7 @@ const AuthControl = () => {
   const signOut = () => {
     dispatch(logout(true));
     localStoreDelete("audioSocketToken");
+    // router.push("/")
   };
 
   return (
@@ -69,7 +70,7 @@ const AuthControl = () => {
                       : "profile"
                   }
                 >
-                  <Link href="/user/edit">
+                  <Link href={user?.role == 'artist' ? "/artists/profile" : "/user/edit"}>
                     <span>Profile</span>
                   </Link>
                 </NavDropdown.Item>

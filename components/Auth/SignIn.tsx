@@ -6,6 +6,7 @@ import login from "../../styles/Login.module.scss"
 import { AppDispatch, RootState } from '../../store'
 import { signIn } from '../../store/services/auth';
 import { setLoadingStatus } from '../../store/authSlice'
+import { useRouter } from 'next/router'
 
 interface IProps {
   changeForm(): (type: string) => void;
@@ -15,14 +16,22 @@ const SignIn = ({ changeForm }: IProps) => {
   const { loading, error } = useSelector((state: RootState) => state.auth);
   const { store } = useSelector((state: RootState) => state.stores);
   const dispatch = useDispatch<AppDispatch>()
+  const router = useRouter();
 
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
     //@ts-ignore
     dispatch(signIn({
       username: values.email,
-      password: values.password
+      password: values.password,
+      onSuccess: handleSuccess
     }))
+  };
+
+  const handleSuccess = (redirectTo='') => {
+    if(redirectTo) {
+      router.push(redirectTo);
+    }
   };
 
   const onFinishFailed = (errorInfo: any) => {
