@@ -203,6 +203,24 @@ const Details: NextPage = () => {
                     </div>
                   </div>
                 </div>
+
+                <div className={playlist.playlistOptions}>
+                  <div className={playlist.activeOption}>
+                    <span>icon</span>
+                    <h5>Tracks</h5>
+                    <span className={playlist.arrowDown}></span>
+                  </div>
+                  <div>
+                    <span>icon</span>
+                    <h5>SFX</h5>
+                    <span className={playlist.arrowDown}></span>
+                  </div>
+                  <div>
+                    <span>icon</span>
+                    <h5>Sound Design</h5>
+                    <span className={playlist.arrowDown}></span>
+                  </div>
+                </div>
               </div>
             </section>
             {canEdit && <EditPlaylistDraw />}
