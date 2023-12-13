@@ -707,6 +707,7 @@
           text-align: center;
           padding-block: 30px;
           gap: 25px;
+          padding-bottom: 80px;
           .imgSec {
             margin-inline: auto;
           }
@@ -815,6 +816,23 @@
           padding: 10px 15px;
         }
       }
+    }
+  }
+
+  .playlistOptions {
+    width: 100%;
+    left: 0;
+
+    div {
+      flex: 1 1 0;
+
+      h5 {
+        font-size: 14px;
+      }
+    }
+
+    .activeOption {
+      width: 100%;
     }
   }
 }
