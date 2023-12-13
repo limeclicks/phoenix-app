@@ -21,7 +21,7 @@ import { show, update } from "../../../store/services/playlist";
 import EditPlaylistDraw from "../../../components/Playlists/EditPlaylistDraw";
 import RemovePlaylist from "../../../components/Playlists/RemovePlaylist";
 import SharePlaylist from "../../../components/Playlists/SharePlaylist";
-import { FaEdit } from "react-icons/fa";
+import { FaEdit, FaSearch } from "react-icons/fa";
 import { ITrack } from "../../../store/tracksSlice";
 import DownloadPlaylist from "../../../components/Playlists/DownloadPlaylist";
 import logo from "../../../images/logoAudiosocket.svg";
@@ -206,17 +206,17 @@ const Details: NextPage = () => {
 
                 <div className={playlist.playlistOptions}>
                   <div className={playlist.activeOption}>
-                    <span>icon</span>
+                    <span><FaSearch size={20} /></span>
                     <h5>Tracks</h5>
                     <span className={playlist.arrowDown}></span>
                   </div>
                   <div>
-                    <span>icon</span>
+                    <span><FaSearch size={20} /></span>
                     <h5>SFX</h5>
                     <span className={playlist.arrowDown}></span>
                   </div>
                   <div>
-                    <span>icon</span>
+                    <span><FaSearch size={20} /></span>
                     <h5>Sound Design</h5>
                     <span className={playlist.arrowDown}></span>
                   </div>
