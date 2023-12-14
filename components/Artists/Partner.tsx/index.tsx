@@ -1,18 +1,16 @@
-import { Button, Card, Col, Divider, List, Row } from 'antd';
+import { Button, Divider, Row } from 'antd';
 import React, { useEffect } from 'react';
 import AlertBox from '../../General/AlertBox';
 import PartnerStyles from '../../../styles/Parner.module.scss';
-
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
 import { useDispatch } from 'react-redux';
-
 import { setShowCollaboratorModal, setShowPublisherModal } from '../../../store/artistSlice';
 import AddCollaboratorModal from './AddCollaboratorModal';
 import AddPublisherModal from './AddPublisherModal';
 import CollaboratorsTable from './CollaboratorsTable';
 import { getCollaborators, getPublishers } from '../../../store/services/artist';
-import PublishersList from './PublishersList';
+import PublishersTable from './PublishersList';
 
 
 const Partner = () => {
@@ -69,7 +67,7 @@ const Partner = () => {
       </div>
       <Divider />
       <div>
-        <PublishersList />
+        <PublishersTable />
       </div>
       <AddCollaboratorModal />
       <AddPublisherModal />
