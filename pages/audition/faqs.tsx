@@ -1,6 +1,5 @@
 import { Collapse } from 'antd';
 import type { NextPage } from "next";
-import Head from "next/head";
 const Panel = Collapse.Panel;
 
 const AuditionFaqs: NextPage = () => {
@@ -85,14 +84,14 @@ const AuditionFaqs: NextPage = () => {
           </p>
       },
       {
-        key: '12',
+        key: '11',
         label: 'I’d like to be considered for Audiosocket’s exclusive catalog only. What’s the best way to tell you this?',
       children: <p>
         Thank you for your interest in being part of ASX, our exclusive arm. There are no auditions for this but, if your music is accepted to Audiosocket, you can then let us know you’d like to be considered for an ASX. This is a very small collection, 
         meaning that your music needs to be truly next level! If this is the case and it meets our current needs, you’ll likely be invited!</p>
       },
       {
-        key: '13',
+        key: '12',
         label: 'What else do you offer to Audiosocket artists?',
         children: <p>We invest a good bit in your music up front, from ingestion, tagging, playlisting, and marketing. We offer unique opportunities
              for our artists, from playlist curation on our website to social media marketing, from songwriting competitions to digital distribution. 
@@ -100,7 +99,7 @@ const AuditionFaqs: NextPage = () => {
              from within, always aiming to make the most of your music!</p>
       },
       {
-        key: '15',
+        key: '13',
         label: 'Can I work with other music licensing companies?',
         children: <p>If you’re offered a non-exclusive agreement, yes. While we are non-exclusive we do suggest you review other licensing 
             companies pricing models as we have seen some recent companies offering all you can eat subscriptions at very low prices and that 
@@ -108,7 +107,7 @@ const AuditionFaqs: NextPage = () => {
             Clients do price shop and may find it cheaper somewhere else. Please note that we no longer accept or represent non-exclusive tracks that are also represented by Artlist or SoundStripe.</p>
       },
       {
-        key: '16',
+        key: '14',
         label: 'I’m not registered with a PRO, do I need to? Will you register my tracks?',
         children: <p>We do recommend signing up for a PRO (Performing Rights Organization) like ASCAP, BMI or SESAC if you're going to be 
             licensing your music. If your music lands in something royalty bearing, it’ll receive writer and publishing royalties for it
@@ -116,7 +115,7 @@ const AuditionFaqs: NextPage = () => {
              in tandem with us ingesting your music and assets. </p>
       },
       {
-        key: '16',
+        key: '15',
         label: 'Do you need to administer my copyright on YouTube?',
         children: <p>We prefer to admin because we have auto whitelisting tech in place for the tracks we admin in YouTube Content ID.
              It's disruptive to our business when clients license music and receive claims from other companies. Unfortunately we are 
