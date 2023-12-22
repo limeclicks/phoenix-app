@@ -101,6 +101,7 @@ $rhap_font-family: inherit !default;
   user-select: none;
   -webkit-user-select: none;
   margin: 0px 15px;
+  width: 60px;
 }
 
 // .rhap_current-time::after {
@@ -282,6 +283,33 @@ $rhap_font-family: inherit !default;
   }
 }    
 
+.controls-web {
+  display: block;
+}
+
+.controls-mob {
+  display: none !important;
+
+  .controls {
+    align-items: center !important;
+  }
+
+ .dropdown-item {
+  .span-text {
+    padding-left: 15px;
+  }
+
+  .share-icon {
+    width: 25px;
+  }
+
+  a {
+    display: block;
+    width: 130px;
+  }
+ } 
+}
+
 @media (min-width: 480px) and (max-width: 720px) {
   .rhap_progress-container {
     width: 300px;
@@ -297,5 +325,37 @@ $rhap_font-family: inherit !default;
   }
   .rhap_volume-controls {
     display: none;
+  }
+}
+
+@media (max-width: 1300px) {
+  .rhap_progress-section {
+    justify-content: space-between;
+  }
+
+  .controls-web {
+    display: none;
+  }
+  
+  .controls-mob {
+    display: block !important;
+
+    .dropdown-menu svg {
+      line {  
+        stroke: #ffffff;
+      }
+    } 
+  }
+ 
+  .rhap_controls-section {
+    flex-direction: row-reverse;
+  }
+ 
+  .rhap_main-controls {
+    margin-left: 0;
+
+    .rhap_button-clear {
+      margin-left: 0;
+    }
   }
 }

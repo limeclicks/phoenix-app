@@ -14,7 +14,7 @@ import {
   hideStatus,
 } from "../../store/playerSlice";
 import { findIndex, isEmpty } from "lodash";
-import TrackIcons from "../SearchTracks/TrackIcons";
+import PlayerTrackIcons from "../SearchTracks/PlayerTrackIcons"
 import { FloatButton } from "antd";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import ArtistName from "../SearchTracks/ArtistName";
@@ -124,7 +124,7 @@ const Audio = () => {
                 </div>,
                 RHAP_UI.PROGRESS_BAR,
                 RHAP_UI.CURRENT_TIME,
-                <TrackIcons track={item} key="audio-actions" />,
+                <PlayerTrackIcons track={item} key="audio-actions-mob" />,
               ]}
               customControlsSection={[
                 <div key={`AudioControl${item.id}`}>
