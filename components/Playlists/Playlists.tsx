@@ -125,14 +125,14 @@ const Playlists = () => {
             {router.query.subtype === "my" ? (
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <Row>
-                  <Col xs={24} md={10}>
+                  <Col xs={24} md={24} lg={10}>
                     <div>
                       <h1 style={{ margin: "0px", paddingBottom: "20px" }}>
                         My Playlists
                       </h1>
                     </div>
                   </Col>
-                  <Col xs={24} md={14}>
+                  <Col xs={24} md={24} lg={14}>
                     <Row
                       className={playlistStyles.filterSearch}
                       style={{ display: "flex", alignItems: "center" }}
