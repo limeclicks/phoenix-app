@@ -34,7 +34,7 @@ const ShareTrack = ({ title, id }) => {
   return (
     <>
       <a onClick={showModal}>
-        <FaShare /> Share
+        <FaShare className="share-icon"/> <span>Share</span>
       </a>
       <Modal
         title="Share"

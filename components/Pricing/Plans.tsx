@@ -101,7 +101,7 @@ const Plans = () => {
             </div>
           </div>
           <div className="pricingPlans singleEnerprise">
-            <div className="plan enterprises">
+            <div className="plan enterprises quote-padding">
               {/* <h4 className="planHeading">enterprises</h4> */}
               <div className="planPrice">
                 <p className="planPriceText">

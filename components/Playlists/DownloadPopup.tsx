@@ -78,6 +78,7 @@ const DownloadPopup = () => {
         className="download-modal-pop-up"
         title={`Download Playlist ${current.title}`}
         open={downloadPopup}
+        centered
         footer={false}
         onCancel={handleCancel}
         maskClosable={false}

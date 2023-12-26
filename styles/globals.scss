@@ -3636,6 +3636,7 @@ hr {
         width: 100%;
         height: 100%;
         border-radius: 15px;
+        margin-top: 14px;
       }
     }
 }
@@ -4250,7 +4251,7 @@ hr {
     margin-block: 80px 25px;
   }
   .singleEnerprise{
-    margin-top: 40px;
+    margin-top: 90px;
     text-align: center;
     background-color: #252324;
     border: 7px solid #ffffff;
@@ -4282,7 +4283,7 @@ hr {
       }
       .planDescription{
         height: inherit;
-        padding: 0 210px;
+        padding: 0 90px;
         margin-bottom: 30px;
       }
       .PlanBtnContainer {
@@ -4290,6 +4291,11 @@ hr {
           width: 285px;
         }
       }
+    }
+
+    .quote-padding {
+      padding-top: 30px;
+      padding-bottom: 30px;
     }
   }
 }
@@ -6440,6 +6446,10 @@ input[type="number"]::-webkit-outer-spin-button {
       }
     }
   }
+
+  .playlist-menu-container {
+    padding-bottom: 35px;
+  }
 }
 
 @media #{$mid-point-tablet} {
@@ -6507,6 +6517,10 @@ input[type="number"]::-webkit-outer-spin-button {
     .imgDiv {
       padding-left: 0;
       margin-bottom: 50px;
+
+      img {
+        margin-top: 0;
+      }
     }
   }
 
@@ -7870,6 +7884,33 @@ input[type="number"]::-webkit-outer-spin-button {
     .curatedPlaylistGlobal {
       form {
         margin-bottom: 35px;
+      }
+    }
+
+    /********** MASS *******/
+
+    .maasSection {
+      .get-started-btn {
+        margin-bottom: 50px;
+      }
+    }
+
+    .faq-section-main {
+      .accordion-area {
+        display: block !important;
+
+        .accordion-item {
+          padding: 0 15px;
+
+          .accordion-title {
+            max-width: unset;
+            width: 290px;
+          }
+
+          .border-line {
+            margin-right: 0;
+          }
+        }
       }
     }
   }

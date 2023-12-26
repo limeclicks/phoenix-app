@@ -360,7 +360,7 @@ const MaaS: NextPage = () => {
                 </div>
               </Col>
             </Row>
-            <div className="text-center" style={{ marginTop: 60 }}>
+            <div className="text-center get-started-btn" style={{ marginTop: 60 }}>
               <Link href="/pricing?type=MaaS" className="maas-button" style={{ fontSize: 16 }}>
                 Get Started
               </Link>
@@ -572,7 +572,7 @@ const MaaS: NextPage = () => {
           </div>
         </div>
       </section>
-      <section style={{ background: "#fff" }}>
+      <section className="faq-section-main" style={{ background: "#fff" }}>
         <div style={{ maxWidth: 860, padding: "112px 0px", margin: "0 auto" }}>
           <h1
             style={{
@@ -589,6 +589,7 @@ const MaaS: NextPage = () => {
             Frequently Asked Questions
           </h1>
           <div
+            className="accordion-area"
             style={{
               display: "flex"
             }}
