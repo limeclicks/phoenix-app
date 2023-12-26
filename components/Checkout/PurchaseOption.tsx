@@ -106,9 +106,6 @@ const PurchaseOption = ({ type }) => {
               </label>
             </div>
           </div>
-          <p className="text-center" style={{ color: "#a73c1c", fontSize: 13 }}>
-            Save 33% with an annual plan
-          </p>
           {plans.map((planItem) => {
             if (planItem.type == type) {
               return (

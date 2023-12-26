@@ -170,6 +170,7 @@
   @include flexbox;
   @include flex-direction(column);
   .playlistInfo {
+    position: relative;
     @include flexbox;
     @include align-items(center);
     @include flex(1);
@@ -177,11 +178,12 @@
     width: 100%;
     padding: 0 20px;
     margin: 0 auto 30px;
+    
     .playlistCard {
       display: inline-flex;
       gap: 30px;
       height: 260px;
-      padding: 30px;
+      // padding: 30px;
       border-radius: 20px;
 
       .imgSec {
@@ -248,7 +250,68 @@
             svg {
               margin-right: 5px;
             }
+
+            &:hover {
+              color: #1a1c1d;
+            }
           }
+        }
+      }
+    }
+
+    .playlistOptions {
+      @include flexbox;
+      position: absolute;
+      bottom: -30px;
+
+      div {
+        position: relative;
+        background-color: #3d3d3d;
+        color: $green-light;
+        padding: 20px;
+        @include flexbox;
+        @include justify-content(center);
+        @include align-items(center);
+        gap: 14px;
+        cursor: pointer;
+        background-color: $darkGrey;
+
+        h5 {
+          margin: 0;
+        }
+
+        &:not(:last-of-type) {
+          border-right: 1px solid rgb(110, 115, 119);
+        }
+
+        svg {
+          fill: #c8c8c8;
+        }
+
+        &.activeOption {
+          background-color: #2f353e;
+          color: $white;
+        }
+      }
+
+      .arrowDown {
+        display: none;
+      }
+
+      .activeOption {
+        .arrowDown {
+          border: solid #2f353e;
+          border-width: 0 8px 8px 0;
+          display: inline-block;
+          padding: 4px;
+          transform: rotate(45deg);
+          -webkit-transform: rotate(45deg);
+          position: absolute;
+          bottom: -7px;
+        }
+
+        svg {
+          fill: $white;
         }
       }
     }
@@ -644,6 +707,7 @@
           text-align: center;
           padding-block: 30px;
           gap: 25px;
+          padding-bottom: 80px;
           .imgSec {
             margin-inline: auto;
           }
@@ -752,6 +816,23 @@
           padding: 10px 15px;
         }
       }
+    }
+  }
+
+  .playlistOptions {
+    width: 100%;
+    left: 0;
+
+    div {
+      flex: 1 1 0;
+
+      h5 {
+        font-size: 14px;
+      }
+    }
+
+    .activeOption {
+      width: 100%;
     }
   }
 }

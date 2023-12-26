@@ -7,7 +7,7 @@ const Comparison = () => {
       <div className="blackSection">
         <div className="blackContent">
           <div className="blackHeading">
-            <h2>It’s not even close.</h2>
+            <h2 style={{ color: '#fff' }} >It’s not even close.</h2>
           </div>
           <div className="blackPara">
             <p>

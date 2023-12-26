@@ -84,7 +84,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
             {!isEmpty(track.musicalKey) && (
               <Row style={{ width: "350px" }}>
                 <Col xs={4}>
-                  <span className="trackPoper">Chords</span>
+                  <span className="trackPoper">Key</span>
                 </Col>
                 <Col xs={8}>
                   <p className="trackPara">{track.musicalKey}</p>

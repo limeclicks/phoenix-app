@@ -23,10 +23,10 @@ const Solutions = () => {
         <h1>Solutions tailored to you</h1>
 
         <div className="row">
-          <div className="col-xs-6 col-sm-6 col-lg-4">
+          <div className="col-xs-6 col-sm-12 col-md-6 col-lg-4">
             <div className="audioItem">
               <div className="imgDiv">
-                <Image src={audioSocket} alt="audioSocket" />
+                <Image src={audioSocket} alt="audioSocket" quality={100} />
               </div>
               <div className="contentArea">
                 <div>
@@ -43,10 +43,10 @@ const Solutions = () => {
               </div>
             </div>
           </div>
-          <div className="col-xs-6 col-sm-6 col-lg-4">
+          <div className="col-xs-6 col-sm-12 col-md-6 col-lg-4">
             <div className="audioItem">
               <div className="imgDiv">
-                <Image src={asx} alt="asx" />
+                <Image src={asx} alt="asx" quality={100} />
               </div>
               <div className="contentArea">
                 <div>
@@ -67,10 +67,10 @@ const Solutions = () => {
               </div>
             </div>
           </div>
-          <div className="col-xs-6 col-sm-6 col-lg-4">
+          <div className="col-xs-6 col-sm-12 col-md-6 col-lg-4">
             <div className="audioItem">
               <div className="imgDiv">
-                <Image src={maas} alt="maas" className="maas-img" />
+                <Image src={maas} alt="maas" className="maas-img" quality={100} />
               </div>
               <div className="contentArea">
                 <div>

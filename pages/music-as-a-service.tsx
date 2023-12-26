@@ -19,6 +19,7 @@ import AccordianItem from "../components/MaaS/AccordianItem";
 import MaasForm from "../components/MaaS/MaasForm";
 import { useSelector } from "react-redux";
 import { RootState } from "../store";
+import Link from "next/link";
 
 const MaaS: NextPage = () => {
   const maasItems = [
@@ -118,11 +119,6 @@ const MaaS: NextPage = () => {
         "Can I use MaaS to integrate music into both offline and online experiences within my project?",
       content:
         "MaaS offers versatile music integrations across platforms, devices, and environments and you may use MaaS in both online and offline experiences per the terms of your agreement. Please get in touch with us to discuss these Terms and secure the needed rights to support your products."
-    },
-    {
-      title: "I'm a developer, can I use MaaS™?",
-      content:
-        "MaaS API was created with developers in mind. We're always excited to explore new opportunities for our artists. Get in touch with us to share an overview of your idea and request an API key. We'll review your idea and grant your team access after we execute a mutual NDA."
     }
   ];
 
@@ -364,14 +360,10 @@ const MaaS: NextPage = () => {
                 </div>
               </Col>
             </Row>
-            <div className="text-center" style={{ marginTop: 60 }}>
-              <button
-                onClick={() => scrollToAbout("contactUsMaas")}
-                className="maas-button"
-                style={{ fontSize: 16 }}
-              >
+            <div className="text-center get-started-btn" style={{ marginTop: 60 }}>
+              <Link href="/pricing?type=MaaS" className="maas-button" style={{ fontSize: 16 }}>
                 Get Started
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -573,18 +565,14 @@ const MaaS: NextPage = () => {
               >
                 musicality into your apps, games, worlds, and creator platforms.
               </div>
-              <button
-                onClick={() => scrollToAbout("contactUsMaas")}
-                className="maas-button"
-                style={{ fontSize: 16 }}
-              >
+              <Link href="/pricing?type=MaaS" className="maas-button" style={{ fontSize: 16 }}>
                 Get Started
-              </button>
+              </Link>
             </div>
           </div>
         </div>
       </section>
-      <section style={{ background: "#fff" }}>
+      <section className="faq-section-main" style={{ background: "#fff" }}>
         <div style={{ maxWidth: 860, padding: "112px 0px", margin: "0 auto" }}>
           <h1
             style={{
@@ -601,6 +589,7 @@ const MaaS: NextPage = () => {
             Frequently Asked Questions
           </h1>
           <div
+            className="accordion-area"
             style={{
               display: "flex"
             }}

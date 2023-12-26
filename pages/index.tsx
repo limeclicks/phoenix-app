@@ -114,18 +114,16 @@ const Home: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   let genresArray = [
-    { id: 1, value: "Ambient" },
-    { id: 3, value: "Bluegras" },
-    { id: 4, value: "Blues" },
-    { id: 5, value: "Cajun" },
-    { id: 6, value: "Electronic" }
+    { id: 1, value: "Cinematic" },
+    { id: 3, value: "Electronic" },
+    { id: 4, value: "Hip Hop" },
+    { id: 5, value: "Pop" },
+    { id: 6, value: "Rock" }
   ];
   let vocalsArray = [
-    { id: 1, value: "A Cappella" },
-    { id: 2, value: "Background" },
-    { id: 3, value: "Choral" },
-    { id: 4, value: "Female" },
-    { id: 5, value: "Male" }
+    { id: 1, value: "Female" },
+    { id: 2, value: "Male" },
+    { id: 3, value: "No Vocals" }
   ];
 
   const [step1, setStep1] = useState("");
@@ -201,20 +199,33 @@ const Home: NextPage = () => {
   };
 
   const settings2 = {
-    speed: 300,
-    slidesToShow: 4,
+    className: "center",
     centerMode: true,
-    centerPadding: "0",
-    nextArrow: <NextArrow />,
-    prevArrow: <PrevArrow />,
+    infinite: true,
+    centerPadding: "160px",
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    arrows: false,
+    autoplay: true,
+    autoplaySpeed: 3000,
     responsive: [
-      { breakpoint: 1200, settings: { slidesToShow: 5, slidesToScroll: 2 } },
-      { breakpoint: 768, settings: { slidesToShow: 3 } },
-      { breakpoint: 550, settings: { slidesToShow: 1, centerPadding: "70px" } }
+      {
+        breakpoint: 1200,
+        settings: { slidesToShow: 4, slidesToScroll: 1, centerMode: false, centerPadding: "0px" }
+      },
+      {
+        breakpoint: 768,
+        settings: { slidesToShow: 2, slidesToScroll: 2, centerMode: false, centerPadding: "0px" }
+      },
+      {
+        breakpoint: 550,
+        settings: { slidesToShow: 1, slidesToScroll: 1, centerMode: false, centerPadding: "0px", arrows: true ,nextArrow: <NextArrow />, 
+        prevArrow: <PrevArrow /> }
+      }
     ],
-    beforeChange: (current: any, next: SetStateAction<number>) =>
-      setImageIndex(next)
+    beforeChange: (current: any, next: SetStateAction<number>) => setImageIndex(next)
   };
+
   var settings = {
     // infinite: true,
     speed: 300,

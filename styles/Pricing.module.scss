@@ -700,6 +700,42 @@
   }
 }
 
+@media #{$tab-portrait} {
+  .planTypes {
+    display: block !important;
+  }
+
+  .pricingWrapper {
+    .pricingLeftSec {
+      max-width: unset;
+      p{
+        text-align: center !important;
+      }
+    }
+  }
+
+  .pricingWrapper {
+    .pricingRightSec {
+      max-width: unset;
+      margin-top: 40px;
+
+      .plansList {
+        padding-left: 0;
+      }
+    }
+  }
+  
+  .pricingWrapper {
+    .choosePlans, .enterprisePricing {
+      display: block !important;
+    }
+
+    .pricingRightSec {
+      padding: 0 !important;
+    }
+  }
+}
+
 @media #{$phone-portrait} {
   .pricingWrapper {
     .priceContentContainer {

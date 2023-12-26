@@ -59,7 +59,7 @@ const AuthControl = () => {
             <>
               <NavDropdown
                 title="Account"
-                className="headerAccount btn btnMainSmall"
+                className="headerAccount btn btnMainSmall account-menu"
                 id="collasible-nav-dropdown"
               >
                 <NavDropdown.Item
@@ -134,6 +134,7 @@ const AuthControl = () => {
                   onClick={() => {
                     signOut();
                   }}
+                className="signout-area"
                 >
                   <span>Sign Out</span>
                 </NavDropdown.Item>

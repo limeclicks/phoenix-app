@@ -29,7 +29,7 @@ const SharePlaylist = () => {
       <Button className='btn btnMainLarge' onClick={showModal} >
         <FaShare /> Share
       </Button>
-      <Modal title="Share" open={isModalOpen} onCancel={handleCancel} footer={null} >
+      <Modal title="Share" open={isModalOpen} centered onCancel={handleCancel} footer={null} >
         {current && <>
           <Search
             value={`${window.location.origin}${router.asPath}`}

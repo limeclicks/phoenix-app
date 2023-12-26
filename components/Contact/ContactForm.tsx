@@ -110,7 +110,7 @@ const ContactForm: React.FC = () => {
 
       <Row gutter={12} className="text-center mb-3">
         <Col span={6}></Col>
-        <Col span={12}>
+        <Col span={24}>
           <Form.Item>
             {/* @ts-ignore */}
             <Button
