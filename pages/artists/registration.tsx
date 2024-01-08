@@ -38,7 +38,7 @@ const Resgistration: NextPage = () => {
                 <div className="mt-2">
                   <h4>Thanks!</h4>
                   <p>We can&apos;t wait to listen to your music, and we&apos;ll get back to you within 90 days.</p>
-                  <Button type="primary" onClick={() => router.replace('/faqs')}>
+                  <Button type="primary" onClick={() => router.replace('/audition/faqs')}>
                     Read FAQ
                   </Button>
                 </div>
