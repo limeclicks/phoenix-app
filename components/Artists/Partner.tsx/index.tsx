@@ -42,7 +42,7 @@ const Partner = () => {
           <p>Who&apos;s a collaborator? Anyone who&apos;s associated with this artist. Your fellow band members, a record label rep, or even your manager. Collaborators with an IPI number and PRO can be attached to track uploads as writers.</p>
           <p>All of your co-writers must be invited under the Collaborators section and they must accept the agreement before your music becomes live to our classification team.</p>
           <p>We&apos;ve added a section for Publishers. If you have a Publishing entity, you must list it here to receive publishing royalties.</p>
-          Please note that you will not be able to edit a track&apos;s writers and publishers after submitting that track for classification. If needed, shoot us an email at <a style={{ color: '#0d6efd'}}>artists@audiosocket.com</a> and we&apos;ll unlock it.
+          Please note that you will not be able to edit a track&apos;s writers and publishers after submitting that track for classification. If needed, shoot us an email at <a style={{ color: '#0d6efd' }}>artists@audiosocket.com</a> and we&apos;ll unlock it.
         </AlertBox>
       </div>
 
@@ -72,7 +72,7 @@ const Partner = () => {
       <AddCollaboratorModal />
       <AddPublisherModal />
     </div>
-  )
+  );
 };
 
 export default Partner;

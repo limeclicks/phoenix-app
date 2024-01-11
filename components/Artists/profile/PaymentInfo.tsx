@@ -46,91 +46,91 @@ const PaymentInfo = ({activeTab}) => {
 
   return (
     <>
-    <Alert 
-      message=""
-      description={`
-      Please enter your US bank details if you're based in the USA, we offer payment via ACH/Direct Deposit.
-      If you're based internationally, please provide your PayPal address or your TransferWise bank details.
-      `}
-      type="warning"
-      style={{
-        width: '100%',
-        marginBottom: 30
-      }}
-    />
-    <Form
-      form={form}
-      name="artist-contact-form"
-      layout="vertical"
-      className="profile-form-vertical"
-      disabled={collaborator ? !collaborator?.invite?.canModify : false}
-    >
-      <Row gutter={12}>
-        <Col span={12}>
-        <Form.Item
-          name="payee"
-          rules={[
-            {
-              required: true,
-              message: "Payee name is required",
-            },
-          ]}
-          label={`Payee Name`}
-          hasFeedback
-        >
-          <Input placeholder={`Payee Name`} />
-        </Form.Item>
-        </Col>
-        <Col span={12}>
-        <Form.Item
-          name="bankName"
-          rules={[
-            {
-              required: true ,
-              message: "Bank name is required",
-            },
-          ]}
-          label={`Bank Name`}
-          hasFeedback
-        >
-          <Input placeholder={`Bank Name`} />
-        </Form.Item>
-        </Col>
-      </Row>
-      <Row gutter={12}>
-        <Col span={12}>
-          <Form.Item
-            name="routing"
-            rules={[
-              {
-                required: true,
-                message: "Routing number is required",
-              },
-            ]} 
-            label={`Routing`}
-            hasFeedback
-          >
-            <Input placeholder={`Routing number is required`} />
-          </Form.Item>
-        </Col>
-        <Col span={12}>
-          <Form.Item
-            name="accountNumber"
-            rules={[
-              {
-                required: true,
-                message: "Account number is required",
-              },
-            ]} 
-            label={`Account Number`}
-            hasFeedback
-          >
-            <Input placeholder={`Account Number`} />
-          </Form.Item>
-        </Col>
-      </Row>
-      <Row gutter={12}>
-        <Col span={12}>
+      <Alert
+        message=""
+        description={`
+          Please enter your US bank details if you're based in the USA, we offer payment via ACH/Direct Deposit.
+          If you're based internationally, please provide your PayPal address or your TransferWise bank details.
+        `}
+        type="warning"
+        style={{
+          width: '100%',
+          marginBottom: 30
+        }}
+      />
+      <Form
+        form={form}
+        name="artist-contact-form"
+        layout="vertical"
+        className="profile-form-vertical"
+        disabled={collaborator ? !collaborator?.invite?.canModify : false}
+      >
+        <Row gutter={12}>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="payee"
+              rules={[
+                {
+                  required: true,
+                  message: "Payee name is required",
+                },
+              ]}
+              label={`Payee Name`}
+              hasFeedback
+            >
+              <Input placeholder={`Payee Name`} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="bankName"
+              rules={[
+                {
+                  required: true,
+                  message: "Bank name is required",
+                },
+              ]}
+              label={`Bank Name`}
+              hasFeedback
+            >
+              <Input placeholder={`Bank Name`} />
+            </Form.Item>
+          </Col>
+        </Row>
+        <Row gutter={12}>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="routing"
+              rules={[
+                {
+                  required: true,
+                  message: "Routing number is required",
+                },
+              ]}
+              label={`Routing`}
+              hasFeedback
+            >
+              <Input placeholder={`Routing number is required`} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="accountNumber"
+              rules={[
+                {
+                  required: true,
+                  message: "Account number is required",
+                },
+              ]}
+              label={`Account Number`}
+              hasFeedback
+            >
+              <Input placeholder={`Account Number`} />
+            </Form.Item>
+          </Col>
+        </Row>
+        <Row gutter={12}>
+          <Col xs={24}>
             <Form.Item
               label="Paypal Email"
               name="paypalEmail"
@@ -141,23 +141,27 @@ const PaymentInfo = ({activeTab}) => {
                 },
                 {
                   type: "email",
-                  message: "E-mail is not valid"
+                  message: "E-mail is not valid",
                 },
               ]}
               hasFeedback
             >
               <Input placeholder="Paypal Email" />
             </Form.Item>
-        </Col>
-      </Row>
-      <Form.Item>
-          <Button type="primary" onClick={handleOnFinish} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false}>
+          </Col>
+        </Row>
+        <Form.Item>
+          <Button
+            type="primary"
+            onClick={handleOnFinish}
+            disabled={loading || (collaborator ? !collaborator?.invite?.canModify : false)}
+          >
             Save
           </Button>
         </Form.Item>
-    </Form>
+      </Form>
     </>
-  )
+  );
 };
 
 export default PaymentInfo;

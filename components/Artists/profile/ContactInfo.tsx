@@ -70,79 +70,76 @@ const ContactInfo = ({activeTab}) => {
       disabled={collaborator ? !collaborator?.invite?.canModify : false}
     >
       <Row gutter={12}>
-        <Col span={12}>
-        <Form.Item
-          name="name"
-          rules={[
-            {
-              required: true,
-              message: "Name is required",
-            },
-          ]}
-          label={`Name`}
-          hasFeedback
-        >
-          <Input placeholder={`Name`} />
-        </Form.Item>
+        <Col xs={24} sm={12}>
+          <Form.Item
+            name="name"
+            rules={[
+              {
+                required: true,
+                message: "Name is required",
+              },
+            ]}
+            label={`Name`}
+            hasFeedback
+          >
+            <Input placeholder={`Name`} />
+          </Form.Item>
         </Col>
-        <Col span={12}>
-        <Form.Item
-          name="address"
-          rules={[
-            {
-              required: true ,
-              message: "Address is required",
-            },
-          ]}
-          label={`Address`}
-          hasFeedback
-        >
-          <Input placeholder={`Address`} />
-        </Form.Item>
+        <Col xs={24} sm={12}>
+          <Form.Item
+            name="address"
+            rules={[
+              {
+                required: true,
+                message: "Address is required",
+              },
+            ]}
+            label={`Address`}
+            hasFeedback
+          >
+            <Input placeholder={`Address`} />
+          </Form.Item>
         </Col>
       </Row>
       <Row gutter={12}>
-          <Col span={12}>
-            <Form.Item 
-              name="country" 
-              label="Country" 
-              rules={[
-                {
-                  required: true,
-                  message: "Country is required",
-                },
-              ]}
-              hasFeedback
-              >
-              <Select showSearch onSelect={(v) => handleCountrySelect(v)}  options={countries} />
-            </Form.Item>
-          </Col>
-          <Col span={12}>
-            <Form.Item
-              name="state"
-              label="State"
-              rules={[
-                {
-                  required: true,
-                  message: "State is required",
-                },
-              ]} 
-              hasFeedback
-            >
-              <Select showSearch  onSelect={v => handleStateSelect(v)} options={states} />
-            </Form.Item>
-          </Col>
-        </Row>
-      <Row gutter={12}>
-        <Col span={12}>
+        <Col xs={24} sm={12}>
           <Form.Item
-            name="city"
-            label="City"
+            name="country"
+            label="Country"
+            rules={[
+              {
+                required: true,
+                message: "Country is required",
+              },
+            ]}
+            hasFeedback
           >
+            <Select showSearch onSelect={(v) => handleCountrySelect(v)} options={countries} />
+          </Form.Item>
+        </Col>
+        <Col xs={24} sm={12}>
+          <Form.Item
+            name="state"
+            label="State"
+            rules={[
+              {
+                required: true,
+                message: "State is required",
+              },
+            ]}
+            hasFeedback
+          >
+            <Select showSearch onSelect={(v) => handleStateSelect(v)} options={states} />
+          </Form.Item>
+        </Col>
+      </Row>
+      <Row gutter={12}>
+        <Col xs={24} sm={12}>
+          <Form.Item name="city" label="City">
             <Input placeholder={`City`} />
           </Form.Item>
         </Col>
-        <Col span={12}>
+        <Col xs={24} sm={12}>
           <Form.Item
             name="postal"
             rules={[
@@ -150,7 +147,7 @@ const ContactInfo = ({activeTab}) => {
                 required: true,
                 message: "Postal code is required",
               },
-            ]} 
+            ]}
             label={`Postal code`}
             hasFeedback
           >
@@ -159,7 +156,7 @@ const ContactInfo = ({activeTab}) => {
         </Col>
       </Row>
       <Row gutter={12}>
-        <Col span={12}>
+        <Col xs={24} sm={12}>
           <Form.Item
             name="phone"
             rules={[
@@ -167,40 +164,44 @@ const ContactInfo = ({activeTab}) => {
                 required: true,
                 message: "Phone number is required",
               },
-            ]} 
+            ]}
             label={`Phone`}
             hasFeedback
           >
             <Input placeholder={`phone number`} />
           </Form.Item>
         </Col>
-        <Col span={12}>
-            <Form.Item
-              label="Email"
-              name="email"
-              rules={[
-                {
-                  required: true,
-                  message: "Email is required",
-                },
-                {
-                  type: "email",
-                  message: "E-mail is not valid"
-                },
-              ]}
-              hasFeedback
-            >
-              <Input placeholder="Email" />
-            </Form.Item>
+        <Col xs={24} sm={12}>
+          <Form.Item
+            label="Email"
+            name="email"
+            rules={[
+              {
+                required: true,
+                message: "Email is required",
+              },
+              {
+                type: "email",
+                message: "E-mail is not valid",
+              },
+            ]}
+            hasFeedback
+          >
+            <Input placeholder="Email" />
+          </Form.Item>
         </Col>
       </Row>
       <Form.Item>
-          <Button type="primary" onClick={handleOnFinish} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false}>
-            Save
-          </Button>
-        </Form.Item>
+        <Button
+          type="primary"
+          onClick={handleOnFinish}
+          disabled={loading || (collaborator ? !collaborator?.invite?.canModify : false)}
+        >
+          Save
+        </Button>
+      </Form.Item>
     </Form>
-  )
+  );
 };
 
 export default ContactInfo;

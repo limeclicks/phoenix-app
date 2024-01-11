@@ -36,36 +36,36 @@ const Agreement = () => {
     .save('your-file-name.pdf');
   }
 
-  return (
-    <>
-      <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '22%', backgroundColor: 'white', padding: 30, overflow: 'scroll', alignSelf: 'center', marginTop: 40 }}>
-        <div style={{ display: 'flex', alignSelf: 'flex-end'}}>
-          <Button onClick={handleDownload} size='large' type='primary' icon={<DownloadOutlined />}> 
-            Download
-          </Button>
+    return (
+      <>
+        <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '22%', backgroundColor: 'white', padding: 30, overflow: 'scroll', alignSelf: 'center', marginTop: 40 }}>
+          <div style={{ display: 'flex', alignSelf: 'flex-end'}}>
+            <Button onClick={handleDownload} size='large' type='primary' icon={<DownloadOutlined />}> 
+              Download
+            </Button>
+          </div>
+          <ConditionallyRender condition={!!agreement}>
+            <div id="agreement-content" dangerouslySetInnerHTML={{__html: agreement as string }} className='mt-5 px-5'></div>
+          </ConditionallyRender>
         </div>
-        <ConditionallyRender condition={!!agreement}>
-          <div id="agreement-content" dangerouslySetInnerHTML={{__html: agreement as string }} className='mt-5 px-5'></div>
+        <ConditionallyRender condition={!user?.artistStep}>
+          <div className="mt-5 mb-5">
+            <Row justify={'center'}>
+              <Col xs={24} sm={12}>
+                <Button onClick={() => changeAgreementStatus('declined')} type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black', width: '100%'}}>
+                  Decline
+                </Button>
+              </Col>
+              <Col xs={24} sm={12} style={{ marginTop: 10 }}>
+                <Button type="primary" onClick={() => changeAgreementStatus('accepted')} style={{ width: '100%'}}>
+                  Accept
+                </Button>
+              </Col>
+            </Row>
+          </div>
         </ConditionallyRender>
-      </div>
-      <ConditionallyRender condition={!user?.artistStep}>
-        <div className="mt-5 mb-5">
-          <Row justify={'center'}>
-            <Col>
-              <Button onClick={() => changeAgreementStatus('declined')} type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black'}}>
-                Decline
-              </Button>
-            </Col>
-            <Col>
-              <Button style={{ marginLeft: 20 }} type="primary" onClick={() => changeAgreementStatus('accepted')}>
-                Accept
-              </Button>
-            </Col>
-          </Row>
-        </div>
-      </ConditionallyRender>
-    </>
-  )
-};
+      </>
+    )
+  }
 
 export default Agreement;

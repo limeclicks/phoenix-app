@@ -203,8 +203,8 @@ const ProfileInfo = ({activeTab}) => {
         style={{ width: '100%' }}
         disabled={collaborator ? !collaborator?.invite?.canModify : false}
       >
-        <Row gutter={12}>
-          <Col span={12}>
+        <Row gutter={[12, 12]}>
+          <Col xs={24} sm={12}>
             <Form.Item
               rules={[
                 {
@@ -219,7 +219,7 @@ const ProfileInfo = ({activeTab}) => {
               <Input placeholder="Artist Name" disabled/>
             </Form.Item>
           </Col>
-          <Col span={12}>
+          <Col xs={24} sm={12}>
             <Form.Item
               label="Email"
               name="email"
@@ -230,7 +230,7 @@ const ProfileInfo = ({activeTab}) => {
                 },
                 {
                   type: "email",
-                  message: "The input is not valid E-mail!"
+                  message: "The input is not a valid email!",
                 },
               ]}
               hasFeedback
@@ -239,8 +239,8 @@ const ProfileInfo = ({activeTab}) => {
             </Form.Item>
           </Col>
         </Row>
-        <Row gutter={12}>
-          <Col span={12}>
+        <Row gutter={[12, 12]}>
+          <Col xs={24} sm={12}>
             <Form.Item 
               name="country" 
               label="Country" 
@@ -256,17 +256,17 @@ const ProfileInfo = ({activeTab}) => {
               <Select showSearch  options={countries} />
             </Form.Item>
           </Col>
-          <Col span={12}>
+          <Col xs={24} sm={12}>
             <Form.Item
               name="soundsLike"
               label="Sounds Like"
             >
-              <Input placeholder="Sounnds Like" />
+              <Input placeholder="Sounds Like" />
             </Form.Item>
           </Col>
         </Row>
-        <Row gutter={12}>
-          <Col span={6}>
+        <Row gutter={[12, 12]}>
+          <Col xs={24} sm={12}>
             <Form.Item
               label="Profile Image"
               name={"avatar"}
@@ -287,7 +287,7 @@ const ProfileInfo = ({activeTab}) => {
               />
             </Form.Item>
           </Col>
-          <Col span={6}>
+          <Col xs={24} sm={12}>
             <Form.Item
               label="Banner Image"
               name={"banner"}
@@ -310,7 +310,9 @@ const ProfileInfo = ({activeTab}) => {
               />
             </Form.Item>
           </Col>
-          <Col span={12}>
+        </Row>
+        <Row gutter={[12, 12]}>
+          <Col xs={24} sm={12}>
             <Form.Item
               label="Genre"
               name="genre"
@@ -326,17 +328,19 @@ const ProfileInfo = ({activeTab}) => {
               />
             </Form.Item>
           </Col>
-        </Row>
-        <Form.Item name='additionalImages' label="Additional Images" className='mt-4'>
-          <UploadImage name={'additionalImages'} handleUpload={uploadAdditional} form={form} multiple initialValue={defaultAdditionalImages} />
-        </Form.Item>
-        <Row gutter={12}>
-          <Col span={12}>
-            <Form.Item name="bio" label="bio">
-              <TextArea rows={4} placeholder="bio" />
+          <Col xs={24} sm={12}>
+            <Form.Item name='additionalImages' label="Additional Images" className='mt-4'>
+              <UploadImage name={'additionalImages'} handleUpload={uploadAdditional} form={form} multiple initialValue={defaultAdditionalImages} />
             </Form.Item>
           </Col>
-          <Col span={12}>
+        </Row>
+        <Row gutter={[12, 12]}>
+          <Col xs={24} sm={12}>
+            <Form.Item name="bio" label="Bio">
+              <TextArea rows={4} placeholder="Bio" />
+            </Form.Item>
+          </Col>
+          <Col xs={24} sm={12}>
             <Form.Item name="keyFacts" label="Key Facts">
               <TextArea rows={4} placeholder="Key Facts"/>
             </Form.Item>

@@ -74,7 +74,7 @@ const Profile = () => {
     {
       key: ProfileTabs.Security,
       label: 'Security',
-      children: <div style={{width: "600px", margin: "auto" }}><Security disabled={collaborator ? !collaborator?.invite?.canModify : false}/></div>,
+      children: <Security disabled={collaborator ? !collaborator?.invite?.canModify : false}/>,
     },
   ];
 
