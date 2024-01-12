@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store';
 import ConditionallyRender from '../General/ConditionallyRender';
@@ -10,10 +10,25 @@ import { useDispatch } from 'react-redux';
 import { updateAgreementStatus } from '../../store/services/artist';
 
 const Agreement = () => {
+  const [isMobileView, setIsMobileView] = useState(false);
   const router = useRouter();
   const user = useSelector((state: RootState)=> state.auth.user);
   const agreement = user?.agreement;
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobileView(window.innerWidth <= 768);
+    };
+
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   const changeAgreementStatus = (status: string) => {
     // @ts-ignore
@@ -36,36 +51,36 @@ const Agreement = () => {
     .save('your-file-name.pdf');
   }
 
-  return (
-    <>
-      <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '22%', backgroundColor: 'white', padding: 30, overflow: 'scroll', alignSelf: 'center', marginTop: 40 }}>
-        <div style={{ display: 'flex', alignSelf: 'flex-end'}}>
-          <Button onClick={handleDownload} size='large' type='primary' icon={<DownloadOutlined />}> 
-            Download
-          </Button>
+    return (
+      <>
+        <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '22%', backgroundColor: 'white', padding: isMobileView ? 10 : 30, overflow: 'scroll', alignSelf: 'center', marginTop: 40 }}>
+          <div style={{ display: 'flex', alignSelf: 'flex-end'}}>
+            <Button onClick={handleDownload} size='large' type='primary' icon={<DownloadOutlined />}> 
+              Download
+            </Button>
+          </div>
+          <ConditionallyRender condition={!!agreement}>
+            <div id="agreement-content" dangerouslySetInnerHTML={{__html: agreement as string }} className={`mt-5 ${isMobileView ? 'px-1' : 'px-5'}`}></div>
+          </ConditionallyRender>
         </div>
-        <ConditionallyRender condition={!!agreement}>
-          <div id="agreement-content" dangerouslySetInnerHTML={{__html: agreement as string }} className='mt-5 px-5'></div>
+        <ConditionallyRender condition={!user?.artistStep}>
+          <div className="mt-5 mb-5">
+            <Row justify={'center'}>
+              <Col xs={24} sm={12}>
+                <Button onClick={() => changeAgreementStatus('declined')} type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black', width: '100%'}}>
+                  Decline
+                </Button>
+              </Col>
+              <Col xs={24} sm={12} style={{ marginTop: 10 }}>
+                <Button type="primary" onClick={() => changeAgreementStatus('accepted')} style={{ width: '100%'}}>
+                  Accept
+                </Button>
+              </Col>
+            </Row>
+          </div>
         </ConditionallyRender>
-      </div>
-      <ConditionallyRender condition={!user?.artistStep}>
-        <div className="mt-5 mb-5">
-          <Row justify={'center'}>
-            <Col>
-              <Button onClick={() => changeAgreementStatus('declined')} type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black'}}>
-                Decline
-              </Button>
-            </Col>
-            <Col>
-              <Button style={{ marginLeft: 20 }} type="primary" onClick={() => changeAgreementStatus('accepted')}>
-                Accept
-              </Button>
-            </Col>
-          </Row>
-        </div>
-      </ConditionallyRender>
-    </>
-  )
-};
+      </>
+    )
+  }
 
 export default Agreement;

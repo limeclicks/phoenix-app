@@ -259,8 +259,12 @@ const ArtistFaqs = () => {
     console.log(key);
   };
 
+  const getPanelHeader = (title) => (
+    <div style={{ width: '95%' }}>{title}</div>
+  );
+
   return (
-    <div className="generalContent">
+    <div className="generalContent artistFaq">
       <div className="fixed-container">
         <h1 className="gCHeading">Frequently Asked Questions</h1>
         <Collapse
@@ -272,7 +276,8 @@ const ArtistFaqs = () => {
           accordion
         >
           {items.map((item) => (
-            <Panel header={item.label} key={item.key}>
+            <Panel header={getPanelHeader(item.label)} 
+              key={item.key}>
               {item.children}
             </Panel>
           ))}

@@ -63,7 +63,7 @@ const PublishersTable: React.FC = () => {
   ];
 
   return (
-    <Table columns={columns} dataSource={data} />
+    <Table columns={columns} dataSource={data} scroll={{ x: true }}/>
   );
 }
 

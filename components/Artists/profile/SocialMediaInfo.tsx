@@ -6,7 +6,8 @@ import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
 
-const SocialMediaInfo = ({activeTab}) => {
+
+const SocialMediaInfo = ({ activeTab }) => {
   const { user, loading, collaborator } = useSelector((state: RootState) => {
     return state.auth;
   });
@@ -14,7 +15,7 @@ const SocialMediaInfo = ({activeTab}) => {
   const [form] = Form.useForm();
 
   useEffect(() => {
-    if(user) {
+    if (user) {
       form.setFieldsValue({
         tiktokLink: user.tiktokLink,
         facebookLink: user.facebookLink,
@@ -43,48 +44,48 @@ const SocialMediaInfo = ({activeTab}) => {
       className="profile-form-vertical"
       disabled={collaborator ? !collaborator?.invite?.canModify : false}
     >
-      <Row gutter={12}>
-        <Col span={12}>
-        <Form.Item
-          name="tiktokLink"
-          rules={[
-            {
-              pattern: regex.linkValidationRegex,
-              message: "Link is not valid",
-            },
-            {
-              pattern: regex.tiktok,
-              message: "Not a valid tiktok link",
-            },
-          ]}
-          label={`Tiktok Link`}
-          hasFeedback
-        >
-          <Input placeholder={`Tiktok Link`} />
-        </Form.Item>
+      <Row gutter={[12, 12]}>
+        <Col xs={24} sm={12}>
+          <Form.Item
+            name="tiktokLink"
+            rules={[
+              {
+                pattern: regex.linkValidationRegex,
+                message: "Link is not valid",
+              },
+              {
+                pattern: regex.tiktok,
+                message: "Not a valid tiktok link",
+              },
+            ]}
+            label={`Tiktok Link`}
+            hasFeedback
+          >
+            <Input placeholder={`Tiktok Link`} />
+          </Form.Item>
         </Col>
-        <Col span={12}>
-        <Form.Item
-          name="twitterLink"
-          rules={[
-            {
-              pattern: regex.linkValidationRegex,
-              message: "Link is not valid",
-            },
-            {
-              pattern: regex.twitter,
-              message: "Not a valid twitter link",
-            },
-          ]}
-          label={`Twitter Link`}
-          hasFeedback
-        >
-          <Input placeholder={`Twitter Link`} />
-        </Form.Item>
+        <Col xs={24} sm={12}>
+          <Form.Item
+            name="twitterLink"
+            rules={[
+              {
+                pattern: regex.linkValidationRegex,
+                message: "Link is not valid",
+              },
+              {
+                pattern: regex.twitter,
+                message: "Not a valid twitter link",
+              },
+            ]}
+            label={`Twitter Link`}
+            hasFeedback
+          >
+            <Input placeholder={`Twitter Link`} />
+          </Form.Item>
         </Col>
       </Row>
-      <Row gutter={12}>
-        <Col span={12}>
+      <Row gutter={[12, 12]}>
+        <Col xs={24} sm={12}>
           <Form.Item
             name="facebookLink"
             rules={[
@@ -103,7 +104,7 @@ const SocialMediaInfo = ({activeTab}) => {
             <Input placeholder={`Facebook Link`} />
           </Form.Item>
         </Col>
-        <Col span={12}>
+        <Col xs={24} sm={12}>
           <Form.Item
             name="instagramLink"
             rules={[
@@ -123,8 +124,8 @@ const SocialMediaInfo = ({activeTab}) => {
           </Form.Item>
         </Col>
       </Row>
-      <Row gutter={12}>
-        <Col span={12}>
+      <Row gutter={[12, 12]}>
+        <Col xs={24} sm={12}>
           <Form.Item
             name="webLink"
             rules={[
@@ -141,10 +142,10 @@ const SocialMediaInfo = ({activeTab}) => {
         </Col>
       </Row>
       <Form.Item>
-          <Button type="primary" onClick={handleOnFinish} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false}>
-            Save
-          </Button>
-        </Form.Item>
+        <Button type="primary" onClick={handleOnFinish} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false}>
+          Save
+        </Button>
+      </Form.Item>
     </Form>
   )
 };
