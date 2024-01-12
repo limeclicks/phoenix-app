@@ -22,6 +22,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   const collaborator = auth?.collaborator;
 
   useEffect(() => {
+    // @ts-ignore
     dispatch(fetchProfile());
   }, []);
 
@@ -89,10 +90,8 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   }, []);
 
   const handleSwitchArtist = () => {
-    dispatch(
-      switchArtist({
-        onSuccess: handleSuccess,
-      })
+      // @ts-ignore
+    dispatch(switchArtist({onSuccess: handleSuccess})
     );
   };
 
