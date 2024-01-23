@@ -68,7 +68,7 @@ const Footer = () => {
                 <div className='footer-list'>
                   <ul>
                     <li>
-                      <Link href='/artists/registration'>
+                      <Link href='https://artists.audiosocket.com/'>
                         Submit Music
                       </Link>
                     </li>
