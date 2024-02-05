@@ -65,13 +65,13 @@ const Agreement = () => {
         </div>
         <ConditionallyRender condition={!user?.artistStep}>
           <div className="mt-5 mb-5">
-            <Row justify={'center'}>
-              <Col xs={24} sm={12}>
+            <Row justify={'center'} align={'middle'} gutter={12}>
+              <Col xs={12} sm={6}>
                 <Button onClick={() => changeAgreementStatus('declined')} type="primary" style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'black', color: 'black', width: '100%'}}>
                   Decline
                 </Button>
               </Col>
-              <Col xs={24} sm={12} style={{ marginTop: 10 }}>
+              <Col xs={12} sm={6}>
                 <Button type="primary" onClick={() => changeAgreementStatus('accepted')} style={{ width: '100%'}}>
                   Accept
                 </Button>
