@@ -28,7 +28,8 @@ export function middleware(request: NextRequest) {
       );
     }
   } else if (playlistSharePattern.test(pathname)) {
-    return NextResponse.redirect(`/playlists/list/all`, 301);
+    url.pathname = "/playlists/list/all";
+    return NextResponse.redirect(url, 301);
   } else if (
     contentCreationAppsPattern.test(pathname) ||
     updatesFeedPattern.test(pathname) ||
