@@ -3,6 +3,8 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import { groupBy, cloneDeep, compact, uniq, find } from "lodash";
 import { ISearch } from "../searchSlice";
+import { SaveTrackPayload } from "../tracksSlice";
+import { uploader } from "./uploader";
 
 export const fetchTracks = createAsyncThunk(
   'tracks/fetchTracks',
@@ -75,6 +77,26 @@ export const fetchTrack = createAsyncThunk(
   'tracks/fetchTrack',
   async (id: any, thunkAPI) => {
     const response = await baseAxios.get(`/v1/tracks/${id}`)
+    return response.data
+  }
+)
+
+export const uploadTrackAsync = createAsyncThunk(
+  'artist/uploadTrack',
+  async (file: any, thunkAPI) => {
+    const upload = await uploader('albumArtwork', file, 'artist')
+    return upload
+  }
+)
+
+export const getTracksSignedUrl = async (filename: string) => {
+  return baseAxios.post(`/users/tracks/signed_url`, {filename: filename });
+};
+
+export const saveTrackAsync = createAsyncThunk(
+  'tracks/saveTrackAsync',
+  async (track: SaveTrackPayload, thunkAPI) => {
+    const response = await baseAxios.post(`/users/tracks/`, track)
     return response.data
   }
 )

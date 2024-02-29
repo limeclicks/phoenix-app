@@ -113,7 +113,7 @@ export const uploadArtworkImage = createAsyncThunk(
   'artist/uploadArtworkImage',
   async (file: any, thunkAPI) => {
     // @ts-ignore
-    const upload = await uploader('albums/tracks', file, 'artist')
+    const upload = await uploader('albums', file, 'artist')
     return upload
   }
 )
@@ -122,7 +122,7 @@ export const uploadTrackAsync = createAsyncThunk(
   'artist/uploadTrack',
   async (file: any, thunkAPI) => {
     // @ts-ignore
-    const upload = await uploader('albumArtwork', file, 'artist')
+    const upload = await uploader('tracks', file, 'artist', true)
     return upload
   }
 )
@@ -130,8 +130,33 @@ export const uploadTrackAsync = createAsyncThunk(
 export const saveTrackAsync = createAsyncThunk(
   'artist/saveTrack',
   async (body: any, thunkAPI) => {
+    const data = {
+      title: body.title,
+      wavFile: body.wavFile,
+      albumId: body.albumId,
+    }
     // @ts-ignore
-    return body
+    const response = await baseAxios.post(`/users/tracks`, data);
+    if(body.onSuccess) {
+      body.onSuccess(response.data);
+    }
+    const payload = {
+      ...response.data
+    }
+    if(response.data?.wavFile) {
+      payload.track = response.data.wavFile;
+    }
+    return payload;
+  }
+)
+
+export const updateTrackAsync = createAsyncThunk(
+  'artist/updateTrack',
+  async (body: any, thunkAPI) => {
+    // @ts-ignore
+    const response = await baseAxios.patch(`/users/tracks/${body.id}`, body);
+    thunkAPI.dispatch(fireResetForm());
+    return response.data;
   }
 )
 

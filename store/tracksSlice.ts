@@ -2,6 +2,12 @@ import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { fetchTracks, fetchTrack } from "./services/track";
 
+export type SaveTrackPayload = {
+  title: string;
+  wavFile: string;
+  albumId: string;
+}
+
 export interface ITrack {
   _id: string;
   id: number;

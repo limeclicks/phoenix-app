@@ -9,7 +9,6 @@ import { setShowCollaboratorModal, setShowPublisherModal } from '../../../store/
 import AddCollaboratorModal from './AddCollaboratorModal';
 import AddPublisherModal from './AddPublisherModal';
 import CollaboratorsTable from './CollaboratorsTable';
-import { getCollaborators, getPublishers } from '../../../store/services/artist';
 import PublishersTable from './PublishersList';
 
 
@@ -17,14 +16,6 @@ const Partner = () => {
   const { collaborator } = useSelector((state: RootState) => state.auth);
 
   const dispatch = useDispatch();
-
-  useEffect(() => {
-    // @ts-ignore
-    dispatch(getCollaborators());
-
-    // @ts-ignore
-    dispatch(getPublishers());
-  }, []);
 
   const openCollaboratorModal= () => {
     dispatch(setShowCollaboratorModal(true));

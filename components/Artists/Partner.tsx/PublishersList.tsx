@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import { Button, Card, Col, List, Table, Row, Space, Popconfirm } from 'antd';
+import React from 'react';
+import { Button, Table, Row, Space, Popconfirm } from 'antd';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
 import { useDispatch } from 'react-redux';
-import { setPublisherUpdateId, setShowPublisherModal, setUpdateId } from '../../../store/artistSlice';
+import { setPublisherUpdateId, setShowPublisherModal } from '../../../store/artistSlice';
 import { deleteCollaborator } from '../../../store/services/artist';
 import { ColumnsType } from 'antd/es/table';
-import ConditionallyRender from '../../General/ConditionallyRender';
 
 interface DataType {
+  publisherId: string;
   firstName: string;
   lastName: string;
   _id: string;
@@ -46,11 +46,11 @@ const PublishersTable: React.FC = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
-          <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
+          <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(record.publisherId)} icon={<EditOutlined />}></Button>
           <Popconfirm
             title="Delete this publisher"
             description="Are you sure to delete this publisher?"
-            onConfirm={() => confirm(record._id)}
+            onConfirm={() => confirm(record.publisherId)}
             onCancel={cancel}
             okText="Yes"
             cancelText="No"

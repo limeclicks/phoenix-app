@@ -4,7 +4,6 @@ import PartnerStyles from '../../../styles/Parner.module.scss';
 import { useDispatch } from 'react-redux';
 import { useRouter } from 'next/router';
 import { setShowAddTrackModal } from '../../../store/artistSlice';
-import { getAllAlbum, getCollaborators, getPublishers } from '../../../store/services/artist';
 import AlertBox from '../../General/AlertBox';
 import TracksTable from './TracksTable';
 import AddTrackModal from './AddTrackModal';
@@ -14,16 +13,7 @@ import AddTrackModal from './AddTrackModal';
 const Tracks = () => {
   const dispatch = useDispatch();
   const router = useRouter();
-
-  useEffect(() => {
-
-    // @ts-ignore
-    dispatch(getCollaborators());
-    // @ts-ignore
-    dispatch(getPublishers());
-    // @ts-ignore
-    dispatch(getAllAlbum());
-  }, []);
+  const albumId = router?.query?.id;
 
   const openTrackModal = () => {
     dispatch(setShowAddTrackModal(true));
@@ -41,9 +31,14 @@ const Tracks = () => {
       <div className='mb-5'>
         <div className={PartnerStyles.header}>
           <h1>Tracks</h1>
-          <Button onClick={openTrackModal} type='primary'>
-            Add Track
-          </Button>
+          <div>
+            <Button onClick={() => router.push(`/artists/tracks/${albumId}/upload`)} type='primary' className='me-4'>
+              Bulk Upload
+            </Button>
+            <Button onClick={openTrackModal} type='primary'>
+              Add Track
+            </Button>
+          </div>
         </div>
         <Divider />
         <div>
@@ -51,7 +46,7 @@ const Tracks = () => {
         </div>
       </div>
 
-      <AddTrackModal />
+      <AddTrackModal albumId={router?.query?.id}/>
     </div>
   )
 };

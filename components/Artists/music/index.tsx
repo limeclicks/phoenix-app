@@ -1,5 +1,5 @@
 import { Button, Divider } from 'antd';
-import React, { useEffect } from 'react';
+import React from 'react';
 import AlertBox from '../../General/AlertBox';
 import PartnerStyles from '../../../styles/Parner.module.scss';
 
@@ -8,7 +8,6 @@ import { useDispatch } from 'react-redux';
 import { setShowAddMusicModal } from '../../../store/artistSlice';
 import MusicTable from './MusicTable';
 import AddMusicAlbumModal from './AddMusicAlbumModal';
-import { getAllAlbum } from '../../../store/services/artist';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
 
@@ -16,11 +15,6 @@ import { RootState } from '../../../store';
 const Music = () => {
   const dispatch = useDispatch();
   const { collaborator } = useSelector((state: RootState) => state.auth);
-
-  useEffect(() => {
-    // @ts-ignore
-    dispatch(getAllAlbum());
-  }, []);
 
   const openMusicAlbumModal = () => {
     dispatch(setShowAddMusicModal(true));

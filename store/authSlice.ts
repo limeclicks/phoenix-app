@@ -337,7 +337,7 @@ const authSlice = createSlice({
       (state, action: PayloadAction<any>) => {
         state.loading = false;
         if (action.payload) {
-          state.user!.publishers = action.payload.publishers;
+          state.user!.publishers = action.payload;
         }
       }
     );
@@ -345,7 +345,7 @@ const authSlice = createSlice({
       getAllAlbum.fulfilled,
       (state, action: PayloadAction<any>) => {
         state.loading = false;
-        if (action.payload) {
+        if (action.payload && state.user) {
           state.user!.musicAlbums = action.payload;
         }
       }

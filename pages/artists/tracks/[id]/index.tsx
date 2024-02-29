@@ -1,6 +1,6 @@
 import React from 'react';
-import ArtistLayout from '../../../components/Artists/layout/ArtistLayout';
-import Tracks from '../../../components/Artists/music/Tracks';
+import ArtistLayout from '../../../../components/Artists/layout/ArtistLayout';
+import Tracks from '../../../../components/Artists/music/Tracks';
 
 const ArtistTracks = () => {
   return (
