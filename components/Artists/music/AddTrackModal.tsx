@@ -8,28 +8,31 @@ import { uniqueId } from 'lodash';
 import dayjs from 'dayjs';
 import ConditionallyRender from '../../General/ConditionallyRender';
 import UploadImage from '../../General/UploadImage';
-import { writer } from 'repl';
+import * as mm from 'music-metadata-browser'
 
 
-const AddTrackModal = () => {
+const AddTrackModal = ({ albumId, showUploader=true }) => {
   const [ defaultTrack, setDefaultTrack] = useState<Array<UploadFile>>();
-  const [publisher, setPublisher] = useState(null); 
-  const [collaborator, setCollaborator] = useState(null);
+  const [trackTitle, setTrackTitle] = useState('');
+  const [publishers, setPublishers] = useState([]); 
+  const [collaborators, setCollaborators] = useState([]);
   const { user } = useSelector((state: RootState) => state.auth);
   const { cover, updateId, showAddTrackModal, loading , track, trackList} = useSelector((state: RootState) => state.artist);
+  const [percentageValidationError, setPercentageValidationError] = useState({
+    collaborator: '',
+    publisher: ''
+  });
+
   const dispatch = useDispatch();
   const [form] = Form.useForm();
-  const { setFieldValue, getFieldsValue, getFieldValue } = form;
-  const collaboratorValues = Form.useWatch('collaborator', form); 
-  const publisherValues = Form.useWatch('publisher', form);
+  const { setFieldValue } = form;
   const haveLyrics = Form.useWatch('haveLyrics', form);
   const explicitTrack = Form.useWatch('ExplicitTrack', form);
   const publicDomain = Form.useWatch('PublicDomain', form);
-
   
   useEffect(() => {
     if(updateId) {
-      const currentTrack = trackList.find((c: any) => c._id === updateId) as any;  
+      const currentTrack = trackList.find((c: any) => c.id === updateId) as any;  
       setDefaultTrack([{
         uid: uniqueId(),
         name: 'track',
@@ -37,7 +40,7 @@ const AddTrackModal = () => {
       }]);
       form.setFieldsValue(currentTrack);
     }
-  }, [updateId])
+  }, [updateId]);
 
   useEffect(() => {
     if(cover) {
@@ -45,24 +48,53 @@ const AddTrackModal = () => {
     }
   }, [cover]);
 
+  useEffect(() => {
+    if(track) {
+      createTrack();
+    }
+  }, [track]);
+
+  const createTrack = async () => {
+    // @ts-ignore
+    dispatch(saveTrackAsync({
+      title: trackTitle,
+      wavFile: track,
+      albumId: albumId,
+      onSuccess: (data: any) => {
+       setUpdateId(data.id); 
+      }
+    }));
+  }
+
  
   const handleSubmit = () => {
     form.validateFields().then(values => {
-      const writesArray = collaboratorOptions?.filter(item => values?.collaborator?.includes(item.value))?.map(item => item?.label)
+      const collaborators = values.collaborators.map(id => ({
+        id,
+        percentage: values[`collaboratorPercentage_${id}`],
+      }));
+      const publishers = values.publishers.map(id => ({
+        id,
+        percentage: values[`publisherPercentage_${id}`],
+      }));
+
       const body = {
-        ...values,
-        _id: new Date().toISOString(),
+        id: updateId,
         title: values.title,
-        writers: writesArray?.join(", "),
         track: track,
+        collaborators,
+        publishers,
+        lyrics: values.lyrics,
         ExplicitTrack: !!values.ExplicitTrack,
         PublicDomain: !!values?.PublicDomain,
         haveLyrics: !!(+values?.haveLyrics)
-        
-      } 
+      }
+
+      console.log('body:::::', body);
+
       // @ts-ignore
-      dispatch(saveTrackAsync(body))
-      form.resetFields();
+      // dispatch(updateTrackAsync(body));
+      // form.resetFields();
     })
   }
 
@@ -86,6 +118,10 @@ const AddTrackModal = () => {
       .toLocaleLowerCase()
       .replaceAll("[^A-Za-z0-9]", "")
       .replace(/ /g, "_");
+
+      const metadata = await mm.parseBlob(file);
+      const title = metadata.common.title;
+      setTrackTitle(title as string);
 
       dispatch(
         // @ts-ignore
@@ -112,8 +148,49 @@ const AddTrackModal = () => {
     value: c._id
   })), [user?.publishers])
 
-  const selectedPublisher =  useMemo(() =>  publisherOptions?.filter((c: any) => publisherValues?.includes(c.value)), [publisherValues])
-  const selectedCollaborator = useMemo(() =>  collaboratorOptions?.filter((c: any) => collaboratorValues?.includes(c.value)), [collaboratorValues])
+  const calculateTotal = (prefix, ids) => {
+    return ids.reduce((total, id) => {
+      const value = form.getFieldValue(`${prefix}${id}`) || 0;
+      return total + value;
+    }, 0);
+  };
+
+  const validateTotalPercentage = async (prefix, ids) => {
+    console.log("validation is working::::", prefix)
+    const totalPercentage = calculateTotal(prefix, ids);
+    if (totalPercentage !== 100) {
+      if(prefix === 'collaboratorPercentage_') {
+        setPercentageValidationError({ ... percentageValidationError, collaborator: 'The total percentage should be 100%'});
+      } else {
+        setPercentageValidationError({ ... percentageValidationError, publisher: 'The total percentage should be 100%' });
+      }
+      return;
+    }
+
+    setPercentageValidationError({ ... percentageValidationError, collaborator: '', publisher: '' });
+    return Promise.resolve();
+  };
+
+   // Publishers and Collaborators IDs for demonstration
+   const publisherIds = publisherOptions?.map(option => option.value);
+   const collaboratorIds = collaboratorOptions?.map(option => option.value);
+
+   useEffect(() => {
+    // Trigger validation when form values change
+    form.validateFields(publisherIds?.map(id => `publisherPercentage_${id}`));
+    form.validateFields(collaboratorIds?.map(id => `collaboratorPercentage_${id}`));
+  }, [form]); // Depend on form to limit effect trigger on mount only
+
+
+
+  const handleCollaboratorChange = selectedItems => {
+    setCollaborators(selectedItems);
+  };
+
+  const handlePublisherChange = selectedItems => {
+    setPublishers(selectedItems);
+  };
+
 
   return (
     <Modal
@@ -124,9 +201,6 @@ const AddTrackModal = () => {
         onCancel={closeMusicModal}
         footer={
           <div style={{ width: '100%', paddingTop: 10 }}>
-            <Button onClick={closeMusicModal} type='text' style={{ width: '45%' }}>
-              Save as Draft
-            </Button>
             <Button disabled={loading} loading={loading} onClick={handleSubmit} type='primary' style={{ width: '45%' }}>
               { updateId ? 'Update Track' : 'Submit For Classification' }
             </Button>
@@ -134,18 +208,20 @@ const AddTrackModal = () => {
         }
       >
         <Form className="profile-form-vertical" name='add-collaborator-form' form={form} layout='vertical' style={{ maxHeight: 550, overflow: "scroll" }}>
-          <Form.Item
-           name="musicFile"
-           rules={[
-             {
-               required: false ,
-               message: "Music Track is required",
-             },
-           ]}
-           label={`Select Music`}
-           hasFeedback>
-            <UploadImage name={'musicFile'} form={form} handleUpload={handleUploadTrack} initialValue={defaultTrack} uploaderType='audio'/>
-          </Form.Item>
+          <ConditionallyRender condition={showUploader}>
+            <Form.Item
+            name="musicFile"
+            rules={[
+              {
+                required: false ,
+                message: "Music Track is required",
+              },
+            ]}
+            label={`Select Music`}
+            hasFeedback>
+              <UploadImage name={'musicFile'} form={form} handleUpload={handleUploadTrack} initialValue={defaultTrack} uploaderType='audio'/>
+            </Form.Item>
+          </ConditionallyRender>
           <Form.Item
             name="title"
             rules={[
@@ -159,98 +235,115 @@ const AddTrackModal = () => {
           >
             <Input placeholder={`Title`} />
           </Form.Item>
-          <Form.Item 
-            name="collaborator" 
-            label="Select writer/collaborator" 
-            help="Writers/Collaborators who accepted their invites can only be selected."
-            hasFeedback
-          >
-            <Select mode='multiple' options={collaboratorOptions} />
-          </Form.Item>
-            <ConditionallyRender condition={collaboratorValues?.length}>
-              <div className='pt-4 pe-4 ps-4'>
-                {
-                  selectedCollaborator?.map((item: any) => (
-                    <Row gutter={12} key={item.value}>
-                      <Col span={16}>
-                        <label>{item.label}</label>
-                      </Col>
-                      <Col span={8}>
-                        <Form.Item
-                          name={item && item?.label?.replace(/\s/g, '')}
-                          rules={[
-                            {
-                              required: true ,
-                              message: `${item.label}'s percentage is required`,
-                            },
-                          ]}   
-                          className='percentage-form-item'
-                          hasFeedback
-                        >
-                          <InputNumber placeholder={`Percentage`} addonAfter={"%"} />
-                        </Form.Item>
-                      </Col>
-                    </Row>
-                  ))
-                }
-              </div>
+          {/* Collaborators Selection */}
+        <Form.Item
+          name="collaborators"
+          label="Select Collaborators"
+          rules={[{ required: true, message: 'Please select at least one collaborator!' }]}
+        >
+          <Select
+            mode="multiple"
+            options={collaboratorOptions}
+            onChange={handleCollaboratorChange}
+          />
+        </Form.Item>
+
+        {/* Dynamically Generated Collaborator Percentage Inputs */}
+        {collaborators.map(id => (
+          <Row key={id} gutter={24} align={'middle'} className='mx-0 mb-4'>
+            <Col span={12} style={{ maxHeight: 32 }}>
+              <label>
+                {`Percentage for ${collaboratorOptions?.find(c => c.value === id)?.label}`}
+              </label>
+            </Col>
+            <Col span={12} style={{ maxHeight: 32 }}>
+              <Form.Item
+                name={`collaboratorPercentage_${id}`}
+                rules={[
+                  { required: true, message: 'Percentage is required' },
+                ]}
+                hasFeedback={false}
+              >
+                <InputNumber onChange={() => validateTotalPercentage('collaboratorPercentage_', collaboratorIds)} min={1} max={100} addonAfter="%" style={{ width: '100%' }} />
+              </Form.Item>
+            </Col>
+            <ConditionallyRender condition={!!percentageValidationError.collaborator}>
+              <span style={{ color: 'red' }}>{percentageValidationError.collaborator}</span>
             </ConditionallyRender>
-          <Form.Item 
-            name="publisher" 
-            label="Select publisher" 
-            help="Note: If you do not have a Publisher, please select “No Publisher”"
-            hasFeedback
-          >
-            <Select mode='multiple' options={publisherOptions} />
-          </Form.Item>
-          <ConditionallyRender condition={publisherValues?.length}>
-            <div className='pt-4 pe-4 ps-4'>
-              {
-                selectedPublisher?.map((item: any) => (
-                  <Row gutter={12} key={item.value}>
-                    <Col span={16}>
-                      <label>{item.label}</label>
-                    </Col>
-                    <Col span={8}>
-                      <Form.Item
-                        name={item && item?.label?.replace(/\s/g, '') }
-                        rules={[
-                          {
-                            required: true ,
-                            message: `${item.label}'s percentage is required`,
-                          },
-                        ]}                      
-                        className='percentage-form-item'
-                        hasFeedback
-                      >
-                        <InputNumber placeholder={`Percentage`} addonAfter={"%"} />
-                      </Form.Item>
-                    </Col>
-                  </Row>
-                ))
-              }
-            </div>
-          </ConditionallyRender>
-          <Form.Item 
-            name="haveLyrics"
-          >
+          </Row>
+      ))}
+
+        {/* Publishers Selection */}
+        <Form.Item
+          name="publishers"
+          label="Select Publishers"
+          rules={[{ required: true, message: 'Please select at least one publisher!' }]}
+        >
+          <Select
+            mode="multiple"
+            options={publisherOptions}
+            onChange={handlePublisherChange}
+          />
+        </Form.Item>
+
+        {/* Dynamically Generated Publisher Percentage Inputs */}
+        {publishers.map(id => (
+          <Row key={id} gutter={24} align={'middle'} className='mx-0 mb-4' >
+            <Col span={12} style={{ maxHeight: 32 }}>
+              <label>
+                {`Percentage for ${publisherOptions?.find(p => p.value === id)?.label}`}
+              </label>
+            </Col>
+            <Col span={12} style={{ maxHeight: 32 }}>
+              <Form.Item
+                name={`publisherPercentage_${id}`}
+                rules={[
+                  { required: true, message: 'Percentage is required' },
+                ]}
+              >
+                <InputNumber onChange={() => validateTotalPercentage('publisherPercentage_', publisherIds)} min={1} max={100} addonAfter="%" style={{ width: '100%' }} />
+              </Form.Item>
+            </Col>
+            <ConditionallyRender condition={!!percentageValidationError.publisher}>
+              <span style={{ color: 'red' }}>{percentageValidationError.publisher}</span>
+            </ConditionallyRender>
+          </Row>
+        ))}
+          <Form.Item name="haveLyrics">
             <Row gutter={12}>
               <Col span={16}>
                 Does this track have lyrics?
               </Col>
               <Col span={8}>
-                <Radio.Group 
-                  name="haveLyrics" 
-                  onChange={(e) => setFieldValue('haveLyrics', e.target.value)} 
-                  optionType='button'
+                <Radio.Group
+                  optionType="button"
                   defaultValue={0}
-                  value={haveLyrics ? 1 : 0}
                 >
                   <Radio.Button value={1}>Yes</Radio.Button>
                   <Radio.Button value={0}>No</Radio.Button>
                 </Radio.Group>
               </Col>
             </Row>
+          </Form.Item>
+          {/* Conditional rendering based on the selection */}
+          <Form.Item shouldUpdate={(prevValues, currentValues) => prevValues.haveLyrics !== currentValues.haveLyrics}>
+            {({ getFieldValue }) => {
+              console.log('getFieldValue', getFieldValue('haveLyrics') === '1');
+              return getFieldValue('haveLyrics') === '1' ? (
+                <Form.Item
+                  name="lyrics"
+                  label="Lyrics"
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Please input the lyrics of the song',
+                    },
+                  ]}
+                >
+                  <Input.TextArea rows={4} placeholder="Enter lyrics here" />
+                </Form.Item>
+              ) : null;
+            }}
           </Form.Item>
           <Row>
             <Col span={8}>
