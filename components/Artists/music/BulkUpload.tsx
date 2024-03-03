@@ -89,7 +89,6 @@ const BulkUpload = () => {
         <span>
           <Button disabled={record.status === 'uploading'} type="primary" icon={<EditOutlined />} onClick={() => {
             const index = fileList.findIndex((r) => r.uid === record.uid);
-            console.log("trackList[index]?.id:::", trackList[index]?.id);
             dispatch(setUpdateId(trackList[index]?.id));
             handleEdit(record)
             }}>

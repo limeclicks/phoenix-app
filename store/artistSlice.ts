@@ -28,7 +28,10 @@ interface IArtist {
   showAddTrackModal: boolean;
   track: string;
   trackUploading: boolean;
-  trackList: Array<Object>;
+  // TODO: Define the type for trackList
+  trackList: Array<{
+    id: string;
+  }>;
 }
 
 const initialState: IArtist = {
