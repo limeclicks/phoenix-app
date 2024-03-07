@@ -65,7 +65,7 @@ const UploadImage = ({
     }
     const isLt2M = file.size / 1024 / 1024 < 2;
     if (!isLt2M) {
-      form.setFields([{ name, errors: ["Smaller than 2MB!"] }]);
+      form.setFields([{ name, errors: ["Image must be smaller than 2Mb"] }]);
     }
 
     // check for dimensions

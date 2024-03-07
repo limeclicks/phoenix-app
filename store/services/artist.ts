@@ -21,17 +21,20 @@ export const updateAgreementStatus = createAsyncThunk(
 export const addCollaborator = createAsyncThunk(
   'auth/addCollaborator',
   async (input: any, thunkAPI) => {
-    const response = await baseAxios.post('/register', input?.body);
-    console.log("response::::", response);
-    thunkAPI.dispatch(fireResetForm());
-    if (input.updateStep) {
-      thunkAPI.dispatch(updateArtistProfile({
-        user: { artistStep: 3 }
-      }))
+    try {
+      const response = await baseAxios.post('/register', input?.body);
+      thunkAPI.dispatch(fireResetForm());
+      if (input.updateStep) {
+        thunkAPI.dispatch(updateArtistProfile({
+          user: { artistStep: 3 }
+        }))
+      }
+      thunkAPI.dispatch(getPublishers());
+      thunkAPI.dispatch(getCollaborators());
+      return response.data;
+    } catch(error: any) {
+      return thunkAPI.rejectWithValue(error.response.data);
     }
-    thunkAPI.dispatch(getPublishers());
-    thunkAPI.dispatch(getCollaborators());
-    return response.data;
   }
 )
 

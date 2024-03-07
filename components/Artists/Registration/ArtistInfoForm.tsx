@@ -56,6 +56,7 @@ const ArtistInfoForm = () => {
         <Col span={3}>
           <Form.Item
             name="isExclusiveArtist"
+            initialValue={true}
             hasFeedback
             valuePropName="checked"
           >

@@ -165,6 +165,16 @@ const notificationSlice = createSlice({
       }
     );
     builder.addCase(
+      addCollaborator.rejected,
+      (state, action: PayloadAction<any>) => {
+        const errorPayload = action.payload;
+        console.log('errorPayload', errorPayload);
+        state.message = "Failed to add collaborator / Publisher";
+        state.description = errorPayload?.message || "Failed to add collaborator / Publisher";
+        state.type = "error";
+      }
+    );
+    builder.addCase(
       saveTrackAsync.fulfilled,
       (state, action: PayloadAction<any>) => {
         const role = action.payload.role;
