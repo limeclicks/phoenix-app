@@ -201,6 +201,7 @@ const ProfileInfo = ({activeTab}) => {
         name="artist-profile"
         layout="vertical"
         style={{ width: '100%' }}
+        className="profile-form-vertical"
         disabled={collaborator ? !collaborator?.invite?.canModify : false}
       >
         <Row gutter={[12, 12]}>
