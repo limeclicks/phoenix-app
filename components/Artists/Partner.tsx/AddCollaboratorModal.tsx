@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Button, Checkbox, Form, Input, Modal, Select} from 'antd';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
@@ -17,6 +17,7 @@ const AddCollaboratorModal = () => {
 
   const [collaboratorForm] = Form.useForm()
   const proField = Form.useWatch('pro', collaboratorForm);
+  const typeField = Form.useWatch('type', collaboratorForm);
   const hasOtherName = Form.useWatch('hasDifferentName', collaboratorForm);
   const shouldAgree = Form.useWatch('shouldAgree', collaboratorForm);
   const canModify = Form.useWatch('canModify', collaboratorForm);
@@ -42,6 +43,8 @@ const AddCollaboratorModal = () => {
         otherName: collaborator.otherName,
         hasOtherName: collaborator.hasDifferentName,
         cpi: invite.cpi,
+        otherType: collaborator.otherType,
+        type: collaborator?.type,
         email: collaborator.email
       })
     }
@@ -52,6 +55,10 @@ const AddCollaboratorModal = () => {
       const body = {...values, role: 'collaborator', artistId: user?._id, hasDifferentName: hasOtherName, shouldAgree, canModify }
       if(values.pro === 'Other') {
         body.pro = values.pro_name
+      }
+
+      if(values.type !== "other") {
+        body.otherType = '';
       }
 
       if(!!updateId) {
@@ -78,6 +85,12 @@ const AddCollaboratorModal = () => {
     collaboratorForm.resetFields();
     dispatch(setUpdateId(''));
   }
+
+  const types = [
+    { label: "Writer", value: "writer" },
+    { label: "Label", value: "label" },
+    { label: "Other", value: "other" }
+  ];
 
   return (
     <Modal
@@ -187,11 +200,41 @@ const AddCollaboratorModal = () => {
               </Form.Item>
             </ConditionallyRender>
             <Form.Item
+              name="type"
+              label="Type"
+              // help="Note: If you are not registered with PRO. Please select NS from the dropdown (no society)"
+              rules={[
+                {
+                  required: true,
+                  message: "Type is required",
+                },
+              ]} 
+              initialValue={"writer"}
+              hasFeedback
+            >
+              <Select options={types} />
+            </Form.Item>
+            <ConditionallyRender condition={typeField === 'other'}>
+              <Form.Item
+                name="otherType"
+                rules={[
+                  {
+                    required: true ,
+                    message: "Type is required",
+                  },
+                ]}
+                label={`Other`}
+                hasFeedback
+              >
+                <Input placeholder={`Enter Type`} />
+              </Form.Item>
+            </ConditionallyRender>
+            <Form.Item
               name="hasDifferentName"
               valuePropName="checked"
               className='mt-3'
             >
-              <Checkbox 
+              <Checkbox
                 checked={hasOtherName}
                 onChange={(e) => collaboratorForm.setFieldValue('hasDifferentName', e.target.checked)}
               >

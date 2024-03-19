@@ -31,6 +31,8 @@ const CollaboratorsTable: React.FC = () => {
     if (user?.collaborators && user?.collaborators.length > 0) {
       const collaborators = user.collaborators.map((c) => {
         const { collaborator, invite }: { collaborator: any, invite: any } = c;
+        console.log('collaborator', collaborator);
+        console.log('Invite', invite);
         return {
           _id: collaborator?._id,
           name: collaborator?.firstName + " " + collaborator?.lastName,
@@ -38,7 +40,9 @@ const CollaboratorsTable: React.FC = () => {
           cpi: invite?.cpi,
           status: invite?.status,
           permissions: collaborator?.canModify ? "read, write" : "read",
-          inviteId: invite?._id
+          inviteId: invite?._id,
+          type: collaborator?.type,
+          otherType: collaborator?.otherType
         }
       })
 
@@ -76,6 +80,19 @@ const CollaboratorsTable: React.FC = () => {
       title: 'IPI',
       dataIndex: 'cpi',
       key: 'cpi',
+    },
+    {
+      title: 'Type',
+      dataIndex: 'type',
+      key: 'type',
+      render: (_, record: any) => (
+        <ConditionallyRender 
+          condition={record.type === 'other'}
+          fallback={<>{record.type}</>}
+        >
+          <>{record.otherType}</>
+        </ConditionallyRender>
+      )
     },
     {
       title: 'Invitation status',

@@ -110,7 +110,7 @@ const ArtisitForm = ({ onRegistered }) => {
         <Col sm={12} xs={24}>
           <ConditionallyRender condition={currentStep <= steps.length - 1 && currentStep != 0}>
             <Button className="default-btn" type="default" onClick={prev}>
-              Previouse
+              Previous
             </Button>
           </ConditionallyRender>
         </Col>
