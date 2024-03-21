@@ -9550,3 +9550,9 @@ ul.pagination {
     width: 95%;
   }
 }
+
+.single-audio-file{
+  .ant-upload-list-item-name{
+    display: none;
+  }
+}
