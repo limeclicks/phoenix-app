@@ -18,7 +18,6 @@ interface DataType {
 }
 
 const TracksTable: React.FC = () => {
-  const { user } = useSelector((state: RootState) => state.auth);
   const { trackList} = useSelector((state: RootState) => state.artist);
 
   const dispatch = useDispatch();
