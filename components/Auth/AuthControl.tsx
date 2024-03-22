@@ -38,7 +38,7 @@ const AuthControl = () => {
   const signOut = () => {
     dispatch(logout(true));
     localStoreDelete("audioSocketToken");
-    // router.push("/")
+    router.push("/")
   };
 
   return (
