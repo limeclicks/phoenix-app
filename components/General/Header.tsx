@@ -27,12 +27,6 @@ function Header() {
   const { loading, store } = useSelector((state: RootState) => state.stores);
   let search = cloneDeep(useSelector((state: RootState) => state.search));
 
-  console.log("***************");
-  console.log("***************");
-  console.log(user === undefined || (user && user.role !== "artist"));
-  console.log("***************");
-  console.log("***************");
-
   useEffect(() => {
     if (!loading && !store) {
       dispatch(setLoadingStatus(true));

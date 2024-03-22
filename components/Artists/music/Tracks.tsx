@@ -83,50 +83,6 @@ const Tracks = () => {
               </Row>
             </>
           )}
-          <div>
-            {tracks.map((track) => (
-              <React.Fragment key={`track${track.id}`}>
-                <Track music={track} />
-                </React.Fragment>
-            ))}
-            {loading && tracks.length === 0 && (
-              <div className="loading-tracks">
-                {times(10).map((itr) => {
-                  return (
-                    <Skeleton
-                      avatar
-                      paragraph={{ rows: 0 }}
-                      active
-                      key={`TSkeleton-${itr}`}
-                    />
-                  );
-                })}
-              </div>
-            )}
-            {!loading && tracks.length === 0 && <h2>No Tracks Found</h2>}
-          </div>
-          {totalRecords > 0 && (
-            <Row>
-              <Col md={4} className="d-flex pageColumn justify-content-end">
-                <PerPage />
-              </Col>
-              <Col md={6} className="paginateColumn">
-                <ReactPaginate
-                  nextLabel="next"
-                  previousLabel="prev"
-                  marginPagesDisplayed={2}
-                  pageRangeDisplayed={3}
-                  breakClassName={"break-me"}
-                  pageCount={Math.ceil(totalRecords / search.limit)}
-                  onPageChange={handlePageClick}
-                  containerClassName={"pagination"}
-                  activeClassName={"active"}
-                />
-              </Col>
-            </Row>
-          )}
-        </div>
-      </div>
           </>
         </div>
       </div>
