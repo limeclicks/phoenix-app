@@ -12,7 +12,7 @@ import AlertBox from '../../General/AlertBox';
 import AddTrackModal from './AddTrackModal';
 import { setLoadStatus } from "../../../store/tracksSlice";
 import { fetchAlbumTrack } from "../../../store/services/track";
-const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
+const ArtistTrack = dynamic(() => import("../../../components/SearchTracks/ArtistTrack"), {
   ssr: false,
 });
 
@@ -36,7 +36,7 @@ const Tracks = () => {
   const openTrackModal = () => {
     dispatch(setShowAddTrackModal(true));
   }
-  
+
   return (
     <div className={PartnerStyles.partner}>
       <div className='mt-4 mb-5'>
@@ -90,7 +90,7 @@ const Tracks = () => {
           <div>
             {tracks && tracks.map((track) => (
               <React.Fragment key={`track${track.id}`}>
-                <Track music={track} />
+                <ArtistTrack music={track} />
                 </React.Fragment>
             ))}
             {loading && tracks && tracks.length === 0 && (
