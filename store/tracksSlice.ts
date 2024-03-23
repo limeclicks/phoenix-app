@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import { fetchTracks, fetchTrack } from "./services/track";
+import { fetchTracks, fetchTrack, fetchAlbumTrack } from "./services/track";
 
 export type SaveTrackPayload = {
   title: string;
@@ -91,6 +91,10 @@ const playerSlice = createSlice({
       state.childTrack = action.payload.childTracks;
       state.loading = false;
     });
+    builder.addCase(fetchAlbumTrack.fulfilled, (state, action) => {
+      state.tracks = action.payload;
+      state.loading = false;
+    })
   }
 });
 

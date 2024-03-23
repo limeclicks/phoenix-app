@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import { Button, Divider, Row, Col, Skeleton } from 'antd';
 import React, { useEffect } from 'react';
+import { times } from "lodash";
 import { useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../../../store';
 import PartnerStyles from '../../../styles/Parner.module.scss';
@@ -9,6 +10,8 @@ import { useRouter } from 'next/router';
 import { setShowAddTrackModal } from '../../../store/artistSlice';
 import AlertBox from '../../General/AlertBox';
 import AddTrackModal from './AddTrackModal';
+import { setLoadStatus } from "../../../store/tracksSlice";
+import { fetchAlbumTrack } from "../../../store/services/track";
 const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
 });
@@ -19,21 +22,21 @@ const Tracks = () => {
   const {
     loading,
     tracks,
-    totalRecords,
   } = useSelector((state: RootState) => state.tracks);
   const router = useRouter();
   const albumId = router?.query?.id;
 
   useEffect(() => {
     if (albumId) {
-      
+      dispatch(setLoadStatus(true));
+      dispatch(fetchAlbumTrack(albumId));
     }
   }, [albumId]);
 
   const openTrackModal = () => {
     dispatch(setShowAddTrackModal(true));
   }
-
+  
   return (
     <div className={PartnerStyles.partner}>
       <div className='mt-4 mb-5'>
@@ -84,6 +87,28 @@ const Tracks = () => {
             </>
           )}
           </>
+          <div>
+            {tracks && tracks.map((track) => (
+              <React.Fragment key={`track${track.id}`}>
+                <Track music={track} />
+                </React.Fragment>
+            ))}
+            {loading && tracks && tracks.length === 0 && (
+              <div className="loading-tracks">
+                {times(10).map((itr) => {
+                  return (
+                    <Skeleton
+                      avatar
+                      paragraph={{ rows: 0 }}
+                      active
+                      key={`TSkeleton-${itr}`}
+                    />
+                  );
+                })}
+              </div>
+            )}
+            {!loading && tracks.length === 0 && <h2>No Tracks Found</h2>}
+          </div>
         </div>
       </div>
 

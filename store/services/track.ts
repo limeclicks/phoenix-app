@@ -100,3 +100,11 @@ export const saveTrackAsync = createAsyncThunk(
     return response.data
   }
 )
+
+export const fetchAlbumTrack = createAsyncThunk(
+  'tracks/fetchAlbumTrack',
+  async (id: any, thunkAPI) => {
+    const response = await baseAxios.get(`/users/albums/tracks/${id}`)
+    return response.data
+  }
+)
