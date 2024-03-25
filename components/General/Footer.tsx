@@ -60,7 +60,7 @@ const Footer = () => {
                         Contact Us
                       </Link>
                     </li>
-                    {user === undefined || (user && user.role !== "artist") ? (
+                    {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
                       <li>
                         <Link href="/faqs">FAQs</Link>
                       </li>
@@ -68,7 +68,7 @@ const Footer = () => {
                   </ul>
                 </div>
               </div>
-              {user === undefined || (user && user.role !== "artist") ? (
+              {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
                 <div className="footerListPack">
                   <span className="footer-heading">Contribute</span>
                   <div className="footer-list">
@@ -111,7 +111,7 @@ const Footer = () => {
                         our work
                       </a>
                     </li>
-                    {user === undefined || (user && user.role !== "artist") ? (
+                    {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
                       <li>
                         <Link href="/pricing">pricing</Link>
                       </li>
@@ -128,7 +128,7 @@ const Footer = () => {
                   </ul>
                 </div>
               </div>
-              {user === undefined || (user && user.role !== "artist") ? (
+              {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
                 <div className="footerListPack">
                   <span className="footer-heading">Technology</span>
                   <div className="footer-list">
@@ -336,7 +336,7 @@ const Footer = () => {
                   </ul>
                 </div>
               </div>
-              {user === undefined || (user && user.role !== "artist") ? (
+              {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
                 <div className="footerListPack">
                   <span className="footer-heading">Subscribe.</span>
                   <div className="footer-list">
