@@ -17,6 +17,12 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
     (state: RootState) => state.player
   );
 
+  console.log("********************")
+  console.log("********************")
+  console.log(music);
+  console.log("********************")
+  console.log("********************")
+
   const convertSecInToMin = (duration: number) => {
     if (duration != null) {
       let minutes = Math.floor(duration / 60).toString();
@@ -36,7 +42,7 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
               <TrackPlay music={music} showMoveBtn={showMoveBtn} />
             </Col>
             <Col className="trackingWave" lg={6} md={3} sm={12} xs={12}>
-              {music.processing ? (
+              {!music.processed ? (
                 <span>Processing....</span>
               ) : (
                 <Waveform
@@ -50,7 +56,7 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
               )}
             </Col>
             <Col lg={1} md={2} sm={12} xs={12}>
-              {music.processing ? null : (
+              {!music.processed ? null : (
                 <div className="rowParticipant duration">
                   <div style={{ display: "flex", alignItems: "center" }}>
                     {convertSecInToMin(music.duration)}
