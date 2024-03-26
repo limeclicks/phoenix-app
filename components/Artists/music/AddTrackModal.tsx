@@ -24,10 +24,11 @@ import { uniqueId } from "lodash";
 import ConditionallyRender from "../../General/ConditionallyRender";
 import UploadImage from "../../General/UploadImage";
 import * as mm from "music-metadata-browser";
+import { fetchAlbumTrack } from "../../../store/services/track";
+import { setLoadStatus } from "../../../store/tracksSlice";
 
 const AddTrackModal = ({ albumId, showUploader = true }) => {
   const [defaultTrack, setDefaultTrack] = useState<Array<UploadFile>>();
-  const [trackTitle, setTrackTitle] = useState("");
   const [uploadingInProgress, setUploadingInProgress] = useState(false);
   const [publishers, setPublishers] = useState([]);
   const [collaborators, setCollaborators] = useState([]);
@@ -77,11 +78,14 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         haveLyrics: !!+values?.haveLyrics
       };
       console.log("body:::::", body);
+      debugger
 
       // @ts-ignore
       dispatch(saveTrackAsync(body))
         .then((response) => {
-          debugger;
+          dispatch(setLoadStatus(true));
+          // @ts-ignore
+          dispatch(fetchAlbumTrack(albumId));
         })
         .catch((error) => {});
       form.resetFields();
@@ -216,7 +220,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
                 onClick={ () => handleSubmit(true)}
                 type="primary"
                 style={{
-                  backgroundColor: "blue"
+                  backgroundColor: 'lightgrey'
                 }}
               >
                 Save As Draft

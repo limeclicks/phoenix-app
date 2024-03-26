@@ -1,5 +1,6 @@
 import React from "react";
 import { ITrack } from "../../store/tracksSlice";
+import Submit from "../Artists/music/Submit";
 import { Button, Alert } from "antd";
 
 interface ITrackProps {
@@ -15,7 +16,7 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
           <Button type="primary" danger>
             Remove
           </Button>
-          <Button type="primary">Submit For Classification</Button>
+          <Submit id={track.id} />
         </div>
       ) : (
         <Alert style={{ textAlign: 'center' }} message="Under review for classification" type="warning" />

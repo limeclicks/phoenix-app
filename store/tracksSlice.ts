@@ -8,6 +8,13 @@ export type SaveTrackPayload = {
   albumId: string;
 }
 
+export type updateTrackPayload = {
+  id: number;
+  payload: {
+    draft?: boolean;
+  }   
+}
+
 export interface ITrack {
   _id: string;
   id: number;

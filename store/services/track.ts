@@ -3,7 +3,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import { groupBy, cloneDeep, compact, uniq, find } from "lodash";
 import { ISearch } from "../searchSlice";
-import { SaveTrackPayload } from "../tracksSlice";
+import { SaveTrackPayload, updateTrackPayload } from "../tracksSlice";
 import { uploader } from "./uploader";
 
 export const fetchTracks = createAsyncThunk(
@@ -97,6 +97,14 @@ export const saveTrackAsync = createAsyncThunk(
   'tracks/saveTrackAsync',
   async (track: SaveTrackPayload, thunkAPI) => {
     const response = await baseAxios.post(`/users/tracks/`, track)
+    return response.data
+  }
+)
+
+export const updateTrackAsync = createAsyncThunk(
+  'tracks/TrackAsync',
+  async (track: updateTrackPayload, thunkAPI) => {
+    const response = await baseAxios.post(`/users/tracks/${track.id}`, track.payload)
     return response.data
   }
 )

@@ -137,6 +137,12 @@ export const saveTrackAsync = createAsyncThunk(
       title: body.title,
       wavFile: body.wavFile,
       albumId: body.albumId,
+      collaborators: body.collaborators,
+      publishers: body.publishers,
+      lyrics: body.lyrics,
+      explicit: body.ExplicitTrack,
+      publicDomain: body.PublicDomain,
+      draft: body.draft,
     }
     // @ts-ignore
     const response = await baseAxios.post(`/users/tracks`, data);
