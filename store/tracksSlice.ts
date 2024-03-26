@@ -36,6 +36,7 @@ export interface ITrack {
   isSFX?: boolean;
   musicalKey?: string;
   processed?: string;
+  draft?: Boolean;
 }
 
 export interface ICount {

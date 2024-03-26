@@ -2,10 +2,11 @@ import React from "react";
 import { Row, Col } from "react-bootstrap";
 import { RootState } from "../../store";
 import Waveform from "../AudioPlayer/Waveform";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import TrackIcons from "./TrackIcons";
 import { ITrack } from "../../store/tracksSlice";
 import TrackPlay from "./TrackPlay";
+import TrackArtistIcons from "./TrackArtistIcons";
 
 interface ITrackProps {
   music: ITrack;
@@ -13,15 +14,9 @@ interface ITrackProps {
 }
 
 const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
-  const { id, currentTime } = useSelector(
+  const { id, currentTime, isArtist } = useSelector(
     (state: RootState) => state.player
   );
-
-  console.log("********************")
-  console.log("********************")
-  console.log(music);
-  console.log("********************")
-  console.log("********************")
 
   const convertSecInToMin = (duration: number) => {
     if (duration != null) {
@@ -66,7 +61,11 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
             </Col>
 
             <Col className="TrackingIcons" lg={3} md={4} sm={12} xs={12}>
-              <TrackIcons track={music} />
+              {isArtist ? (
+                <TrackArtistIcons track={music} />
+              ) : (
+                <TrackIcons track={music} />
+              )}
             </Col>
           </div>
         </div>

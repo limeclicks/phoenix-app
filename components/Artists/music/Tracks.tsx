@@ -12,6 +12,8 @@ import AlertBox from '../../General/AlertBox';
 import AddTrackModal from './AddTrackModal';
 import { setLoadStatus } from "../../../store/tracksSlice";
 import { fetchAlbumTrack } from "../../../store/services/track";
+import { hideStatus, setIsArtist } from "../../../store/playerSlice";
+
 const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
 });
@@ -28,6 +30,8 @@ const Tracks = () => {
 
   useEffect(() => {
     if (albumId) {
+      dispatch(setIsArtist(true));
+      dispatch(hideStatus(true));
       dispatch(setLoadStatus(true));
       dispatch(fetchAlbumTrack(albumId));
     }

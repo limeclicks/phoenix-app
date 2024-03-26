@@ -52,7 +52,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
     }
   }, [cover]);
 
-  const handleSubmit = () => {
+  const handleSubmit = (draft: boolean) => {
     form.validateFields().then((values) => {
       const collaborators = values.collaborators.map((id) => ({
         id,
@@ -66,6 +66,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
       const body = {
         albumId: albumId,
         title: values.title,
+        draft: draft,
         wavFile: track.split("amazonaws.com/")[1],
         track: track,
         collaborators,
@@ -80,10 +81,9 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
       // @ts-ignore
       dispatch(saveTrackAsync(body))
         .then((response) => {
-          debugger
+          debugger;
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
       form.resetFields();
     });
   };
@@ -204,20 +204,35 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
           : `New tracks for ${user?.firstName} ${user?.lastName}`
       }
       open={showAddTrackModal}
-      onOk={handleSubmit}
       confirmLoading={false}
       onCancel={closeMusicModal}
       footer={
         <div style={{ width: "100%", paddingTop: 10 }}>
-          <Button
-            disabled={loading || uploadingInProgress}
-            loading={loading || uploadingInProgress}
-            onClick={handleSubmit}
-            type="primary"
-            style={{ width: "45%" }}
-          >
-            {updateId ? "Update Track" : "Submit For Classification"}
-          </Button>
+          <Row>
+            <Col span={12} style={{ textAlign: "left" }} >
+            <Button
+                disabled={loading || uploadingInProgress}
+                loading={loading || uploadingInProgress}
+                onClick={ () => handleSubmit(true)}
+                type="primary"
+                style={{
+                  backgroundColor: "blue"
+                }}
+              >
+                Save As Draft
+              </Button>
+            </Col>
+            <Col span={12}>
+              <Button
+                disabled={loading || uploadingInProgress}
+                loading={loading || uploadingInProgress}
+                onClick={() => handleSubmit(false)}
+                type="primary"
+              >
+                Submit For Classification
+              </Button>
+            </Col>
+          </Row>
         </div>
       }
     >
