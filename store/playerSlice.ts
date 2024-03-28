@@ -14,7 +14,7 @@ interface Player {
   history?: Array<any>,
   hide?: boolean,
   item?: any,
-  isArtist: boolean
+  isArtist?: boolean
 }
 
 const initialState = {
