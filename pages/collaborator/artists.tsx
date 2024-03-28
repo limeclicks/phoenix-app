@@ -65,8 +65,8 @@ const ArtistList: React.FC = () => {
   };
 
   const handleInviteStatus = (status) => {
-    // @ts-ignore
     dispatch(
+      // @ts-ignore
       updateArtistInvite({
         ...status,
         onSuccess: (agreementStatus) => handleInviteSuccess(agreementStatus)
