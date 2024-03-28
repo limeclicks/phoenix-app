@@ -17,10 +17,17 @@ const PaymentInfo = ({ activeTab }) => {
   const [isUSCitizen, setIsUSCitizen] = React.useState(true);
 
   useEffect(() => {
-    if (user && user.paymentDetails ) {
-      setIsUSCitizen(!isEmpty(user?.paymentDetails.accountNumber));
+    if (user) {
+      if (user?.paymentDetails.accountNumber) {
+        setIsUSCitizen(true);
+      } else if (user?.paymentDetails.paypalEmail) {
+        setIsUSCitizen(false);
+      } else {
+        setIsUSCitizen(true);
+      }
+      
     }
-  },[user])
+  }, [user]);
 
   useEffect(() => {
     if (user) {
@@ -52,6 +59,8 @@ const PaymentInfo = ({ activeTab }) => {
     router.push("/artists/partner");
   };
 
+  console.log("Is US",isUSCitizen)
+
   return (
     <>
       <Alert
@@ -66,7 +75,7 @@ const PaymentInfo = ({ activeTab }) => {
           marginBottom: 30
         }}
       />
-      <div style={{ textAlign: "center", marginBottom: "20px" }}>
+      <div style={{ textAlign: "center", marginBottom: "20px" }} key={`RadioGroup${isUSCitizen}`}  >
         <Radio.Group
           defaultValue={isUSCitizen}
           onChange={(e) => setIsUSCitizen(e.target.value)}
