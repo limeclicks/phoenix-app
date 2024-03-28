@@ -78,8 +78,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         haveLyrics: !!+values?.haveLyrics
       };
       console.log("body:::::", body);
-      debugger
-
+      
       // @ts-ignore
       dispatch(saveTrackAsync(body))
         .then((response) => {

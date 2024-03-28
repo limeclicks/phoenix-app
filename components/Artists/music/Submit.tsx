@@ -1,22 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../../store";
-import { Button } from "antd";
+import { Button, Popconfirm } from "antd";
 import { setLoadStatus } from "../../../store/tracksSlice";
-import { fetchAlbumTrack, updateTrackAsync } from "../../../store/services/track";
+import {
+  fetchAlbumTrack,
+  updateTrackAsync
+} from "../../../store/services/track";
 import { useRouter } from "next/router";
 
 const Submit = ({ id }) => {
   const router = useRouter();
   const albumId = router?.query?.id;
   const dispatch = useDispatch<AppDispatch>();
+  const [loading, setLoading] = useState(false);
   const undraft = () => {
-    const body = {
-      id: id,
-      payload: {
-        draft:false
-      }
-    }
     dispatch(
       // @ts-ignore
       updateTrackAsync({
@@ -35,9 +33,20 @@ const Submit = ({ id }) => {
   };
   return (
     <>
-      <Button onClick={undraft} type="primary">
-        Submit
-      </Button>
+      <Popconfirm
+        placement="topRight"
+        title="Confirm Submission?"
+        description="Once submitted, you will not be able to edit this track."
+        okText="Yes"
+        cancelText="No"
+        onConfirm={undraft}
+        okButtonProps={{ size: 'middle' }}
+        cancelButtonProps={{ size: 'middle', style: { fontSize: '14px', borderRadius: '20px' }}}
+      >
+        <Button type="primary" loading={loading} >
+          Submit
+        </Button>
+      </Popconfirm>
     </>
   );
 };

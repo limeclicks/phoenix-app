@@ -102,9 +102,17 @@ export const saveTrackAsync = createAsyncThunk(
 )
 
 export const updateTrackAsync = createAsyncThunk(
-  'tracks/TrackAsync',
+  'tracks/updateTrackAsync',
   async (track: updateTrackPayload, thunkAPI) => {
-    const response = await baseAxios.post(`/users/tracks/${track.id}`, track.payload)
+    const response = await baseAxios.put(`/users/tracks/${track.id}`, track.payload)
+    return response.data
+  }
+)
+
+export const removeTrackAsync = createAsyncThunk(
+  'tracks/removeTrackAsync',
+  async (id: number, thunkAPI) => {
+    const response = await baseAxios.delete(`/users/tracks/${id}`)
     return response.data
   }
 )

@@ -41,8 +41,6 @@ export const signIn = createAsyncThunk(
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
     }
 
-    debugger
-
     if(response.data?.user.role === 'collaborator') {
       auth.onSuccess('/collaborator/artists');
     }
