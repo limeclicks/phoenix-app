@@ -3,6 +3,7 @@ import { ITrack } from "../../store/tracksSlice";
 import Submit from "../Artists/music/Submit";
 import Remove from "../Artists/music/Remove";
 import { Button, Alert } from "antd";
+import AddTrackModal from "../Artists/music/AddTrackModal";
 
 interface ITrackProps {
   track: ITrack;
