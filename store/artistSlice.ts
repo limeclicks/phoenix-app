@@ -26,6 +26,7 @@ interface IArtist {
   sendingFollowUp: boolean;
   resetFormTrigger: number;
   showAddTrackModal: boolean;
+  showEditTrackModal: boolean;
   track: string;
   trackUploading: boolean;
   // TODO: Define the type for trackList
@@ -49,6 +50,7 @@ const initialState: IArtist = {
   resetFormTrigger: 1,
   cover: '',
   showAddTrackModal: false,
+  showEditTrackModal: false,
   track: '',
   trackUploading: false,
   trackList: []
@@ -77,6 +79,9 @@ const artistSlice = createSlice({
     },
     setShowAddTrackModal: (state, action) => {
       state.showAddTrackModal = action.payload;
+    },
+    setShowEditTrackModal: (state, action) => {
+      state.showEditTrackModal = action.payload;
     },
     fireResetForm: (state) => {
       state.resetFormTrigger += 1;
@@ -240,6 +245,6 @@ const artistSlice = createSlice({
   },
 });
 
-export const { setShowAddTrackModal, setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId, setShowAddMusicModal, fireResetForm } = artistSlice.actions;
+export const { setShowAddTrackModal, setShowEditTrackModal, setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId, setShowAddMusicModal, fireResetForm } = artistSlice.actions;
 
 export default artistSlice.reducer;
