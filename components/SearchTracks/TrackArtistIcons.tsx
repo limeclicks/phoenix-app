@@ -4,7 +4,7 @@ import Submit from "../Artists/music/Submit";
 import Remove from "../Artists/music/Remove";
 import { Button, Alert } from "antd";
 import AddTrackModal from "../Artists/music/AddTrackModal";
-import Edit from "../Artists/music/Edit";
+import EditTrackModal from "../Artists/music/EditTrackModal";
 
 interface ITrackProps {
   track: ITrack;
@@ -18,7 +18,7 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
           {track.draft ? (
             <div className="artist-track-actions">
               <Remove id={track.id} />
-              <Edit track={track} />
+              <EditTrackModal track={track} />
               <Submit id={track.id} />
             </div>
           ) : (

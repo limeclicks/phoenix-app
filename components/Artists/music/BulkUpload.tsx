@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import { Upload, message, Table, Progress, Button, Modal } from "antd";
-import { InboxOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import { InboxOutlined } from "@ant-design/icons";
 import * as mm from "music-metadata-browser";
 import { setShowBulkTrackModal, setUpdateId } from "../../../store/artistSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { bulkTrackUploader, uploader } from "../../../store/services/uploader";
+import { bulkTrackUploader } from "../../../store/services/uploader";
 import { useRouter } from "next/router";
 import { RootState } from "../../../store";
 import { saveTrackAsync } from "../../../store/services/artist";
@@ -41,7 +41,8 @@ const BulkUpload = () => {
       saveTrackAsync({
         title: title,
         wavFile: track.split("amazonaws.com/")[1],
-        albumId: albumId
+        albumId: albumId,
+        draft: true
       })
     );
   };
