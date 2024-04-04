@@ -13,6 +13,7 @@ import AddTrackModal from './AddTrackModal';
 import { setLoadStatus } from "../../../store/tracksSlice";
 import { fetchAlbumTrack } from "../../../store/services/track";
 import { hideStatus, setIsArtist } from "../../../store/playerSlice";
+import BulkUpload from "./BulkUpload";
 
 const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
@@ -54,9 +55,7 @@ const Tracks = () => {
         <div className={PartnerStyles.header}>
           <h1>Tracks</h1>
           <div>
-            <Button onClick={() => router.push(`/artists/tracks/${albumId}/upload`)} type='primary' className='me-4'>
-              Bulk Upload
-            </Button>
+            <BulkUpload />
             <Button onClick={openTrackModal} type='primary'>
               Add Track
             </Button>

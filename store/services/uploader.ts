@@ -39,19 +39,22 @@ export const uploadUserSearch = async (filePath: string, file: any) => {
   return uploadRes.url.split('?')[0]
 }
 
-export const bulkTrackUploader = async (type: string, file: iFile, nameKey='playlists', isTrack=false, onProgress=(e) => {}) => {
+export const bulkTrackUploader = async (type: string, file: any, onProgress=(e) => {}) => {
   const today = new Date().toDateString().toLocaleLowerCase().replace(/ /g, "_");
-  const url = isTrack ? `users/tracks/signed_url` : `/signer`
-  const response = await baseAxios.post(url, {
-    filename: `${nameKey}/${type}/${file.userId}/${today}/${file.filename}`,
-    filetype: file.filetype
+  const response = await baseAxios.post('users/tracks/signed_url', {
+    filename: `tracks/${type}/${file.uid}/${today}/${file.name}`,
+    filetype: file.type
   })
 
   const requestOptions = {
     method: 'put',
-    headers: { 'Content-Type': file.filetype },
-    data: file.src,
-    onUploadProgress: onProgress
+    headers: { 'Content-Type': file.type },
+    data: file,
+    onUploadProgress: (progressEvent) => {
+      const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+      console.log(`Upload progress: ${percentCompleted}%`);
+      onProgress(progressEvent); 
+    }
   };
 
   const uploadRes = await axios(response.data.presignedURL, requestOptions);
