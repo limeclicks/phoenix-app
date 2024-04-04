@@ -7,8 +7,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { bulkTrackUploader } from "../../../store/services/uploader";
 import { useRouter } from "next/router";
 import { RootState } from "../../../store";
-import { saveTrackAsync } from "../../../store/services/artist";
-
+import { saveTrackAsync } from "../../../store/services/track";
+import { setLoadStatus } from "../../../store/tracksSlice";
 const { Dragger } = Upload;
 
 const BulkUpload = () => {
@@ -16,7 +16,7 @@ const BulkUpload = () => {
     (state: RootState) => state.artist
   );
   const [fileList, setFileList] = useState<any[]>([]);
-  const albumId = useRouter()?.query?.id;
+  const albumId = useRouter()?.query?.id as string;
 
   const dispatch = useDispatch();
 
@@ -44,7 +44,13 @@ const BulkUpload = () => {
         albumId: albumId,
         draft: true
       })
-    );
+    )
+      .then((response) => {
+        dispatch(setLoadStatus(true));
+        // @ts-ignore
+        dispatch(fetchAlbumTrack(albumId));
+      })
+      .catch((error) => {});
   };
 
   const handleChange = async ({ fileList }) => {

@@ -198,13 +198,6 @@ const artistSlice = createSlice({
         state.trackUploading = false;
       }
     );
-    builder.addCase(
-      saveTrackAsync.fulfilled,
-      (state, action: PayloadAction<any>) => {
-        state.trackList = [...state.trackList, action.payload];
-        state.showAddTrackModal = false;
-      }
-    );
     builder.addCase( 
       deleteTrackAsync.fulfilled,
       (state, action: PayloadAction<any>) => {
