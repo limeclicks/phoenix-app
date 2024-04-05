@@ -13,6 +13,8 @@ interface DataType {
   firstName: string;
   lastName: string;
   _id: string;
+  email: string;
+  pro: string;
 }
 
 const PublishersTable: React.FC = () => {
@@ -42,24 +44,34 @@ const PublishersTable: React.FC = () => {
       render: (_, record) => record.firstName + " "+ record.lastName
     },
     {
-      title: 'Action',
-      key: 'action',
-      render: (_, record) => (
-        <Space size="middle">
-          <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(record.publisherId)} icon={<EditOutlined />}></Button>
-          <Popconfirm
-            title="Delete this publisher"
-            description="Are you sure to delete this publisher?"
-            onConfirm={() => confirm(record.publisherId)}
-            onCancel={cancel}
-            okText="Yes"
-            cancelText="No"
-          >
-            <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} icon={<DeleteOutlined />}></Button>
-          </Popconfirm>
-        </Space>
-      ),
+      title: 'Email',
+      key: 'email',
+      render: (_, record) => record.email
     },
+    {
+      title: 'PRO',
+      key: 'pro',
+      render: (_, record) => record.pro
+    },
+    // {
+    //   title: 'Action',
+    //   key: 'action',
+    //   render: (_, record) => (
+    //     <Space size="middle">
+    //       <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(record.publisherId)} icon={<EditOutlined />}></Button>
+    //       <Popconfirm
+    //         title="Delete this publisher"
+    //         description="Are you sure to delete this publisher?"
+    //         onConfirm={() => confirm(record.publisherId)}
+    //         onCancel={cancel}
+    //         okText="Yes"
+    //         cancelText="No"
+    //       >
+    //         <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} icon={<DeleteOutlined />}></Button>
+    //       </Popconfirm>
+    //     </Space>
+    //   ),
+    // },
   ];
 
   return (
