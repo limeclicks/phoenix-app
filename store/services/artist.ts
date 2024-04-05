@@ -265,3 +265,11 @@ export const switchArtist = createAsyncThunk(
     return response;
   }
 )
+
+export const getTaxProForm = createAsyncThunk(
+  'artist/getTaxProForm',
+  async (type, thunkAPI) => {
+    const response = await baseAxios.get(`/users/tax/pro/form/${type}`)
+    return response.data
+  }
+)

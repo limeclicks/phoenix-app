@@ -113,7 +113,6 @@ const playerSlice = createSlice({
     builder.addCase(
       saveTrackAsync.fulfilled,
       (state, action: PayloadAction<any>) => {
-        debugger
         state.tracks = [...state.tracks, action.payload];
       }
     );

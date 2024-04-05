@@ -1,7 +1,7 @@
 import { PayloadAction, createSlice, isAnyOf } from "@reduxjs/toolkit";
 import { addCollaborator, addMusicAlbum, sendfollowUpEmail, updateCollaborator,
    updateMusicAlbum, uploadAdditionalImages, uploadArtworkImage, uploadBannerImage, 
-   uploadProfileImage, uploadTrackAsync, saveTrackAsync, deleteTrackAsync } from "./services/artist";
+   uploadProfileImage, uploadTrackAsync, saveTrackAsync, deleteTrackAsync, getTaxProForm } from "./services/artist";
 import { updateArtistProfile } from "./services/auth";
 
 export enum ProfileTabs {
@@ -9,7 +9,8 @@ export enum ProfileTabs {
   Social = '2',
   Contact = '3',
   Payment = '4',
-  Security = "5"
+  Tax = '5',
+  Security = '6'
 }
 interface IArtist {
   cover: string;
@@ -165,6 +166,18 @@ const artistSlice = createSlice({
       addCollaborator.pending,
       (state, action: PayloadAction<any>) => {
         state.loading = true;
+      }
+    );
+    builder.addCase(
+      getTaxProForm.pending,
+      (state, action: PayloadAction<any>) => {
+        state.loading = true;
+      }
+    );
+    builder.addCase(
+      getTaxProForm.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
       }
     );
     builder.addCase(

@@ -5,6 +5,7 @@ import type { TabsProps } from 'antd';
 import ProfileInfo from '../../components/Artists/profile/ProfileInfo';
 import ContactInfo from '../../components/Artists/profile/ContactInfo';
 import PaymentInfo from '../../components/Artists/profile/PaymentInfo';
+import TaxInfo from '../../components/Artists/profile/TaxInfo';
 import Security from '../../components/profile/Security';
 import SocialMediaInfo from '../../components/Artists/profile/SocialMediaInfo';
 import { useSelector } from 'react-redux';
@@ -70,6 +71,11 @@ const Profile = () => {
       key: ProfileTabs.Payment,
       label: 'Payment Info',
       children: <PaymentInfo activeTab={activeTab}/>,
+    },
+    {
+      key: ProfileTabs.Tax,
+      label: 'Tax Info',
+      children: <TaxInfo activeTab={activeTab}/>,
     },
     {
       key: ProfileTabs.Security,
