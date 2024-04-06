@@ -67,6 +67,14 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         ]);
         return;
       }
+      if (calculateTotal('collaboratorPercentage_') > 100) {
+        validateTotalPercentage('collaboratorPercentage_');
+        return;
+      }
+      if (calculateTotal('publisherPercentage_') > 100) {
+        validateTotalPercentage('publisherPercentage_');
+        return;
+      }
       const collaborators = values.collaborators.map((id) => ({
         id,
         percentage: values[`collaboratorPercentage_${id}`]
