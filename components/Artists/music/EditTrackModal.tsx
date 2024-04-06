@@ -18,7 +18,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setUpdateId, setShowEditTrackModal } from "../../../store/artistSlice";
 import { RootState } from "../../../store";
 import { updateTrackAsync } from "../../../store/services/track";
-import { each, isEmpty, uniqueId } from "lodash";
+import { each, filter, includes, isEmpty, some, uniqueId } from "lodash";
 import ConditionallyRender from "../../General/ConditionallyRender";
 import { fetchAlbumTrack } from "../../../store/services/track";
 import { setLoadStatus } from "../../../store/tracksSlice";
@@ -37,7 +37,7 @@ const EditTrackModal = ({ track }) => {
     collaborator: "",
     publisher: ""
   });
-  const [ editModal, setEditModal ] = useState(false);
+  const [editModal, setEditModal] = useState(false);
   const dispatch = useDispatch();
   const [form] = Form.useForm();
   const { setFieldValue } = form;
@@ -91,6 +91,26 @@ const EditTrackModal = ({ track }) => {
 
   const handleSubmit = (draft: boolean) => {
     form.validateFields().then((values) => {
+      const selectedCollaborators = filter(user?.collaborators, (obj: any) =>
+        includes(values.collaborators, obj.collaborator._id)
+      );
+      if (!some(selectedCollaborators, { collaborator: { type: "writer" } })) {
+        form.setFields([
+          {
+            name: "collaborators",
+            errors: ["At least one writer is required"]
+          }
+        ]);
+        return;
+      }
+      if (calculateTotal('collaboratorPercentage_') > 100) {
+        validateTotalPercentage('collaboratorPercentage_');
+        return;
+      }
+      if (calculateTotal('publisherPercentage_') > 100) {
+        validateTotalPercentage('publisherPercentage_');
+        return;
+      }
       const collaborators = values.collaborators.map((id) => ({
         id,
         percentage: values[`collaboratorPercentage_${id}`]
@@ -159,16 +179,19 @@ const EditTrackModal = ({ track }) => {
     [user?.publishers]
   );
 
-  const calculateTotal = (prefix, ids) => {
+  const calculateTotal = (prefix) => {
+    const type =
+      prefix === "collaboratorPercentage_" ? "collaborators" : "publishers";
+    const ids = form.getFieldValue(type);
     return ids.reduce((total, id) => {
       const value = form.getFieldValue(`${prefix}${id}`) || 0;
       return total + value;
     }, 0);
   };
 
-  const validateTotalPercentage = async (prefix, ids) => {
+  const validateTotalPercentage = async (prefix) => {
     console.log("validation is working::::", prefix);
-    const totalPercentage = calculateTotal(prefix, ids);
+    const totalPercentage = calculateTotal(prefix);
     if (totalPercentage !== 100) {
       if (prefix === "collaboratorPercentage_") {
         setPercentageValidationError({
@@ -214,7 +237,7 @@ const EditTrackModal = ({ track }) => {
 
   return (
     <>
-      <Button onClick={() => setEditModal(true) }>Edit</Button>
+      <Button onClick={() => setEditModal(true)}>Edit</Button>
       <Modal
         title={
           updateId
@@ -312,10 +335,7 @@ const EditTrackModal = ({ track }) => {
                 >
                   <InputNumber
                     onChange={() =>
-                      validateTotalPercentage(
-                        "collaboratorPercentage_",
-                        collaboratorIds
-                      )
+                      validateTotalPercentage("collaboratorPercentage_")
                     }
                     min={1}
                     max={100}
@@ -335,16 +355,7 @@ const EditTrackModal = ({ track }) => {
           ))}
 
           {/* Publishers Selection */}
-          <Form.Item
-            name="publishers"
-            label="Select Publishers"
-            rules={[
-              {
-                required: true,
-                message: "Please select at least one publisher!"
-              }
-            ]}
-          >
+          <Form.Item name="publishers" label="Select Publishers">
             <Select
               mode="multiple"
               options={publisherOptions}
@@ -371,10 +382,7 @@ const EditTrackModal = ({ track }) => {
                 >
                   <InputNumber
                     onChange={() =>
-                      validateTotalPercentage(
-                        "publisherPercentage_",
-                        publisherIds
-                      )
+                      validateTotalPercentage("publisherPercentage_")
                     }
                     min={1}
                     max={100}

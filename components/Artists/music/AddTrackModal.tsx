@@ -20,7 +20,7 @@ import {
   saveTrackAsync,
   uploadTrackAsync
 } from "../../../store/services/artist";
-import { uniqueId } from "lodash";
+import { filter, includes, some, uniqueId } from "lodash";
 import ConditionallyRender from "../../General/ConditionallyRender";
 import UploadImage from "../../General/UploadImage";
 import * as mm from "music-metadata-browser";
@@ -55,6 +55,18 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
 
   const handleSubmit = (draft: boolean) => {
     form.validateFields().then((values) => {
+      const selectedCollaborators = filter(user?.collaborators, (obj: any) =>
+        includes(values.collaborators, obj.collaborator._id)
+      );
+      if (!some(selectedCollaborators, { collaborator: { type: "writer" } })) {
+        form.setFields([
+          {
+            name: "collaborators",
+            errors: ["At least one writer is required"]
+          }
+        ]);
+        return;
+      }
       const collaborators = values.collaborators.map((id) => ({
         id,
         percentage: values[`collaboratorPercentage_${id}`]
@@ -146,16 +158,18 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
     [user?.publishers]
   );
 
-  const calculateTotal = (prefix, ids) => {
+  const calculateTotal = (prefix) => {
+    const type = (prefix === "collaboratorPercentage_") ? 'collaborators' : 'publishers';
+    const ids = form.getFieldValue(type);
     return ids.reduce((total, id) => {
       const value = form.getFieldValue(`${prefix}${id}`) || 0;
       return total + value;
     }, 0);
   };
 
-  const validateTotalPercentage = async (prefix, ids) => {
+  const validateTotalPercentage = async (prefix) => {
     console.log("validation is working::::", prefix);
-    const totalPercentage = calculateTotal(prefix, ids);
+    const totalPercentage = calculateTotal(prefix);
     if (totalPercentage !== 100) {
       if (prefix === "collaboratorPercentage_") {
         setPercentageValidationError({
@@ -317,8 +331,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
                 <InputNumber
                   onChange={() =>
                     validateTotalPercentage(
-                      "collaboratorPercentage_",
-                      collaboratorIds
+                      "collaboratorPercentage_"
                     )
                   }
                   min={1}
@@ -342,9 +355,6 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         <Form.Item
           name="publishers"
           label="Select Publishers"
-          rules={[
-            { required: true, message: "Please select at least one publisher!" }
-          ]}
         >
           <Select
             mode="multiple"
@@ -371,8 +381,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
                 <InputNumber
                   onChange={() =>
                     validateTotalPercentage(
-                      "publisherPercentage_",
-                      publisherIds
+                      "publisherPercentage_"
                     )
                   }
                   min={1}
