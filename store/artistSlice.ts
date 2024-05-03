@@ -1,7 +1,7 @@
 import { PayloadAction, createSlice, isAnyOf } from "@reduxjs/toolkit";
 import { addCollaborator, addMusicAlbum, sendfollowUpEmail, updateCollaborator,
    updateMusicAlbum, uploadAdditionalImages, uploadArtworkImage, uploadBannerImage, 
-   uploadProfileImage, uploadTrackAsync, saveTrackAsync, deleteTrackAsync } from "./services/artist";
+   uploadProfileImage, uploadTrackAsync, saveTrackAsync, deleteTrackAsync, getTaxProForm } from "./services/artist";
 import { updateArtistProfile } from "./services/auth";
 
 export enum ProfileTabs {
@@ -9,6 +9,8 @@ export enum ProfileTabs {
   Social = '2',
   Contact = '3',
   Payment = '4',
+  Tax = '5',
+  Security = '6'
 }
 interface IArtist {
   cover: string;
@@ -25,9 +27,14 @@ interface IArtist {
   sendingFollowUp: boolean;
   resetFormTrigger: number;
   showAddTrackModal: boolean;
+  showEditTrackModal: boolean;
+  showBulkTrackModal: boolean;
   track: string;
   trackUploading: boolean;
-  trackList: Array<Object>;
+  // TODO: Define the type for trackList
+  trackList: Array<{
+    id: string;
+  }>;
 }
 
 const initialState: IArtist = {
@@ -45,6 +52,8 @@ const initialState: IArtist = {
   resetFormTrigger: 1,
   cover: '',
   showAddTrackModal: false,
+  showEditTrackModal: false,
+  showBulkTrackModal: false,
   track: '',
   trackUploading: false,
   trackList: []
@@ -73,6 +82,12 @@ const artistSlice = createSlice({
     },
     setShowAddTrackModal: (state, action) => {
       state.showAddTrackModal = action.payload;
+    },
+    setShowEditTrackModal: (state, action) => {
+      state.showEditTrackModal = action.payload;
+    },
+    setShowBulkTrackModal: (state, action) => {
+      state.showBulkTrackModal = action.payload;
     },
     fireResetForm: (state) => {
       state.resetFormTrigger += 1;
@@ -154,6 +169,18 @@ const artistSlice = createSlice({
       }
     );
     builder.addCase(
+      getTaxProForm.pending,
+      (state, action: PayloadAction<any>) => {
+        state.loading = true;
+      }
+    );
+    builder.addCase(
+      getTaxProForm.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    );
+    builder.addCase(
       addCollaborator.rejected,
       (state, action: PayloadAction<any>) => {
         state.loading = false;
@@ -182,13 +209,6 @@ const artistSlice = createSlice({
       (state, action: PayloadAction<any>) => {
         state.track = action.payload;
         state.trackUploading = false;
-      }
-    );
-    builder.addCase(
-      saveTrackAsync.fulfilled,
-      (state, action: PayloadAction<any>) => {
-        state.trackList = [...state.trackList, action.payload];
-        state.showAddTrackModal = false;
       }
     );
     builder.addCase( 
@@ -236,6 +256,6 @@ const artistSlice = createSlice({
   },
 });
 
-export const { setShowAddTrackModal, setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId, setShowAddMusicModal, fireResetForm } = artistSlice.actions;
+export const { setShowAddTrackModal, setShowEditTrackModal, setShowBulkTrackModal, setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId, setShowAddMusicModal, fireResetForm } = artistSlice.actions;
 
 export default artistSlice.reducer;

@@ -27,12 +27,14 @@ const MusicInfoForm = () => {
                         },
                         ({ getFieldValue }) => ({
                           validator: (_, value) => {
-                            const validatorArray = getFieldValue('tracks').filter((track) => track.text === value);
-                            
-                            if(!value) {
-                              return Promise.reject(`Track Link ${index + 1} Required`)
-                            } else if(value && validatorArray.length > 1) {
-                              return Promise.reject("Track already added")
+                            const trackValues = getFieldValue('tracks');
+                            console.log("tracks Value:::::", trackValues)
+                            const filledTrackCount = trackValues.filter((track) => track?.text && track.text !== "").length;
+                            console.log("filledTrackCount:::", filledTrackCount);
+                            if (filledTrackCount === 0) {
+                              return Promise.reject(`At least one track link is required`);
+                            } else if (value && trackValues.filter((track) => track.text === value).length > 1) {
+                              return Promise.reject("Track already added");
                             } else {
                               return Promise.resolve();
                             }

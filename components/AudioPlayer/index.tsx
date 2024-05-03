@@ -138,13 +138,6 @@ const Audio = () => {
               ]}
             />
           </div>
-          {/* <FloatButton
-            shape="circle"
-            type="primary"
-            className={styles.hideButton}
-            icon={<>{hide ? <FaChevronUp /> : <FaChevronDown />}</>}
-            onClick={() => dispatch(hideStatus(!hide))}
-          /> */}
         </>
       )}
     </>

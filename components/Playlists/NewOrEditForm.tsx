@@ -52,7 +52,7 @@ const NewOrEditForm = ({ edit = false }) => {
     }
     const isLt2M = file.size / 1024 / 1024 < 2;
     if (!isLt2M) {
-      form.setFields([{ name: 'banner', errors: ['Smaller than 2MB!'] }])
+      form.setFields([{ name: 'banner', errors: ['Image must be smaller than 2Mb'] }])
     }
     return isImage && isLt2M;
   };

@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import baseAxios from "./baseAxios";
+import baseAxios, { localStoreSave } from "./baseAxios";
 import { uploader } from "./uploader";
 import { updateArtistProfile } from "./auth";
 import { fireResetForm } from "../artistSlice";
@@ -21,17 +21,20 @@ export const updateAgreementStatus = createAsyncThunk(
 export const addCollaborator = createAsyncThunk(
   'auth/addCollaborator',
   async (input: any, thunkAPI) => {
-    const response = await baseAxios.post('/register', input?.body);
-    console.log("response::::", response);
-    thunkAPI.dispatch(fireResetForm());
-    if (input.updateStep) {
-      thunkAPI.dispatch(updateArtistProfile({
-        user: { artistStep: 3 }
-      }))
+    try {
+      const response = await baseAxios.post('/register', input?.body);
+      thunkAPI.dispatch(fireResetForm());
+      if (input.updateStep) {
+        thunkAPI.dispatch(updateArtistProfile({
+          user: { artistStep: 3 }
+        }))
+      }
+      thunkAPI.dispatch(getPublishers());
+      thunkAPI.dispatch(getCollaborators());
+      return response.data;
+    } catch(error: any) {
+      return thunkAPI.rejectWithValue(error.response.data);
     }
-    thunkAPI.dispatch(getPublishers());
-    thunkAPI.dispatch(getCollaborators());
-    return response.data;
   }
 )
 
@@ -113,7 +116,7 @@ export const uploadArtworkImage = createAsyncThunk(
   'artist/uploadArtworkImage',
   async (file: any, thunkAPI) => {
     // @ts-ignore
-    const upload = await uploader('albums/tracks', file, 'artist')
+    const upload = await uploader('albums', file, 'artist')
     return upload
   }
 )
@@ -122,7 +125,7 @@ export const uploadTrackAsync = createAsyncThunk(
   'artist/uploadTrack',
   async (file: any, thunkAPI) => {
     // @ts-ignore
-    const upload = await uploader('albumArtwork', file, 'artist')
+    const upload = await uploader('tracks', file, 'artist', true)
     return upload
   }
 )
@@ -130,8 +133,39 @@ export const uploadTrackAsync = createAsyncThunk(
 export const saveTrackAsync = createAsyncThunk(
   'artist/saveTrack',
   async (body: any, thunkAPI) => {
+    const data = {
+      title: body.title,
+      wavFile: body.wavFile,
+      albumId: body.albumId,
+      collaborators: body.collaborators,
+      publishers: body.publishers,
+      lyrics: body.lyrics,
+      explicit: body.ExplicitTrack,
+      publicDomain: body.PublicDomain,
+      draft: body.draft,
+    }
     // @ts-ignore
-    return body
+    const response = await baseAxios.post(`/users/tracks`, data);
+    if(body.onSuccess) {
+      body.onSuccess(response.data);
+    }
+    const payload = {
+      ...response.data
+    }
+    if(response.data?.wavFile) {
+      payload.track = response.data.wavFile;
+    }
+    return payload;
+  }
+)
+
+export const updateTrackAsync = createAsyncThunk(
+  'artist/updateTrack',
+  async (body: any, thunkAPI) => {
+    // @ts-ignore
+    const response = await baseAxios.patch(`/users/tracks/${body.id}`, body);
+    thunkAPI.dispatch(fireResetForm());
+    return response.data;
   }
 )
 
@@ -180,5 +214,62 @@ export const deleteAlbum = createAsyncThunk(
     const response = await baseAxios.delete(`/users/album/${albumId}`);
     thunkAPI.dispatch(getAllAlbum());
     return response.data;
+  }
+)
+
+export const getArtistsList = createAsyncThunk(
+  'artist/getArtistsList',
+  async (_, thunkAPI) => {
+    const response = await baseAxios.get(`/users/list_artists`)
+    return response.data
+  }
+)
+export const becomeArtist = createAsyncThunk(
+  'artist/becomeArtist',
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.get(`/users/become_artist/${input.artistId}`);
+    if (response.data.token) {
+      localStoreSave('audioSocketToken', response.data.token)
+      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+    }
+    if(input.onSuccess) {
+      input.onSuccess();
+    }
+    return response.data
+  }
+);
+
+export const updateArtistInvite = createAsyncThunk(
+  'artist/updateArtistInvite',
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.patch(`/users/invite/${input._id}`, input);
+    if(input.onSuccess) {
+      input.onSuccess(input.agreementStatus);
+    }
+    return response.data;
+  }
+)
+
+export const switchArtist = createAsyncThunk(
+  'artist/switchArtist',
+  async (input: any, thunkAPI) => {
+    const response = await baseAxios.get(`/users/switch_collaborator_back`);
+    if (response.data.token) {
+      localStoreSave('audioSocketToken', response.data.token)
+      baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+    }
+
+    if(response.data?.user.role === 'collaborator') {
+      input.onSuccess('/collaborator/artists');
+    }
+    return response;
+  }
+)
+
+export const getTaxProForm = createAsyncThunk(
+  'artist/getTaxProForm',
+  async (type, thunkAPI) => {
+    const response = await baseAxios.get(`/users/tax/pro/form/${type}`)
+    return response.data
   }
 )

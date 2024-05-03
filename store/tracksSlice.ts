@@ -1,6 +1,25 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import { fetchTracks, fetchTrack } from "./services/track";
+import {
+  fetchTracks,
+  fetchTrack,
+  fetchAlbumTrack,
+  saveTrackAsync
+} from "./services/track";
+
+export type SaveTrackPayload = {
+  title: string;
+  wavFile: string;
+  albumId: string;
+  draft?: boolean;
+};
+
+export type updateTrackPayload = {
+  id: number;
+  payload: {
+    draft?: boolean;
+  };
+};
 
 export interface ITrack {
   _id: string;
@@ -29,6 +48,8 @@ export interface ITrack {
   progress: 0;
   isSFX?: boolean;
   musicalKey?: string;
+  processed?: string;
+  draft?: Boolean;
 }
 
 export interface ICount {
@@ -85,6 +106,16 @@ const playerSlice = createSlice({
       state.childTrack = action.payload.childTracks;
       state.loading = false;
     });
+    builder.addCase(fetchAlbumTrack.fulfilled, (state, action) => {
+      state.tracks = action.payload;
+      state.loading = false;
+    });
+    builder.addCase(
+      saveTrackAsync.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.tracks = [...state.tracks, action.payload];
+      }
+    );
   }
 });
 

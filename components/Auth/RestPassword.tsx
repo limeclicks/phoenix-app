@@ -20,7 +20,10 @@ const RestPassword = () => {
       dispatch(setRedirect(false))
       if (type === 'artist') {
         router.push('/artists', undefined, { shallow: true })  
-      } else {
+      } else if(type === 'collaborator') {
+        router.push('/collaborator/artists', undefined, { shallow: true });
+      }
+       else {
         router.push('/', undefined, { shallow: true })
       }
     }
@@ -116,7 +119,7 @@ const RestPassword = () => {
               <Form.Item>
                 {/* @ts-ignore */}
                 <Button type="primary" htmlType="submit" className='pop-up-submit' loading={loading} >
-                  {type && type === 'artist' ? 'Create Password' : 'Reset Password'}
+                  {type && (type === 'artist' || type === 'collaborator') ? 'Create Password' : 'Reset Password'}
                 </Button>
               </Form.Item>
             </Col>

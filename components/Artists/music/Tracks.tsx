@@ -1,33 +1,47 @@
-import { Button, Divider } from 'antd';
+import dynamic from "next/dynamic";
+import { Button, Divider, Row, Col, Skeleton } from 'antd';
 import React, { useEffect } from 'react';
+import { times } from "lodash";
+import { useSelector } from 'react-redux';
+import { RootState, AppDispatch } from '../../../store';
 import PartnerStyles from '../../../styles/Parner.module.scss';
-
 import { useDispatch } from 'react-redux';
-
+import { useRouter } from 'next/router';
 import { setShowAddTrackModal } from '../../../store/artistSlice';
-import { getAllAlbum, getCollaborators, getPublishers } from '../../../store/services/artist';
 import AlertBox from '../../General/AlertBox';
-import TracksTable from './TracksTable';
 import AddTrackModal from './AddTrackModal';
+import { setLoadStatus } from "../../../store/tracksSlice";
+import { fetchAlbumTrack } from "../../../store/services/track";
+import { hideStatus, setIsArtist } from "../../../store/playerSlice";
+import BulkUpload from "./BulkUpload";
+
+const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
+  ssr: false,
+});
 
 
 const Tracks = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
+  const {
+    loading,
+    tracks,
+  } = useSelector((state: RootState) => state.tracks);
+  const router = useRouter();
+  const albumId = router?.query?.id;
 
   useEffect(() => {
-
-    // @ts-ignore
-    dispatch(getCollaborators());
-    // @ts-ignore
-    dispatch(getPublishers());
-    // @ts-ignore
-    dispatch(getAllAlbum());
-  }, []);
+    if (albumId) {
+      dispatch(setIsArtist(true));
+      dispatch(hideStatus(true));
+      dispatch(setLoadStatus(true));
+      dispatch(fetchAlbumTrack(albumId));
+    }
+  }, [albumId]);
 
   const openTrackModal = () => {
     dispatch(setShowAddTrackModal(true));
   }
-
+  
   return (
     <div className={PartnerStyles.partner}>
       <div className='mt-4 mb-5'>
@@ -40,17 +54,68 @@ const Tracks = () => {
       <div className='mb-5'>
         <div className={PartnerStyles.header}>
           <h1>Tracks</h1>
-          <Button onClick={openTrackModal} type='primary'>
-            Add Track
-          </Button>
+          <div>
+            <BulkUpload />
+            <Button onClick={openTrackModal} type='primary'>
+              Add Track
+            </Button>
+          </div>
         </div>
         <Divider />
         <div>
-          <TracksTable />
+          <>
+          {!loading && tracks.length !== 0 && (
+            <>
+              <Row>
+                <Col lg={16} md={6} sm={4}>
+                  <div
+                    style={{ color: "#6e7377", paddingLeft: "25px" }}
+                    className="sortingHeading"
+                  >
+                    <div className="sortingArtistName">Track</div>
+                  </div>
+                </Col>
+                <Col lg={4} md={6} sm={8}>
+                  <div
+                    className="sortingHeadDuration"
+                    style={{
+                      marginBottom: "5px",
+                      color: "#6e7377",
+                    }}
+                  >
+                    <div className="sortingDuration">Duration</div>
+                  </div>
+                </Col>
+              </Row>
+            </>
+          )}
+          </>
+          <div>
+            {tracks && tracks.map((track) => (
+              <React.Fragment key={`track${track.id}`}>
+                <Track music={track} />
+                </React.Fragment>
+            ))}
+            {loading && tracks && tracks.length === 0 && (
+              <div className="loading-tracks">
+                {times(10).map((itr) => {
+                  return (
+                    <Skeleton
+                      avatar
+                      paragraph={{ rows: 0 }}
+                      active
+                      key={`TSkeleton-${itr}`}
+                    />
+                  );
+                })}
+              </div>
+            )}
+            {!loading && tracks.length === 0 && <h2>No Tracks Found</h2>}
+          </div>
         </div>
       </div>
 
-      <AddTrackModal />
+      <AddTrackModal albumId={router?.query?.id}/>
     </div>
   )
 };

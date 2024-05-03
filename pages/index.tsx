@@ -4,10 +4,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { filter, isEmpty } from "lodash";
 import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
-import Collapse from "react-bootstrap/Collapse";
 import Image, { StaticImageData } from "next/image";
-// import canva from "../images/brands/canva.svg";
 import disnep from "../images/brands/disney.svg";
 import hbo from "../images/brands/hbo.svg";
 import espn from "../images/brands/espn.svg";
@@ -28,39 +25,23 @@ import slick011 from "../images/slick011.png";
 import slick012 from "../images/slick012.png";
 import slick013 from "../images/slick013.png";
 import slick014 from "../images/slick014.png";
-import Sample1 from "../images/sample1.jpeg";
-import Sample2 from "../images/sample2.jpeg";
-import Sample3 from "../images/sample3.jpeg";
-import mood1 from "../images/mood1.png";
-import mood2 from "../images/mood2.png";
-import mood3 from "../images/mood3.jpg";
-import mood4 from "../images/mood4.jpg";
 import curveGrey from "../images/top-curve-brown.png";
 import trending from "../images/trending.jpg";
 import artist from "../images/artist.jpeg";
 import arrowsSlide from "../images/arrows-slide.png";
-import fire from "../images/3d-fire.png";
-import stars from "../images/3d-stars.png";
-import testimonialAvatar from "../images/avatar.png";
-import OverlayTrigger from "react-bootstrap/OverlayTrigger";
-import Tooltip from "react-bootstrap/Tooltip";
 import Carousel from "@itseasy21/react-elastic-carousel";
 import "react-multi-carousel/lib/styles.css";
 import $ from "jquery";
-import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
-// import { getFilters } from "../redux/actions/filterActions";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/router";
-import { useContext, useEffect, useState, useRef, SetStateAction } from "react";
-import { random } from "lodash";
+import { useEffect, useState, useRef, SetStateAction } from "react";
 import { curated } from "../store/services/playlist";
 import LinkSearch from "../components/Search/LinkSearch";
 import Plans from "../components/Pricing/Plans";
 import Solutions from "../components/Solutions/Solutions";
-const imagess = [Sample1, Sample2, Sample3, mood1, mood2, mood4];
+import LogIn from "../components/Artists/login";
 const images = [
   slick001,
   slick002,
@@ -97,7 +78,6 @@ function toggleClass(e: {
     obj.classList.remove("tabSelected");
   });
 
-  //window.scrollTo(0,y+result)
   e.currentTarget.classList.add("tabSelected");
   let tabSelectedHeight = (
     e.currentTarget.nextElementSibling.children[0].clientHeight + 80
@@ -111,6 +91,7 @@ function toggleClass(e: {
 const Home: NextPage = () => {
   const router = useRouter();
   const { playlists } = useSelector((state: RootState) => state.playList);
+  const { isPortal } = useSelector((state: RootState) => state.stores);
   const dispatch = useDispatch<AppDispatch>();
 
   let genresArray = [
@@ -155,32 +136,6 @@ const Home: NextPage = () => {
       setVideoPlay(false);
     }
   }
-  // function handleSubmit() {
-  //   setLoading(true);
-  //   step1 &&
-  //     localStorage.setItem(
-  //       "genre",
-  //       genresArray.filter((filter) => filter.name == step1)[0]?.id,
-  //     );
-  //   step2 &&
-  //     localStorage.setItem(
-  //       "vocal",
-  //       vocalsArray.filter((filter) => filter.name == step2)[0]?.id,
-  //     );
-  //   localStorage.setItem("filterKeyword", step3);
-  //   router.push("/search");
-  // }
-  // const handleFiltersKeywordStep1 = (e) => {
-  //   setStep1(e.target.value);
-  // };
-
-  // const handleFiltersKeywordStep2 = (e) => {
-  //   setStep2(e.target.value);
-  // };
-
-  // const handleFiltersKeywordStep3 = (e) => {
-  //   setStep3(e.target.value);
-  // };
 
   const NextArrow = ({ onClick }: CustomArrowProps): JSX.Element => {
     return (
@@ -295,6 +250,10 @@ const Home: NextPage = () => {
       carouselRef.current.goTo(playlists.length);
     }
   };
+
+  if (isPortal) {
+    return <LogIn />
+  }
 
   return (
     <>

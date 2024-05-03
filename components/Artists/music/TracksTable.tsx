@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { useDispatch } from 'react-redux';
-import { setShowAddMusicModal, setUpdateId } from '../../../store/artistSlice';
+import { setShowAddTrackModal, setUpdateId } from '../../../store/artistSlice';
 import { deleteTrackAsync } from '../../../store/services/artist';
 
 interface DataType {
@@ -18,7 +18,6 @@ interface DataType {
 }
 
 const TracksTable: React.FC = () => {
-  const { user } = useSelector((state: RootState) => state.auth);
   const { trackList} = useSelector((state: RootState) => state.artist);
 
   const dispatch = useDispatch();
@@ -26,7 +25,7 @@ const TracksTable: React.FC = () => {
 
   const handleUpdate = (id: string) => {
     dispatch(setUpdateId(id))
-    dispatch(setShowAddMusicModal(true));
+    dispatch(setShowAddTrackModal(true));
   }
 
   useEffect(() => {

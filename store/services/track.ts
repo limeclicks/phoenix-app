@@ -3,6 +3,8 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import { groupBy, cloneDeep, compact, uniq, find } from "lodash";
 import { ISearch } from "../searchSlice";
+import { SaveTrackPayload, updateTrackPayload } from "../tracksSlice";
+import { uploader } from "./uploader";
 
 export const fetchTracks = createAsyncThunk(
   'tracks/fetchTracks',
@@ -75,6 +77,50 @@ export const fetchTrack = createAsyncThunk(
   'tracks/fetchTrack',
   async (id: any, thunkAPI) => {
     const response = await baseAxios.get(`/v1/tracks/${id}`)
+    return response.data
+  }
+)
+
+export const uploadTrackAsync = createAsyncThunk(
+  'artist/uploadTrack',
+  async (file: any, thunkAPI) => {
+    const upload = await uploader('albumArtwork', file, 'artist')
+    return upload
+  }
+)
+
+export const getTracksSignedUrl = async (filename: string) => {
+  return baseAxios.post(`/users/tracks/signed_url`, {filename: filename });
+};
+
+export const saveTrackAsync = createAsyncThunk(
+  'tracks/saveTrackAsync',
+  async (track: SaveTrackPayload, thunkAPI) => {
+    const response = await baseAxios.post(`/users/tracks/`, track)
+    return response.data
+  }
+)
+
+export const updateTrackAsync = createAsyncThunk(
+  'tracks/updateTrackAsync',
+  async (track: updateTrackPayload, thunkAPI) => {
+    const response = await baseAxios.put(`/users/tracks/${track.id}`, track.payload)
+    return response.data
+  }
+)
+
+export const removeTrackAsync = createAsyncThunk(
+  'tracks/removeTrackAsync',
+  async (id: number, thunkAPI) => {
+    const response = await baseAxios.delete(`/users/tracks/${id}`)
+    return response.data
+  }
+)
+
+export const fetchAlbumTrack = createAsyncThunk(
+  'tracks/fetchAlbumTrack',
+  async (id: any, thunkAPI) => {
+    const response = await baseAxios.get(`/users/albums/tracks/${id}`)
     return response.data
   }
 )

@@ -13,7 +13,8 @@ interface Player {
   isPlaying?: boolean,
   history?: Array<any>,
   hide?: boolean,
-  item?: any
+  item?: any,
+  isArtist?: boolean
 }
 
 const initialState = {
@@ -27,7 +28,8 @@ const initialState = {
   seekTo:0,
   isPlaying: false,
   hide: false,
-  history: []
+  history: [],
+  isArtist: false
 } as Player
 
 const playerSlice = createSlice({
@@ -59,8 +61,11 @@ const playerSlice = createSlice({
     hideStatus(state, action: PayloadAction<boolean>) {
       state.hide = action.payload
     },
+    setIsArtist(state, action: PayloadAction<boolean>) {
+      state.isArtist = action.payload
+    },
   },
 })
 
-export const { changeTrack, playingStatus, updateDuration, updateTime, updateSeekTo, hideStatus } = playerSlice.actions
+export const { changeTrack, playingStatus, updateDuration, updateTime, updateSeekTo, hideStatus, setIsArtist } = playerSlice.actions
 export default playerSlice.reducer

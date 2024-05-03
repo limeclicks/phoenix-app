@@ -13,7 +13,7 @@ import { setStatus } from "../../store/authSlice";
 import { setLoadingStatus } from "../../store/storesSlice";
 import { fetchStore } from "../../store/services/stores";
 import { InfinitySpin } from "react-loader-spinner";
-import { cloneDeep } from "lodash";
+import { cloneDeep, isEmpty } from "lodash";
 import { updateQuery } from "../../store/searchSlice";
 import {
   localStoreGet,
@@ -101,6 +101,7 @@ function Header() {
               </>
             )}
           </Navbar.Brand>
+
           <Navbar.Toggle aria-controls="responsive-navbar-nav" />
           <Navbar.Collapse
             id="responsive-navbar-nav"
@@ -108,68 +109,74 @@ function Header() {
           >
             <Nav className="mr-auto"></Nav>
             <Nav>
-              <Navbar.Toggle
-                aria-controls="responsive-navbar-nav"
-                className="closeConditional"
-              />
-              <Nav.Link
-                eventKey="1"
-                onClick={() => RefreshTo("/search")}
-                className={`${
-                  router.pathname.toLowerCase() === "/search" ? "active" : ""
-                }`}
-              >
-                Music
-              </Nav.Link>
-              <Nav.Link
-                eventKey="2"
-                onClick={() => RefreshTo("/sfx")}
-                className={`${
-                  router.pathname.toLowerCase() === "/sfx" ? "active" : ""
-                }`}
-              >
-                SFX
-              </Nav.Link>
-              <NavDropdown
-                title="Playlists"
-                id="collasible-nav-dropdown"
-                className={
-                  playlistRoutes.some((route) =>
-                    router.pathname.toLowerCase().includes(route)
-                  )
-                    ? "menuDrop active"
-                    : "menuDrop"
-                }
-              >
-                {store && !store.vanityUrl.includes("watermelon") && (
-                  <NavDropdown.Item>
-                    <Link href="/playlists/list/all">
-                      <span>Curated Playlists</span>
-                    </Link>
-                  </NavDropdown.Item>
-                )}
-                <NavDropdown.Item>
-                  {user ? (
-                    <Link
-                      href="/playlists/list/my"
-                      className={`${
-                        router.pathname.toLowerCase() === "/playlists/list/my"
-                          ? " active"
-                          : ""
-                      }`}
-                    >
-                      <span>My Playlists</span>
-                    </Link>
-                  ) : (
-                    <a
-                      onClick={() => dispatch(setStatus("in"))}
-                      style={{ width: "100px", height: "16px" }}
-                    >
-                      My Playlists
-                    </a>
-                  )}
-                </NavDropdown.Item>
-                {/* <NavDropdown.Item href='/playlist/creatorKits'>
+              {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
+                <>
+                  <Navbar.Toggle
+                    aria-controls="responsive-navbar-nav"
+                    className="closeConditional"
+                  />
+                  <Nav.Link
+                    eventKey="1"
+                    onClick={() => RefreshTo("/search")}
+                    className={`${
+                      router.pathname.toLowerCase() === "/search"
+                        ? "active"
+                        : ""
+                    }`}
+                  >
+                    Music
+                  </Nav.Link>
+                  <Nav.Link
+                    eventKey="2"
+                    onClick={() => RefreshTo("/sfx")}
+                    className={`${
+                      router.pathname.toLowerCase() === "/sfx" ? "active" : ""
+                    }`}
+                  >
+                    SFX
+                  </Nav.Link>
+                  <NavDropdown
+                    title="Playlists"
+                    id="collasible-nav-dropdown"
+                    className={
+                      playlistRoutes.some((route) =>
+                        router.pathname.toLowerCase().includes(route)
+                      )
+                        ? "menuDrop active"
+                        : "menuDrop"
+                    }
+                  >
+                    {store && !store.vanityUrl.includes("watermelon") && (
+                      <NavDropdown.Item>
+                        <Link href="/playlists/list/all">
+                          <span>Curated Playlists</span>
+                        </Link>
+                      </NavDropdown.Item>
+                    )}
+                    <NavDropdown.Item>
+                      {user ? (
+                        <Link
+                          href="/playlists/list/my"
+                          className={`${
+                            router.pathname.toLowerCase() ===
+                            "/playlists/list/my"
+                              ? " active"
+                              : ""
+                          }`}
+                        >
+                          <span>My Playlists</span>
+                        </Link>
+                      ) : (
+                        <a
+                          onClick={() => dispatch(setStatus("in"))}
+                          style={{ width: "100px", height: "16px" }}
+                        >
+                          My Playlists
+                        </a>
+                      )}
+                    </NavDropdown.Item>
+
+                    {/* <NavDropdown.Item href='/playlist/creatorKits'>
                   <span>Creator Kits</span>
                 </NavDropdown.Item>
         {/* {isLoggedIn &&
@@ -177,20 +184,27 @@ function Header() {
                       <span>My Playlists</span>
                     </NavDropdown.Item>
                   } */}
-              </NavDropdown>
-              {store?.primary && (
-                <Nav.Link
-                  eventKey="4"
-                  onClick={() => {
-                    router.push("/pricing", undefined, { shallow: true });
-                  }}
-                  className={`${
-                    router.pathname.toLowerCase() === "/pricing" ? "active" : ""
-                  }`}
-                >
-                  Pricing
-                </Nav.Link>
+                  </NavDropdown>
+                  {store?.primary && (
+                    <Nav.Link
+                      eventKey="4"
+                      onClick={() => {
+                        router.push("/pricing", undefined, { shallow: true });
+                      }}
+                      className={`${
+                        router.pathname.toLowerCase() === "/pricing"
+                          ? "active"
+                          : ""
+                      }`}
+                    >
+                      Pricing
+                    </Nav.Link>
+                  )}
+                </>
+              ) : (
+                <></>
               )}
+
               <AuthControl />
             </Nav>
           </Navbar.Collapse>

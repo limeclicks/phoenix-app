@@ -2,10 +2,11 @@ import React from "react";
 import { Row, Col } from "react-bootstrap";
 import { RootState } from "../../store";
 import Waveform from "../AudioPlayer/Waveform";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import TrackIcons from "./TrackIcons";
 import { ITrack } from "../../store/tracksSlice";
 import TrackPlay from "./TrackPlay";
+import TrackArtistIcons from "./TrackArtistIcons";
 
 interface ITrackProps {
   music: ITrack;
@@ -13,10 +14,10 @@ interface ITrackProps {
 }
 
 const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
-  const { id, currentTime, duration, track, isPlaying } = useSelector(
+  const { id, currentTime, isArtist } = useSelector(
     (state: RootState) => state.player
   );
-  const dispatch = useDispatch();
+
   const convertSecInToMin = (duration: number) => {
     if (duration != null) {
       let minutes = Math.floor(duration / 60).toString();
@@ -36,25 +37,35 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
               <TrackPlay music={music} showMoveBtn={showMoveBtn} />
             </Col>
             <Col className="trackingWave" lg={6} md={3} sm={12} xs={12}>
-              <Waveform
-                trackId={music.id}
-                duration={music.duration}
-                // @ts-ignore
-                time={music.id == id ? currentTime : 0}
-                track={music.opusFile}
-                peakData={music.peakDataFile}
-              />
+              {!music.processed ? (
+                <span>Processing....</span>
+              ) : (
+                <Waveform
+                  trackId={music.id}
+                  duration={music.duration}
+                  // @ts-ignore
+                  time={music.id == id ? currentTime : 0}
+                  track={music.opusFile}
+                  peakData={music.peakDataFile}
+                />
+              )}
             </Col>
             <Col lg={1} md={2} sm={12} xs={12}>
-              <div className="rowParticipant duration">
-                <div style={{ display: "flex", alignItems: "center" }}>
-                  {convertSecInToMin(music.duration)}
+              {!music.processed ? null : (
+                <div className="rowParticipant duration">
+                  <div style={{ display: "flex", alignItems: "center" }}>
+                    {convertSecInToMin(music.duration)}
+                  </div>
                 </div>
-              </div>
+              )}
             </Col>
 
             <Col className="TrackingIcons" lg={3} md={4} sm={12} xs={12}>
-              <TrackIcons track={music} />
+              {isArtist ? (
+                <TrackArtistIcons track={music} />
+              ) : (
+                <TrackIcons track={music} />
+              )}
             </Col>
           </div>
         </div>

@@ -1,14 +1,24 @@
 import React from 'react';
-import { Button, Card, Col, List, Popconfirm, Row } from 'antd';
+import { Button, Table, Row, Space, Popconfirm } from 'antd';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
 import { useDispatch } from 'react-redux';
-import { setPublisherUpdateId, setShowPublisherModal, setUpdateId } from '../../../store/artistSlice';
+import { setPublisherUpdateId, setShowPublisherModal } from '../../../store/artistSlice';
 import { deleteCollaborator } from '../../../store/services/artist';
+import { ColumnsType } from 'antd/es/table';
 
-const PublishersList: React.FC = () => {
-  const { user } = useSelector((state: RootState) => state.auth);
+interface DataType {
+  publisherId: string;
+  firstName: string;
+  lastName: string;
+  _id: string;
+  email: string;
+  pro: string;
+}
+
+const PublishersTable: React.FC = () => {
+  const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   const data: any = user?.publishers ? user?.publishers : [];
@@ -27,36 +37,46 @@ const PublishersList: React.FC = () => {
 
   }
 
+  const columns: ColumnsType<DataType> = [
+    {
+      title: 'Name',
+      key: 'name',
+      render: (_, record) => record.firstName + " "+ record.lastName
+    },
+    {
+      title: 'Email',
+      key: 'email',
+      render: (_, record) => record.email
+    },
+    {
+      title: 'PRO',
+      key: 'pro',
+      render: (_, record) => record.pro
+    },
+    // {
+    //   title: 'Action',
+    //   key: 'action',
+    //   render: (_, record) => (
+    //     <Space size="middle">
+    //       <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(record.publisherId)} icon={<EditOutlined />}></Button>
+    //       <Popconfirm
+    //         title="Delete this publisher"
+    //         description="Are you sure to delete this publisher?"
+    //         onConfirm={() => confirm(record.publisherId)}
+    //         onCancel={cancel}
+    //         okText="Yes"
+    //         cancelText="No"
+    //       >
+    //         <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} icon={<DeleteOutlined />}></Button>
+    //       </Popconfirm>
+    //     </Space>
+    //   ),
+    // },
+  ];
+
   return (
-    <List
-      grid={{ gutter: 12, column: 2 }}
-      dataSource={data}
-      renderItem={(item:any) => (
-        <List.Item>
-          <Row className='mb-4' justify={"start"} align={'middle'}>
-            <Col span={12}>
-              <h6 style={{ marginBottom: 0}}>{`${item.firstName} ${item.lastName}` }</h6>
-            </Col>
-            <Col span={3}>
-              <Button onClick={() => handleUpdate(item.publisherId)} icon={<EditOutlined />} />
-            </Col>
-            <Col span={3}>
-            <Popconfirm
-              title="Delete this publisher"
-              description="Are you sure to delete this publisher?"
-              onConfirm={() => confirm(item.publisherId)}
-              onCancel={cancel}
-              okText="Yes"
-              cancelText="No"
-            >
-              <Button icon={<DeleteOutlined />}></Button>
-            </Popconfirm>
-            </Col>
-          </Row>
-        </List.Item>
-      )}
-    />
+    <Table columns={columns} dataSource={data} scroll={{ x: true }}/>
   );
 }
 
-export default PublishersList;
+export default PublishersTable;

@@ -56,6 +56,12 @@ svg {
   }
 }
 
+
+.ant-btn-error {
+  background-color: #ff4d4f !important;
+  // color: white !important;
+}
+
 .ant-float-btn-body {
   background-color: $middleGrey !important;
 }
@@ -9537,4 +9543,31 @@ ul.pagination {
     }
   }
 
+}
+
+.artistFaq {
+  .ant-collapse-header-text {
+    width: 95%;
+  }
+}
+
+.single-audio-file{
+  .ant-upload-list-item-name{
+    display: none;
+  }
+}
+
+.artist-track-actions {
+  button {
+    position: relative;
+    font-family: "apertura" !important;
+    font-weight: 500;
+    font-style: normal !important;
+    font-size: 14px;
+    color: #1a1c1d;
+    height: 43px;
+    border-radius: 40px;
+    margin-right: 10px;
+    padding: 5px 12px;
+  }
 }

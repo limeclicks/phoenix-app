@@ -21,7 +21,7 @@ interface DataType {
 
 const MusicTable: React.FC = () => {
   const router = useRouter();
-  const { user } = useSelector((state: RootState) => state.auth);
+  const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
 
@@ -55,8 +55,8 @@ const MusicTable: React.FC = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
-          <Button onClick={() => router.push(`/artists/tracks/${record._id}`)} icon={<EyeOutlined />}></Button>
-          <Button onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
+          <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => router.push(`/artists/tracks/${record._id}`)} icon={<EyeOutlined />}></Button>
+          <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
           <Popconfirm
             title="Delete this album"
             description="Are you sure to delete this album?"
@@ -65,7 +65,7 @@ const MusicTable: React.FC = () => {
             okText="Yes"
             cancelText="No"
           >
-            <Button icon={<DeleteOutlined />}></Button>
+            <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} icon={<DeleteOutlined />}></Button>
           </Popconfirm>
         </Space>
       ),
@@ -83,7 +83,7 @@ const MusicTable: React.FC = () => {
   
   return (
     <>
-      <Table columns={columns} dataSource={data} />
+      <Table columns={columns} dataSource={data} scroll={{ x: true }}/>
     </>
   )
 };

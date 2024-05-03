@@ -1,14 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { Button, Popconfirm, Space, Spin, Table, Tag } from 'antd';
-import type { ColumnsType } from 'antd/es/table';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../../store';
-import { DeleteOutlined, EditOutlined, MailOutlined } from '@ant-design/icons';
-import { useDispatch } from 'react-redux';
-import { setShowCollaboratorModal, setUpdateId } from '../../../store/artistSlice';
-import { deleteCollaborator, sendfollowUpEmail } from '../../../store/services/artist';
-import ConditionallyRender from '../../General/ConditionallyRender';
-import { useRouter } from 'next/router';
+import React, { useEffect, useState } from "react";
+import { Button, Popconfirm, Space, Spin, Table, Tag } from "antd";
+import type { ColumnsType } from "antd/es/table";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../store";
+import { DeleteOutlined, EditOutlined, MailOutlined } from "@ant-design/icons";
+import { useDispatch } from "react-redux";
+import {
+  setShowCollaboratorModal,
+  setUpdateId
+} from "../../../store/artistSlice";
+import {
+  deleteCollaborator,
+  sendfollowUpEmail
+} from "../../../store/services/artist";
+import ConditionallyRender from "../../General/ConditionallyRender";
+import { useRouter } from "next/router";
 
 interface DataType {
   name: string;
@@ -22,7 +28,7 @@ interface DataType {
 
 const CollaboratorsTable: React.FC = () => {
   const router = useRouter();
-  const { user } = useSelector((state: RootState) => state.auth);
+  const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const { sendingFollowUp } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
@@ -30,7 +36,9 @@ const CollaboratorsTable: React.FC = () => {
   useEffect(() => {
     if (user?.collaborators && user?.collaborators.length > 0) {
       const collaborators = user.collaborators.map((c) => {
-        const { collaborator, invite }: { collaborator: any, invite: any } = c;
+        const { collaborator, invite }: { collaborator: any; invite: any } = c;
+        console.log("collaborator", collaborator);
+        console.log("Invite", invite);
         return {
           _id: collaborator?._id,
           name: collaborator?.firstName + " " + collaborator?.lastName,
@@ -38,88 +46,116 @@ const CollaboratorsTable: React.FC = () => {
           cpi: invite?.cpi,
           status: invite?.status,
           permissions: collaborator?.canModify ? "read, write" : "read",
-          inviteId: invite?._id
-        }
-      })
+          inviteId: invite?._id,
+          type: collaborator?.type,
+          otherType: collaborator?.otherType
+        };
+      });
 
       setData(collaborators);
     }
-  }, [user?.collaborators])
+  }, [user?.collaborators]);
 
   const handleUpdate = (id: string) => {
-    dispatch(setUpdateId(id))
+    dispatch(setUpdateId(id));
     dispatch(setShowCollaboratorModal(true));
-  }
+  };
 
   const followUpEmail = (id: string) => {
     // @ts-ignore
     dispatch(sendfollowUpEmail(id));
-  }
+  };
 
   const columns: ColumnsType<DataType> = [
     {
-      title: 'Name',
-      dataIndex: 'name',
-      key: 'name',
+      title: "Name",
+      dataIndex: "name",
+      key: "name"
     },
     {
-      title: 'Permissions',
-      dataIndex: 'permissions',
-      key: 'age',
+      title: "Permissions",
+      dataIndex: "permissions",
+      key: "age"
     },
     {
-      title: 'Pro',
-      dataIndex: 'pro',
-      key: 'address',
+      title: "Pro",
+      dataIndex: "pro",
+      key: "address"
     },
     {
-      title: 'IPI',
-      dataIndex: 'cpi',
-      key: 'cpi',
+      title: "IPI",
+      dataIndex: "cpi",
+      key: "cpi"
     },
     {
-      title: 'Invitation status',
-      dataIndex: 'status',
-      key: 'status',
+      title: "Type",
+      dataIndex: "type",
+      key: "type",
+      render: (_, record: any) => (
+        <ConditionallyRender
+          condition={record.type === "other"}
+          fallback={<>{record.type}</>}
+        >
+          <>{record.otherType}</>
+        </ConditionallyRender>
+      )
     },
     {
-      title: 'Action',
-      key: 'action',
+      title: "Invitation status",
+      dataIndex: "status",
+      key: "status"
+    },
+    {
+      title: "Action",
+      key: "action",
       render: (_, record) => (
         <Space size="middle">
-          <ConditionallyRender condition={record.status === 'pending'}>
-              <Button onClick={() => followUpEmail(record.inviteId)} icon={<MailOutlined />}></Button>
+          <ConditionallyRender condition={record.status === "pending"}>
+            <Button
+              disabled={collaborator ? !collaborator?.invite?.canModify : false}
+              onClick={() => followUpEmail(record.inviteId)}
+              icon={<MailOutlined />}
+              style={{ marginRight: '10px' }}
+            ></Button>
+            <Button
+              disabled={collaborator ? !collaborator?.invite?.canModify : false}
+              onClick={() => handleUpdate(record._id)}
+              icon={<EditOutlined />}
+              style={{ marginRight: '10px' }}
+            ></Button>
+            <Popconfirm
+              title="Delete this collaborator"
+              description="Are you sure to delete this collaborator?"
+              onConfirm={() => confirm(record._id)}
+              onCancel={cancel}
+              okText="Yes"
+              cancelText="No"
+            >
+              <Button
+                disabled={
+                  collaborator ? !collaborator?.invite?.canModify : false
+                }
+                icon={<DeleteOutlined />}
+              ></Button>
+            </Popconfirm>
           </ConditionallyRender>
-          <Button onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
-          <Popconfirm
-            title="Delete this collaborator"
-            description="Are you sure to delete this collaborator?"
-            onConfirm={() => confirm(record._id)}
-            onCancel={cancel}
-            okText="Yes"
-            cancelText="No"
-          >
-            <Button icon={<DeleteOutlined />}></Button>
-          </Popconfirm>
         </Space>
-      ),
-    },
+      )
+    }
   ];
 
   const confirm = (id: string) => {
     // @ts-ignore
     dispatch(deleteCollaborator(id));
-  }
+  };
 
-  const cancel = () => {
+  const cancel = () => {};
 
-  }
-  
   return (
     <>
-      <Table columns={columns} dataSource={data} />
+      <Table columns={columns} dataSource={data} scroll={{ x: true }} />
     </>
-  )
+  );
 };
 
 export default CollaboratorsTable;

@@ -19,7 +19,7 @@ const ResetPassword: NextPage = () => {
 
       <div className="generalContent">
         <div className="fixed-container">
-          <h1 className="gCHeading text-center">{type === 'artist' ? 'Create Password' : 'Reset Password'}</h1>
+          <h1 className="gCHeading text-center">{(type === 'artist' || type === 'collaborator') ? 'Create Password' : 'Reset Password'}</h1>
           <RestPassword />
         </div>
       </div>

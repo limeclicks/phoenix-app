@@ -33,12 +33,22 @@ export const registerArtist = createAsyncThunk('auth/registerArtist', async (inp
 
 export const signIn = createAsyncThunk(
   'auth/signIn',
-  async (auth, thunkAPI) => {
-    const response = await baseAxios.post('/login', auth)
+  async (auth: any, thunkAPI) => {
+    const response = await baseAxios.post('/login', auth);
+    
     if (response.data.token) {
       localStoreSave('audioSocketToken', response.data.token)
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
     }
+
+    if(response.data?.user.role === 'collaborator') {
+      auth.onSuccess('/collaborator/artists');
+    }
+
+    if(response.data?.user.role === 'artist') {
+      auth.onSuccess('/artists');
+    }
+  
     return response.data
   }
 )
@@ -99,7 +109,7 @@ export const reset = createAsyncThunk(
     console.log("password reset body::::", body);
     const response = await baseAxios.post('/reset_password', body)
     console.log("response:::::", response);
-    if (body?.type === 'artist') {
+    if (body?.type === 'artist' || body?.type === 'collaborator') {
       localStoreSave('audioSocketToken', response.data.token)
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
     }

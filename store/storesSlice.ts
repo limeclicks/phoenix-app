@@ -25,11 +25,13 @@ export interface IStore {
 
 export interface IStores {
   store?: IStore,
-  loading: boolean
+  loading: boolean,
+  isPortal: boolean
 }
 
 
 const initialState = {
+  isPortal: false,
   loading: false
 } as IStores
 
@@ -39,6 +41,9 @@ const storesSlice = createSlice({
 	reducers: {
     setLoadingStatus(state, action: PayloadAction<boolean>) {
       state.loading = action.payload
+    },
+    setIsPortal(state, action: PayloadAction<boolean>) {
+      state.isPortal = action.payload
     },
   },
   extraReducers: (builder) => {
@@ -52,5 +57,5 @@ const storesSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus } = storesSlice.actions
+export const { setLoadingStatus, setIsPortal } = storesSlice.actions
 export default storesSlice.reducer
