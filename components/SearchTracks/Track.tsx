@@ -37,9 +37,9 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
               <TrackPlay music={music} showMoveBtn={showMoveBtn} />
             </Col>
             <Col className="trackingWave" lg={6} md={3} sm={12} xs={12}>
-              {!music.processed ? (
+              {/* {!music.processed ? (
                 <span>Processing....</span>
-              ) : (
+              ) : ( */}
                 <Waveform
                   trackId={music.id}
                   duration={music.duration}
@@ -48,16 +48,16 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
                   track={music.opusFile}
                   peakData={music.peakDataFile}
                 />
-              )}
+              {/* )} */}
             </Col>
             <Col lg={1} md={2} sm={12} xs={12}>
-              {!music.processed ? null : (
+              {/* {!music.processed ? null : ( */}
                 <div className="rowParticipant duration">
                   <div style={{ display: "flex", alignItems: "center" }}>
                     {convertSecInToMin(music.duration)}
                   </div>
                 </div>
-              )}
+              {/* )} */}
             </Col>
 
             <Col className="TrackingIcons" lg={3} md={4} sm={12} xs={12}>
