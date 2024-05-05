@@ -115,7 +115,8 @@ const EditTrackModal = ({ track }) => {
         id,
         percentage: values[`collaboratorPercentage_${id}`]
       }));
-      const publishers = values.publishers.map((id) => ({
+      const rawPublishers = (values && values.publishers) ? values.publishers : [];
+      const publishers = rawPublishers.map((id) => ({
         id,
         percentage: values[`publisherPercentage_${id}`]
       }));
@@ -142,7 +143,7 @@ const EditTrackModal = ({ track }) => {
           dispatch(fetchAlbumTrack(albumId));
           setEditModal(false);
         })
-        .catch((error) => {});
+        .catch((error) => { });
       form.resetFields();
     });
   };
@@ -183,10 +184,12 @@ const EditTrackModal = ({ track }) => {
     const type =
       prefix === "collaboratorPercentage_" ? "collaborators" : "publishers";
     const ids = form.getFieldValue(type);
-    return ids.reduce((total, id) => {
-      const value = form.getFieldValue(`${prefix}${id}`) || 0;
-      return total + value;
-    }, 0);
+    if (!isEmpty(ids)) {
+      return ids.reduce((total, id) => {
+        const value = form.getFieldValue(`${prefix}${id}`) || 0;
+        return total + value;
+      }, 0);
+    }
   };
 
   const validateTotalPercentage = async (prefix) => {
@@ -320,9 +323,8 @@ const EditTrackModal = ({ track }) => {
             <Row key={id} gutter={24} align={"middle"} className="mx-0 mb-4">
               <Col span={12} style={{ maxHeight: 32 }}>
                 <label>
-                  {`Percentage for ${
-                    collaboratorOptions?.find((c) => c.value === id)?.label
-                  }`}
+                  {`Percentage for ${collaboratorOptions?.find((c) => c.value === id)?.label
+                    }`}
                 </label>
               </Col>
               <Col span={12} style={{ maxHeight: 32 }}>
@@ -368,9 +370,8 @@ const EditTrackModal = ({ track }) => {
             <Row key={id} gutter={24} align={"middle"} className="mx-0 mb-4">
               <Col span={12} style={{ maxHeight: 32 }}>
                 <label>
-                  {`Percentage for ${
-                    publisherOptions?.find((p) => p.value === id)?.label
-                  }`}
+                  {`Percentage for ${publisherOptions?.find((p) => p.value === id)?.label
+                    }`}
                 </label>
               </Col>
               <Col span={12} style={{ maxHeight: 32 }}>

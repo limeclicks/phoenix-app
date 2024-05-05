@@ -20,7 +20,7 @@ import {
   saveTrackAsync,
   uploadTrackAsync
 } from "../../../store/services/artist";
-import { filter, includes, some, uniqueId } from "lodash";
+import { filter, includes, isEmpty, some, uniqueId } from "lodash";
 import ConditionallyRender from "../../General/ConditionallyRender";
 import UploadImage from "../../General/UploadImage";
 import * as mm from "music-metadata-browser";
@@ -79,7 +79,8 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         id,
         percentage: values[`collaboratorPercentage_${id}`]
       }));
-      const publishers = values.publishers.map((id) => ({
+      const rawPublishers = (values && values.publishers) ? values.publishers : [];
+      const publishers = rawPublishers.map((id) => ({
         id,
         percentage: values[`publisherPercentage_${id}`]
       }));
@@ -169,10 +170,12 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
   const calculateTotal = (prefix) => {
     const type = (prefix === "collaboratorPercentage_") ? 'collaborators' : 'publishers';
     const ids = form.getFieldValue(type);
-    return ids.reduce((total, id) => {
-      const value = form.getFieldValue(`${prefix}${id}`) || 0;
-      return total + value;
-    }, 0);
+    if( !isEmpty(ids) ){
+      return ids.reduce((total, id) => {
+        const value = form.getFieldValue(`${prefix}${id}`) || 0;
+        return total + value;
+      }, 0);
+    }
   };
 
   const validateTotalPercentage = async (prefix) => {
