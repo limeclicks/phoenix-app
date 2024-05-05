@@ -9,6 +9,7 @@ import { useRouter } from "next/router";
 import { RootState } from "../../../store";
 import { saveTrackAsync } from "../../../store/services/track";
 import { setLoadStatus } from "../../../store/tracksSlice";
+import { isEmpty } from "lodash";
 const { Dragger } = Upload;
 
 const BulkUpload = () => {
@@ -50,14 +51,18 @@ const BulkUpload = () => {
         // @ts-ignore
         dispatch(fetchAlbumTrack(albumId));
       })
-      .catch((error) => {});
+      .catch((error) => { });
   };
 
   const handleChange = async ({ fileList }) => {
     const files = await Promise.all(
       fileList.map(async (file) => {
         const metadata = await mm.parseBlob(file.originFileObj);
-        const title = metadata.common.title;
+        let title = metadata.common.title;
+
+        if (isEmpty(title)) {
+          title = file.name.replace('.wav', '')
+        }
 
         return {
           ...file,
