@@ -20,6 +20,7 @@ const AuthControl = () => {
   const { loading, user } = useSelector((state: RootState) => state.auth);
   const { items } = useSelector((state: RootState) => state.cart);
   const { store } = useSelector((state: RootState) => state.stores);
+  const { isPortal } = useSelector((state: RootState) => state.stores);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -152,9 +153,8 @@ const AuthControl = () => {
                 <Nav.Item>
                   <Link
                     href="/cart"
-                    className={`cartItem${
-                      router.pathname.toLowerCase() === "/cart" ? " active" : ""
-                    }`}
+                    className={`cartItem${router.pathname.toLowerCase() === "/cart" ? " active" : ""
+                      }`}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -267,23 +267,27 @@ const AuthControl = () => {
             </>
           ) : (
             <>
-              <AuthPopUp type="in">
-                <Button variant="default" className="nav-link">
-                  Sign in
-                </Button>
-              </AuthPopUp>
-              {store && store.internal ? (
-                <></>
-              ) : (
-                <AuthPopUp type="up">
-                  <Button
-                    variant="primary"
-                    className="headerAccount btn btnMainSmall sign-up-btn"
-                  >
-                    Sign up
+              {isPortal ? <></> : <>
+                <AuthPopUp type="in">
+                  <Button variant="default" className="nav-link">
+                    Sign in
                   </Button>
                 </AuthPopUp>
-              )}
+                {store && store.internal ? (
+                  <></>
+                ) : (
+                  <AuthPopUp type="up">
+                    <Button
+                      variant="primary"
+                      className="headerAccount btn btnMainSmall sign-up-btn"
+                    >
+                      Sign up
+                    </Button>
+                  </AuthPopUp>
+                )}
+              </>}
+
+
             </>
           )}
         </>
