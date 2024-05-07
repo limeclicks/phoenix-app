@@ -25,6 +25,7 @@ function Header() {
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => state.auth);
   const { loading, store } = useSelector((state: RootState) => state.stores);
+  const { isPortal } = useSelector((state: RootState) => state.stores);
   let search = cloneDeep(useSelector((state: RootState) => state.search));
 
   useEffect(() => {
@@ -109,7 +110,7 @@ function Header() {
           >
             <Nav className="mr-auto"></Nav>
             <Nav>
-              {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
+              {user === undefined || (!isPortal) ? (
                 <>
                   <Navbar.Toggle
                     aria-controls="responsive-navbar-nav"
@@ -118,20 +119,18 @@ function Header() {
                   <Nav.Link
                     eventKey="1"
                     onClick={() => RefreshTo("/search")}
-                    className={`${
-                      router.pathname.toLowerCase() === "/search"
+                    className={`${router.pathname.toLowerCase() === "/search"
                         ? "active"
                         : ""
-                    }`}
+                      }`}
                   >
                     Music
                   </Nav.Link>
                   <Nav.Link
                     eventKey="2"
                     onClick={() => RefreshTo("/sfx")}
-                    className={`${
-                      router.pathname.toLowerCase() === "/sfx" ? "active" : ""
-                    }`}
+                    className={`${router.pathname.toLowerCase() === "/sfx" ? "active" : ""
+                      }`}
                   >
                     SFX
                   </Nav.Link>
@@ -157,12 +156,11 @@ function Header() {
                       {user ? (
                         <Link
                           href="/playlists/list/my"
-                          className={`${
-                            router.pathname.toLowerCase() ===
-                            "/playlists/list/my"
+                          className={`${router.pathname.toLowerCase() ===
+                              "/playlists/list/my"
                               ? " active"
                               : ""
-                          }`}
+                            }`}
                         >
                           <span>My Playlists</span>
                         </Link>
@@ -191,11 +189,10 @@ function Header() {
                       onClick={() => {
                         router.push("/pricing", undefined, { shallow: true });
                       }}
-                      className={`${
-                        router.pathname.toLowerCase() === "/pricing"
+                      className={`${router.pathname.toLowerCase() === "/pricing"
                           ? "active"
                           : ""
-                      }`}
+                        }`}
                     >
                       Pricing
                     </Nav.Link>
@@ -204,8 +201,7 @@ function Header() {
               ) : (
                 <></>
               )}
-
-              <AuthControl />
+              {isPortal ? null : <AuthControl />}
             </Nav>
           </Navbar.Collapse>
         </Navbar>

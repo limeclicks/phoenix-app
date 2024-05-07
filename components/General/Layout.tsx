@@ -22,7 +22,6 @@ const PlayListDrawer = dynamic(() => import("../Playlists/PlayListDrawer"), {
 const Layout = ({ children }) => {
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
-  const { isPortal } = useSelector((state: RootState) => state.stores);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -33,10 +32,6 @@ const Layout = ({ children }) => {
       }
     }
   }, []);
-
-  if (isPortal) {
-    return <>{children}</>;
-  }
 
   return (
     <>

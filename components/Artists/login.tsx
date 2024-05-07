@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { Modal } from "react-bootstrap"
 import { Alert, Row, Col, Button, Form, Input } from 'antd'
@@ -10,16 +10,29 @@ import { useRouter } from 'next/router'
 import Image from "next/image";
 import logo from "../../images/logo-black.svg";
 import { setStatus } from '../../store/authSlice';
+import { isEmpty } from 'lodash'
+import Link from 'next/link'
 
 interface IProps {
   changeForm(): (type: string) => void;
 }
 
 const LogIn = ({ changeForm }: IProps) => {
-  const { loading, error, status } = useSelector((state: RootState) => state.auth);
+  const { user, loading, error, status } = useSelector((state: RootState) => state.auth);
   const { store } = useSelector((state: RootState) => state.stores);
   const dispatch = useDispatch<AppDispatch>()
   const router = useRouter();
+
+  useEffect(() => {
+    if (!isEmpty(user)) {
+      const roles: string[] = ['artist', 'collaborator'];
+      if (roles.includes(user.role)) {
+        router.push('/artists/agreement');
+      } else {
+        router.push(`https://${process.env.ownStoreUrl}`);
+      }
+    }
+  }, [user])
 
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
@@ -28,9 +41,7 @@ const LogIn = ({ changeForm }: IProps) => {
       username: values.email,
       password: values.password,
       onSuccess: handleSuccess
-    })).then(() => {
-
-    });
+    }))
   };
 
   const onForgetFinish = (values: any) => {
@@ -60,7 +71,7 @@ const LogIn = ({ changeForm }: IProps) => {
 
               <div className={login.formwrapper}>
                 <Modal.Header style={{ marginBottom: "25px" }}>
-                <Image
+                  <Image
                     src={logo}
                     alt="LOGO"
                     className="logo-icon"
@@ -124,7 +135,7 @@ const LogIn = ({ changeForm }: IProps) => {
                     </Form>
                   </div>
                   {/* @ts-ignore */}
-                  <p>If you remeber the password?<a onClick={(e) => dispatch(setStatus('in')) } >Sign In</a></p>
+                  <p>If you remeber the password?<a onClick={(e) => dispatch(setStatus('in'))} >Sign In</a></p>
                 </div>
 
               </div>
@@ -227,22 +238,18 @@ const LogIn = ({ changeForm }: IProps) => {
                       </Row>
                     </Form>
                   </div>
-                  {store && store.internal ? (
-                    <></>
-                  ) : (
-                    <p>Don’t have an account yet?
-                      {/* @ts-ignore */}
-                      <a onClick={(e) => changeForm('up')} >Sign up</a>
-                    </p>
-                  )}
-
+                  <p>Don’t have an account yet?
+                    <Link href='/artists/registration'>
+                      Sign up
+                    </Link>
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </Modal.Body>
-  
-  }
+
+      }
     </>
 
 
