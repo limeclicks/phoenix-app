@@ -110,7 +110,7 @@ function Header() {
           >
             <Nav className="mr-auto"></Nav>
             <Nav>
-              {user === undefined && !isPortal ? (
+              {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
                 <>
                   <Navbar.Toggle
                     aria-controls="responsive-navbar-nav"
