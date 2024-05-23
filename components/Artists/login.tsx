@@ -68,7 +68,6 @@ const LogIn = ({ changeForm }: IProps) => {
         <Modal.Body>
           <div className={login.loginWrapper}>
             <div className={login.loginHeading}>
-
               <div className={login.formwrapper}>
                 <Modal.Header style={{ marginBottom: "25px" }}>
                   <Image
@@ -149,14 +148,11 @@ const LogIn = ({ changeForm }: IProps) => {
 
               <div className={login.formwrapper}>
                 <Modal.Header style={{ marginBottom: "25px" }} >
-                  <Image
-                    src={logo}
-                    alt="LOGO"
-                    className="logo-icon"
-                  />
                 </Modal.Header>
                 <div className={login.useEmail}>
                   <div className={login.wrapper}>
+                    <h3>Welcome to the Audiosocket Artist Portal!</h3>
+                    <br />
                     <Form
                       name="signup"
                       layout="inline"
@@ -244,9 +240,13 @@ const LogIn = ({ changeForm }: IProps) => {
                     </Link>
                   </p>
                 </div>
+                <sup>If you're an existing Audiosocket artist, this is the perfect place to review your profile, update your account, add collaborators and, of course, submit new music. We’re excited to check it out! If you have any questions, you can read some FAQs within. Please don't hesitate to reach out with any other questions, ideas, new music, WINS in your world, or just to say hey! We're available at <a href='mailto:artists@audiosocket.com'>artists@audiosocket.com</a></sup>
+                <br />
+                <sup>If you're a new artist and wish to submit music for our consideration, you can do so at <a href='mailto:artists@audiosocket.com'>artists.audiosocket.com</a> - we have an FAQ page, which may help answer your questions, <Link href='/faq'>here</Link>.</sup>
               </div>
             </div>
           </div>
+
         </Modal.Body>
 
       }
