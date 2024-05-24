@@ -1,21 +1,24 @@
 import moment from "moment";
+import dayjs from "dayjs";
 import React, { useEffect } from "react";
+import { Form, Input, Button, Row, Col, DatePicker } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { Table, Thead, Tbody, Tr, Th, Td } from "react-super-responsive-table";
 import "react-super-responsive-table/dist/SuperResponsiveTableStyle.css";
 import { AppDispatch, RootState } from "../../store";
-import { setLoadingStatus, setCurrentPage } from "../../store/licensesSlice";
+import { setLoadingStatus, setCurrentPage, setQuery } from "../../store/licensesSlice";
 import { fetchAllLicenses } from "../../store/services/license";
 import AgreementPopup from "./AgreementPopup";
 import Downloads from "./Downloads";
 import { InfinitySpin } from "react-loader-spinner";
 import ReactPaginate from "react-paginate";
 import { resetRedirect } from "../../store/cartSlice";
+import { isEmpty } from "lodash";
 
 const LicenseList = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => state.auth);
-  const { licenses, loading, totalRecords, currentPage, limit } = useSelector(
+  const { licenses, loading, totalRecords, currentPage, limit, query } = useSelector(
     (state: RootState) => state.licenses
   );
 
@@ -40,6 +43,7 @@ const LicenseList = () => {
       dispatch(setLoadingStatus(true));
       dispatch(
         fetchAllLicenses({
+          query: query,
           page: event.selected + 1,
           limit: limit
         })
@@ -48,15 +52,84 @@ const LicenseList = () => {
     }
   };
 
+  const disabledDate = (current: dayjs.Dayjs) => {
+    return current && current > dayjs().endOf('day');
+  };
+
+  const handleSearch = (values) => {
+    let query: { [key: string]: any } = {};
+    const trackIDSearch = values.search ? (isNaN(parseInt(values.search)) ? values.search : parseInt(values.search)) : 0;
+    if (values.search) {
+      query.$or = [
+        { 'items.trackInfo.id': trackIDSearch },
+        { 'items.trackInfo.title': { $regex: values.search, $options: 'i' } }
+      ]
+    }
+    if (values.startDate && values.endDate) {
+      query.createdAt = { $gte: values.startDate.startOf('day').toISOString(), $lte: values.endDate.endOf('day').toISOString() };
+    } else if (values.startDate) {
+      query.createdAt = { $gte: values.startDate.startOf('day').toISOString() };
+    } else if (values.endDate) {
+      query.createdAt = { $lte: values.endDate.endOf('day').toISOString() };
+    }
+
+    dispatch(setQuery(query))
+    dispatch(setLoadingStatus(true));
+    dispatch(
+      fetchAllLicenses({
+        query: query,
+        page: 1,
+        limit: limit
+      })
+    );
+  };
+
   return (
     <>
+      <Form
+        layout="inline"
+        onFinish={handleSearch}
+        style={{ marginBottom: "20px" }}
+      >
+        <Row gutter={16}>
+          <Col xs={24} sm={8} md={6} className="mb-3" >
+            <Form.Item name="search">
+              <Input placeholder="Search by track id, title or working title" />
+            </Form.Item>
+          </Col>
+          <Col xs={24} sm={6} md={4} className="mb-3">
+            <Form.Item name="startDate">
+              <DatePicker
+                placeholder="Start Purchase Date"
+                disabledDate={disabledDate}
+                style={{ width: '100%', height: '38px', borderColor: 'rgba(0, 0, 0, 0.88)', borderRadius: '40px' }}
+              />
+            </Form.Item>
+          </Col>
+          <Col xs={24} sm={6} md={4} className="mb-3">
+            <Form.Item name="endDate">
+              <DatePicker
+                placeholder="End Purchase Date"
+                disabledDate={disabledDate}
+                style={{ width: '100%', height: '38px', borderColor: 'rgba(0, 0, 0, 0.88)', borderRadius: '40px' }}
+              />
+            </Form.Item>
+          </Col>
+          <Col xs={24} sm={4} md={3} style={{ textAlign: 'right' }} className="mb-3" >
+            <Form.Item>
+              <Button className="w-100" type="primary" htmlType="submit" loading={loading} >
+                Search
+              </Button>
+            </Form.Item>
+          </Col>
+        </Row>
+      </Form>
       <Table>
         <Thead>
           <Tr className="licenseTableHead">
             <Th>Title</Th>
             <Th>Work Title</Th>
             <Th>License Agreement</Th>
-            {/* <Th>Purchase Receipt</Th> */}
             <Th>Purchase Date</Th>
             <Th className="text-center">Download</Th>
           </Tr>

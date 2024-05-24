@@ -47,6 +47,7 @@ export interface ILicenses {
   currentPage: number;
   limit: number;
   downloadLicense?: ILicense;
+  query?: any
 }
 
 const initialState = {
@@ -67,6 +68,9 @@ const storesSlice = createSlice({
     },
     setCurrentPage(state, action: PayloadAction<number>) {
       state.currentPage = action.payload;
+    },
+    setQuery(state, action: PayloadAction<any>) {
+      state.query = action.payload;
     },
     emptyLicense(state) {
       state.license = [];
@@ -97,5 +101,5 @@ const storesSlice = createSlice({
   },
 });
 
-export const { setLoadingStatus, emptyLicense, setCurrentPage } = storesSlice.actions;
+export const { setLoadingStatus, emptyLicense, setCurrentPage, setQuery } = storesSlice.actions;
 export default storesSlice.reducer;
