@@ -21,6 +21,7 @@ const LicenseList = () => {
   const { licenses, loading, totalRecords, currentPage, limit, query } = useSelector(
     (state: RootState) => state.licenses
   );
+  const [form] = Form.useForm();
 
   useEffect(() => {
     dispatch(resetRedirect());
@@ -84,20 +85,36 @@ const LicenseList = () => {
     );
   };
 
+  const handleClear = () => {
+
+    dispatch(setQuery({}));
+    dispatch(setLoadingStatus(true));
+    dispatch(
+      fetchAllLicenses({
+        query: {},
+        page: 1,
+        limit: limit
+      })
+    ).then(() => {
+      form.resetFields();
+    });
+  };
+
   return (
     <>
       <Form
+        form={form}
         layout="inline"
         onFinish={handleSearch}
         style={{ marginBottom: "20px" }}
       >
         <Row gutter={16}>
-          <Col xs={24} sm={8} md={6} className="mb-3" >
+          <Col xs={24} sm={24} md={8} lg={6} className="mb-3" >
             <Form.Item name="search">
               <Input placeholder="Search by track id, title or working title" />
             </Form.Item>
           </Col>
-          <Col xs={24} sm={6} md={4} className="mb-3">
+          <Col xs={24} sm={12} md={8} lg={5} className="mb-3">
             <Form.Item name="startDate">
               <DatePicker
                 placeholder="Start Purchase Date"
@@ -106,7 +123,7 @@ const LicenseList = () => {
               />
             </Form.Item>
           </Col>
-          <Col xs={24} sm={6} md={4} className="mb-3">
+          <Col xs={24} sm={12} md={8} lg={5} className="mb-3">
             <Form.Item name="endDate">
               <DatePicker
                 placeholder="End Purchase Date"
@@ -115,7 +132,14 @@ const LicenseList = () => {
               />
             </Form.Item>
           </Col>
-          <Col xs={24} sm={4} md={3} style={{ textAlign: 'right' }} className="mb-3" >
+          <Col xs={6} sm={6} md={6} lg={3} style={{ textAlign: 'right' }} className="mb-3" >
+            <Form.Item>
+              <Button onClick={handleClear} className="w-100" type="primary" loading={loading} style={{ backgroundColor: 'rgba(0, 0, 0, 0.88)', color: '#fff' }} >
+                Clear
+              </Button>
+            </Form.Item>
+          </Col>
+          <Col xs={18} sm={18} md={18} lg={5} style={{ textAlign: 'right' }} className="mb-3" >
             <Form.Item>
               <Button className="w-100" type="primary" htmlType="submit" loading={loading} >
                 Search
