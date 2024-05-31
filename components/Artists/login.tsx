@@ -4,7 +4,7 @@ import { Modal } from "react-bootstrap"
 import { Alert, Row, Col, Button, Form, Input } from 'antd'
 import login from "../../styles/Login.module.scss"
 import { AppDispatch, RootState } from '../../store'
-import { signIn } from '../../store/services/auth';
+import { forget, signIn } from '../../store/services/auth';
 import { setLoadingStatus } from '../../store/authSlice'
 import { useRouter } from 'next/router'
 import Image from "next/image";
@@ -46,7 +46,6 @@ const LogIn = ({ changeForm }: IProps) => {
 
   const onForgetFinish = (values: any) => {
     dispatch(setLoadingStatus(true))
-    //@ts-ignore
     dispatch(forget({
       email: values.email
     }))
