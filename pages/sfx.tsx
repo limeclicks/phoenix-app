@@ -15,6 +15,7 @@ import Filters from "../components/SearchTracks/Filters";
 import SearchTrack from "../components/SearchTracks/SearchTrack";
 import SortBy from "../components/Search/SortBy";
 import PerPage from "../components/Search/PerPage";
+import MusicJourney from "../components/SearchTracks/MusicJourney";
 import { Skeleton } from "antd";
 
 const AltVersionTrack = dynamic(
@@ -99,15 +100,17 @@ const SFX: NextPage = () => {
 
       <div className="generalContent">
         <div className="fixed-container">
+          <MusicJourney />
+
           <h1 className="searchedMusic">Search SFX</h1>
           <br />
           <Filters />
           <br />
           {!loading && tracks.length !== 0 && (
             <>
-              <Row style={{ marginBottom: "25px" }}>
+              <Row style={{ marginBottom: "25px", marginTop: "1rem" }}>
                 <Col lg={9}>
-                  <h2 className="totalTracking">SFX ({tracksRecords})</h2>
+                  <h2 className="totalTracking">SFX <span className="grey-text">({tracksRecords})</span></h2>
                 </Col>
                 <Col className="featuringTrack" lg={3}>
                   <SortBy />

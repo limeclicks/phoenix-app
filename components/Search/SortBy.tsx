@@ -77,7 +77,7 @@ const SortBy = () => {
 
   return (
     <div className='d-flex align-items-center justify-content-center'>
-      <label style={{ marginRight: '5px' }} >Sort By:</label>
+      <label>Sort By</label>
       <Select
         className='react-select-container'
         classNamePrefix='react-select'

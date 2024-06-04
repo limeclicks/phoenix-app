@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Image from 'next/image';
 import { Alert, Button, Upload, Modal } from "antd";
 import { RcFile, UploadProps } from "antd/es/upload";
 import { cloneDeep, findIndex } from "lodash";
@@ -9,6 +10,7 @@ import { updateQuery } from "../../store/searchSlice";
 import { fetchTracks } from "../../store/services/track";
 import { uploadUserSearch } from "../../store/services/uploader";
 import { setStatus } from "../../store/authSlice";
+import UploadIcon from "../../images/redesign/upload.svg";
 
 const UploadTrack = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -76,6 +78,11 @@ const UploadTrack = () => {
             onClick={showModal}
           >
             Upload Track
+            <Image
+              src={UploadIcon}
+              width={32}
+              alt="upload"
+            />
           </Button>
           <Modal
             title="Load A Track To Find Similar Songs"

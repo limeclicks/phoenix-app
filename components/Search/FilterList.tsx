@@ -52,7 +52,7 @@ const FilterList = ({ type, list }: ICountProps) => {
       {list.map((item: IMapping) => {
         return <Dropdown className={`subs-dropdown ${(search.query.length > 0 && isActive(item)) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" key={item.value} >
           <Button onClick={(e) => searchTracks(item)} size='sm' className={`filter-btn filter-item`}>
-            {`${item.key} (${ search.isSFX ? item.SFXcount : item.count })`}
+            {item.key} <span>({search.isSFX ? item.SFXcount : item.count})</span>
           </Button>
           {(item && item.meta && item.meta.length > 0) &&
             <>
@@ -61,7 +61,8 @@ const FilterList = ({ type, list }: ICountProps) => {
                 {item.meta.map((sub) => {
                   return <>
                     {(sub.count || sub.SFXcount || 0) > 0 && <Dropdown.Item onClick={(e) => searchSubTracks(sub, item)} key={`${sub.key}-${sub.key}`}
-                      className={(search.query.length > 0 && isSubActive(sub, `sub${capitalize(item.type)}`)) ? 'sub-item-active' : ''} dangerouslySetInnerHTML={{ __html: `${sub.key} (${sub.count || sub.SFXcount || 0})` }} >
+                      className={(search.query.length > 0 && isSubActive(sub, `sub${capitalize(item.type)}`)) ? 'sub-item-active' : ''}>
+                        <span dangerouslySetInnerHTML={{ __html: `${sub.key} <span class="white-text">(${sub.count || sub.SFXcount || 0})</span>` }} />
                     </Dropdown.Item>}
                   </>
                 })}

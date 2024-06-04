@@ -21,7 +21,7 @@ const TrackIcons = ({ track }: ITrackProps) => {
 
   return (
     <>
-      <div className="rowParticipant controls">
+      <div className="rowParticipant controls track-icons">
         {!isSFX && <SimilarSearch track={track} />}
         <DownloadIcon track={track} />
         <AddToPlaylist track={track} />
