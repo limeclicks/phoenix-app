@@ -17,7 +17,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
       overlay={
         <Popover className="poper">
           <Popover.Body>
-            <Row style={{ width: "350px" }}>
+            <Row>
               <Col xs={4}>
                 <span className="trackPoper">Track ID</span>
               </Col>
@@ -25,7 +25,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
                 <p className="trackPara">{track.id}</p>
               </Col>
             </Row>
-            <Row style={{ width: "350px" }}>
+            <Row>
               <Col xs={4}>
                 <span className="trackPoper">Artist</span>
               </Col>
@@ -34,7 +34,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
               </Col>
             </Row>
             {track.genres.length > 0 && (
-              <Row style={{ width: "350px" }}>
+              <Row>
                 <Col xs={4}>
                   <span className="trackPoper">Genres</span>
                 </Col>
@@ -50,7 +50,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
               </Row>
             )}
             {track.themes.length > 0 && (
-              <Row style={{ width: "350px" }}>
+              <Row>
                 <Col xs={4}>
                   <span className="trackPoper">Themes</span>
                 </Col>
@@ -66,7 +66,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
               </Row>
             )}
             {track.moods.length > 0 && (
-              <Row style={{ width: "350px" }}>
+              <Row>
                 <Col xs={4}>
                   <span className="trackPoper">Moods</span>
                 </Col>
@@ -82,7 +82,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
               </Row>
             )}
             {!isEmpty(track.musicalKey) && (
-              <Row style={{ width: "350px" }}>
+              <Row>
                 <Col xs={4}>
                   <span className="trackPoper">Key</span>
                 </Col>
@@ -93,7 +93,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
             )}
 
             {track.instruments.length > 0 && (
-              <Row style={{ width: "350px" }}>
+              <Row>
                 <Col xs={4}>
                   <span className="trackPoper">Instruments</span>
                 </Col>
@@ -112,7 +112,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
         </Popover>
       }
     >
-      <a>
+      <a>    
         <IoIosInformationCircleOutline
           size={28}
           style={{

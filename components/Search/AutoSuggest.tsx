@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import Image from 'next/image';
 import { Audio } from "react-loader-spinner";
 import { useSelector, useDispatch } from "react-redux";
 import { Row, Col } from "react-bootstrap";
@@ -28,6 +29,7 @@ import {
 import { fetchExtraMappings } from "../../store/services/mappings";
 import { fetchTracks } from "../../store/services/track";
 import UploadTrack from "./UploadTrack";
+import SearchIcon from "../../images/redesign/ai-search.svg";
 
 const AutoSuggest = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -142,7 +144,7 @@ const AutoSuggest = () => {
   return (
     <div className="auto-suggest-drop-down">
       <Row style={{ border: "none" }}>
-        <Col md={10} sm={12} xs={12} className="p-0">
+        <Col xl={9} lg={8} md={7} sm={12} xs={12} className="p-0">
           <DebounceInput
             minLength={2}
             debounceTimeout={300}
@@ -189,7 +191,7 @@ const AutoSuggest = () => {
             </div>
           )}
         </Col>
-        <Col md={2} sm={12} xs={12} className="p-0 mob-flex-center">
+        <Col xl={3} lg={4} md={5} sm={12} xs={12} className="p-0 mob-flex-center">
           <Button
             type="primary"
             className="txt-search-btn"
@@ -197,6 +199,11 @@ const AutoSuggest = () => {
             loading={tLoading}
           >
             Search
+            <Image
+              src={SearchIcon}
+              width={32}
+              alt="search"
+            />
           </Button>
           {!isSFX && <UploadTrack />}
         </Col>

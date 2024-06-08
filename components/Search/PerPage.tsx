@@ -34,8 +34,8 @@ const PerPage = () => {
   };
 
   return (
-    <div className='d-flex align-items-center justify-content-center'>
-      <label style={{ marginRight: '5px' }} >Per Page:</label>
+    <div className='d-flex align-items-center justify-content-center per-page-count'>
+      <label style={{ marginRight: '5px' }} >Per Page</label>
       <Select
         className='react-select-container'
         classNamePrefix='react-select'

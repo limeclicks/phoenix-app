@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import Image from 'next/image';
 import { useDispatch, useSelector } from "react-redux";
 import { Button } from "react-bootstrap";
 import { HiChevronDown, HiChevronUp } from "react-icons/hi";
@@ -12,6 +13,7 @@ import DurationTempo from "./DurationTempo";
 import Settings from "./Settings";
 import CurrentSearch from "../Search/CurrentSearch";
 import AutoSuggest from "../Search/AutoSuggest";
+import ToggleIcon from "../../images/redesign/toggle-icon.svg";
 
 const Filters = () => {
   const dispatch = useDispatch();
@@ -76,6 +78,14 @@ const Filters = () => {
     <>
       <AutoSuggest />
       <div className="filterBar brandWall">
+        <span>
+          <Image
+            className="toggle-icon"
+            src={ToggleIcon}
+            width={35}
+            alt="toggle"
+          />
+        </span>
         {filters.map((filter) => {
           return (
             <Button
@@ -102,7 +112,6 @@ const Filters = () => {
           options()
         )}
       </div>
-      <br />
       <CurrentSearch />
     </>
   );

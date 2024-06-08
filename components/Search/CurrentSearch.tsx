@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import Image from 'next/image';
 import { capitalize, cloneDeep, findIndex, isEmpty } from "lodash";
-import { IoMdCloseCircle } from "react-icons/io";
+import CloseIcon from "../../images/redesign/close-icon.svg";
 import { RootState } from "../../store";
 import { IMapping, ISearch } from "../../store/searchSlice";
 import { updateQuery } from "../../store/searchSlice";
@@ -52,11 +53,11 @@ const CurrentSearch = () => {
   return (
     <>
       {search.query.length > 0 && (
-        <div className="brandWall" style={{ position: "relative" }}>
+        <div className="brandWall radius-top" style={{ position: "relative" }}>
           {search.query.map((filterItem: IMapping) => {
             return (
               <>
-                <h6 className="headding-badge-pill">
+                <h6 className="heading-badge-pill">
                   <span
                     className="badge badge-pill badge-primary"
                     onClick={(e) => removeFilter(filterItem)}
@@ -66,7 +67,11 @@ const CurrentSearch = () => {
                       ? `${capitalize(filterItem.parent)} : ${filterItem.key}`
                       : filterItem.key}
                     <span className="pill-badge-close">
-                      <IoMdCloseCircle size={20} color="#313438" />
+                      <Image
+                        src={CloseIcon}
+                        width={20}
+                        alt="close"
+                      />
                     </span>
                   </span>
                 </h6>
@@ -74,7 +79,7 @@ const CurrentSearch = () => {
             );
           })}
           <div className="clear-all-filters">
-            <h5 className="headding-badge-pill" onClick={(e) => clearAll()}>
+            <h5 className="heading-badge-pill" onClick={(e) => clearAll()}>
               <span className="badge badge-pill clear-all-pill">Clear All</span>
             </h5>
           </div>

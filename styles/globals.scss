@@ -313,8 +313,36 @@ ol {
 /************** Wall *************/
 .brandWall {
   background-color: $extraLightGrey;
-  border: 1px solid $nav-link;
+  border: 7px solid $charcoal-color;
+  border-radius: 10px;
   padding: 13px 22px;
+  
+  &.radius-top {
+    margin-top: -20px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  .subs-dropdown {
+    padding: 5px 8px 0 8px;
+    
+    & .dropdown-menu {
+      background-color: $dropdown-bg;
+      border-radius: 5px;
+      border-top-left-radius: 0;
+      top: -0.4rem !important;
+      border: 3px solid $white;
+      padding: 0;
+      z-index: 1;
+      padding: 1rem;
+
+      & span {
+        .white-text {
+          color: $white;
+        }
+      }
+    }
+  }
 }
 
 /************** Form Component ************/
@@ -1110,33 +1138,41 @@ footer {
 /******************* React Select *******************/
 
 .react-select-container {
-  width: 80%;
+  width: 65%;
+  margin-left: 10px;
 
   input {
     box-shadow: none;
   }
 
   .react-select__control {
-    height: 50px;
-    border-radius: 100px;
-    border: solid 1px $headerColor;
+    height: 60px;
+    border-radius: 10px;
+    border: 7px solid #CCCCCC;
     background-color: white;
-    padding: 0px 23px;
+    padding: 0px 15px;
     font-size: 16px;
+    box-shadow: none;
 
-    &.react-select__control--is-focused {
-      border-color: $green-light;
+    &:hover {
+      border-color: #CCCCCC !important;
     }
 
-    box-shadow: none;
+    // &.react-select__control--is-focused {
+    //   border-color: $green-light;
+    // }
 
     .react-select__value-container {
       height: 100%;
       padding-left: 0;
 
-      .react-select__placeholder {
-        color: $headerColor;
+      & div {
+        color: $text-grey;
       }
+
+      // .react-select__placeholder {
+      //   color: $headerColor;
+      // }
 
       .react-select__multi-value {
         background-color: $darkGrey;
@@ -1160,10 +1196,9 @@ footer {
     }
 
     .react-select__indicators {
-      background: url("../images/icon-arrow-down.svg") no-repeat right center;
+      // background: url("../images/icon-arrow-down.svg") no-repeat right center;
 
-      .react-select__indicator-separator,
-      .react-select__indicator svg {
+      .react-select__indicator-separator {
         display: none;
       }
     }
@@ -1175,7 +1210,7 @@ footer {
 
   .invalid {
     .react-select__control {
-      border-color: $red;
+      border-color: #CCCCCC;
     }
   }
 }
@@ -1882,6 +1917,13 @@ hr {
 /******************* Filter bar *****************/
 .filterBar {
   position: relative;
+  // border-bottom-left-radius: 0;
+  // border-bottom-right-radius: 0;
+  // border-bottom: none;
+
+  .toggle-icon {
+    margin: 0 10px;
+  }
 
   .dropdown {
     .dropdown-toggle {
@@ -1916,13 +1958,12 @@ hr {
     }
 
     .dropdown-menu {
-      background-color: $darkGrey;
-      border-radius: 12px;
-      top: -3px !important;
-      border: 1px solid $darkGrey;
-      border-top: 0;
-      padding: 0;
-      overflow: hidden;
+      // background-color: $darkGrey;
+      // border-radius: 10px;
+      // top: -5px !important;
+      // border: 3px solid $white;
+      // padding: 0;
+      // overflow: hidden;
       // transform: translate(0px, 53px) !important;
 
       .filterWrapper {
@@ -2050,9 +2091,15 @@ hr {
     &:active,
     &.show {
       .dropdown-toggle {
-        background-color: $darkGrey;
-        border-color: $darkGrey;
+        // background-color: $darkGrey;
+        // border-color: $darkGrey;
         color: $white;
+        border: 3px solid #ffffff;
+        border-bottom: none;
+        z-index: 2;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+        margin-left: 0.15rem;
 
         &:after {
           content: "";
@@ -2165,6 +2212,7 @@ hr {
 
   &.brandWall {
     padding: 0px;
+    margin-bottom: 10px;
   }
 }
 
@@ -2566,11 +2614,24 @@ hr {
 
 .totalTracking {
   font-size: 26px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.23;
   letter-spacing: -0.65px;
   color: #1a1c1d;
   margin-bottom: 0;
+  padding-top: 15px;
+  
+  .grey-text {
+    color: $text-grey;
+  };
+}
+
+.featuringTrack {
+  label {
+    margin-right: 5px;
+    font-size: 26px;
+    font-weight: 500;
+  }
 }
 
 .searchedMusic {
@@ -5575,8 +5636,43 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /******************** General Content ******************/
 .generalContent {
-  padding-block: 100px;
+  padding-block: 50px;
   color: $headerColor;
+
+  .musical-journey {
+    background-image: url(../images/journey.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 440px;
+    border-radius: 15px;
+    box-shadow:-10px 10px 30px rgba(0, 0, 0, 0.4);
+    padding: 6rem 4rem;
+    margin-bottom: 4rem;
+
+    & h1 {
+      color: $green-light;
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    & p {
+      color: $white;
+      font-size: 18px;
+      padding-top: 1rem;
+      padding-right: 4rem;
+
+      & .bands-text {
+        font-weight: 600;
+      }
+
+      & .ai-text {
+        color: $green-light;
+        font-weight: 600;
+      }
+    }
+  }
 
   /**** Note! (gC stands for General Content) ****/
   .gCHeading {
@@ -5608,8 +5704,8 @@ input[type="number"]::-webkit-outer-spin-button {
     }
 
     a {
-      color: #3b5998;
-      text-decoration: underline;
+      color: $clr-black;
+      // text-decoration: underline;
     }
   }
 
@@ -5945,6 +6041,53 @@ input[type="number"]::-webkit-outer-spin-button {
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
+    }
+  }
+}
+
+/**************** sarah hunt page ***************/
+
+.sarah-hunt-memory {
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .text-main {
+    padding: 4rem 10rem 0 10rem;
+
+    .separator {
+      border: 3px solid #EEEEEE;
+      border-radius: 5px;
+      margin: 3rem 0;
+    }
+
+    .right-padding {
+      padding-right: 2rem;
+    }
+
+    .left-padding {
+      padding-left: 2rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    .list-area {
+      list-style: unset;
+    }
+
+    ol {
+      list-style: auto;
+      font-size: 16px;
+    }
+
+    .info-bottom {
+      border-radius: 10px;
+      background-color: #EEEEEE;
+      padding: 3rem 12rem;
+      margin-top: 2rem;
     }
   }
 }
@@ -6955,6 +7098,24 @@ input[type="number"]::-webkit-outer-spin-button {
           }
         }
       }
+    }
+  }
+
+  .sarah-hunt-memory {
+    .text-main {
+      padding: 4rem 1rem 0 1rem;
+    }
+
+    .right-padding {
+      padding-right: 0 !important;
+    }
+
+    .left-padding {
+      padding-left: 0 !important;
+    }
+
+    .info-bottom {
+      padding: 3rem 3rem !important;
     }
   }
 }
@@ -8004,6 +8165,17 @@ input[type="number"]::-webkit-outer-spin-button {
       transform: translate3d(0, 32px, 0px) !important;
     }
   }
+
+  .musical-journey {
+    padding: 4rem 2rem !important;
+    & h1 {
+      font-size: 26px !important;
+    }
+
+    & p {
+      font-size: 16px !important;
+    }
+  }
 }
 
 .welcome-modal {
@@ -8062,6 +8234,26 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
+/************** pageCount **************/
+
+.per-page-count {
+  label {
+    font-size: 16px;
+  }
+
+  .react-select__placeholder {
+    color: $clr-black;
+  }
+
+  .react-select-container {
+    width: 55%;
+
+    .react-select__control {
+      height: 50px;
+    }
+  }
+}
+
 ul.pagination {
   margin-block: 30px;
   @include flexbox;
@@ -8071,6 +8263,8 @@ ul.pagination {
 
   li {
     &.previous {
+      border-radius: 10px;
+      border: 7px solid #CCCCCC;
       a {
         border-radius: 4px;
         font-size: 0px;
@@ -8088,11 +8282,13 @@ ul.pagination {
 
       &.disabled {
         background-color: transparent !important;
+        border-radius: 10px;
+        border: 7px solid #CCCCCC;
 
         a {
           border-radius: 4px;
           font-size: 0px;
-          background: url(../images/rightChevron.svg) no-repeat center #ccc !important;
+          background: url(../images/rightChevron.svg) no-repeat center $white !important;
           background-size: 7px;
           transform: rotate(180deg);
         }
@@ -8100,6 +8296,8 @@ ul.pagination {
     }
 
     &.next {
+      border-radius: 10px;
+      border: 7px solid #CCCCCC;
       a {
         border-radius: 4px;
         font-size: 0px;
@@ -8120,23 +8318,25 @@ ul.pagination {
       @include align-items(center);
       justify-content: center;
       border-radius: 4px;
-      border: 1px solid $nav-link;
+      // border: 1px solid $nav-link;
       padding: 6px;
       width: 35px;
       height: 35px;
 
-      &:hover {
-        background-color: $green-light;
-        color: $headerColor;
-        border: 1px solid $green-light;
-      }
+      // &:hover {
+      //   background-color: $green-light;
+      //   color: $headerColor;
+      //   border: 1px solid $green-light;
+      // }
     }
 
     &.active {
       a {
-        background-color: $green-light;
+        // background-color: $green-light;
         color: $headerColor;
-        border: 1px solid $green-light;
+        border: 7px solid $green-light;
+        padding: 16px;
+        border-radius: 10px;
       }
     }
   }
@@ -8150,7 +8350,7 @@ ul.pagination {
 .filter-btn {
   background-color: transparent;
   border-color: transparent;
-  color: #6e7377;
+  color: $charcoal-color;
   padding: 13px 15px 11px;
   font-size: 16px;
   font-weight: 400;
@@ -8160,9 +8360,9 @@ ul.pagination {
   text-transform: capitalize;
 
   &:hover {
-    background-color: #313438;
-    border-color: #313438;
-    color: #fff;
+    background-color: $charcoal-color;
+    border-color: $charcoal-color;
+    color: $white;
   }
 
   &:active {
@@ -8173,21 +8373,29 @@ ul.pagination {
 }
 
 .filter-active-btn {
-  background-color: $darkGrey !important;
-  border-color: $darkGrey !important;
+  background-color: $charcoal-color !important;
+  border-color: $charcoal-color !important;
   color: #fff !important;
+
+  & svg path {
+    fill: $green-light;
+  }
 }
 
 .filter-items {
-  background-color: $darkGrey;
+  background-color: $charcoal-color;
   color: #fff;
-  padding: 5px 10px;
+  padding: 5px 10px 15px 10px;
 
   .filter-item {
     font-size: 14px;
-    padding: 5px 8px;
+    padding: 5px 0px;
     color: #fff;
     margin-bottom: 5px;
+
+    span {
+      color: $text-grey;
+    }
   }
 }
 
@@ -8234,26 +8442,23 @@ ul.pagination {
 
 .subs-dropdown {
   .dropdown-toggle-split {
-    padding: 0px 5px !important;
+    padding: 0px 3px !important;
     height: 27px !important;
     margin-top: 1px !important;
   }
 
   &:hover {
     .dropdown-toggle-split {
-      background: $middleGrey !important;
-      background: $green-light;
+      background: $charcoal-color;
     }
 
     .filter-item {
-      background-color: $green-light;
-      border-color: #313438;
-      color: #000;
+      color: $green-light;
     }
   }
 
   [aria-expanded="true"] {
-    background: $middleGrey !important;
+    background: $dropdown-bg !important;
   }
 
   .dropdown-menu {
@@ -8263,30 +8468,33 @@ ul.pagination {
 
     .dropdown-item {
       color: $white;
-      background-color: $middleGrey;
+      background-color: $dropdown-bg;
+      padding: 0.2rem 0;
 
       &:active {
-        color: $clr-black;
-        background-color: $green-light;
+        color: $green-light;
       }
     }
 
     .sub-item-active {
-      color: $clr-black;
-      background-color: $green-light;
+      span {
+        color: $green-light;
+        border-bottom: 2px solid $green-light;
+      }
     }
   }
 }
 
 .filter-item-active {
   .filter-item {
-    background-color: $green-light;
-    border-color: #313438;
-    color: #000;
+    border-bottom: 2px solid $green-light;
+    color: $green-light;
+    padding-left: 0;
+    padding-right: 0;
   }
 
-  .dropdown-toggle-split {
-    background: $green-light !important;
+  &.show .dropdown-toggle:after {
+    filter: invert(89%) sepia(24%) saturate(1367%) hue-rotate(12deg) brightness(95%) contrast(84%) !important;
   }
 }
 
@@ -8417,7 +8625,7 @@ ul.pagination {
   }
 }
 
-.headding-badge-pill {
+.heading-badge-pill {
   display: inline-block;
   margin-right: 5px;
   position: relative;
@@ -8425,14 +8633,21 @@ ul.pagination {
   margin-bottom: 0px;
 
   .badge-primary {
-    background-color: $green-light;
     color: $clr-black;
+    display: flex;
+    align-items: baseline;
+    font-weight: 400;
+    font-size: 14px;
   }
 
   .pill-badge-close {
     padding-left: 4px;
     position: relative;
     top: -2px;
+
+    img {
+      cursor: pointer;
+    }
   }
 }
 
@@ -8453,8 +8668,9 @@ ul.pagination {
 
   .clear-all-pill {
     cursor: pointer;
-    background: $middleGrey;
+    background: $dropdown-bg;
     color: $white;
+    padding: 0.4rem 0.8rem;
   }
 }
 
@@ -8472,21 +8688,23 @@ ul.pagination {
     margin-left: 8px;
 
     &:focus {
-      border-color: $green-light;
-      box-shadow: 0 0 0 0.25rem rgb(193 215 46 / 25%);
+      border-color: #696969;
+      box-shadow: 0 0 0 0.25rem rgba(222, 222, 222, 0.25);
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23C1D72E'/%3e%3c/svg%3e");
     }
 
     &:checked {
-      background-color: $headerColor;
-      border-color: $green-light;
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23C1D72E'/%3e%3c/svg%3e");
+      background-color: #696969;
+      border-color: #696969;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23ffffff'/%3e%3c/svg%3e");
+      // background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23C1D72E'/%3e%3c/svg%3e");
     }
   }
 }
 
 .form-check-input {
   clear: left;
+  cursor: pointer;
 }
 
 .form-switch.form-switch-sm {
@@ -8508,7 +8726,7 @@ ul.pagination {
 .form-switch.form-switch-md .form-check-input {
   height: 1.5rem;
   width: calc(2rem + 0.75rem);
-  border-radius: 3rem;
+  border-radius: 8px;
 }
 
 .form-switch.form-switch-lg {
@@ -8563,27 +8781,33 @@ ul.pagination {
     width: 100%;
     height: 35px;
     padding: 5px;
-    border-radius: 30px;
-    height: 45px;
+    border-radius: 10px;
+    height: 60px;
     font-size: 16px;
     font-weight: 400;
     line-height: 1.19;
     letter-spacing: -0.4px;
-    color: $middleGrey;
+    color: $charcoal-color;
     padding-inline: 20px 50px;
     padding-block: 10px 10px;
-    border: 1px solid $grey-border;
+    border: 7px solid $charcoal-color;
+    background-color: $white;
+    z-index: 1;
 
-    &:focus {
-      border: 1px solid $green-light !important;
-      box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
+    &::placeholder {
+      color: $charcoal-color;
     }
+    
+    // &:focus {
+    //   border: 1px solid $green-light !important;
+    //   box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
+    // }
 
-    &:focus-visible {
-      border: 1px solid $green-light !important;
-      box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
-      outline: none;
-    }
+    // &:focus-visible {
+    //   border: 1px solid $green-light !important;
+    //   box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
+    //   outline: none;
+    // }
   }
 
   .suggestion-loader {
@@ -8621,16 +8845,23 @@ ul.pagination {
     font-weight: 500;
     font-style: normal !important;
     font-size: 14px;
-    color: #1a1c1d;
-    height: 43px;
-    border-radius: 40px;
-    padding: 0px 28px;
+    color: $charcoal-color;
+    height: 60px;
+    border-radius: 10px;
+    border: 7px solid $charcoal-color;
+    background-color: $white;
+    padding: 0px 20px;
+    font-weight: 600;
+
+    &:hover {
+      color: $charcoal-color;
+      background-color: $white;
+    }
   }
 
   .txt-search-btn {
-    margin-left: -103px;
-    margin-top: 1px;
-    width: 102px;
+    margin-left: -19px;
+    z-index: 2;
   }
 
   .upload-track-btn {
@@ -9008,15 +9239,25 @@ ul.pagination {
 .poper {
   max-width: 100%;
   border-radius: 30px;
+  
+  & .row {
+    width: 320px;
+  }
+
+  & .popover-body {
+    background: #333333;
+    border-radius: 10px;
+  }
 }
 
 .trackPoper {
+  color: $text-grey;
   font-weight: 600;
   padding-left: 10px;
 }
 
 .trackPara {
-  color: #6e7377;
+  color: $white;
   padding-right: 10px;
 }
 
@@ -9081,6 +9322,7 @@ ul.pagination {
 
   .minTrackRow {
     background-color: $white;
+    align-items: center;
 
     .playButtonIcon {
       margin-left: 10px;
@@ -9089,6 +9331,7 @@ ul.pagination {
 }
 
 .wrap-txt {
+  display: block;
   width: 150px;
   white-space: nowrap;
   overflow: hidden;
@@ -9244,9 +9487,9 @@ ul.pagination {
   }
 }
 
-.upload-track-width {
-  width: 196px;
-}
+// .upload-track-width {
+//   width: 196px;
+// }
 
 .single-track-container {
   font-family: apertura, sans-serif !important;
