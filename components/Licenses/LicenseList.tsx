@@ -63,7 +63,8 @@ const LicenseList = () => {
     if (values.search) {
       query.$or = [
         { 'items.trackInfo.id': trackIDSearch },
-        { 'items.trackInfo.title': { $regex: values.search, $options: 'i' } }
+        { 'items.trackInfo.title': { $regex: values.search, $options: 'i' } },
+        { 'workingTitle': { $regex: values.search, $options: 'i' } }
       ]
     }
     if (values.startDate && values.endDate) {
