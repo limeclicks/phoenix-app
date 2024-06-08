@@ -100,7 +100,7 @@ const SFX: NextPage = () => {
 
       <div className="generalContent">
         <div className="fixed-container">
-          <MusicJourney />
+          {/* <MusicJourney /> */}
 
           <h1 className="searchedMusic">Search SFX</h1>
           <br />
