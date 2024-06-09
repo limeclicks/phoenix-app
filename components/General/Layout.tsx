@@ -27,7 +27,7 @@ const Layout = ({ children }) => {
     if (typeof window !== "undefined") {
       const hostname = window.location.hostname;
       const domainParts = hostname.split(".");
-      if (domainParts.length > 2 && (domainParts[0].toLowerCase() === 'portal') ) {
+      if (domainParts.length > 2 && ((domainParts[0].toLowerCase() === 'portal') || (domainParts[0].toLowerCase() === 'artists')) ) {
         dispatch(setIsPortal(true));
       }
     }
