@@ -1991,7 +1991,7 @@ hr {
           @include flexbox;
           @include align-items(center);
           a {
-            color: #ffff;
+            color: #000;
             &:hover {
               color: #313438;
             }
