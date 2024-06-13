@@ -198,7 +198,7 @@ const AutoSuggest = () => {
             onClick={(e) => triggerFreeSearch(freeSearch)}
             loading={tLoading}
           >
-            AI Search
+            Search
             <Image
               src={SearchIcon}
               width={32}
