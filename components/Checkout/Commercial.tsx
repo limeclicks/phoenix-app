@@ -34,32 +34,26 @@ const Commercial = () => {
       return (
         <div
           key={`commercial-${heading}`}
-          style={{
-            backgroundColor: "#F0F2F4",
-            padding: "20px 30px 08px 30px",
-            marginBottom: 5,
-            overflow: "hidden",
-            position: "relative",
-            width: "521px",
-            left: "-45px",
-          }}
+          className="plan-steps"
           onClick={() => dispatch(setCommercialOption(heading))}
         >
-          <p style={{ fontSize: 18, fontWeight: 600 }}>{heading}</p>
+          <p>{heading}</p>
         </div>
       );
     });
   };
   return (
     <div>
-      {renderHeadings()}
+      <div className="steps-selected-main">
+        {renderHeadings()}
+      </div>
       {commercialOption == "Commercial" && (
         <>
           <p
             style={{
-              fontSize: 24,
-              fontWeight: 400,
-              marginTop: 50,
+              fontSize: 16,
+              fontWeight: 600,
+              marginTop: 25,
               marginBottom: 25,
             }}
           >

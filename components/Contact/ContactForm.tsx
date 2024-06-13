@@ -4,6 +4,8 @@ import { ArrowRightOutlined } from "@ant-design/icons";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../store";
 import { createCustomQuote } from "../../store/services/contact";
+import Image from "next/image";
+import handIcon from "../../images/redesign/hand-icon.svg"
 
 const ContactForm: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -120,8 +122,15 @@ const ContactForm: React.FC = () => {
               onClick={() => setLoading(true) }
               // loading={loading}
             >
-              <span style={{ fontSize: 16, fontWeight: 500 }}>
-                Request Quote <ArrowRightOutlined style={{ fontSize: 14 }} />
+              <span>
+                <span>Request Quote</span>
+                <span>
+                  <Image
+                  src={handIcon}
+                  alt="handIcon"
+                  width={20}
+                    />
+                </span>
               </span>
             </Button>
           </Form.Item>

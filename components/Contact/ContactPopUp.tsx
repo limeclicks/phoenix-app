@@ -8,6 +8,8 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../store";
 import { setContactPopup } from "../../store/checkoutSlice";
 import { useDispatch } from "react-redux";
+import Image from "next/image";
+import customQuote from "../../images/redesign/custom-qoute.jpg"
 
 const ContactPopUp = () => {
   const dispatch = useDispatch();
@@ -24,8 +26,16 @@ const ContactPopUp = () => {
       keyboard={false}
       maskClosable={false}
     >
-      <Row>
-        <Col md={24}>
+      <Row className="custom-qoute-model">
+        <Col md={5}>
+          <div>
+            <Image
+            src={customQuote}
+            alt="customQuote"
+              />
+          </div>
+        </Col>
+        <Col md={7}>
           <CustomQoute />
         </Col>
       </Row>

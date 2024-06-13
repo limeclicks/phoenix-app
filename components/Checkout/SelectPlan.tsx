@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Col, Row } from "react-bootstrap";
+import Image from "next/image";
+import priceIcon from "../../images/redesign/price-plan-icon.svg"
 
 const SelectPlan = ({ price, name, value, isAnnual, onClick }) => {
   const [isHovering, setIsHovering] = useState(false);
@@ -14,31 +16,30 @@ const SelectPlan = ({ price, name, value, isAnnual, onClick }) => {
   return (
     <div
       style={{
-        border: "2px solid black",
-        borderRadius: 50,
-        padding: "8px 3px 5px 7px",
-        marginTop: 10,
-        width: "100%",
-        backgroundColor: isHovering ? "#C1D72E" : "white",
-        transition: "background-color 0.5s ease",
-        boxSizing: "border-box",
+        backgroundColor: isHovering ? "#E1EE8A" : "white",
       }}
       onMouseOver={handleMouseOver}
       onMouseOut={handleMouseOut}
       onClick={onClick}
+      className="price-plan-main"
     >
       <Row style={{ marginLeft: 5 }}>
-        <Col xs={6}>
-          <p style={{ fontSize: 14, margin: 0 }}>Select Plan</p>
-          <h4>{name}</h4>
-        </Col>
-        <Col xs={6}>
+        <Col xs={12}>
+          <div className="price-wrap-inner d-flex justify-content-between align-items-baseline">
+            <h4>{name}<p>Plan</p></h4>
+            <div>
+              <Image
+              src={priceIcon}
+              alt="closeIcon"
+              width={25}
+              />
+            </div>
+          </div>
           <h3 style={{ marginTop: 10, fontWeight: 600, width: "auto" }}>
             ${price}{" "}
             <span style={{ fontSize: 16, fontWeight: 400 }}>/{value}{ isAnnual && '*' } </span>
           </h3>
         </Col>
-        {/* <Col md={1}></Col> */}
       </Row>
     </div>
   );

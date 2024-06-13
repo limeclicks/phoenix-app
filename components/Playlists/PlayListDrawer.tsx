@@ -10,7 +10,7 @@ import {
   RadioChangeEvent,
   Form,
 } from "antd";
-import { FaTrashAlt } from "react-icons/fa";
+import Image from "next/image";
 import { cloneDeep, filter, findIndex, uniqBy } from "lodash";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { AppDispatch, RootState } from "../../store";
@@ -24,6 +24,7 @@ import { my, showExisting, update } from "../../store/services/playlist";
 import NewOrEditForm from "./NewOrEditForm";
 import TrackPlay from "../SearchTracks/TrackPlay";
 import TrackInfo from "../SearchTracks/TrackInfo";
+import closeIcon from "../../images/redesign/close-red-icon.svg"
 
 const PlayListDrawer = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -130,8 +131,9 @@ const PlayListDrawer = () => {
       // @ts-ignore
       open={drawer}
       mask={false}
+      className="custom-drawer"
     >
-      <div style={{ textAlign: "center", marginBottom: "10px" }}>
+      <div style={{ textAlign: "center", marginBottom: "15px" }}>
         <Radio.Group
           // @ts-ignore
           options={options}
@@ -140,6 +142,7 @@ const PlayListDrawer = () => {
           optionType="button"
           buttonStyle="solid"
           size="large"
+          className="options-buttons"
         />
       </div>
 
@@ -235,12 +238,15 @@ const PlayListDrawer = () => {
                           <TrackInfo track={track} />
                         </Col>
                         <Col span={3} style={{ paddingTop: "4px" }}>
-                          <FaTrashAlt
-                            color="darkred"
-                            size={22}
-                            onClick={() => removeItem(track.id)}
-                            style={{ cursor: "pointer" }}
-                          />
+                          <span>
+                            <Image
+                              src={closeIcon}
+                              alt="closeIcon"
+                              width={24}
+                              onClick={() => removeItem(track.id)}
+                              style={{ cursor: "pointer" }}
+                            />
+                          </span>
                         </Col>
                       </Row>
                     </li>

@@ -6092,6 +6092,314 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
+/**************** Right Drawer ***************/
+
+.custom-drawer {
+  .ant-form-item-label > label {
+    font-size: 16px;
+  }
+
+  .ant-drawer-header {
+    background-color: $dropdown-bg;
+
+    .ant-drawer-header-title {
+      justify-content: space-between;
+      flex-direction: row-reverse;
+
+      .anticon-close {
+        border: 2px solid white;
+        border-radius: 50%;
+        padding: 2px;
+        & svg {
+          path {
+            fill: $white !important;
+          }
+        }
+      }
+    }
+
+    .ant-drawer-title {
+      font-size: 16px;
+      color: $white;
+      flex: unset;
+    }
+  }
+
+  .options-buttons {
+    background: $dropdown-bg;
+    border-radius: 10px;
+
+    .ant-radio-group-solid {
+      background: $dropdown-bg;
+      border-radius: 10px;
+    }
+    
+    .ant-radio-button-wrapper {
+      color: $white;
+      background: $dropdown-bg;
+      font-weight: 500;
+      padding-top: 1px;
+      border: none;
+      border-radius: 10px;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .ant-radio-button-wrapper-checked {
+      background: $green-light;
+      span {
+        color: $clr-black;
+      }
+    }
+  }
+
+  .ant-input-affix-wrapper, .ant-select {
+    border: 7px solid #CCCCCC;
+    border-radius: 10px;
+    height: 50px;
+
+    &:hover {
+      border-inline-end-width: -1px !important;
+      border-color: #CCCCCC;
+      border-right: 7px solid #CCCCCC;
+    }
+  }
+
+  .ant-select {
+    .ant-select-selector {
+      border: none;
+      height: 35px !important;
+    }
+
+    .ant-select-selection-placeholder {
+      color: $text-grey;
+    }
+
+    .ant-select-arrow {
+      & svg path {
+        fill: $text-grey
+      }
+    }
+  }
+
+  .ant-form-item-control-input-content {
+    .ant-btn {
+      border-radius: 10px;
+      border: 7px solid;
+      height: 50px;
+      font-weight: 600;
+      font-size: 16px;
+
+      &:hover {
+        color: $clr-black;
+        border-color: $clr-black;
+        background-color: $green-light;
+      }
+
+      &[disabled] {
+        &:hover {
+          color: #d9d9d9;
+          border-color: #d9d9d9 !important;
+          background-color: $white;
+        }
+      }
+    }
+  }
+
+  .artistName {
+    & svg:first-of-type {
+      margin-right: 5px;
+
+      & path {
+        fill: $text-grey;
+      }
+    }
+  }
+
+  .ant-upload.ant-upload-select {
+    border: 4px dashed $text-grey !important;
+    margin-left: 12px;
+    width: 130px !important;
+    height: 130px !important;
+  }
+
+  .ant-upload-list-item-container {
+    width: 130px !important;
+    height: 130px !important;
+  }
+
+  label[title="Thumbnail"] {
+    padding-left: 35px;
+    padding-top: 15px;
+  }
+
+  label[title="Banner"] {
+    padding-left: 50px;
+    padding-top: 15px;
+  }
+
+  .ant-upload-list-item-done {
+    margin-left: 25px !important;
+  }
+
+  // pricing plan drawer styles
+  
+  .ant-drawer-body {
+    & h2 {
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    & p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .plan-options {
+      border: 7px solid #CCCCCC;
+      border-radius: 10px;
+      padding: 15px 25px;
+
+      .flex-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 7px solid #CCCCCC;
+        margin-bottom: 10px;
+
+        & h5 {
+          font-weight: 600;
+        }
+
+        button {
+          background: transparent;
+        }
+
+        & p {
+          font-size: 16px;
+          margin: 0;
+        }
+      }
+
+      &:hover {
+        border-color: $dropdown-bg;
+        background-color: #E1EE8A;
+
+        .flex-item {
+          border-color: $dropdown-bg;
+        }
+      } 
+    }
+
+    .steps-selected-main {
+      border: 7px solid $dropdown-bg;
+      border-bottom: none;
+      border-radius: 10px;
+
+      .plan-steps {
+        padding: 15px 25px;
+        border-bottom: 7px solid $dropdown-bg;
+
+        p {
+          font-size: 16px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .ant-card-bordered {
+    border: none;
+  }
+
+  .unlimited-songs {
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .toggleButton {
+    width: 100%;
+    background: $dropdown-bg;
+    border-radius: 10px;
+    border: none;
+  }
+
+  .movingBtn {
+    width: 50%;
+    margin-left: 0px;
+
+    &::after {
+      border-radius: 10px;
+    }
+  }
+
+  .price-plan-main {
+    border: 7px solid #CCCCCC;
+    border-radius: 10px;
+    padding: "15px 25px";
+    margin-top: 15px;
+    margin-bottom: 15px;
+    width: 100%;
+    transition: background-color 0.5s ease;
+    box-sizing: border-box;
+    cursor: "pointer";
+
+    .price-wrap-inner {
+      border-bottom: 7px solid $dropdown-bg;
+
+      h4 {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 18px;
+        margin: 0;
+  
+        p {
+          margin: 0px;
+          font-weight: 600;
+          color: $text-grey;
+        }
+      }
+    }
+  }
+
+  .ant-modal-content {
+    padding: 0;
+  }
+
+  .custom-qoute-model {
+    img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ant-form-item-control-input {
+      border: 7px solid #EEEEEE;
+      border-radius: 10px;
+
+      & .ant-input-affix-wrapper , .ant-select-selection-search, textarea {
+        border: none;
+      }
+    }
+
+    input, textarea {
+      &::placeholder {
+        color: $text-grey;
+      }
+    }
+
+    .ant-modal-close-x {
+      .anticon {
+        border: 2px solid $text-grey;
+        border-radius: 50%;
+        padding: 3px;
+      }
+    }
+  }
+}
+
 /******************** Keyframe **************/
 
 @-webkit-keyframes fade-in {
@@ -8860,8 +9168,9 @@ ul.pagination {
   }
 
   .txt-search-btn {
-    margin-left: -19px;
+    margin-left: -15px;
     z-index: 2;
+    width: 149px;
   }
 
   .upload-track-btn {
@@ -9482,6 +9791,7 @@ ul.pagination {
 
 .upload-track-search {
   margin-left: 10px;
+  width: 166px;
   .ant-upload-list-item-container {
     display: none;
   }

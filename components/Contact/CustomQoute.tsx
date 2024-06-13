@@ -8,8 +8,8 @@ const CustomQoute = () => {
   const { done } = useSelector((state: RootState) => state.notification);
 
   return (
-    <div style={{ padding: "30px 20px" }}>
-      <h3 style={{ fontWeight: 400, marginBottom: 30 }}>
+    <div style={{ padding: "40px 20px 30px 10px" }}>
+      <h3 style={{ fontWeight: 600, marginBottom: 20, fontSize: 18 }}>
         Request Custom Quote
       </h3>
       { done ?

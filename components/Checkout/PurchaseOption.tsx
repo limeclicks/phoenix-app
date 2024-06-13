@@ -52,22 +52,17 @@ const PurchaseOption = ({ type }) => {
     <div>
       <Spin spinning={isLoading}>
         <Card
-          style={{
-            marginTop: 15,
-            borderRadius: 30,
-            boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
-          }}
         >
-          <h5 className="text-center" style={{ fontWeight: 600 }}>
+          <h5 className="unlimited-songs text-center">
             Unlimited Songs
           </h5>
           <p
             className="text-center"
             style={{
-              fontSize: 14,
-              fontWeight: 100,
-              color: "#6e7377",
-              margin: 0,
+              fontSize: 24,
+              fontWeight: 600,
+              color: "#999999",
+              marginBottom: 20,
             }}
           >
             Subscription
@@ -78,7 +73,7 @@ const PurchaseOption = ({ type }) => {
           >
             Billing Frequency
           </p>
-          <div className="text-center">
+          <div className="text-center options-buttons">
             <div className="toggleButton">
               <input
                 id="toggle-on"

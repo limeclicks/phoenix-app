@@ -60,9 +60,9 @@ const CheckoutDrawer = () => {
   ];
   const header = (
     <>
-      <h4 style={{ paddingLeft: 5, margin: 0 }}>
+      <h5 style={{ paddingLeft: 5, margin: 0 }}>
         {currentTrack?.title?.toUpperCase()}
-      </h4>
+      </h5>
       <p style={{ paddingLeft: 5, fontWeight: 400, margin: 0 }}>
         {currentTrack?.artist}
       </p>
@@ -77,14 +77,15 @@ const CheckoutDrawer = () => {
       onClose={onClose}
       open={drawer}
       mask={false}
+      className="custom-drawer"
       width={isMobile ? "100%" : "520px"}
     >
       <div style={{ margin: "0px 20px 10px 20px" }}>
-        <h2>Choose Your Plan </h2>
+        <h2>Choose Your Plan: </h2>
 
         {!optionSelected && (
-          <div style={{ marginTop: 30 }}>
-            <p style={{ fontSize: 23, width: "100%" }}>
+          <div>
+            <p>
               {" "}
               What type of content are you creating?
             </p>

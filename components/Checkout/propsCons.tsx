@@ -1,6 +1,7 @@
-import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Divider } from "antd";
+import Image from "next/image";
 import { Col, Row } from "react-bootstrap";
+import prosIcon from "../../images/redesign/pros-icon.svg"
+import closeIcon from "../../images/redesign/close-red-icon.svg"
 
 const ProsCons = () => {
   const pros = [
@@ -19,25 +20,30 @@ const ProsCons = () => {
   return (
     <>
       <Row style={{ margin: 0, marginTop: 20, padding: 0, width: "100%" }}>
-        <Col md={6}>
+        <Col md={12}>
           <p style={{ fontSize: 14, fontWeight: 600 }}>
             {" "}
             What it&#39;s good for{" "}
           </p>
           {pros.map((pro) => (
             <Row
-              style={{ fontSize: 12, margin: 0, padding: 0, width: "100%" }}
+              style={{ fontSize: 14, margin: 0, padding: 0, width: "100%" }}
               key={`pro-${pro}`}
             >
-              <Col xs={2}>
-                <CheckOutlined style={{ color: "green" }} />{" "}
+              <Col xs={1}>
+                <span>
+                  <Image
+                    src={prosIcon}
+                    alt="prosIcon"
+                    width={20}
+                  />
+                </span>
               </Col>
-              <Col xs={10}>{pro}</Col>
-              <Divider style={{ marginBottom: 10 }} />
+              <Col xs={11}>{pro}</Col>
             </Row>
           ))}
         </Col>
-        <Col md={6}>
+        <Col md={12} className="mt-3">
           {" "}
           <p style={{ fontSize: 14, fontWeight: 600 }}>
             {" "}
@@ -45,14 +51,19 @@ const ProsCons = () => {
           </p>
           {cons.map((con) => (
             <Row
-              style={{ fontSize: 12, margin: 0, padding: 0 }}
+              style={{ fontSize: 14, margin: 0, padding: 0 }}
               key={`con-${con}`}
             >
-              <Col xs={2}>
-                <CloseOutlined style={{ color: "red" }} />{" "}
+              <Col xs={1}>
+                <span>
+                  <Image
+                    src={closeIcon}
+                    alt="closeIcon"
+                    width={20}
+                  />
+                </span>
               </Col>
-              <Col xs={10}>{con}</Col>
-              <Divider style={{ marginBottom: 10 }} />
+              <Col xs={11}>{con}</Col>
             </Row>
           ))}
         </Col>
