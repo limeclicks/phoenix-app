@@ -108,9 +108,9 @@ const Details: NextPage = () => {
               style={
                 current.banner
                   ? {
-                      background: `linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.30)), url(${current.banner})`,
-                      backgroundSize: "cover",
-                    }
+                    background: `linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.30)), url(${current.banner})`,
+                    backgroundSize: "cover",
+                  }
                   : {}
               }
             >
@@ -204,7 +204,7 @@ const Details: NextPage = () => {
                   </div>
                 </div>
 
-                <div className={playlist.playlistOptions}>
+                {/* <div className={playlist.playlistOptions}>
                   <div className={playlist.activeOption}>
                     <span><FaSearch size={20} /></span>
                     <h5>Tracks</h5>
@@ -220,7 +220,7 @@ const Details: NextPage = () => {
                     <h5>Sound Design</h5>
                     <span className={playlist.arrowDown}></span>
                   </div>
-                </div>
+                </div> */}
               </div>
             </section>
             {canEdit && <EditPlaylistDraw />}
