@@ -313,7 +313,7 @@ ol {
 /************** Wall *************/
 .brandWall {
   background-color: $extraLightGrey;
-  border: 7px solid $charcoal-color;
+  border: 4px solid $charcoal-color;
   border-radius: 10px;
   padding: 13px 22px;
   
@@ -1148,7 +1148,7 @@ footer {
   .react-select__control {
     height: 60px;
     border-radius: 10px;
-    border: 7px solid #CCCCCC;
+    border: 4px solid #CCCCCC;
     background-color: white;
     padding: 0px 15px;
     font-size: 16px;
@@ -1991,7 +1991,7 @@ hr {
           @include flexbox;
           @include align-items(center);
           a {
-            color: #ffff;
+            color: #000;
             &:hover {
               color: #313438;
             }
@@ -8572,7 +8572,7 @@ ul.pagination {
   li {
     &.previous {
       border-radius: 10px;
-      border: 7px solid #CCCCCC;
+      border: 4px solid #CCCCCC;
       a {
         border-radius: 4px;
         font-size: 0px;
@@ -8591,7 +8591,7 @@ ul.pagination {
       &.disabled {
         background-color: transparent !important;
         border-radius: 10px;
-        border: 7px solid #CCCCCC;
+        border: 4px solid #CCCCCC;
 
         a {
           border-radius: 4px;
@@ -8605,7 +8605,7 @@ ul.pagination {
 
     &.next {
       border-radius: 10px;
-      border: 7px solid #CCCCCC;
+      border: 4px solid #CCCCCC;
       a {
         border-radius: 4px;
         font-size: 0px;
@@ -9098,7 +9098,7 @@ ul.pagination {
     color: $charcoal-color;
     padding-inline: 20px 50px;
     padding-block: 10px 10px;
-    border: 7px solid $charcoal-color;
+    border: 4px solid $charcoal-color;
     background-color: $white;
     z-index: 1;
 
@@ -9156,7 +9156,7 @@ ul.pagination {
     color: $charcoal-color;
     height: 60px;
     border-radius: 10px;
-    border: 7px solid $charcoal-color;
+    border: 4px solid $charcoal-color;
     background-color: $white;
     padding: 0px 20px;
     font-weight: 600;
