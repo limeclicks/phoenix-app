@@ -67,20 +67,6 @@ const About: NextPage = () => {
             <div className="staffItem">
               <div className="staffImg">
                 <Image
-                  src={sarah}
-                  alt="About Us"
-                  className="staffItemImg"
-                ></Image>
-              </div>
-              <div className="staffBio">
-                <p className="name">Sarah Hunt</p>
-                <p className="designation">VP Music &amp; Operations</p>
-              </div>
-            </div>
-
-            <div className="staffItem">
-              <div className="staffImg">
-                <Image
                   src={bryan}
                   alt="About Us"
                   className="staffItemImg"
@@ -251,23 +237,7 @@ const About: NextPage = () => {
                 </p>
               </div>
             </div>
-
-            <div className="staffItem">
-              <div className="staffImg">
-                <Image
-                  src={fplaceholder}
-                  alt="About Us"
-                  className="staffItemImg"
-                ></Image>
-              </div>
-              <div className="staffBio">
-                <p className="name">Iqra Arshad</p>
-                <p className="designation">
-                Project Administrator<br />
-                </p>
-              </div>
-            </div>            
-
+        
           </div>
         </div>
       </div>
