@@ -15,6 +15,7 @@ import {
 } from "../../../store/services/artist";
 import ConditionallyRender from "../../General/ConditionallyRender";
 import { useRouter } from "next/router";
+import { compact } from "lodash";
 
 interface DataType {
   name: string;
@@ -35,24 +36,26 @@ const CollaboratorsTable: React.FC = () => {
 
   useEffect(() => {
     if (user?.collaborators && user?.collaborators.length > 0) {
-      const collaborators = user.collaborators.map((c) => {
-        const { collaborator, invite }: { collaborator: any; invite: any } = c;
-        console.log("collaborator", collaborator);
-        console.log("Invite", invite);
-        return {
-          _id: collaborator?._id,
-          name: collaborator?.firstName + " " + collaborator?.lastName,
-          pro: invite?.pro,
-          cpi: invite?.cpi,
-          status: invite?.status,
-          permissions: collaborator?.canModify ? "read, write" : "read",
-          inviteId: invite?._id,
-          type: collaborator?.type,
-          otherType: collaborator?.otherType
-        };
+      const collaborators = user.collaborators.map((c: any) => {
+        if (!c.collaborator.self) {
+          const { collaborator, invite }: { collaborator: any; invite: any } = c;
+          console.log("collaborator", collaborator);
+          console.log("Invite", invite);
+          return {
+            _id: collaborator?._id,
+            name: collaborator?.firstName + " " + collaborator?.lastName,
+            pro: invite?.pro,
+            cpi: invite?.cpi,
+            status: invite?.status,
+            permissions: collaborator?.canModify ? "read, write" : "read",
+            inviteId: invite?._id,
+            type: collaborator?.type,
+            otherType: collaborator?.otherType
+          };
+        }
       });
 
-      setData(collaborators);
+      setData(compact(collaborators));
     }
   }, [user?.collaborators]);
 
@@ -149,7 +152,7 @@ const CollaboratorsTable: React.FC = () => {
     dispatch(deleteCollaborator(id));
   };
 
-  const cancel = () => {};
+  const cancel = () => { };
 
   return (
     <>
