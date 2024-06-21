@@ -15,9 +15,6 @@ const Search = ({ searchQuery, setSearchQuery, performSearch }) => {
         placeholder="Search playlists by title"
         onChange={(e) => setSearchQuery(e.target.value)}
         value={searchQuery}
-        style={{
-          backgroundColor: "rgb(49, 52, 56)",
-        }}
       />
       <Button
         variant="default"

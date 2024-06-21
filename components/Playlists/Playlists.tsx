@@ -18,6 +18,7 @@ import Image from "next/image";
 import playlistStyles from "../../styles/playlist.module.scss";
 import Search from "./Search";
 import GirdListToggle from "./GirdListToggle";
+import ToggleIcon from "../../images/redesign/toggle-icon.svg";
 
 const Playlists = () => {
   const router = useRouter();
@@ -165,6 +166,11 @@ const Playlists = () => {
                   <div className="col-sm-12 col-md-6">
                     <div className="filterBar mt-4">
                       <br />
+                      <Image
+                        src={ToggleIcon}
+                        width={35}
+                        alt="toggle"
+                      />
                       <Link href="/playlists/list/all" className="parents-menu-a">
                         All playlists
                       </Link>
@@ -280,14 +286,14 @@ const Playlists = () => {
       </div>
 
       {filterPlaylists.length > 0 ? (
-        <div style={{ backgroundColor: "#1a1c1d" }}>
+        <div>
           {router.query.subtype !== "my" && (
             <section
               className="moodSlider playlistsMoodSlider bg-none"
               style={{ backgroundColor: "#1a1c1d"}}
             >
               <div className="testimonialContainer">
-                <div className="fixed-container">
+                <div className="fixed-container arrow-position">
                   <h2 className="featuredPlay">Featured Playlists</h2>
                   <Carousel
                     breakPoints={responsive}
@@ -340,9 +346,9 @@ const Playlists = () => {
               <div className="fixed-container">
                 {router.query.subtype !== "my" && (
                   <div
-                    style={{ display: "flex", justifyContent: "space-between" }}
+                    style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
                   >
-                    <h2 className="featuredPlay pt-4">All Playlists</h2>
+                    <h2 className="color-green-light featuredPlay pt-4">All Playlists</h2>
                     <GirdListToggle
                       value={viewType}
                       onChange={handleViewChange}
@@ -361,7 +367,7 @@ const Playlists = () => {
                             href={`/playlist/${router.query.subtype}/${playlist._id}`}
                             className="tileOverlay"
                           >
-                            <div class="moodSlide">
+                            <div className="moodSlide">
                               {playlist.thumbnail && (
                                 <img
                                   src={playlist.thumbnail}
@@ -414,7 +420,7 @@ const Playlists = () => {
                                   }}
                                 />
                               )}
-                              <div style={{ fontSize: 20, marginLeft: 20 }}>
+                              <div style={{ fontSize: 20, marginLeft: 20, color: "black" }}>
                                 {playlist.title}
                               </div>
                             </div>
