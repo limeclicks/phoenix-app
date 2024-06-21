@@ -98,8 +98,10 @@ const BulkUpload = () => {
 
     // Extract title from the uploaded WAV file
     const metadata = await mm.parseBlob(file);
-    const title = metadata.common.title;
-
+    let title = metadata.common.title;
+    if (isEmpty(title)) {
+      title = file.name.replace('.wav', '');
+    }
     // Create track
     createTrack(title as string, uploaded as string);
   };

@@ -82,8 +82,8 @@ const PaymentInfo = ({ activeTab }) => {
           buttonStyle="solid"
           size="large"
         >
-          <Radio.Button value={true}>US Citizen</Radio.Button>
-          <Radio.Button value={false}>International</Radio.Button>
+          <Radio.Button value={true}>USA Payments</Radio.Button>
+          <Radio.Button value={false}>International Payments</Radio.Button>
         </Radio.Group>
       </div>
 

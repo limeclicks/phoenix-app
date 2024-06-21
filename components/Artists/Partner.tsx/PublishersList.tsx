@@ -15,13 +15,14 @@ interface DataType {
   _id: string;
   email: string;
   pro: string;
+  self?: boolean;
 }
 
 const PublishersTable: React.FC = () => {
   const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
-  const data: any = user?.publishers ? user?.publishers : [];
+  const data: DataType[] = user?.publishers ? user.publishers.filter((publisher: DataType) => !publisher.self) : [];
 
   const handleUpdate = (id: string) => {
     dispatch(setPublisherUpdateId(id));
