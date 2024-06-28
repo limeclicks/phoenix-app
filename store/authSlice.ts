@@ -180,6 +180,11 @@ const authSlice = createSlice({
       state.loading = false;
     });
 
+    builder.addCase(signUp.rejected, (state, action: PayloadAction<any>) => {
+      state.error = 'Email already taken!';
+      state.loading = false;
+    });
+
     builder.addCase(registerArtist.fulfilled, (state, action: PayloadAction<any>) => {
       if (action.payload.message) {
         state.error = action.payload.message;
