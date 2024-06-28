@@ -48,7 +48,7 @@ const Agreement = () => {
       pagebreak: {mode: 'css'}
     })
     .from(element)
-    .save('your-file-name.pdf');
+    .save('contract.pdf');
   }
 
     return (
