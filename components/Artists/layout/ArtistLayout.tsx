@@ -60,7 +60,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   const items = [
     { label: "Agreement", path: "/artists/agreement" },
     { label: "Artist", path: "/artists/profile" },
-    { label: "Partner", path: "/artists/partner" },
+    { label: "Writers & Publishers", path: "/artists/partner" },
     { label: "Music", path: "/artists/music" },
     { label: "FAQs", path: "/artists/faqs" },
   ].map((text, index) => ({
