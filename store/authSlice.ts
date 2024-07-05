@@ -169,7 +169,7 @@ const authSlice = createSlice({
       state.user!.artistStep = action.payload;
     },
     updateSelfWriteModal(state, action) {
-      state.user!.artistStep = action.payload;
+      state.selfWriteModal = action.payload;
     }
   },
   extraReducers: (builder) => {

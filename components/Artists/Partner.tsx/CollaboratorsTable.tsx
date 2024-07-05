@@ -14,6 +14,7 @@ import {
   sendfollowUpEmail
 } from "../../../store/services/artist";
 import ConditionallyRender from "../../General/ConditionallyRender";
+import { updateSelfWriteModal } from "../../../store/authSlice";
 import { useRouter } from "next/router";
 import { compact } from "lodash";
 
@@ -112,7 +113,7 @@ const CollaboratorsTable: React.FC = () => {
       render: (_, record) => (
         <Space size="middle">
           {
-            (record._id === user?._id) ? <Button size="small">Update PRO/IPI INFO</Button> :
+            (record._id === user?._id) ? <Button size="small" onClick={() => dispatch(updateSelfWriteModal(true))} >Update PRO/IPI INFO</Button> :
               <ConditionallyRender condition={record.status === "pending"}>
                 <Button
                   disabled={collaborator ? !collaborator?.invite?.canModify : false}

@@ -10,6 +10,7 @@ import AddCollaboratorModal from './AddCollaboratorModal';
 import AddPublisherModal from './AddPublisherModal';
 import CollaboratorsTable from './CollaboratorsTable';
 import PublishersTable from './PublishersList';
+import SelfWriterModal from './SelfWriterModal';
 
 
 const Partner = () => {
@@ -62,6 +63,7 @@ const Partner = () => {
       </div>
       <AddCollaboratorModal />
       <AddPublisherModal />
+      <SelfWriterModal />
     </div>
   );
 };

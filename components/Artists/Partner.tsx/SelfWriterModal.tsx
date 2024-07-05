@@ -108,36 +108,6 @@ const SelfWriterModal = () => {
           </Form.Item>
         </ConditionallyRender>
         <Form.Item
-          name="type"
-          label="Type"
-          // help="Note: If you are not registered with PRO. Please select NS from the dropdown (no society)"
-          rules={[
-            {
-              required: true,
-              message: "Type is required"
-            }
-          ]}
-          initialValue={"writer"}
-          hasFeedback
-        >
-          <Select options={types} />
-        </Form.Item>
-        <ConditionallyRender condition={typeField === "other"}>
-          <Form.Item
-            name="otherType"
-            rules={[
-              {
-                required: true,
-                message: "Type is required"
-              }
-            ]}
-            label={`Other`}
-            hasFeedback
-          >
-            <Input placeholder={`Enter Type`} />
-          </Form.Item>
-        </ConditionallyRender>
-        <Form.Item
           name="hasDifferentName"
           valuePropName="checked"
           className="mt-3"
