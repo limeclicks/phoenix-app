@@ -10,6 +10,7 @@ import { setStatus } from "../../../store/authSlice";
 import { fetchProfile } from "../../../store/services/auth";
 import { AiOutlineUserSwitch } from "react-icons/ai";
 import { switchArtist } from "../../../store/services/artist";
+import { setNotification } from "../../../store/notificationSlice";
 
 const { Content, Sider } = Layout;
 const { Option } = Select;
@@ -51,7 +52,23 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   useEffect(() => {
     if (user?.firstName) {
       const artistStep = user?.artistStep ? user.artistStep : 0;
-      if (step > artistStep && step !== 4) {
+      if ((router.route === '/artists/music' || router.route.includes('/artists/tracks')) && user.collaborators) {
+        const hasProWriter = user.collaborators.some((collaborator: any) => {
+          return collaborator.collaborator.type === "writer" && collaborator.collaborator.pro && collaborator.collaborator.pro.trim() !== "";
+        });
+        if (!hasProWriter) {
+          router.push(redirects[artistStep]);
+          dispatch(
+            setNotification({
+              message: "One Writer with PRO Required!",
+              description:
+                "Please add one writer with PRO details.",
+              type: "error"
+            })
+          );
+        }
+      }
+      else if (step > artistStep && step !== 4) {
         router.push(redirects[artistStep]);
       }
     }
@@ -90,8 +107,8 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   }, []);
 
   const handleSwitchArtist = () => {
-      // @ts-ignore
-    dispatch(switchArtist({onSuccess: handleSuccess})
+    // @ts-ignore
+    dispatch(switchArtist({ onSuccess: handleSuccess })
     );
   };
 
