@@ -104,6 +104,7 @@ interface IUser {
   musicAlbums: IMusicAlbum[];
   artistName?: string;
   loginAsCollaborator?: boolean;
+  isExclusiveArtist?: boolean;
 }
 
 interface IAuth {

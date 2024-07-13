@@ -99,7 +99,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         haveLyrics: !!+values?.haveLyrics
       };
       console.log("body:::::", body);
-      
+
       // @ts-ignore
       dispatch(saveTrackAsync(body))
         .then((response) => {
@@ -107,7 +107,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
           // @ts-ignore
           dispatch(fetchAlbumTrack(albumId));
         })
-        .catch((error) => {});
+        .catch((error) => { });
       form.resetFields();
     });
   };
@@ -170,7 +170,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
   const calculateTotal = (prefix) => {
     const type = (prefix === "collaboratorPercentage_") ? 'collaborators' : 'publishers';
     const ids = form.getFieldValue(type);
-    if( !isEmpty(ids) ){
+    if (!isEmpty(ids)) {
       return ids.reduce((total, id) => {
         const value = form.getFieldValue(`${prefix}${id}`) || 0;
         return total + value;
@@ -238,10 +238,10 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         <div style={{ width: "100%", paddingTop: 10 }}>
           <Row>
             <Col span={12} style={{ textAlign: "left" }} >
-            <Button
+              <Button
                 disabled={loading || uploadingInProgress}
                 loading={loading || uploadingInProgress}
-                onClick={ () => handleSubmit(true)}
+                onClick={() => handleSubmit(true)}
                 type="primary"
                 style={{
                   backgroundColor: 'lightgrey'
@@ -328,9 +328,8 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
           <Row key={id} gutter={24} align={"middle"} className="mx-0 mb-4">
             <Col span={12} style={{ maxHeight: 32 }}>
               <label>
-                {`Percentage for ${
-                  collaboratorOptions?.find((c) => c.value === id)?.label
-                }`}
+                {`Percentage for ${collaboratorOptions?.find((c) => c.value === id)?.label
+                  }`}
               </label>
             </Col>
             <Col span={12} style={{ maxHeight: 32 }}>
@@ -363,25 +362,26 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         ))}
 
         {/* Publishers Selection */}
-        <Form.Item
-          name="publishers"
-          label="Select Publishers"
-        >
-          <Select
-            mode="multiple"
-            options={publisherOptions}
-            onChange={handlePublisherChange}
-          />
-        </Form.Item>
-
+        {
+          (user && user.isExclusiveArtist) ? <></> :
+            <Form.Item
+              name="publishers"
+              label="Select Publishers"
+            >
+              <Select
+                mode="multiple"
+                options={publisherOptions}
+                onChange={handlePublisherChange}
+              />
+            </Form.Item>
+        }
         {/* Dynamically Generated Publisher Percentage Inputs */}
         {publishers.map((id) => (
           <Row key={id} gutter={24} align={"middle"} className="mx-0 mb-4">
             <Col span={12} style={{ maxHeight: 32 }}>
               <label>
-                {`Percentage for ${
-                  publisherOptions?.find((p) => p.value === id)?.label
-                }`}
+                {`Percentage for ${publisherOptions?.find((p) => p.value === id)?.label
+                  }`}
               </label>
             </Col>
             <Col span={12} style={{ maxHeight: 32 }}>
