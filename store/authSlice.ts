@@ -121,7 +121,8 @@ interface IAuth {
   profileRedirect: number;
   collaborator?: ICollaborator;
   artistList?: Array<any>,
-  selfWriteModal: boolean
+  selfWriteModal: boolean,
+  selfPublisherModal: boolean
 }
 
 const initialState = {
@@ -135,7 +136,8 @@ const initialState = {
   subsCancelPopup: false,
   currentStep: 0,
   profileRedirect: 0,
-  selfWriteModal: false
+  selfWriteModal: false,
+  selfPublisherModal: false
 } as IAuth;
 
 const authSlice = createSlice({
@@ -170,6 +172,9 @@ const authSlice = createSlice({
     },
     updateSelfWriteModal(state, action) {
       state.selfWriteModal = action.payload;
+    },
+    updateSelfPublisherModal(state, action) {
+      state.selfPublisherModal = action.payload;
     }
   },
   extraReducers: (builder) => {
@@ -479,6 +484,7 @@ export const {
   setSubsCancelPopupStatus,
   setCurrentStep,
   updateArtistStep,
-  updateSelfWriteModal
+  updateSelfWriteModal,
+  updateSelfPublisherModal
 } = authSlice.actions;
 export default authSlice.reducer;

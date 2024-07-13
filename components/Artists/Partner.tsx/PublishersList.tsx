@@ -7,6 +7,8 @@ import { useDispatch } from 'react-redux';
 import { setPublisherUpdateId, setShowPublisherModal } from '../../../store/artistSlice';
 import { deleteCollaborator } from '../../../store/services/artist';
 import { ColumnsType } from 'antd/es/table';
+import { isEmpty } from 'lodash';
+import { updateSelfPublisherModal } from '../../../store/authSlice';
 
 interface DataType {
   publisherId: string;
@@ -22,7 +24,7 @@ const PublishersTable: React.FC = () => {
   const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
-  const data: DataType[] = user?.publishers ? user.publishers.filter((publisher: DataType) => !publisher.self) : [];
+  const data: DataType[] = user?.publishers ? user.publishers : [];
 
   const handleUpdate = (id: string) => {
     dispatch(setPublisherUpdateId(id));
@@ -42,7 +44,7 @@ const PublishersTable: React.FC = () => {
     {
       title: 'Name',
       key: 'name',
-      render: (_, record) => record.firstName + " "+ record.lastName
+      render: (_, record) => record.firstName + " " + record.lastName
     },
     {
       title: 'Email',
@@ -52,31 +54,15 @@ const PublishersTable: React.FC = () => {
     {
       title: 'PRO',
       key: 'pro',
-      render: (_, record) => record.pro
+      render: (_, record) => {
+        return isEmpty(record.pro) ? <Button size="small" onClick={() => dispatch(updateSelfPublisherModal(true))} >ADD PRO/IPI INFO</Button>: record.pro;
+
+      }
     },
-    // {
-    //   title: 'Action',
-    //   key: 'action',
-    //   render: (_, record) => (
-    //     <Space size="middle">
-    //       <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(record.publisherId)} icon={<EditOutlined />}></Button>
-    //       <Popconfirm
-    //         title="Delete this publisher"
-    //         description="Are you sure to delete this publisher?"
-    //         onConfirm={() => confirm(record.publisherId)}
-    //         onCancel={cancel}
-    //         okText="Yes"
-    //         cancelText="No"
-    //       >
-    //         <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} icon={<DeleteOutlined />}></Button>
-    //       </Popconfirm>
-    //     </Space>
-    //   ),
-    // },
   ];
 
   return (
-    <Table columns={columns} dataSource={data} scroll={{ x: true }}/>
+    <Table columns={columns} dataSource={data} scroll={{ x: true }} />
   );
 }
 

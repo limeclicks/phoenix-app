@@ -1,66 +1,45 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React from "react";
 import { Button, Checkbox, Form, Input, Modal, Select } from "antd";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
 import ConditionallyRender from "../../General/ConditionallyRender";
 import { useDispatch } from "react-redux";
-import {
-  setShowCollaboratorModal,
-  setUpdateId
-} from "../../../store/artistSlice";
 import proOptions from "../../../utils/pro.json";
+import { updateSelfPublisherModal } from "../../../store/authSlice";
 
-const SelfWriterModal = () => {
-  const { user, selfWriteModal, loading } = useSelector((state: RootState) => state.auth);
+const SelfPublisherPROModal = () => {
+  const { user, selfPublisherModal, loading } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   const [collaboratorForm] = Form.useForm();
   const proField = Form.useWatch("pro", collaboratorForm);
-  const typeField = Form.useWatch("type", collaboratorForm);
   const hasOtherName = Form.useWatch("hasDifferentName", collaboratorForm);
 
 
-  const onAddCollaborator = () => {
+  const updatePROInfo = () => {
 
   };
 
   const closeCollaboratorModal = () => {
-    dispatch(setShowCollaboratorModal(false));
+    dispatch(updateSelfPublisherModal(false));
     collaboratorForm.resetFields();
-    dispatch(setUpdateId(""));
   };
-
-  const types = [
-    { label: "Writer", value: "writer" },
-    { label: "Label", value: "label" },
-    { label: "Other", value: "other" }
-  ];
 
   return (
     <Modal
-      title="Add Collaborator"
-      open={selfWriteModal}
-      onOk={onAddCollaborator}
+      title="Add PRO/IPI INFO"
+      open={selfPublisherModal}
+      onOk={updatePROInfo}
       confirmLoading={false}
       onCancel={closeCollaboratorModal}
-      footer={
-        <div style={{ width: "100%", paddingTop: 10 }}>
-          <Button
-            onClick={closeCollaboratorModal}
-            type="text"
-            style={{ width: "45%" }}
-          >
-            Cancel
-          </Button>
-        </div>
-      }
+      footer={false}
     >
       <Form
         className="profile-form-vertical"
         name="add-collaborator-form"
         form={collaboratorForm}
         layout="vertical"
-        style={{ maxHeight: 550, overflow: "scroll" }}
+        style={{ maxHeight: 550 }}
       >
         <Form.Item
           name="pro"
@@ -147,4 +126,4 @@ const SelfWriterModal = () => {
   );
 };
 
-export default SelfWriterModal;
+export default SelfPublisherPROModal;

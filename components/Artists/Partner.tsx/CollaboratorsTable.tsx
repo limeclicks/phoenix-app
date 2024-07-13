@@ -113,7 +113,7 @@ const CollaboratorsTable: React.FC = () => {
       render: (_, record) => (
         <Space size="middle">
           {
-            (record._id === user?._id) ? <Button size="small" onClick={() => dispatch(updateSelfWriteModal(true))} >Update PRO/IPI INFO</Button> :
+            (record._id === user?._id) ? <Button size="small" onClick={() => dispatch(updateSelfWriteModal(true))} >ADD PRO/IPI INFO</Button> :
               <ConditionallyRender condition={record.status === "pending"}>
                 <Button
                   disabled={collaborator ? !collaborator?.invite?.canModify : false}

@@ -10,7 +10,8 @@ import AddCollaboratorModal from './AddCollaboratorModal';
 import AddPublisherModal from './AddPublisherModal';
 import CollaboratorsTable from './CollaboratorsTable';
 import PublishersTable from './PublishersList';
-import SelfWriterModal from './SelfWriterModal';
+import SelfWriterPROModal from './SelfWriterPROModal';
+import SelfPublisherPROModal from './SelfPublisherPROModal';
 
 
 const Partner = () => {
@@ -40,9 +41,9 @@ const Partner = () => {
 
       <div className='mb-5'>
         <div className={PartnerStyles.header}>
-          <h1>Collaborators</h1>
+          <h1>Writers</h1>
           <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openCollaboratorModal} type='primary'>
-            Add Collaborators
+            Add Writer
           </Button>
         </div>
         <Divider />
@@ -54,7 +55,7 @@ const Partner = () => {
       <div className={PartnerStyles.header}>
         <h1>Publishers</h1>
         <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openPublisherModal} type='primary'>
-          Add Publishers
+          Add Publisher
         </Button>
       </div>
       <Divider />
@@ -63,7 +64,8 @@ const Partner = () => {
       </div>
       <AddCollaboratorModal />
       <AddPublisherModal />
-      <SelfWriterModal />
+      <SelfPublisherPROModal />
+      <SelfWriterPROModal />
     </div>
   );
 };
