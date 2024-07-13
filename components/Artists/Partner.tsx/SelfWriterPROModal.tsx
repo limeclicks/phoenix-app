@@ -6,18 +6,23 @@ import ConditionallyRender from "../../General/ConditionallyRender";
 import { useDispatch } from "react-redux";
 import proOptions from "../../../utils/pro.json";
 import { updateSelfWriteModal } from "../../../store/authSlice";
+import { updateArtistProfile } from "../../../store/services/auth";
 
 const SelfWriterPROModal = () => {
   const { user, selfWriteModal, loading } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   const [collaboratorForm] = Form.useForm();
-  const proField = Form.useWatch("pro", collaboratorForm);
+  const proField = Form.useWatch("writerPRO", collaboratorForm);
   const hasOtherName = Form.useWatch("hasDifferentName", collaboratorForm);
 
 
-  const updatePROInfo = () => {
-
+  const updatePROInfo = (values: any) => {
+    //@ts-ignore
+    dispatch(updateArtistProfile({ user: values })).then(() => {
+      collaboratorForm.resetFields();
+      dispatch(updateSelfWriteModal(false));
+    })
   };
 
   const closeCollaboratorModal = () => {
@@ -29,7 +34,6 @@ const SelfWriterPROModal = () => {
     <Modal
       title="Add PRO/IPI INFO"
       open={selfWriteModal}
-      onOk={updatePROInfo}
       confirmLoading={false}
       onCancel={closeCollaboratorModal}
       footer={false}
@@ -40,9 +44,10 @@ const SelfWriterPROModal = () => {
         form={collaboratorForm}
         layout="vertical"
         style={{ maxHeight: 550 }}
+        onFinish={updatePROInfo}
       >
         <Form.Item
-          name="pro"
+          name="writerPRO"
           label="PRO"
           help="Note: If you are not registered with PRO. Please select NS from the dropdown (no society)"
           rules={[
@@ -58,7 +63,7 @@ const SelfWriterPROModal = () => {
         </Form.Item>
         <ConditionallyRender condition={proField === "Other"}>
           <Form.Item
-            name="pro_name"
+            name="writerPROOther"
             rules={[
               {
                 required: true,
@@ -73,7 +78,7 @@ const SelfWriterPROModal = () => {
         </ConditionallyRender>
         <ConditionallyRender condition={proField !== "NS (no society)"}>
           <Form.Item
-            name="cpi"
+            name="writerIPI"
             rules={[
               {
                 required: true,
@@ -106,7 +111,7 @@ const SelfWriterPROModal = () => {
         </Form.Item>
         {hasOtherName && (
           <Form.Item
-            name="otherName"
+            name="writerPRODDifferentName"
             rules={[
               {
                 required: true,
@@ -121,6 +126,9 @@ const SelfWriterPROModal = () => {
             />
           </Form.Item>
         )}
+        <Button type='primary' loading={loading} htmlType="submit" style={{ width: '100%' }} >
+          Save
+        </Button>
       </Form>
     </Modal>
   );

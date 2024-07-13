@@ -6,18 +6,23 @@ import ConditionallyRender from "../../General/ConditionallyRender";
 import { useDispatch } from "react-redux";
 import proOptions from "../../../utils/pro.json";
 import { updateSelfPublisherModal } from "../../../store/authSlice";
+import { updateArtistProfile } from "../../../store/services/auth";
 
 const SelfPublisherPROModal = () => {
   const { user, selfPublisherModal, loading } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   const [collaboratorForm] = Form.useForm();
-  const proField = Form.useWatch("pro", collaboratorForm);
+  const proField = Form.useWatch("publisherPRO", collaboratorForm);
   const hasOtherName = Form.useWatch("hasDifferentName", collaboratorForm);
 
 
-  const updatePROInfo = () => {
-
+  const updatePROInfo = (values: any) => {
+    //@ts-ignore
+    dispatch(updateArtistProfile({ user: values })).then(() => {
+      collaboratorForm.resetFields();
+      dispatch(updateSelfPublisherModal(false));
+    })
   };
 
   const closeCollaboratorModal = () => {
@@ -29,7 +34,6 @@ const SelfPublisherPROModal = () => {
     <Modal
       title="Add PRO/IPI INFO"
       open={selfPublisherModal}
-      onOk={updatePROInfo}
       confirmLoading={false}
       onCancel={closeCollaboratorModal}
       footer={false}
@@ -39,10 +43,11 @@ const SelfPublisherPROModal = () => {
         name="add-collaborator-form"
         form={collaboratorForm}
         layout="vertical"
+        onFinish={updatePROInfo}
         style={{ maxHeight: 550 }}
       >
         <Form.Item
-          name="pro"
+          name="publisherPRO"
           label="PRO"
           help="Note: If you are not registered with PRO. Please select NS from the dropdown (no society)"
           rules={[
@@ -58,7 +63,7 @@ const SelfPublisherPROModal = () => {
         </Form.Item>
         <ConditionallyRender condition={proField === "Other"}>
           <Form.Item
-            name="pro_name"
+            name="publisherPROOther"
             rules={[
               {
                 required: true,
@@ -73,7 +78,7 @@ const SelfPublisherPROModal = () => {
         </ConditionallyRender>
         <ConditionallyRender condition={proField !== "NS (no society)"}>
           <Form.Item
-            name="cpi"
+            name="publisherIPI"
             rules={[
               {
                 required: true,
@@ -106,7 +111,7 @@ const SelfPublisherPROModal = () => {
         </Form.Item>
         {hasOtherName && (
           <Form.Item
-            name="otherName"
+            name="publisherDifferentName"
             rules={[
               {
                 required: true,
@@ -121,6 +126,9 @@ const SelfPublisherPROModal = () => {
             />
           </Form.Item>
         )}
+        <Button type='primary' loading={loading} htmlType="submit" style={{ width: '100%' }} >
+          Save
+        </Button>
       </Form>
     </Modal>
   );
