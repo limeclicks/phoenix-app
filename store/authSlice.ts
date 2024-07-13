@@ -104,6 +104,7 @@ interface IUser {
   musicAlbums: IMusicAlbum[];
   artistName?: string;
   loginAsCollaborator?: boolean;
+  isExclusiveArtist?: boolean;
 }
 
 interface IAuth {
@@ -120,7 +121,9 @@ interface IAuth {
   currentStep: number;
   profileRedirect: number;
   collaborator?: ICollaborator;
-  artistList?: Array<any>
+  artistList?: Array<any>,
+  selfWriteModal: boolean,
+  selfPublisherModal: boolean
 }
 
 const initialState = {
@@ -133,7 +136,9 @@ const initialState = {
   redirect: false,
   subsCancelPopup: false,
   currentStep: 0,
-  profileRedirect: 0
+  profileRedirect: 0,
+  selfWriteModal: false,
+  selfPublisherModal: false
 } as IAuth;
 
 const authSlice = createSlice({
@@ -165,6 +170,12 @@ const authSlice = createSlice({
     },
     updateArtistStep(state, action) {
       state.user!.artistStep = action.payload;
+    },
+    updateSelfWriteModal(state, action) {
+      state.selfWriteModal = action.payload;
+    },
+    updateSelfPublisherModal(state, action) {
+      state.selfPublisherModal = action.payload;
     }
   },
   extraReducers: (builder) => {
@@ -473,6 +484,8 @@ export const {
   setRedirect,
   setSubsCancelPopupStatus,
   setCurrentStep,
-  updateArtistStep
+  updateArtistStep,
+  updateSelfWriteModal,
+  updateSelfPublisherModal
 } = authSlice.actions;
 export default authSlice.reducer;

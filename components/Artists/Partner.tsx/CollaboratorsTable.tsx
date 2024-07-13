@@ -14,8 +14,9 @@ import {
   sendfollowUpEmail
 } from "../../../store/services/artist";
 import ConditionallyRender from "../../General/ConditionallyRender";
+import { updateSelfWriteModal } from "../../../store/authSlice";
 import { useRouter } from "next/router";
-import { compact } from "lodash";
+import { compact, isEmpty } from "lodash";
 
 interface DataType {
   name: string;
@@ -25,33 +26,31 @@ interface DataType {
   _id: string;
   status: string;
   inviteId: string;
+  self?: boolean;
 }
 
 const CollaboratorsTable: React.FC = () => {
   const router = useRouter();
   const { user, collaborator } = useSelector((state: RootState) => state.auth);
-  const { sendingFollowUp } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
 
   useEffect(() => {
     if (user?.collaborators && user?.collaborators.length > 0) {
       const collaborators = user.collaborators.map((c: any) => {
-        if (!c.collaborator.self) {
-          const { collaborator, invite }: { collaborator: any; invite: any } = c;
-          console.log("collaborator", collaborator);
-          console.log("Invite", invite);
-          return {
-            _id: collaborator?._id,
-            name: collaborator?.firstName + " " + collaborator?.lastName,
-            pro: invite?.pro,
-            cpi: invite?.cpi,
-            status: invite?.status,
-            permissions: collaborator?.canModify ? "read, write" : "read",
-            inviteId: invite?._id,
-            type: collaborator?.type,
-            otherType: collaborator?.otherType
-          };
+        const { collaborator, invite }: { collaborator: any; invite: any } = c;
+        console.log("collaborator", collaborator);
+        console.log("Invite", invite);
+        return {
+          _id: collaborator?._id,
+          name: collaborator?.firstName + " " + collaborator?.lastName,
+          pro: (!isEmpty(collaborator.pro) ? collaborator.pro : invite?.pro),
+          cpi: (!isEmpty(collaborator.cpi) ? collaborator.cpi : invite?.cpi),
+          status: invite?.status,
+          permissions: collaborator?.canModify ? "read, write" : "read",
+          inviteId: invite?._id,
+          type: collaborator?.type,
+          otherType: collaborator?.otherType
         }
       });
 
@@ -81,9 +80,9 @@ const CollaboratorsTable: React.FC = () => {
       key: "age"
     },
     {
-      title: "Pro",
+      title: "PRO",
       dataIndex: "pro",
-      key: "address"
+      key: "pro",
     },
     {
       title: "IPI",
@@ -113,35 +112,38 @@ const CollaboratorsTable: React.FC = () => {
       key: "action",
       render: (_, record) => (
         <Space size="middle">
-          <ConditionallyRender condition={record.status === "pending"}>
-            <Button
-              disabled={collaborator ? !collaborator?.invite?.canModify : false}
-              onClick={() => followUpEmail(record.inviteId)}
-              icon={<MailOutlined />}
-              style={{ marginRight: '10px' }}
-            ></Button>
-            <Button
-              disabled={collaborator ? !collaborator?.invite?.canModify : false}
-              onClick={() => handleUpdate(record._id)}
-              icon={<EditOutlined />}
-              style={{ marginRight: '10px' }}
-            ></Button>
-            <Popconfirm
-              title="Delete this collaborator"
-              description="Are you sure to delete this collaborator?"
-              onConfirm={() => confirm(record._id)}
-              onCancel={cancel}
-              okText="Yes"
-              cancelText="No"
-            >
-              <Button
-                disabled={
-                  collaborator ? !collaborator?.invite?.canModify : false
-                }
-                icon={<DeleteOutlined />}
-              ></Button>
-            </Popconfirm>
-          </ConditionallyRender>
+          {
+            (record._id === user?._id) ? <Button size="small" onClick={() => dispatch(updateSelfWriteModal(true))} >ADD PRO/IPI INFO</Button> :
+              <ConditionallyRender condition={record.status === "pending"}>
+                <Button
+                  disabled={collaborator ? !collaborator?.invite?.canModify : false}
+                  onClick={() => followUpEmail(record.inviteId)}
+                  icon={<MailOutlined />}
+                  style={{ marginRight: '10px' }}
+                ></Button>
+                <Button
+                  disabled={collaborator ? !collaborator?.invite?.canModify : false}
+                  onClick={() => handleUpdate(record._id)}
+                  icon={<EditOutlined />}
+                  style={{ marginRight: '10px' }}
+                ></Button>
+                <Popconfirm
+                  title="Delete this collaborator"
+                  description="Are you sure to delete this collaborator?"
+                  onConfirm={() => confirm(record._id)}
+                  onCancel={cancel}
+                  okText="Yes"
+                  cancelText="No"
+                >
+                  <Button
+                    disabled={
+                      collaborator ? !collaborator?.invite?.canModify : false
+                    }
+                    icon={<DeleteOutlined />}
+                  ></Button>
+                </Popconfirm>
+              </ConditionallyRender>
+          }
         </Space>
       )
     }
