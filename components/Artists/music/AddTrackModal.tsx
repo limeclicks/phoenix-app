@@ -308,7 +308,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         {/* Collaborators Selection */}
         <Form.Item
           name="collaborators"
-          label="Select Collaborators"
+          label="Select Writer's"
           rules={[
             {
               required: true,

@@ -303,7 +303,7 @@ const EditTrackModal = ({ track }) => {
           {/* Collaborators Selection */}
           <Form.Item
             name="collaborators"
-            label="Select Collaborators"
+            label="Select Writer's"
             rules={[
               {
                 required: true,
