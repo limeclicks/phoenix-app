@@ -120,7 +120,7 @@ const playListSlice = createSlice({
       state.playlists = action.payload;
     });
     builder.addCase(update.fulfilled, (state, action: PayloadAction<any>) => {
-      if (state.current) {
+      if (state.current && (state.current._id === action.payload.data._id)) {
         if (state.current.title !== action.payload.data.title) {
           state.playlists = [];
         }
@@ -142,6 +142,7 @@ const playListSlice = createSlice({
       state.drawer = false;
       state.editDrawer = false;
       state.items = [];
+
     });
     builder.addCase(remove.fulfilled, (state, action: PayloadAction<any>) => {
       state.current = null;
