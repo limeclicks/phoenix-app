@@ -26,6 +26,7 @@ import { ITrack } from "../../../store/tracksSlice";
 import DownloadPlaylist from "../../../components/Playlists/DownloadPlaylist";
 import logo from "../../../images/logoAudiosocket.svg";
 import DownloadPopup from "../../../components/Playlists/DownloadPopup";
+import DuplicatePlaylist from "../../../components/Playlists/DuplicatePlaylist";
 
 const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
@@ -196,6 +197,7 @@ const Details: NextPage = () => {
                             >
                               <FaEdit /> Edit
                             </Button>
+                            <DuplicatePlaylist />
                             <RemovePlaylist />
                           </>
                         )}
