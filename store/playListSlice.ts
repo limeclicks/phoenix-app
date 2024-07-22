@@ -26,7 +26,8 @@ export interface IPlayList {
   existingPlaylists: Array<any>;
   removed: boolean;
   canEdit: boolean;
-  downloadPopup: boolean; 
+  downloadPopup: boolean;
+  copyPopup: boolean;  
 }
 
 const initialState = {
@@ -43,7 +44,8 @@ const initialState = {
   existingPlaylists: [],
   removed: false,
   canEdit: false,
-  downloadPopup: false
+  downloadPopup: false,
+  copyPopup: false
 } as IPlayList;
 
 const playListSlice = createSlice({
@@ -76,6 +78,9 @@ const playListSlice = createSlice({
     },
     setDownloadPopup(state, action: PayloadAction<boolean>) {
       state.downloadPopup = action.payload;
+    },
+    setCopyPopup(state, action: PayloadAction<boolean>) {
+      state.copyPopup = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -161,6 +166,7 @@ export const {
   setEditDrawerStatus,
   setRemovedStatus,
   setCanEdit,
-  setDownloadPopup
+  setDownloadPopup,
+  setCopyPopup
 } = playListSlice.actions;
 export default playListSlice.reducer;
