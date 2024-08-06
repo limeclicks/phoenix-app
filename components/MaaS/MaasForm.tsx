@@ -28,7 +28,7 @@ const MaasForm = () => {
   };
 
   return (
-    <Card>
+    <Card className="maas-form-card">
       <h3 style={{ fontWeight: 400, marginBottom: 30 }}>Request MaaS Access</h3>
       <Form
         name="massContact"
@@ -105,6 +105,7 @@ const MaasForm = () => {
             <Form.Item>
               {/* @ts-ignore */}
               <Button
+                className="message-button"
                 type="primary"
                 htmlType="submit"
                 loading={loading}

@@ -133,7 +133,6 @@ ol {
 .maas-container{
   max-width: 1280px;
   width: 100%;
-  padding: 200px 0px
 }
 
 .bold-text-3 {
@@ -209,49 +208,57 @@ ol {
     background-color: rgb(244, 235, 255);
     color: rgb(127, 86, 217);
 }
+
 .maas-card { 
     display: flex;
     padding-top: 20px;
-    padding-bottom: 20px;
     flex-direction: column;
     align-items: center;
     border-radius: 20px;
-    background-color: #fff;
     text-align: center;
     max-height: 534px;
 }
 
-.maasSection {
-  background: url("../images/homeBg23.png") no-repeat $hero-dark;
+.mass-banner-section {
+  background: url("../images/home-banner.jpg") no-repeat $hero-dark;
   background-size: cover;
   overflow: hidden;
-  height: 45vw;
-  max-height: 850px;
   background-position: center bottom;
-  background-color: #1b1d1d;
+  text-align: center;
+  height: 700px;
+  padding-top: 7rem;
 
+  h1 {
+    font-size: 52px !important;
+    font-weight: 600 !important;
+    text-transform: capitalize;
+    width: 100% !important;
+    padding: 0 25rem;
+  }
+}
+
+/********** MASS *******/
+
+.maasSection {
   .heroContent {
-    padding-block: 120px 80px;
     height: 100%;
     @include flexbox;
     @include justify-content(center);
-    @include align-items(center);
 
     h1 {
       font-size: 64px;
       font-weight: 400;
-      line-height: 1.2;
+      line-height: 1.3;
       letter-spacing: normal;
       text-align: left;
       color: $white;
+      width: 600px;
     }
 
     p {
-      max-width: 585px;
+      max-width: 530px;
       width: 100%;
-      font-size: 22px;
-      line-height: 1.18;
-      letter-spacing: -0.55px;
+      font-size: 18px;
       text-align: left;
       color: $nav-link;
       margin-bottom: 65px;
@@ -260,6 +267,221 @@ ol {
     .heroForm {
       max-width: 580px;
       width: 100%;
+    }
+  }
+}
+
+.mass-ease-section {
+  padding: 120px 0 200px 0;
+  background: url("../images/charcoal-bg.jpg");
+  background-position: center;
+  height: 100%;
+}
+
+.mass-items-section {
+  background-color: #CAC1B6;
+  position: relative;
+
+  .curveUp {
+    position: absolute;
+    top: -80px;
+    width: 100%;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  .heroContent {
+    padding: 110px 80px;
+  }
+}
+
+.mass-tiles-section {
+  position: relative;
+
+  .curveUp {
+    position: absolute;
+    bottom: 0px;
+    z-index: 2;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  .speaker-image {
+    position: relative;
+    z-index: 1;
+    
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .speaker-soundtrack {
+    height: 100%;
+    padding: 11rem 8rem 0 5rem;
+
+    h3 {
+      font-size: 52px;
+      font-weight: 400;
+      color: $white;
+    }
+
+    .blueBar {
+      display: inline-block;
+      width: 70px;
+      height: 18px;
+      background-color: $blur-color;
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+
+    p {
+      font-size: 16px;
+      color: $white;
+    }
+  }
+
+  .get-started-btn {
+    margin-top: 50px;
+    margin-bottom: 25px;
+    a {
+      border: 7px solid $blur-color;
+      color: $blur-color;
+      border-radius: 14px;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      background-color: $green-light;
+    }
+  }
+}
+
+.mass-feature-section {
+  background-color: #CAC1B6;
+  position: relative;
+
+  .curveDown {
+    position: absolute;
+    bottom: -111px;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  h1 {
+    margin-bottom: 1rem !important;
+    text-align: center !important;
+    color: $pink-color !important;
+    font-size: 56px !important;
+    width: 100% !important;
+  }
+}
+
+.pick-maas-section {
+  background: $green-light;
+
+  a {
+    border: 7px solid $blur-color;
+    color: $blur-color;
+    border-radius: 14px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: $green-light;
+    margin-top: 15px;
+  }
+}
+
+.faq-section-main {
+  padding: 120px 0px;
+  background: url("../images/charcoal-bg.jpg");
+  background-position: center;
+  background-attachment: fixed;
+
+  .accordion-area {
+    display: flex;
+    gap: 40px;
+  }
+
+  .accordion-title {
+    color: $white !important;
+  }
+
+  .expand-accordion {
+    border: 2px solid $green-light !important;
+    color: $green-light !important;
+  }
+
+  .accordion-content {
+    color: $white !important;
+  }
+}
+
+.contactus-maas {
+  background: url("../images/blue-bg.jpg");
+  background-position: center;
+  background-color: $headerColor;
+  max-height: 945px;
+}
+
+.maas-form-card {
+  textarea {
+    background: $charcoal-color;
+    border-radius: 10px;
+    border-color: $white;
+    border-width: 2px;
+    color: $white;
+
+    &.ant-input:focus, &.ant-input:hover {
+      border-color: $white;
+    }
+
+    &::placeholder {
+      color: $white;
+    }
+  }
+
+  .message-button {
+    border: 5px solid $green-light;
+    color: $green-light;
+    border-radius: 14px;
+    padding: 13px 20px;
+    font-size: 19px;
+    font-weight: 600;
+    background-color: transparent !important;
+    height: auto;
+    margin-top: 15px;
+
+    &:hover {
+      color: $green-light;
+    }
+  }
+}
+
+.ant-card-bordered {
+  background: $charcoal-color;
+  color: $white;
+  border-radius: 12px;
+  border: 5px solid $white;
+}
+
+.ant-input-affix-wrapper {
+  border-color: $white !important;
+  background-color: $charcoal-color;
+  border-width: 2px;
+  border-radius: 10px !important;
+
+  input {
+    color: $white;
+    background-color: $charcoal-color;
+
+    &::placeholder {
+      color: $white;
     }
   }
 }
@@ -943,7 +1165,7 @@ footer {
         border-radius: 4px;
         background-color: transparent;
         @include transition(all 0.25s ease-in-out);
-        border: 7px solid #ffffff;
+        border: 7px solid $white;
       }
 
       &:after {
@@ -2007,7 +2229,7 @@ hr {
             color: $white;
             line-height: 1;
             letter-spacing: -0.35px;
-            color: #ffffff;
+            color: $white;
             padding: 10px 15px;
             white-space: nowrap;
             @include transition(all 0.2s ease-in-out);
@@ -2098,7 +2320,7 @@ hr {
         // background-color: $darkGrey;
         // border-color: $darkGrey;
         color: $white;
-        border: 3px solid #ffffff;
+        border: 3px solid $white;
         border-bottom: none;
         z-index: 2;
         border-top-left-radius: 5px;
@@ -3666,7 +3888,7 @@ hr {
       h1 {
         font-size: 56px;
         font-weight: 600;
-        color: #252324;
+        color: $charcoal-color;
         line-height: 1;
       }
 
@@ -3674,7 +3896,7 @@ hr {
         display: inline-block;
         width: 70px;
         height: 18px;
-        background-color: #DE308F;
+        background-color: $pink-color;
         margin-top: 15px;
         margin-bottom: 30px;
       }
@@ -3685,12 +3907,12 @@ hr {
       }
 
       a {
-        border: 7px solid #252324;
+        border: 7px solid $charcoal-color;
         border-radius: 14px;
         padding: 16px 30px;
         font-size: 24px;
         font-weight: 600;
-        background-color: #DE308F;
+        background-color: $pink-color;
       }
     }
 
@@ -3752,7 +3974,7 @@ hr {
       h1 {
         font-size: 56px;
         font-weight: 600;
-        color: #ffffff;
+        color: $white;
         line-height: 1;
         padding-top: 165px;
         padding-right: 175px;
@@ -3762,7 +3984,7 @@ hr {
         display: inline-block;
         width: 70px;
         height: 18px;
-        background-color: #3B5EE0;
+        background-color: $blur-color;
         margin-top: 5px;
         margin-bottom: 30px;
       }
@@ -3774,8 +3996,8 @@ hr {
       }
 
       a {
-        border: 7px solid #3B5EE0;
-        color: #3B5EE0;
+        border: 7px solid $blur-color;
+        color: $blur-color;
         border-radius: 14px;
         padding: 10px 20px;
         font-size: 20px;
@@ -4177,7 +4399,7 @@ hr {
 
     .plan {
       max-width: 372px;
-      background-color: #252324;
+      background-color: $charcoal-color;
       border: 7px solid $white;
       border-radius: 14px;
       padding: 60px 40px;
@@ -4189,7 +4411,7 @@ hr {
       .planHeading {
         font-size: 22px;
         font-weight: 600;
-        color: #DE308F;
+        color: $pink-color;
         line-height: 1.28;
         letter-spacing: -0.45px;
         text-transform: capitalize;
@@ -4318,8 +4540,8 @@ hr {
   .singleEnerprise{
     margin-top: 90px;
     text-align: center;
-    background-color: #252324;
-    border: 7px solid #ffffff;
+    background-color: $charcoal-color;
+    border: 7px solid $white;
     border-radius: 20px;
     padding: 20px 0px;
     
@@ -4443,7 +4665,7 @@ hr {
     margin-top: 1em;
     margin-bottom: 1em;
     text-align: center;
-    color: #DE308F;
+    color: $pink-color;
     font-size: 56px;
     font-weight: 600;
   }
@@ -4484,8 +4706,8 @@ hr {
       }
 
       a {
-        border: 7px solid #DE308F;
-        color: #DE308F;
+        border: 7px solid $pink-color;
+        color: $pink-color;
         border-radius: 14px;
         padding: 10px 20px;
         font-size: 20px;
@@ -6803,26 +7025,39 @@ input[type="number"]::-webkit-outer-spin-button {
     }
   }
 
-  #home.maasSection{
-    max-height: inherit !important;
-    height: inherit !important;
-    text-align: center;
-    h1{
-      text-align: center;
-      width: 100% !important;
+  .maasSection {
+    .curveUp, .curveDown {
+      display: none;
     }
-    button{
-      margin-top: 20px;
+
+    .heroContent h1 {
+      width: 100% !important;
+      font-size: 30px !important;
+    }
+
+    .speaker-soundtrack {
+      padding: 30px;
+    }
+  }
+
+  .faq-section-main {
+    .faq-inner {
+      margin: 0 !important;
+      padding: 30px !important;
+    }
+  }
+
+  #home.maasSection{
+    height: 50vh;
+    padding: 50px;
+    h1{
+      padding: 20px;
+      text-align: center;
     }
   }
 
   #about.maasSection{
-    max-height: 90vh !important;
-    height: 90vh !important;
-    text-align: center;
-    .maas-container{
-      padding: 200px 30px;
-    }
+    padding: 80px 30px;
     .about-of-picture{
       display: none;
     }
@@ -7508,6 +7743,11 @@ input[type="number"]::-webkit-outer-spin-button {
         }
       }
     }
+  }
+
+  //faq area
+  .faq-section-main .accordion-area {
+    display: block;
   }
 }
 
@@ -8392,33 +8632,6 @@ input[type="number"]::-webkit-outer-spin-button {
     .curatedPlaylistGlobal {
       form {
         margin-bottom: 35px;
-      }
-    }
-
-    /********** MASS *******/
-
-    .maasSection {
-      .get-started-btn {
-        margin-bottom: 50px;
-      }
-    }
-
-    .faq-section-main {
-      .accordion-area {
-        display: block !important;
-
-        .accordion-item {
-          padding: 0 15px;
-
-          .accordion-title {
-            max-width: unset;
-            width: 290px;
-          }
-
-          .border-line {
-            margin-right: 0;
-          }
-        }
       }
     }
   }

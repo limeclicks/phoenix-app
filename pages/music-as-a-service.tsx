@@ -8,7 +8,7 @@ import rightArrow from "../images/right_arrow.svg";
 import Image from "next/image";
 import MaasItem from "../components/MaaS/MaasItem";
 import rightSpeaker from "../images/rightSpeaker.png";
-import leftSpeaker from "../images/leftSpeaker.png";
+import speaker from "../images/speaker.jpg";
 import { Alert, Col, Row } from "antd";
 import MaasCard from "../components/MaaS/MaasCard";
 import maasApi from "../images/maas_API.jpeg";
@@ -20,6 +20,9 @@ import MaasForm from "../components/MaaS/MaasForm";
 import { useSelector } from "react-redux";
 import { RootState } from "../store";
 import Link from "next/link";
+import curveGrey from "../images/top-curve-brown.png";
+import curveUp from "../images/solution-curveUp.png";
+import curveDown from "../images/solution-curveDown.png"
 
 const MaaS: NextPage = () => {
   const maasItems = [
@@ -192,19 +195,10 @@ const MaaS: NextPage = () => {
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <section id="home" className="maasSection" style={{ maxHeight: 600 }}>
+      <section id="home" className="maasSection mass-banner-section">
         <div className="heroContent">
           <div className="maas-container">
-            <h1
-              style={{
-                fontSize: 52,
-                fontWeight: 600,
-                textTransform: "capitalize",
-                lineHeight: 1.2,
-                letterSpacing: "0vw",
-                width: 625
-              }}
-            >
+            <h1>
               High-Quality Music For Creators & Developers.
             </h1>
             <button
@@ -218,17 +212,15 @@ const MaaS: NextPage = () => {
       </section>
       <section
         id="about"
-        className="maasSection"
-        style={{ maxHeight: 752, background: "#272727" }}
+        className="maasSection mass-ease-section"
       >
         <div className="heroContent">
           <div className="maas-container">
-            <div className="d-flex" style={{ padding: "112px 0px" }}>
+            <div className="d-flex justify-content-between align-content-center">
               <div>
                 <h1
                   style={{
-                    fontSize: 36,
-                    fontWeight: "bold"
+                    fontSize: 40,
                   }}
                   className="bold-text-3"
                 >
@@ -247,8 +239,8 @@ const MaaS: NextPage = () => {
                 <Image
                   src={aboutImage}
                   alt="picture of about"
-                  width={528}
-                  height={528}
+                  width={300}
+                  height={300}
                 />
               </div>
             </div>
@@ -257,13 +249,14 @@ const MaaS: NextPage = () => {
       </section>
       <section
         id="menuItemsMaas"
-        className="maasSection"
-        style={{ maxHeight: 580, background: "#272727" }}
+        className="maasSection mass-items-section"
       >
-        <div className="heroContent" style={{ padding: 0 }}>
+        <div className="curveUp">
+          <Image src={curveGrey} alt="curve-brown" />
+        </div>
+        <div className="heroContent">
           <div
             className="maas-container"
-            style={{ maxWidth: 1280, padding: "112px 0px" }}
           >
             <div className="d-flex">
               {maasItems.map((item) => {
@@ -282,102 +275,56 @@ const MaaS: NextPage = () => {
       </section>
       <section
         id="artistsMaas"
-        className="maasSection"
-        style={{ maxHeight: 850, background: "#272727" }}
+        className="maasSection mass-tiles-section"
+        style={{ background: "#C1D72D" }}
       >
-        <div className="heroContent" style={{ padding: 0 }}>
-          <div
-            className="maas-container"
-            style={{ maxWidth: 1280, padding: "112px 0px" }}
-          >
-            <Row style={{ marginTop: 15 }}>
-              <Col md={8} sm={24}>
-                <div
-                  style={{ backgroundColor: "#fff", height: 405, width: 405 }}
-                >
-                  <Image
-                    src={leftSpeaker}
-                    alt="left speaker"
-                    height={405}
-                    width={405}
-                    style={{ display: "inline-block" }}
-                  />
+        <div className="curveUp">
+          <Image src={curveUp} alt="curve-brown" />
+        </div>
+        <div className="">
+          <Row>
+            <Col xl={12} lg={24} sm={24}>
+              <div className="speaker-image">
+                <Image
+                  src={speaker}
+                  alt="left speaker"
+                />
+              </div>
+            </Col>
+            <Col xl={12} lg={24} sm={24}>
+              <div className="speaker-soundtrack">
+                <h3>
+                  Your Perfect Soundtrack Awaits
+                </h3>
+                <span className="blueBar"></span>
+                <p>
+                  With MaaS you’ll have access to one of the deepest and most
+                  diverse catalogs of authentic, original music. Our artists’
+                  music is trending on TikTok and being used by the biggest
+                  brands, influencers, and networks in the world. Stand out
+                  with incredible artistry.
+                </p>
+                  
+                <div className="get-started-btn">
+                  <Link href="/pricing?type=MaaS" className="">
+                    Get Started
+                  </Link>
                 </div>
-              </Col>
-              <Col md={8} sm={24}>
-                <div
-                  style={{
-                    textAlign: "center",
-                    width: 405,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    padding: "20px"
-                  }}
-                >
-                  <h3
-                    style={{
-                      fontSize: 20,
-                      lineHeight: 1.5,
-                      fontWeight: "bolder",
-                      color: "#fff",
-                      width: 334,
-                      textAlign: "center"
-                    }}
-                  >
-                    Your Perfect Soundtrack Awaits
-                  </h3>
-                  <p
-                    style={{
-                      padding: "0px 10px",
-                      fontSize: 16,
-                      lineHeight: 1.5,
-                      letterSpacing: "normal",
-                      color: "#fff",
-                      width: 405,
-                      textAlign: "center"
-                    }}
-                  >
-                    With MaaS you’ll have access to one of the deepest and most
-                    diverse catalogs of authentic, original music. Our artists’
-                    music is trending on TikTok and being used by the biggest
-                    brands, influencers, and networks in the world. Stand out
-                    with incredible artistry.
-                  </p>
-                </div>
-              </Col>
-              <Col md={8} sm={24}>
-                <div
-                  style={{ backgroundColor: "#fff", height: 405, width: 405 }}
-                >
-                  <Image
-                    src={rightSpeaker}
-                    alt="left speaker"
-                    height={405}
-                    width={405}
-                    style={{ display: "inline-block" }}
-                  />
-                </div>
-              </Col>
-            </Row>
-            <div className="text-center get-started-btn" style={{ marginTop: 60 }}>
-              <Link href="/pricing?type=MaaS" className="maas-button" style={{ fontSize: 16 }}>
-                Get Started
-              </Link>
-            </div>
-          </div>
+              </div>
+            </Col>
+          </Row>
         </div>
       </section>
       <section
-        className="maasSection"
+        className="maasSection mass-feature-section"
         id="toolSetMaas"
-        style={{ maxHeight: 758 }}
       >
         <div className="heroContent" style={{ padding: 0 }}>
           <div
             className="maas-container"
             style={{ maxWidth: 1280, padding: "112px 0px" }}
           >
+            <h1>Maas Integrations</h1>
             <Row>
               {maasCards.map((card) => {
                 return (
@@ -393,11 +340,14 @@ const MaaS: NextPage = () => {
             </Row>
           </div>
         </div>
+        <div className="curveDown">
+          <Image src={curveDown} alt="curve-brown" />
+        </div>
       </section>
       <section
         id="canvaMaas"
         className="maasSection"
-        style={{ maxHeight: 784, background: "#000" }}
+        style={{ maxHeight: 784, background: "#000", paddingTop: 60 }}
       >
         <div className="heroContent" style={{ padding: 0 }}>
           <div
@@ -413,12 +363,13 @@ const MaaS: NextPage = () => {
               }}
             >
               <Col md={10} sm={24}>
-                <Image
-                  src={canva}
-                  alt="canva"
-                  width={548}
-                  style={{ borderRadius: 25 }}
-                />
+                <div className="text-center pt-5">
+                  <Image
+                    src={canva}
+                    alt="canva"
+                    width={300}
+                  />
+                </div>
               </Col>
               <Col
                 md={13}
@@ -480,7 +431,8 @@ const MaaS: NextPage = () => {
                       lineHeight: 1.5,
                       color: "#101828",
                       fontSize: 16,
-                      fontWeight: 400
+                      fontWeight: 400,
+                      marginBottom: 0,
                     }}
                   >
                     Canva
@@ -493,8 +445,7 @@ const MaaS: NextPage = () => {
       </section>
       <section
         id="pickYourMaas"
-        className="maasSection"
-        style={{ maxHeight: 490, background: "#272727" }}
+        className="maasSection pick-maas-section"
       >
         <div className="heroContent" style={{ padding: 0 }}>
           <div
@@ -518,7 +469,7 @@ const MaaS: NextPage = () => {
                   lineHeight: 1.19,
                   letterSpacing: -0.5,
                   color: "#fff",
-                  marginBottom: 15,
+                  marginBottom: 30,
                   width: "90%"
                 }}
               >
@@ -565,23 +516,23 @@ const MaaS: NextPage = () => {
               >
                 musicality into your apps, games, worlds, and creator platforms.
               </div>
-              <Link href="/pricing?type=MaaS" className="maas-button" style={{ fontSize: 16 }}>
+              <Link href="/pricing?type=MaaS" className="get-started-btn">
                 Get Started
               </Link>
             </div>
           </div>
         </div>
       </section>
-      <section className="faq-section-main" style={{ background: "#fff" }}>
-        <div style={{ maxWidth: 860, padding: "112px 0px", margin: "0 auto" }}>
+      <section className="faq-section-main">
+        <div className="faq-inner" style={{ padding: "120px", margin: "0 150px", background: "#282B2E" }}>
           <h1
             style={{
               textAlign: "center",
               marginBottom: "10%",
-              color: "#272727",
-              fontSize: "36px",
+              color: "#C1D72D",
+              fontSize: "56px",
               lineHeight: "1.3",
-              fontWeight: "600",
+              fontWeight: "400",
               letterSpacing: "0vw",
               textTransform: "capitalize"
             }}
@@ -589,11 +540,7 @@ const MaaS: NextPage = () => {
             Frequently Asked Questions
           </h1>
           <div
-            className="accordion-area"
-            style={{
-              display: "flex"
-            }}
-          >
+            className="accordion-area">
             <div style={{ flex: 1 }}>
               {column1.map((item, index) => (
                 <AccordianItem
@@ -616,8 +563,7 @@ const MaaS: NextPage = () => {
         </div>
       </section>
       <section
-        className="maasSection"
-        style={{ maxHeight: 945 }}
+        className="maasSection contactus-maas"
         id="contactUsMaas"
       >
         <div className="heroContent" style={{ padding: 0 }}>
@@ -629,8 +575,7 @@ const MaaS: NextPage = () => {
               <Col md={12} sm={24}>
                 <h1
                   style={{
-                    fontWeight: "bolder",
-                    fontSize: 36,
+                    fontSize: 54,
                     lineHeight: 1.3,
                     letterSpacing: "0.01rem",
                     color: "hsla(0, 0.00%, 100.00%, 1.00)",

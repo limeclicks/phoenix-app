@@ -10,13 +10,12 @@ const MaasItem = ({icon, header, content}) => {
       </div>
       <h3
         style={{
-          fontSize: 20,
+          fontSize: 26,
           lineHeight: 1.5,
-          fontWeight: "bolder",
-          letterSpacing: "normal",
           textTransform: "capitalize",
           color: "#101828",
           marginTop: 24,
+          padding: "0px 50px",
         }}
       >
         {header}
@@ -26,11 +25,11 @@ const MaasItem = ({icon, header, content}) => {
           padding: "0px 10px",
           fontSize: 16,
           lineHeight: 1.5,
-          letterSpacing: "normal",
           color: "#475467",
           maxWidth: 256,
           textAlign: "center",
-          fontWeight: 450
+          fontWeight: 450,
+          marginBottom: 0,
         }}
       >
         {content}

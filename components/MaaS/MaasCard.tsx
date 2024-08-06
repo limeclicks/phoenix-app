@@ -4,10 +4,9 @@ import React from 'react'
 const MaasCard = ({header, content, image}) => {
   return (
     <div className="maas-card">
-      <Image src={image} alt={header} width={395} height={304}/>
       <h3
         style={{
-          fontSize: 20,
+          fontSize: 30,
           lineHeight: 1.5,
           fontWeight: "bolder",
           letterSpacing: "normal",
@@ -24,9 +23,9 @@ const MaasCard = ({header, content, image}) => {
           fontSize: 16,
           lineHeight: 1.5,
           letterSpacing: "normal",
-          color: "#475467",
+          color: "#1A1C1D",
           textAlign: "center",
-          fontWeight: 450,
+          marginBottom: 0,
         }}
       >
         {content}

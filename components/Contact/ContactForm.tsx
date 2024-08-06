@@ -123,7 +123,7 @@ const ContactForm: React.FC = () => {
               // loading={loading}
             >
               <span>
-                <span>Request Quote</span>
+                <span className="pe-2">Request Quote</span>
                 <span>
                   <Image
                   src={handIcon}

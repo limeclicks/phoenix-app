@@ -51,6 +51,7 @@ export default function AccordionItem({ title, content }) {
         <Col sm={2}></Col>
         <Col sm={4}>
           <span
+            className="expand-accordion"
             style={{
               position: "relative",
               display: "flex",
@@ -77,7 +78,7 @@ export default function AccordionItem({ title, content }) {
       )}
       <div
         className="border-line"
-        style={{ borderBottom: "1px solid #f3f3f3", marginRight: 20 }}
+        style={{ borderBottom: "2px solid #F0F2F41A", marginRight: 20 }}
       ></div>
     </div>
   );
