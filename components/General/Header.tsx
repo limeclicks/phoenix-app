@@ -147,7 +147,7 @@ function Header() {
                         : "menuDrop"
                     }
                   >
-                    {store && !store.vanityUrl.includes("watermelon") && (
+                    {store && !store.vanityUrl.includes("watermelon") && !store.vanityUrl.includes("intunes") && !store.vanityUrl.includes("stingray") && (
                       <NavDropdown.Item>
                         <Link href="/playlists/list/all">
                           <span>Curated Playlists</span>

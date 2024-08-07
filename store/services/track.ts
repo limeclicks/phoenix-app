@@ -63,9 +63,9 @@ export const fetchTracks = createAsyncThunk(
 );
 
 const evaluateVanityUrl = () => {
-  if (window.location.hostname.includes('watermelon')) {
+  if (window.location.hostname.includes('watermelon') || window.location.hostname.includes('intunes') || window.location.hostname.includes('stingray')) {
     return ['watermelon'];
-  }
+  }  
   if (window.location.hostname.includes('monster')) {
     return ['audiosocket','monster'];
   }
