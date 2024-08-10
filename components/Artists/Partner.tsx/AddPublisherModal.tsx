@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Button, Checkbox, Form, Input, Modal, Select} from 'antd';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
-import { addCollaborator, updateCollaborator } from '../../../store/services/artist';
+import { addPublisher, updateCollaborator } from '../../../store/services/artist';
 import ConditionallyRender from '../../General/ConditionallyRender';
 import { useDispatch } from 'react-redux';
-import { setPublisherUpdateId, setShowPublisherModal, setUpdateId } from '../../../store/artistSlice';
+import { setPublisherUpdateId, setShowPublisherModal } from '../../../store/artistSlice';
 import proOptions from "../../../utils/pro.json";
-import { validateEmailUniqueness } from '../../../store/services/auth';
+import { setNotification } from '../../../store/notificationSlice';
 
 const AddPublisherModal = () => {
   const [currentPublisher, setCurrentPublisher] = useState<any>();
@@ -33,7 +33,8 @@ const AddPublisherModal = () => {
         firstName: publisher.firstName,
         lastName: publisher.lastName,
         cpi: publisher.cpi,
-        email: publisher.email
+        email: publisher.email,
+        entityName: publisher.entityName
       })
     }
   }, [publisherUpdateId]);
@@ -59,7 +60,16 @@ const AddPublisherModal = () => {
           body: body
         }
         // @ts-ignore
-        dispatch(addCollaborator(input));
+        dispatch(addPublisher(input)).then( () => {
+          dispatch(setShowPublisherModal(false));
+          dispatch(
+            setNotification({
+              message: 'Publisher Added!',
+              description: `Successfully added the publiosher.`,
+              type: "success",
+            })
+          );
+        });
       }
     })
   }
@@ -89,28 +99,29 @@ const AddPublisherModal = () => {
         }
       >
         <Form className="profile-form-vertical" name='add-publisher-form' form={collaboratorForm} layout='vertical' style={{ maxHeight: 550, overflow: "scroll" }}>
-          <Form.Item
-            name="firstName"
+        <Form.Item
+            name="entityName"
             rules={[
               {
                 required: true ,
-                message: "First name is required",
+                message: "Entity Name is required",
               },
             ]}
-            label={`First Name`}
+            label={`Entity Name`}
             hasFeedback
           >
-            <Input placeholder={`First Name`} />
+            <Input placeholder={`Entity Name`} />
+          </Form.Item>
+          <Form.Item
+            name="firstName"
+            label={`Publisher Contact First Name`}
+            hasFeedback
+          >
+            <Input placeholder={`Publisher Contact First Name`} />
           </Form.Item>
           <Form.Item
             name="lastName"
-            rules={[
-              {
-                required: true ,
-                message: "Last name is required",
-              },
-            ]}
-            label={`Last Name`}
+            label={`Publisher Contact Last Name`}
             hasFeedback
           >
             <Input placeholder={`Last Name`} />

@@ -47,6 +47,20 @@ export const getCollaborators = createAsyncThunk(
   }
 )
 
+export const addPublisher = createAsyncThunk(
+  'auth/addPublisher',
+  async (input: any, thunkAPI) => {
+    try {
+      const response = await baseAxios.post('/users/add/publisher', input?.body);
+      thunkAPI.dispatch(fireResetForm());
+      thunkAPI.dispatch(getPublishers());
+      return response.data;
+    } catch(error: any) {
+      return thunkAPI.rejectWithValue(error.response.data);
+    }
+  }
+)
+
 export const getPublishers = createAsyncThunk(
   'artist/getPublishers',
   async (user, thunkAPI) => {
