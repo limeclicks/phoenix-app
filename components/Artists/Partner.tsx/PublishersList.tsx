@@ -11,6 +11,7 @@ import { isEmpty } from 'lodash';
 import { updateSelfPublisherModal } from '../../../store/authSlice';
 
 interface DataType {
+  entityName: string;
   publisherId: string;
   firstName: string;
   lastName: string;
@@ -42,9 +43,9 @@ const PublishersTable: React.FC = () => {
 
   const columns: ColumnsType<DataType> = [
     {
-      title: 'Name',
-      key: 'name',
-      render: (_, record) => record.firstName + " " + record.lastName
+      title: 'Entity Name',
+      key: 'entityName',
+      render: (_, record) => record.entityName
     },
     {
       title: 'Email',

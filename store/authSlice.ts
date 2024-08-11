@@ -13,7 +13,7 @@ import {
   updateArtistProfile
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
-import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator, getArtistsList, becomeArtist, updateArtistInvite, switchArtist} from "./services/artist";
+import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator, getArtistsList, becomeArtist, updateArtistInvite, switchArtist, addPublisher } from "./services/artist";
 
 interface IStore {
   _id: string;
@@ -249,10 +249,10 @@ const authSlice = createSlice({
       fetchProfile.fulfilled,
       (state, action: PayloadAction<any>) => {
         if (action.payload) {
-          if(action.payload?.user) {
+          if (action.payload?.user) {
             state.user = action.payload.user;
             state.faliure = false;
-            if(action.payload?.collaborator) {
+            if (action.payload?.collaborator) {
               state.collaborator = action.payload.collaborator
             }
           } else {
@@ -283,7 +283,7 @@ const authSlice = createSlice({
         }
       }
     );
-    
+
     builder.addCase(
       fetchFavorites.fulfilled,
       (state, action: PayloadAction<any>) => {
@@ -298,7 +298,7 @@ const authSlice = createSlice({
         state.loading = false;
       }
     );
-      
+
     builder.addCase(
       updatePassword.rejected,
       (state, action: PayloadAction<any>) => {
@@ -309,7 +309,7 @@ const authSlice = createSlice({
       updateAgreementStatus.fulfilled,
       (state, action: PayloadAction<any>) => {
         state.loading = false;
-        state.user!.artistStep =  Number(state?.user?.artistStep) + 1;
+        state.user!.artistStep = Number(state?.user?.artistStep) + 1;
       }
     );
     builder.addCase(
@@ -392,8 +392,8 @@ const authSlice = createSlice({
     builder.addCase(
       updateArtistInvite.fulfilled,
       (state, action: PayloadAction<any>) => {
-        state.loading =  false;
-        if(action.payload) {
+        state.loading = false;
+        if (action.payload) {
           const artistList = state.artistList;
           const updatedList = artistList?.map((list => {
             if (list.invite._id === action.payload._id) {
@@ -417,6 +417,10 @@ const authSlice = createSlice({
       (state, action: PayloadAction<any>) => {
         state.loading = true;
       }
+    );
+    builder.addCase(
+      addPublisher.fulfilled,
+      (state, action: PayloadAction<any>) => {}
     );
     builder.addCase(switchArtist.pending, (state, action: PayloadAction<any>) => {
       state.loading = true;
@@ -452,7 +456,7 @@ const updateCollaboratorState = (state, payload) => {
     }
   } else if (payload.role === 'collaborator') {
     let collaborators = state.user.collaborators ? state.user.collaborators : [];
-    
+
     const collaborator = {
       _id: payload._id,
       firstName: payload.firstName,
@@ -464,7 +468,7 @@ const updateCollaboratorState = (state, payload) => {
     const invite = {
       status: 'pending'
     }
-  
+
     collaborators.unshift({
       collaborator,
       invite
@@ -472,11 +476,11 @@ const updateCollaboratorState = (state, payload) => {
 
     state.user = {
       ...state.user,
-      collaborators: collaborators 
+      collaborators: collaborators
     }
   }
 }
-          
+
 export const {
   setStatus,
   setLoadingStatus,
