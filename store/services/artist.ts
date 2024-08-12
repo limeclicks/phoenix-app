@@ -53,7 +53,6 @@ export const addPublisher = createAsyncThunk(
     try {
       const response = await baseAxios.post('/users/add/publisher', input?.body);
       thunkAPI.dispatch(fireResetForm());
-      thunkAPI.dispatch(getPublishers());
       return response.data;
     } catch(error: any) {
       return thunkAPI.rejectWithValue(error.response.data);
