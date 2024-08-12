@@ -105,6 +105,7 @@ interface IUser {
   artistName?: string;
   loginAsCollaborator?: boolean;
   isExclusiveArtist?: boolean;
+  writerPRO?: string;
 }
 
 interface IAuth {
@@ -420,7 +421,9 @@ const authSlice = createSlice({
     );
     builder.addCase(
       addPublisher.fulfilled,
-      (state, action: PayloadAction<any>) => {}
+      (state, action: PayloadAction<any>) => {
+        state.user = action.payload;
+      }
     );
     builder.addCase(switchArtist.pending, (state, action: PayloadAction<any>) => {
       state.loading = true;

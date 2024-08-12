@@ -11,6 +11,7 @@ import { fetchProfile } from "../../../store/services/auth";
 import { AiOutlineUserSwitch } from "react-icons/ai";
 import { switchArtist } from "../../../store/services/artist";
 import { setNotification } from "../../../store/notificationSlice";
+import { isEmpty } from "lodash";
 
 const { Content, Sider } = Layout;
 const { Option } = Select;
@@ -56,7 +57,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
         const hasProWriter = user.collaborators.some((collaborator: any) => {
           return collaborator.collaborator.type === "writer" && collaborator.collaborator.pro && collaborator.collaborator.pro.trim() !== "";
         });
-        if (!hasProWriter) {
+        if (!hasProWriter && isEmpty(user?.writerPRO)) {
           router.push(redirects[artistStep]);
           dispatch(
             setNotification({
