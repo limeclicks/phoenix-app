@@ -176,7 +176,7 @@ const NewOrEditForm = ({ edit = false }) => {
           <Form.Item
             name="thumbnail"
             label="Thumbnail"
-            className='m-0 mt-2'
+            className='m-0 mt-2 upload-feature'
             hasFeedback
           >
             <ImgCrop rotate>

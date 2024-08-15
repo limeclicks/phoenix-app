@@ -36,11 +36,11 @@ const MaaS = () => {
           key={`commercial-${heading}`}
           style={{
             backgroundColor: "#F0F2F4",
-            padding: "20px 30px 08px 30px",
+            padding: "20px 45px 8px",
             marginBottom: 5,
             overflow: "hidden",
             position: "relative",
-            width: "521px",
+            width: "504px",
             left: "-45px",
           }}
           onClick={() => dispatch(setCommercialOption(commercialOption))}

@@ -195,7 +195,7 @@ const MaaS: NextPage = () => {
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <section id="home" className="maasSection mass-banner-section">
+      <section id="home" className="maasSection maas-banner-section">
         <div className="heroContent">
           <div className="maas-container">
             <h1>

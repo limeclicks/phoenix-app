@@ -9,6 +9,8 @@ import {
 } from "../../store/checkoutSlice";
 import CheckoutCard from "./Card";
 import PurchaseOption from "./PurchaseOption";
+import Image from "next/image";
+import commercial from "../../images/redesign/commercial.svg";
 
 const headingsArr = ["Commercial", "Web Only", "Under 50 Employees"];
 
@@ -38,6 +40,12 @@ const Commercial = () => {
           onClick={() => dispatch(setCommercialOption(heading))}
         >
           <p>{heading}</p>
+          <span>
+            <Image
+            src={commercial}
+            alt="commercial"
+            width={30}/>
+          </span>
         </div>
       );
     });

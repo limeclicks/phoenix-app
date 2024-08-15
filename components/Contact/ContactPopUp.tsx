@@ -25,11 +25,14 @@ const ContactPopUp = () => {
       onCancel={() => handleCancel()}
       keyboard={false}
       maskClosable={false}
+      width={700}
+      className="contact-us-form"
     >
       <Row className="custom-qoute-model">
         <Col md={5}>
           <div>
             <Image
+            className="left-banner"
             src={customQuote}
             alt="customQuote"
               />

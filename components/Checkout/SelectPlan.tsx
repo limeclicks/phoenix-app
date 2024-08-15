@@ -23,7 +23,7 @@ const SelectPlan = ({ price, name, value, isAnnual, onClick }) => {
       onClick={onClick}
       className="price-plan-main"
     >
-      <Row style={{ marginLeft: 5 }}>
+      <Row>
         <Col xs={12}>
           <div className="price-wrap-inner d-flex justify-content-between align-items-baseline">
             <h4>{name}<p>Plan</p></h4>

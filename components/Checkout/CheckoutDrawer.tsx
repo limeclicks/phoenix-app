@@ -17,6 +17,10 @@ import { getPlans } from "../../store/services/checkout";
 import ContactPopUp from "../Contact/ContactPopUp";
 import useWindowResize from "../../hooks/useWindowSize";
 import MaaS from "./MaaS";
+import Image from "next/image";
+import personal from "../../images/redesign/personal.svg";
+import commercial from "../../images/redesign/commercial.svg";
+import maas from "../../images/redesign/maas.svg";
 
 const CheckoutDrawer = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -48,14 +52,38 @@ const CheckoutDrawer = () => {
     {
       heading: "Personal",
       description: "Unlimited music for creating and publishing videos on your personal channels.",
+      optionIcon: <Image
+      src={personal}
+      alt="personal"
+      width={30}
+      style={{
+        marginBottom: 10
+      }}
+    />
     },
     {
       heading: "Commercial",
       description: "Unlimited music for businesses or freelancers.",
+      optionIcon: <Image
+      src={commercial}
+      alt="commercial"
+      width={30}
+      style={{
+        marginBottom: 10
+      }}
+    />
     },
     {
       heading: "MaaS",
       description: "Integrate music within your app, metaverse, game, or website.",
+      optionIcon: <Image
+      src={maas}
+      alt="maas"
+      width={30}
+      style={{
+        marginBottom: 10
+      }}
+    />
     },
   ];
   const header = (
@@ -77,7 +105,7 @@ const CheckoutDrawer = () => {
       onClose={onClose}
       open={drawer}
       mask={false}
-      className="custom-drawer"
+      className="custom-drawer checkout-drawer"
       width={isMobile ? "100%" : "520px"}
     >
       <div style={{ margin: "0px 20px 10px 20px" }}>
@@ -95,6 +123,7 @@ const CheckoutDrawer = () => {
                 <CheckoutCard
                   heading={option.heading}
                   description={option.description}
+                  optionIcon={option.optionIcon}
                   onClick={handleClick}
                   key={option.heading}
                 />

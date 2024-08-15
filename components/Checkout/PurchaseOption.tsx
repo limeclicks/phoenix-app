@@ -62,14 +62,13 @@ const PurchaseOption = ({ type }) => {
               fontSize: 24,
               fontWeight: 600,
               color: "#999999",
-              marginBottom: 20,
             }}
           >
             Subscription
           </p>
           <p
             className="text-center"
-            style={{ fontSize: 16, margin: 0, marginTop: 10 }}
+            style={{ fontSize: 16, color: "#000000", fontWeight: 500 }}
           >
             Billing Frequency
           </p>
@@ -123,7 +122,7 @@ const PurchaseOption = ({ type }) => {
                   />
                   <p
                     className="text-center"
-                    style={{ fontSize: 12, margin: 2 }}
+                    style={{ fontSize: 16, fontWeight: 500, margin: 0, color: "#000000" }}
                   >
                     {plan != "annually"
                       ? null
@@ -136,7 +135,7 @@ const PurchaseOption = ({ type }) => {
           {plan == "annually" ? (
             <p
               className="text-center mt-4"
-              style={{ fontSize: 12, fontWeight: 500 }}
+              style={{ fontSize: 16, fontWeight: 500 , color: "#000000", margin: 0}}
             >
               {" "}
               *Monthly rates when billed annually

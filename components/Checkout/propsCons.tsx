@@ -27,7 +27,7 @@ const ProsCons = () => {
           </p>
           {pros.map((pro) => (
             <Row
-              style={{ fontSize: 14, margin: 0, padding: 0, width: "100%" }}
+              style={{ fontSize: 14, marginBottom: 10, padding: 0, width: "100%" }}
               key={`pro-${pro}`}
             >
               <Col xs={1}>
@@ -51,7 +51,7 @@ const ProsCons = () => {
           </p>
           {cons.map((con) => (
             <Row
-              style={{ fontSize: 14, margin: 0, padding: 0 }}
+              style={{ fontSize: 14, marginBottom: 10, padding: 0 }}
               key={`con-${con}`}
             >
               <Col xs={1}>
