@@ -7,8 +7,8 @@ import ArtisitForm from "../../components/Artists/Registration/ArtisitForm";
 import ConditionallyRender from "../../components/General/ConditionallyRender";
 
 const Resgistration: NextPage = () => {
-  const [showPostRegisterView, setShowPostRegisterView] = useState(false);
-  const router = useRouter();
+  // const [showPostRegisterView, setShowPostRegisterView] = useState(false);
+  // const router = useRouter();
 
   return (
     <>
@@ -18,8 +18,11 @@ const Resgistration: NextPage = () => {
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
+      <div style={{ margin: '10px auto', width: '640px' }} >
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfbLcPLbrGK63EtG0l2zcm_iWT0sE5oE0NYMgMxjoLcA5SX4g/viewform?embedded=true " width="640" height="850px">Loading…</iframe>
+      </div>
 
-      <div className="generalContent">
+      {/* <div className="generalContent">
         <div className="fixed-container">
           <h1 className="gCHeading" style={{ margin: 0 }}>
             Join the Family
@@ -92,7 +95,7 @@ const Resgistration: NextPage = () => {
             </Col>
           </Row>
         </div>
-      </div>
+      </div> */}
     </>
   );
 };
