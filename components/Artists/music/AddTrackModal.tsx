@@ -161,7 +161,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
   const publisherOptions = useMemo(
     () =>
       user?.publishers?.map((c: any) => ({
-        label: c.firstName + " " + c.lastName,
+        label: c.entityName,
         value: c._id
       })),
     [user?.publishers]

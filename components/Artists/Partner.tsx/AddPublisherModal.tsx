@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Checkbox, Form, Input, Modal, Select} from 'antd';
+import { Button, Checkbox, Form, Input, Modal, Select } from 'antd';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
-import { addCollaborator, updateCollaborator } from '../../../store/services/artist';
+import { addPublisher, updateCollaborator } from '../../../store/services/artist';
 import ConditionallyRender from '../../General/ConditionallyRender';
 import { useDispatch } from 'react-redux';
-import { setPublisherUpdateId, setShowPublisherModal, setUpdateId } from '../../../store/artistSlice';
+import { setPublisherUpdateId, setShowPublisherModal } from '../../../store/artistSlice';
 import proOptions from "../../../utils/pro.json";
-import { validateEmailUniqueness } from '../../../store/services/auth';
+import { setNotification } from '../../../store/notificationSlice';
 
 const AddPublisherModal = () => {
   const [currentPublisher, setCurrentPublisher] = useState<any>();
@@ -23,7 +23,7 @@ const AddPublisherModal = () => {
   }, [resetFormTrigger]);
 
   useEffect(() => {
-    if(publisherUpdateId) {
+    if (publisherUpdateId) {
       const publisher: any = user?.publishers.find((c: any) => publisherUpdateId === c?.publisherId);
       const proIsOther = proOptions.filter(p => p.value === publisher.pro);
       setCurrentPublisher(publisher);
@@ -33,33 +33,43 @@ const AddPublisherModal = () => {
         firstName: publisher.firstName,
         lastName: publisher.lastName,
         cpi: publisher.cpi,
-        email: publisher.email
+        email: publisher.email,
+        entityName: publisher.entityName
       })
     }
   }, [publisherUpdateId]);
 
   const onAddCollaborator = () => {
     collaboratorForm.validateFields().then(values => {
-      const body =  {...values, role: 'publisher', artistId: user?._id}
-      if(values.pro === 'Other') {
+      const body = { ...values, role: 'publisher', artistId: user?._id }
+      if (values.pro === 'Other') {
         body.pro = values.pro_name;
       }
 
-      if(!!publisherUpdateId) {
+      if (!!publisherUpdateId) {
         const input = {
           id: publisherUpdateId,
           body: body
         }
         // @ts-ignore
         dispatch(updateCollaborator(input))
-      } 
+      }
       else {
         const input = {
           updateStep: false,
           body: body
         }
         // @ts-ignore
-        dispatch(addCollaborator(input));
+        dispatch(addPublisher(input)).then(() => {
+          dispatch(setShowPublisherModal(false));
+          dispatch(
+            setNotification({
+              message: 'Publisher Added!',
+              description: `Successfully added the publiosher.`,
+              type: "success",
+            })
+          );
+        });
       }
     })
   }
@@ -72,113 +82,114 @@ const AddPublisherModal = () => {
 
   return (
     <Modal
-        title={publisherUpdateId ? "Update Publisher" :  "Add Publisher"}
-        open={showPublisherModal}
-        onOk={onAddCollaborator}
-        confirmLoading={false}
-        onCancel={closeCollaboratorModal}
-        footer={
-          <div style={{ width: '100%', paddingTop: 10 }}>
-            <Button onClick={closeCollaboratorModal} type='text' style={{ width: '45%' }}>
-              Cancel
-            </Button>
-            <Button disabled={loading} loading={loading} onClick={onAddCollaborator} type='primary' style={{ width: '45%' }}>
-              {publisherUpdateId ? 'Update' : 'Create'}
-            </Button>
-          </div>
-        }
-      >
-        <Form className="profile-form-vertical" name='add-publisher-form' form={collaboratorForm} layout='vertical' style={{ maxHeight: 550, overflow: "scroll" }}>
+      title={publisherUpdateId ? "Update Publisher" : "Add Publisher"}
+      open={showPublisherModal}
+      onOk={onAddCollaborator}
+      confirmLoading={false}
+      onCancel={closeCollaboratorModal}
+      footer={
+        <div style={{ width: '100%', paddingTop: 10 }}>
+          <Button onClick={closeCollaboratorModal} type='text' style={{ width: '45%' }}>
+            Cancel
+          </Button>
+          <Button disabled={loading} loading={loading} onClick={onAddCollaborator} type='primary' style={{ width: '45%' }}>
+            {publisherUpdateId ? 'Update' : 'Create'}
+          </Button>
+        </div>
+      }
+    >
+      <Form className="profile-form-vertical" name='add-publisher-form' form={collaboratorForm} layout='vertical' style={{ maxHeight: 550, overflow: "scroll" }}>
+        <Form.Item
+          name="entityName"
+          rules={[
+            {
+              required: true,
+              message: "Entity Name is required",
+            },
+          ]}
+          label={`Entity Name`}
+          hasFeedback
+        >
+          <Input placeholder={`Entity Name`} />
+        </Form.Item>
+        <Form.Item
+          name="firstName"
+          label={`Publisher Contact First Name`}
+          hasFeedback
+        >
+          <Input placeholder={`Publisher Contact First Name`} />
+        </Form.Item>
+        <Form.Item
+          name="lastName"
+          label={`Publisher Contact Last Name`}
+          hasFeedback
+        >
+          <Input placeholder={`Last Name`} />
+        </Form.Item>
+        <Form.Item
+          label="Email"
+          name="email"
+          rules={[
+            {
+              required: true,
+              message: "Email is required",
+            },
+            {
+              type: "email",
+              message: "E-mail is not valid"
+            },
+          ]}
+          hasFeedback
+        >
+          <Input placeholder="Email" />
+        </Form.Item>
+        <Form.Item
+          name="pro"
+          label="PRO"
+          help="Note: If you are not registered with PRO. Please select NS from the dropdown (no society)"
+          rules={[
+            {
+              required: true,
+              message: "PRO is required",
+            },
+          ]}
+          initialValue={"NS (no society)"}
+          hasFeedback
+        >
+          <Select options={proOptions} />
+        </Form.Item>
+        <ConditionallyRender condition={proField === 'Other'}>
           <Form.Item
-            name="firstName"
+            name="pro_name"
             rules={[
               {
-                required: true ,
-                message: "First name is required",
+                required: true,
+                message: "PRO is required",
               },
             ]}
-            label={`First Name`}
+            label={`PRO`}
             hasFeedback
           >
-            <Input placeholder={`First Name`} />
+            <Input placeholder={`Enter your PRO name`} />
           </Form.Item>
+        </ConditionallyRender>
+        <ConditionallyRender condition={proField !== 'NS (no society)'}>
           <Form.Item
-            name="lastName"
+            name="cpi"
             rules={[
               {
-                required: true ,
-                message: "Last name is required",
+                required: proField !== 'NS (no society)',
+                message: "CAE/IPI is required",
               },
             ]}
-            label={`Last Name`}
+            label={`CAE/IPI`}
             hasFeedback
           >
-            <Input placeholder={`Last Name`} />
+            <Input placeholder={`CAE/IPI`} />
           </Form.Item>
-          <Form.Item
-              label="Email"
-              name="email"
-              rules={[
-                {
-                  required: true,
-                  message: "Email is required",
-                },
-                {
-                  type: "email",
-                  message: "E-mail is not valid"
-                },
-              ]}
-              hasFeedback
-            >
-              <Input placeholder="Email" />
-            </Form.Item>
-            <Form.Item
-              name="pro"
-              label="PRO"
-              help="Note: If you are not registered with PRO. Please select NS from the dropdown (no society)"
-              rules={[
-                {
-                  required: true,
-                  message: "PRO is required",
-                },
-              ]} 
-              initialValue={"NS (no society)"}
-              hasFeedback
-            >
-              <Select options={proOptions} />
-            </Form.Item>
-            <ConditionallyRender condition={proField === 'Other'}>
-              <Form.Item
-                name="pro_name"
-                rules={[
-                  {
-                    required: true ,
-                    message: "PRO is required",
-                  },
-                ]}
-                label={`PRO`}
-                hasFeedback
-              >
-                <Input placeholder={`Enter your PRO name`} />
-              </Form.Item>
-            </ConditionallyRender>
-            <ConditionallyRender condition={proField !== 'NS (no society)'}>
-              <Form.Item
-                name="cpi"
-                rules={[
-                  {
-                    required: proField !== 'NS (no society)',
-                    message: "CAE/IPI is required",
-                  },
-                ]}
-                label={`CAE/IPI`}
-                hasFeedback
-              >
-                <Input placeholder={`CAE/IPI`} />
-              </Form.Item>
-            </ConditionallyRender>
-        </Form>
-      </Modal>
+        </ConditionallyRender>
+      </Form>
+    </Modal>
   )
 };
 
