@@ -17,9 +17,18 @@ const Resgistration: NextPage = () => {
         <meta name="description" content="Audiosocket - Artists Registration" />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
+        <style type="text/css">{`
+          @media (max-width: 800px) {
+            #__next {
+              width: 100vh !important;
+            }
+          }
+        `}</style>
       </Head>
-      <div style={{ margin: '10px auto', width: '640px' }} >
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfbLcPLbrGK63EtG0l2zcm_iWT0sE5oE0NYMgMxjoLcA5SX4g/viewform?embedded=true " width="640" height="850px">Loading…</iframe>
+      <div className='closeAuditions'>
+        <div style={{ margin: '10px auto', width: '800px' }} >
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfbLcPLbrGK63EtG0l2zcm_iWT0sE5oE0NYMgMxjoLcA5SX4g/viewform?embedded=true " width="640" height="850px">Loading…</iframe>
+        </div>
       </div>
 
       {/* <div className="generalContent">
