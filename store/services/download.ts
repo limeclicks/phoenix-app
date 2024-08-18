@@ -45,6 +45,14 @@ export const bulkDownload = createAsyncThunk(
   }
 )
 
+export const zipDownload = createAsyncThunk(
+  'download/zip',
+  async (payload: any, thunkAPI) => {
+    const response = await baseAxios.get(`/downloads/playlist/zip/${payload.type}/${payload.playlistId}`)
+    return response.data
+  }
+)
+
 export const downloadAgreement = createAsyncThunk(
   'download/agreement', async(payload: any, thunkAPI) => {
     const response = await baseAxios.post('/users/pdf_download', payload, {

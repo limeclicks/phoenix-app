@@ -7,12 +7,14 @@ const nextConfig = {
     cloudFront: process.env.CLOUD_FRONT,
     assetsUrl: process.env.ASSETS_URL,
     ownStoreUrl: process.env.OWN_STORE_URL,
+    ablyKey: process.env.ABLY_KEY,
   },
   publicRuntimeConfig: {
     baseUrl: process.env.BASE_URL,
     cloudFront: process.env.CLOUD_FRONT,
     assetsUrl: process.env.ASSETS_URL,
     ownStoreUrl: process.env.OWN_STORE_URL,
+    ablyKey: process.env.ABLY_KEY,
   },
 }
 
