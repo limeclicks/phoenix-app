@@ -106,6 +106,7 @@ interface IUser {
   loginAsCollaborator?: boolean;
   isExclusiveArtist?: boolean;
   writerPRO?: string;
+  downloadPlaylist?: boolean;
 }
 
 interface IAuth {
