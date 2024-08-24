@@ -104,7 +104,7 @@ const Subscription = () => {
         </div>
       )}
       <Row className="mt-4">
-        <Col span={12}>
+        <Col md={24} lg={12}>
           {user?.stripeSubscriptionStatus == "active" && (
             <Button
               className="btn btnMainLarge btnDanger"
@@ -116,7 +116,7 @@ const Subscription = () => {
             </Button>
           )}
         </Col>
-        <Col span={12} style={{ textAlign: "right" }}>
+        <Col md={24} lg={12} style={{ textAlign: "right" }}>
           <Button
             className="btn btnMainLarge"
             onClick={() => {
