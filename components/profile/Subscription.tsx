@@ -103,7 +103,7 @@ const Subscription = () => {
           <span>No Active subscription</span>
         </div>
       )}
-      <Row>
+      <Row className="mt-4">
         <Col span={12}>
           {user?.stripeSubscriptionStatus == "active" && (
             <Button
