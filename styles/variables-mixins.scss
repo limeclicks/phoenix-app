@@ -104,6 +104,7 @@ $desktop-between: "only screen and (min-width: 768px) and (max-width: 1280px)";
 $tablet-between: "only screen and (min-width: 768px) and (max-width: 992px)";
 $tablet-mid-between: "only screen and (min-width: 280px) and (max-width: 992px)";
 $tablet-above: "only screen and (min-width: 768px)";
+$tablet-below: "only screen and (max-width: 768px)";
 $phone-portrait-new: "only screen and (min-width: 576px) and (max-width : 768px)";
 $phone-portrait-mid: "only screen and (min-width: 280px) and (max-width: 575px)";
 $phone-portrait-tab: "only screen and (min-width:768px) and (max-width : 957px)";
