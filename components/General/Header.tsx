@@ -61,6 +61,15 @@ function Header() {
     router.push(path, undefined, { shallow: true });
   };
 
+  const handleNavClose = () => {
+    if (window.innerWidth < 768) {
+      const navbarToggle = document.querySelector(".navbar-toggler") as HTMLElement;
+      if (navbarToggle) {
+        navbarToggle.click();
+      }
+    }
+  };
+
   const playlistRoutes = ["/curatedplaylist", "/myplaylists", "/creatorkit"];
   return (
     <header className="fixed-top">
@@ -147,13 +156,16 @@ function Header() {
                         : "menuDrop"
                     }
                   >
-                    {store && !store.vanityUrl.includes("watermelon") && !store.vanityUrl.includes("intunes") && !store.vanityUrl.includes("stingray") && (
-                      <NavDropdown.Item>
-                        <Link href="/playlists/list/all">
-                          <span>Curated Playlists</span>
-                        </Link>
-                      </NavDropdown.Item>
-                    )}
+                    {store &&
+                      !store.vanityUrl.includes("watermelon") &&
+                      !store.vanityUrl.includes("intunes") &&
+                      !store.vanityUrl.includes("stingray") && (
+                        <NavDropdown.Item>
+                          <Link href="/playlists/list/all" onClick={handleNavClose}>
+                            <span>Curated Playlists</span>
+                          </Link>
+                        </NavDropdown.Item>
+                      )}
                     <NavDropdown.Item>
                       {user ? (
                         <Link
@@ -163,7 +175,8 @@ function Header() {
                             "/playlists/list/my"
                               ? " active"
                               : ""
-                          }`}
+                              }`}
+                            onClick={handleNavClose}
                         >
                           <span>My Playlists</span>
                         </Link>
@@ -205,7 +218,7 @@ function Header() {
               ) : (
                 <></>
               )}
-              <AuthControl />              
+              <AuthControl handleNavClose={handleNavClose} />
             </Nav>
           </Navbar.Collapse>
         </Navbar>

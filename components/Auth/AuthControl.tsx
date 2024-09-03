@@ -14,7 +14,7 @@ import { localStoreGet } from "../../store/services/baseAxios";
 import { setCartItems } from "../../store/cartSlice";
 import Link from "next/link";
 
-const AuthControl = () => {
+const AuthControl = ({handleNavClose}) => {
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const { loading, user } = useSelector((state: RootState) => state.auth);
@@ -75,6 +75,7 @@ const AuthControl = () => {
                     href={
                       user?.role == "artist" ? "/artists/profile" : "/user/edit"
                     }
+                    onClick={handleNavClose}
                   >
                     <span>Profile</span>
                   </Link>
@@ -88,7 +89,7 @@ const AuthControl = () => {
                           : "licenses"
                       }
                     >
-                      <Link href="/user/licenses">
+                      <Link href="/user/licenses" onClick={handleNavClose}>
                         <span>Licenses</span>
                       </Link>
                     </NavDropdown.Item>
@@ -99,7 +100,7 @@ const AuthControl = () => {
                           : "downloads"
                       }
                     >
-                      <Link href="/user/downloads">
+                      <Link href="/user/downloads" onClick={handleNavClose}>
                         <span>Downloads</span>
                       </Link>
                     </NavDropdown.Item>
@@ -111,7 +112,7 @@ const AuthControl = () => {
                           : "playlists"
                       }
                     >
-                      <Link href="/playlists/list/my">
+                      <Link href="/playlists/list/my" onClick={handleNavClose}>
                         <span>Playlists</span>
                       </Link>
                     </NavDropdown.Item>
@@ -122,7 +123,7 @@ const AuthControl = () => {
                           : "favorites"
                       }
                     >
-                      <Link href="/user/favorites">
+                      <Link href="/user/favorites" onClick={handleNavClose}>
                         <span>Favorites</span>
                       </Link>
                     </NavDropdown.Item>
@@ -134,7 +135,7 @@ const AuthControl = () => {
                       : "following"
                   }
                 >
-                  <Link href="/user/following">
+                  <Link href="/user/following" onClick={handleNavClose}>
                     <span>Following</span>
                   </Link>
                 </NavDropdown.Item> */}
@@ -143,6 +144,7 @@ const AuthControl = () => {
                 <NavDropdown.Item
                   onClick={() => {
                     signOut();
+                    handleNavClose();
                   }}
                   className="signout-area"
                 >
@@ -155,6 +157,7 @@ const AuthControl = () => {
                     href="/cart"
                     className={`cartItem${router.pathname.toLowerCase() === "/cart" ? " active" : ""
                       }`}
+                    onClick={handleNavClose}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
