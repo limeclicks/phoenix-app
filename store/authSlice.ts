@@ -107,6 +107,7 @@ interface IUser {
   isExclusiveArtist?: boolean;
   writerPRO?: string;
   downloadPlaylist?: boolean;
+  agreementType?: string;
 }
 
 interface IAuth {
