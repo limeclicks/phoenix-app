@@ -133,14 +133,14 @@ const LicenseList = () => {
               />
             </Form.Item>
           </Col>
-          <Col xs={6} sm={6} md={6} lg={3} style={{ textAlign: 'right' }} className="mb-3" >
+          <Col xs={12} sm={12} md={6} lg={3} style={{ textAlign: 'right' }} className="mb-3" >
             <Form.Item>
               <Button onClick={handleClear} className="w-100" type="primary" loading={loading} style={{ backgroundColor: 'rgba(0, 0, 0, 0.88)', color: '#fff' }} >
                 Clear
               </Button>
             </Form.Item>
           </Col>
-          <Col xs={18} sm={18} md={18} lg={5} style={{ textAlign: 'right' }} className="mb-3" >
+          <Col xs={12} sm={12} md={18} lg={5} style={{ textAlign: 'right' }} className="mb-3" >
             <Form.Item>
               <Button className="w-100" type="primary" htmlType="submit" loading={loading} >
                 Search

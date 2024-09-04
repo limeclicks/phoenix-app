@@ -443,6 +443,13 @@ ol {
       }
     }
   }
+
+  .ant-card-bordered {
+    background: $charcoal-color;
+    color: $white;
+    border-radius: 12px;
+    border: 5px solid $white;
+  }
 }
 
 .maas-form-card {
@@ -477,13 +484,6 @@ ol {
       color: $green-light;
     }
   }
-}
-
-.ant-card-bordered {
-  background: $charcoal-color;
-  color: $white;
-  border-radius: 12px;
-  border: 5px solid $white;
 }
 
 .homepage {
