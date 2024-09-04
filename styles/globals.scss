@@ -10516,3 +10516,24 @@ ul.pagination {
   }
 }
 
+.agreementer{
+  width: 100%;
+  height: 70vh;
+  background-color: white;
+  overflow-y: auto;
+}
+
+@media #{$tablet-above} {
+  .download-pdf-button-container{
+    text-align: right;
+    .download-pdf-button{
+      width: 300px;
+    }
+  }
+}
+
+@media #{$tablet-below} {
+  .download-pdf-button{
+    width: 100%;
+  }
+}
