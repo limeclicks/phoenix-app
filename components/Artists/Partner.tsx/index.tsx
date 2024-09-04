@@ -52,7 +52,7 @@ const Partner = () => {
           <CollaboratorsTable />
         </div>
       </div>
-      {user?.isExclusiveArtist ? null :
+      {user?.agreementType === 'exclusive' ? null :
         <>
           <div className={PartnerStyles.header}>
             <h1>Publishers</h1>
