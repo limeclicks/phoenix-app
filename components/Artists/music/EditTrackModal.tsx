@@ -355,17 +355,21 @@ const EditTrackModal = ({ track }) => {
               </ConditionallyRender>
             </Row>
           ))}
+          
+          {
+            (user?.agreementType?.toLowerCase() === 'exclusive') ? <></> :
+              <Form.Item
+                name="publishers"
+                label="Select Publishers"
+              >
+                <Select
+                  mode="multiple"
+                  options={publisherOptions}
+                  onChange={handlePublisherChange}
+                />
+              </Form.Item>
+          }
 
-          {/* Publishers Selection */}
-          <Form.Item name="publishers" label="Select Publishers">
-            <Select
-              mode="multiple"
-              options={publisherOptions}
-              onChange={handlePublisherChange}
-            />
-          </Form.Item>
-
-          {/* Dynamically Generated Publisher Percentage Inputs */}
           {publishers.map((id) => (
             <Row key={id} gutter={24} align={"middle"} className="mx-0 mb-4">
               <Col span={12} style={{ maxHeight: 32 }}>

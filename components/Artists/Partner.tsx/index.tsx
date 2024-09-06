@@ -16,14 +16,15 @@ import SelfPublisherPROModal from './SelfPublisherPROModal';
 
 const Partner = () => {
   const { collaborator } = useSelector((state: RootState) => state.auth);
+  const { user } = useSelector((state: RootState) => state.auth);
 
   const dispatch = useDispatch();
 
-  const openCollaboratorModal= () => {
+  const openCollaboratorModal = () => {
     dispatch(setShowCollaboratorModal(true));
   }
 
-  const openPublisherModal= () => {
+  const openPublisherModal = () => {
     dispatch(setShowPublisherModal(true));
   }
 
@@ -51,17 +52,20 @@ const Partner = () => {
           <CollaboratorsTable />
         </div>
       </div>
-
-      <div className={PartnerStyles.header}>
-        <h1>Publishers</h1>
-        <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openPublisherModal} type='primary'>
-          Add Publisher
-        </Button>
-      </div>
-      <Divider />
-      <div>
-        <PublishersTable />
-      </div>
+      {user?.agreementType?.toLowerCase() === 'exclusive' ? null :
+        <>
+          <div className={PartnerStyles.header}>
+            <h1>Publishers</h1>
+            <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openPublisherModal} type='primary'>
+              Add Publisher
+            </Button>
+          </div>
+          <Divider />
+          <div>
+            <PublishersTable />
+          </div>
+        </>
+      }
       <AddCollaboratorModal />
       <AddPublisherModal />
       <SelfPublisherPROModal />

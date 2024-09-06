@@ -360,10 +360,8 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
             </ConditionallyRender>
           </Row>
         ))}
-
-        {/* Publishers Selection */}
         {
-          (user && user.isExclusiveArtist) ? <></> :
+          (user?.agreementType?.toLowerCase() === 'exclusive') ? <></> :
             <Form.Item
               name="publishers"
               label="Select Publishers"
