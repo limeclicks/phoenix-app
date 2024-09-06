@@ -6694,20 +6694,18 @@ input[type="number"]::-webkit-outer-spin-button {
       padding-bottom: 10px;
     }
 
+    .ant-form-item-control-input {
+      min-height: 100% !important;
+    }
+
     .ant-upload-list-picture-card {
       margin-left: 15px;
     }
 
     & .ant-upload-select {
       position: absolute;
-      top: 0;
-      left: 0;
-    }
-  }
-  
-  .banner-upload {
-    & .ant-upload-select {
       top: 6px;
+      left: 0;
     }
   }
 }
@@ -8891,10 +8889,6 @@ input[type="number"]::-webkit-outer-spin-button {
 
   .custom-drawer .ant-upload-list-item-done {
     border: none !important;
-  }
-
-  .custom-drawer .upload-feature .ant-upload-select {
-    top: 6px;
   }
 }
 
