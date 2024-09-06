@@ -179,17 +179,19 @@ const NewOrEditForm = ({ edit = false }) => {
             className='m-0 mt-2 upload-feature'
             hasFeedback
           >
-            <ImgCrop rotate>
-              <Upload
-                listType="picture-card"
-                customRequest={({ file, onError, onSuccess, onProgress }) => uploadThumb(file, onError, onSuccess, onProgress)}
-                fileList={fileThumbList}
-                onChange={onThumbChange}
-                onPreview={onThumbPreview}
-              >
-                {fileThumbList.length < 1 && '+ Upload'}
-              </Upload>
-            </ImgCrop>
+            <div style={{ position: 'relative', zIndex: 1100 }}>
+              <ImgCrop rotate>
+                <Upload
+                  listType="picture-card"
+                  customRequest={({ file, onError, onSuccess, onProgress }) => uploadThumb(file, onError, onSuccess, onProgress)}
+                  fileList={fileThumbList}
+                  onChange={onThumbChange}
+                  onPreview={onThumbPreview}
+                >
+                  {fileThumbList.length < 1 && '+ Upload'}
+                </Upload>
+              </ImgCrop>
+            </div>
           </Form.Item>
 
         </Col>
@@ -197,7 +199,7 @@ const NewOrEditForm = ({ edit = false }) => {
           <Form.Item
             name="banner"
             label="Banner"
-            className='m-0 mt-2'
+            className='m-0 mt-2 upload-feature banner-upload'
             hasFeedback
           >
             <Upload
