@@ -557,6 +557,7 @@ ol {
       border-radius: 5px;
       border-top-left-radius: 0;
       top: -0.4rem !important;
+      left: 0px !important;
       border: 3px solid $white;
       padding: 0;
       z-index: 1;
@@ -2115,6 +2116,15 @@ hr {
     text-transform: capitalize;
     border-bottom: 1px solid $nav-link;
   }
+
+  .security-form-area {
+    display: flex;
+    justify-content: center;
+
+    .ant-form-item-explain-error {
+      margin: 10px 0 35px 0;
+    }
+  }
 }
 
 .boxWithOutShadow {
@@ -2326,7 +2336,7 @@ hr {
         z-index: 2;
         border-top-left-radius: 5px;
         border-top-right-radius: 5px;
-        margin-left: 0.15rem;
+        margin-left: 0.16rem;
 
         &:after {
           content: "";
@@ -2440,6 +2450,12 @@ hr {
   &.brandWall {
     padding: 0px;
     margin-bottom: 10px;
+  }
+}
+
+.music-filters-area {
+  .dropdown .dropdown-toggle:after {
+    filter: grayscale(100%) brightness(0) invert(1) sepia(1) hue-rotate(180deg) saturate(10000%) contrast(0.85);
   }
 }
 
@@ -6348,6 +6364,25 @@ input[type="number"]::-webkit-outer-spin-button {
 //   }
 // }
 
+.pricingwrapperGlobal{
+  .plan-options {
+    border-radius: 20px;
+    border: 1px solid rgb(232, 232, 232);
+    padding: 20px;
+    margin-top: 15px;
+  
+    .flex-item {
+      button {
+        position: absolute;
+      }
+    }
+
+    p {
+      color: $middleGrey;
+    }
+  }
+}
+
 .custom-drawer {
   .ant-form-item-label > label {
     font-size: 16px;
@@ -9099,7 +9134,7 @@ ul.pagination {
 .filter-items {
   background-color: $charcoal-color;
   color: #fff;
-  padding: 5px 10px 15px 10px;
+  padding: 15px 10px 15px 10px;
 
   .filter-item {
     font-size: 14px;
@@ -9368,7 +9403,6 @@ ul.pagination {
 .filter-duration-tempo {
   background-color: $darkGrey;
   margin: 0px;
-  padding: 10px;
 
   h6 {
     color: $green-light;
@@ -9377,7 +9411,7 @@ ul.pagination {
 
 .clear-all-filters {
   position: absolute;
-  top: -10px;
+  top: 15px;
   right: 10px;
 
   .clear-all-pill {

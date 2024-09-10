@@ -23,7 +23,7 @@ const Security: FC<ISecurityProps> = ({ disabled }) => {
   };
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center'}}>
+    <div className="security-form-area">
         <Form
           form={form}
           name="Profile Security"

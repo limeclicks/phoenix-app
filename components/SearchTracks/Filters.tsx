@@ -77,7 +77,7 @@ const Filters = () => {
   return (
     <>
       <AutoSuggest />
-      <div className="filterBar brandWall">
+      <div className="filterBar brandWall music-filters-area">
         <span>
           <Image
             className="toggle-icon"
