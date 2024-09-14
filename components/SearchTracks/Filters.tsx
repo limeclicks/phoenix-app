@@ -26,11 +26,11 @@ const Filters = () => {
         "genres",
         "moods",
         "themes",
-        "duration/Tempo",
+        "duration/bpm/Tempo",
         "instruments",
         "settings",
       ]
-    : ["soundEffects", "soundDesign", "duration/Tempo"];
+    : ["soundEffects", "soundDesign", "duration/bpm/Tempo"];
   const [active, setActive] = useState("");
 
   useEffect(() => {
@@ -55,7 +55,7 @@ const Filters = () => {
         return <FilterList type={active} list={maps["soundEffects"]} key="soundEffects" />;
       case "soundDesign":
         return <FilterList type={active} list={maps["soundDesign"]} key="soundDesign" />;
-      case "duration/Tempo":
+      case "duration/bpm/Tempo":
         return <DurationTempo list={maps["tempo"]} />;
       case "instruments":
         return (
