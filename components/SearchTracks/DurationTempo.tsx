@@ -4,6 +4,7 @@ import FilterList from "../Search/FilterList";
 import { IMapping } from "../../store/searchSlice";
 import { Row, Col } from "react-bootstrap";
 import { sortBy } from "lodash";
+import BPMSlider from "./BPMSlider";
 
 interface Ipropos {
   list: Array<IMapping>;
@@ -48,6 +49,16 @@ const DurationTempo = ({ list }: Ipropos) => {
           </div>
         </Col>
       </Row>
+
+      <Row className="filter-duration-tempo" guttar={16}>
+        <Col md={24} sm={24} xs={24}>
+          <h6 className="durationHeading">BPM</h6>
+          <div className="durationCon">
+            <BPMSlider />
+          </div>
+        </Col>
+      </Row>
+
     </>
   );
 };
