@@ -61,7 +61,8 @@ const ArtistList: React.FC = () => {
   };
 
   const handleSuccess = () => {
-    router.push("/artists", undefined, { shallow: true });
+    window.location.href = "/artists";
+    // router.push("/artists", undefined, { shallow: true });
   };
 
   const handleInviteStatus = (status) => {
