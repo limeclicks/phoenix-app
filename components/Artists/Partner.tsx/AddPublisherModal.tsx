@@ -5,7 +5,7 @@ import { RootState } from '../../../store';
 import { addPublisher, updateCollaborator } from '../../../store/services/artist';
 import ConditionallyRender from '../../General/ConditionallyRender';
 import { useDispatch } from 'react-redux';
-import { setPublisherUpdateId, setShowPublisherModal } from '../../../store/artistSlice';
+import { setPublisherUpdateId, setShowPublisherModal, setLoading } from '../../../store/artistSlice';
 import proOptions from "../../../utils/pro.json";
 import { setNotification } from '../../../store/notificationSlice';
 
@@ -59,9 +59,11 @@ const AddPublisherModal = () => {
           updateStep: false,
           body: body
         }
+        dispatch(setLoading(true));
         // @ts-ignore
         dispatch(addPublisher(input)).then(() => {
           dispatch(setShowPublisherModal(false));
+          dispatch(setLoading(false));
           dispatch(
             setNotification({
               message: 'Publisher Added!',

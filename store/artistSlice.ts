@@ -89,6 +89,9 @@ const artistSlice = createSlice({
     setShowBulkTrackModal: (state, action) => {
       state.showBulkTrackModal = action.payload;
     },
+    setLoading: (state, action) => {
+      state.loading = action.payload;
+    },
     fireResetForm: (state) => {
       state.resetFormTrigger += 1;
       state.updateId = '';
@@ -256,6 +259,6 @@ const artistSlice = createSlice({
   },
 });
 
-export const { setShowAddTrackModal, setShowEditTrackModal, setShowBulkTrackModal, setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId, setShowAddMusicModal, fireResetForm } = artistSlice.actions;
+export const { setShowAddTrackModal, setShowEditTrackModal, setShowBulkTrackModal, setActiveTab, setShowCollaboratorModal, setShowPublisherModal, setUpdateId, setPublisherUpdateId, setShowAddMusicModal, fireResetForm, setLoading } = artistSlice.actions;
 
 export default artistSlice.reducer;
