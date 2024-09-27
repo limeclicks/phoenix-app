@@ -17,8 +17,10 @@ import ConditionallyRender from "../../General/ConditionallyRender";
 import { updateSelfWriteModal } from "../../../store/authSlice";
 import { useRouter } from "next/router";
 import { compact, isEmpty } from "lodash";
+import e from "express";
 
 interface DataType {
+  email: string;
   name: string;
   permissions: string;
   pro: number;
@@ -44,6 +46,7 @@ const CollaboratorsTable: React.FC = () => {
         return {
           _id: collaborator?._id,
           name: collaborator?.firstName + " " + collaborator?.lastName,
+          email: collaborator?.email,
           pro: (!isEmpty(collaborator?.pro) ? collaborator.pro : invite?.pro),
           cpi: (!isEmpty(collaborator?.cpi) ? collaborator.cpi : invite?.cpi),
           status: invite?.status,
@@ -117,7 +120,7 @@ const CollaboratorsTable: React.FC = () => {
               <ConditionallyRender condition={record.status === "pending"}>
                 <Button
                   disabled={collaborator ? !collaborator?.invite?.canModify : false}
-                  onClick={() => followUpEmail(record.inviteId)}
+                  onClick={() => followUpEmail(record.email)}
                   icon={<MailOutlined />}
                   style={{ marginRight: '10px' }}
                 ></Button>
