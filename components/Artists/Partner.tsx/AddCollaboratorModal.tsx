@@ -186,7 +186,13 @@ const AddCollaboratorModal = () => {
           ]}
           hasFeedback
         >
-          <Input placeholder="Email" />
+          <Input placeholder="Email"
+            onChange={(e) =>
+              collaboratorForm.setFieldsValue({
+                email: e.target.value.toLowerCase(),
+              })
+            }
+          />
         </Form.Item>
         <Form.Item
           name="pro"
