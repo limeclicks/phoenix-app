@@ -349,7 +349,7 @@ ol {
     margin-top: 50px;
     margin-bottom: 25px;
     a {
-      border: 7px solid $blur-color;
+      border: 2px solid $blur-color;
       color: $blur-color;
       border-radius: 14px;
       padding: 10px 20px;
@@ -386,7 +386,7 @@ ol {
   background: $green-light;
 
   a {
-    border: 7px solid $blur-color;
+    border: 2px solid $blur-color;
     color: $blur-color;
     border-radius: 14px;
     padding: 10px 20px;
@@ -448,7 +448,7 @@ ol {
     background: $charcoal-color;
     color: $white;
     border-radius: 12px;
-    border: 5px solid $white;
+    border: 2px solid $white;
   }
 }
 
@@ -470,10 +470,10 @@ ol {
   }
 
   .message-button {
-    border: 5px solid $green-light;
+    border: 2px solid $green-light;
     color: $green-light;
     border-radius: 14px;
-    padding: 13px 20px;
+    padding: 10px 20px;
     font-size: 19px;
     font-weight: 600;
     background-color: transparent !important;
@@ -539,7 +539,7 @@ ol {
 /************** Wall *************/
 .brandWall {
   background-color: $extraLightGrey;
-  border: 4px solid $charcoal-color;
+  border: 2px solid $charcoal-color;
   border-radius: 10px;
   padding: 13px 22px;
   
@@ -913,7 +913,7 @@ header {
         height: auto;
 
         .dropdown-toggle {
-          border: 5px solid $green-light;
+          border: 2px solid $green-light;
           border-radius: 14px;
           padding: 8px 16px;
           line-height: normal !important;
@@ -1077,7 +1077,7 @@ footer {
             min-height: 60px;
             border-radius: 100px;
             background-color: #343434;
-            border: 5px solid #ccc1b7;
+            border: 2px solid #ccc1b7;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -1112,7 +1112,7 @@ footer {
   .footerForm {
     .roundedForm {
       .circularInput {
-        border: 5px solid #ccc1b7;
+        border: 2px solid #ccc1b7;
         background-color: transparent;
         border-radius: 14px;
         height: 55px;
@@ -1167,7 +1167,7 @@ footer {
         border-radius: 4px;
         background-color: transparent;
         @include transition(all 0.25s ease-in-out);
-        border: 7px solid $white;
+        border: 2px solid $white;
       }
 
       &:after {
@@ -1376,7 +1376,7 @@ footer {
   .react-select__control {
     height: 60px;
     border-radius: 10px;
-    border: 4px solid #CCCCCC;
+    border: 2px solid #CCCCCC;
     background-color: white;
     padding: 0px 15px;
     font-size: 16px;
@@ -1840,10 +1840,10 @@ footer {
 
   .form-control {
     color: $white !important;
-    border: 7px solid $white;
+    border: 2px solid $white;
     background-color: transparent;
     border-radius: 14px;
-    height: 58px;
+    height: 55px;
     font-size: 16px;
     font-weight: 400;
     line-height: 1.19;
@@ -1870,7 +1870,7 @@ footer {
     height: 55px;
     background-color: transparent !important;
     color: $white;
-    border: 7px solid $white;
+    border: 2px solid $white;
     border-radius: 14px;
 
     &:hover {
@@ -1892,7 +1892,7 @@ footer {
       height: 55px;
       padding-inline: 33px;
       font-weight: 600;
-      border: 7px solid $white;
+      border: 2px solid $white;
     }
   }
 
@@ -3924,7 +3924,7 @@ hr {
       }
 
       a {
-        border: 7px solid $charcoal-color;
+        border: 2px solid $charcoal-color;
         border-radius: 14px;
         padding: 16px 30px;
         font-size: 24px;
@@ -4013,7 +4013,7 @@ hr {
       }
 
       a {
-        border: 7px solid $blur-color;
+        border: 2px solid $blur-color;
         color: $blur-color;
         border-radius: 14px;
         padding: 10px 20px;
@@ -4259,7 +4259,7 @@ hr {
               text-align: center;
               
               .btn-green {
-                border: 7px solid $green-light;
+                border: 2px solid $green-light;
                 color: $green-light;
                 border-radius: 14px;
                 padding: 12px 20px;
@@ -4310,7 +4310,7 @@ hr {
 
               &.selectOption {
                 .circularInput {
-                  border: 7px solid $white;
+                  border: 2px solid $white;
                   background-color: transparent;
                   border-radius: 14px;
                   height: 55px;
@@ -4417,7 +4417,7 @@ hr {
     .plan {
       max-width: 372px;
       background-color: $charcoal-color;
-      border: 7px solid $white;
+      border: 2px solid $white;
       border-radius: 14px;
       padding: 60px 40px;
       position: relative;
@@ -4493,7 +4493,7 @@ hr {
         text-align: center;
 
         .btn {
-          border: 7px solid $green-light;
+          border: 2px solid $green-light;
           color: $green-light;
           border-radius: 14px;
           padding: 13px 20px;
@@ -4525,7 +4525,7 @@ hr {
         left: 50%;
         transform: translate(-50%, -50%);
         box-shadow: 0 3px 6px 0 rgb(0 0 0 / 16%);
-        z-index: 999;
+        z-index: 998;
         height: 640px;
 
         &::before {
@@ -4558,7 +4558,7 @@ hr {
     margin-top: 90px;
     text-align: center;
     background-color: $charcoal-color;
-    border: 7px solid $white;
+    border: 2px solid $white;
     border-radius: 20px;
     padding: 20px 0px;
     
@@ -4723,7 +4723,7 @@ hr {
       }
 
       a {
-        border: 7px solid $pink-color;
+        border: 2px solid $pink-color;
         color: $pink-color;
         border-radius: 14px;
         padding: 10px 20px;
@@ -4882,7 +4882,7 @@ hr {
 
     .btnMainOutline {
       background-color: transparent !important;
-      border: 7px solid $white;
+      border: 2px solid $white;
       color: $white;
       border-radius: 14px;
       padding: 15px 30px;
@@ -4989,7 +4989,7 @@ hr {
     margin-top: 40px;
 
     .btn {
-      border: 7px solid $green-light;
+      border: 2px solid $green-light;
       color: $green-light;
       border-radius: 14px;
       padding: 16px 30px;
@@ -5248,7 +5248,7 @@ hr {
           // height: 360px;
           width: 90%;
           height: 100%;
-          border: 7px solid $white;
+          border: 2px solid $white;
           margin: 0 50px !important;
         }
       }
@@ -5882,7 +5882,8 @@ input[type="number"]::-webkit-outer-spin-button {
     border-radius: 10px;
     box-shadow: none;
     background-color: $white;
-    border: 4px solid;
+    border: 2px solid;
+    height: 50px;
 
     &::placeholder {
       color: $clr-black;
@@ -5892,9 +5893,9 @@ input[type="number"]::-webkit-outer-spin-button {
   .stickyBtn {
     border-color: $clr-black; 
     color: $clr-black !important;
-    top: 1px;
     border-radius: 10px;
-    border: 4px solid;
+    border: 2px solid;
+    height: 50px;
   }
 }
 
@@ -6445,14 +6446,14 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .ant-input-affix-wrapper, .ant-select {
-    border: 4px solid #CCCCCC;
+    border: 2px solid #CCCCCC;
     border-radius: 10px;
-    height: 50px;
+    height: 48px;
 
     &:hover {
       border-inline-end-width: -1px !important;
       border-color: #CCCCCC;
-      border-right: 4px solid #CCCCCC;
+      border-right: 2px solid #CCCCCC;
     }
   }
 
@@ -6477,7 +6478,7 @@ input[type="number"]::-webkit-outer-spin-button {
   .ant-form-item-control-input-content {
     .ant-btn {
       border-radius: 10px;
-      border: 4px solid;
+      border: 2px solid;
       height: 50px;
       font-weight: 600;
       font-size: 16px;
@@ -6557,7 +6558,7 @@ input[type="number"]::-webkit-outer-spin-button {
     }
 
     .plan-options {
-      border: 4px solid #CCCCCC;
+      border: 2px solid #CCCCCC;
       border-radius: 10px;
       padding: 15px 25px;
       margin-bottom: 20px;
@@ -6566,7 +6567,7 @@ input[type="number"]::-webkit-outer-spin-button {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        border-bottom: 4px solid #CCCCCC;
+        border-bottom: 2px solid #CCCCCC;
         margin-bottom: 10px;
 
         & h5 {
@@ -6594,7 +6595,7 @@ input[type="number"]::-webkit-outer-spin-button {
     }
 
     .steps-selected-main {
-      border: 4px solid $dropdown-bg;
+      border: 2px solid $dropdown-bg;
       border-radius: 10px;
 
       .plan-steps {
@@ -6611,7 +6612,7 @@ input[type="number"]::-webkit-outer-spin-button {
         }
 
         &:not(:last-of-type) {
-          border-bottom: 4px solid $dropdown-bg;
+          border-bottom: 2px solid $dropdown-bg;
         }
 
         &:first-of-type img {
@@ -6655,7 +6656,7 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .price-plan-main {
-    border: 4px solid #CCCCCC;
+    border: 2px solid #CCCCCC;
     border-radius: 10px;
     padding: 15px 25px;
     margin-top: 15px;
@@ -6667,7 +6668,7 @@ input[type="number"]::-webkit-outer-spin-button {
     color: $clr-black;
 
     .price-wrap-inner {
-      border-bottom: 4px solid #CCCCCC;
+      border-bottom: 2px solid #CCCCCC;
       padding-bottom: 8px;
 
       h4 {
@@ -6698,7 +6699,7 @@ input[type="number"]::-webkit-outer-spin-button {
     }
 
     .ant-form-item-control-input {
-      border: 7px solid #EEEEEE;
+      border: 2px solid #EEEEEE;
       border-radius: 10px;
 
       & .ant-input-affix-wrapper , .ant-select-selection-search, textarea {
@@ -6778,20 +6779,20 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 
   .ant-input-affix-wrapper, .ant-select, .end-client-input, textarea {
-    border: 4px solid #CCCCCC;
+    border: 2px solid #CCCCCC;
     border-radius: 10px;
     height: 47px;
 
     &:hover {
       border-inline-end-width: -1px !important;
       border-color: #CCCCCC;
-      border-right: 4px solid #CCCCCC;
+      border-right: 2px solid #CCCCCC;
     }
 
     &:focus {
       border-inline-end-width: -1px !important;
       border-color: #CCCCCC;
-      border-right: 4px solid #CCCCCC;
+      border-right: 2px solid #CCCCCC;
     }
   }
 
@@ -6812,7 +6813,7 @@ input[type="number"]::-webkit-outer-spin-button {
     
     button {
       border-radius: 7px;
-      border: 4px solid $clr-black;
+      border: 2px solid $clr-black;
       font-weight: 600;
 
       &:hover, &:focus {
@@ -9013,7 +9014,7 @@ ul.pagination {
   li {
     &.previous {
       border-radius: 10px;
-      border: 4px solid #CCCCCC;
+      border: 2px solid #CCCCCC;
       a {
         border-radius: 4px;
         font-size: 0px;
@@ -9032,7 +9033,7 @@ ul.pagination {
       &.disabled {
         background-color: transparent !important;
         border-radius: 10px;
-        border: 4px solid #CCCCCC;
+        border: 2px solid #CCCCCC;
 
         a {
           border-radius: 4px;
@@ -9040,13 +9041,14 @@ ul.pagination {
           background: url(../images/rightChevron.svg) no-repeat center $white !important;
           background-size: 7px;
           transform: rotate(180deg);
+          background-color: transparent !important;
         }
       }
     }
 
     &.next {
       border-radius: 10px;
-      border: 4px solid #CCCCCC;
+      border: 2px solid #CCCCCC;
       a {
         border-radius: 4px;
         font-size: 0px;
@@ -9083,7 +9085,7 @@ ul.pagination {
       a {
         // background-color: $green-light;
         color: $headerColor;
-        border: 7px solid $green-light;
+        border: 2px solid $green-light;
         padding: 16px;
         border-radius: 10px;
       }
@@ -9538,7 +9540,7 @@ ul.pagination {
     color: $charcoal-color;
     padding-inline: 20px 50px;
     padding-block: 10px 10px;
-    border: 4px solid $charcoal-color;
+    border: 2px solid $charcoal-color;
     background-color: $white;
     z-index: 1;
 
@@ -9596,7 +9598,7 @@ ul.pagination {
     color: $charcoal-color;
     height: 60px;
     border-radius: 10px;
-    border: 4px solid $charcoal-color;
+    border: 2px solid $charcoal-color;
     background-color: $white;
     padding: 0px 20px;
     font-weight: 600;
@@ -10118,7 +10120,7 @@ ul.pagination {
 
   .filterBar {
     color: $clr-black;
-    border: 4px solid $clr-black;
+    border: 2px solid $clr-black;
     border-radius: 10px;
     background-color: $white;
     // max-width: 576px;
