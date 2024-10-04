@@ -118,10 +118,10 @@ export const uploadAdditionalImages = createAsyncThunk(
 
 export const sendfollowUpEmail = createAsyncThunk(
   'artist/sendFollowUpEmail',
-  async (inviteId: string, thunkAPI) => {
+  async (email: string, thunkAPI) => {
     // @ts-ignore
-    const response = await baseAxios.post(`/users/collaborator/${inviteId}`);
-    return response.data;
+    const response = await baseAxios.get(`/email/forgot-password/${email}`)
+    return response.data
   }
 )
 

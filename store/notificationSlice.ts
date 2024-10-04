@@ -192,6 +192,14 @@ const notificationSlice = createSlice({
         state.type = "success";
       }
     );
+    builder.addCase(
+      sendfollowUpEmail.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.message = 'Email Sent Recently';
+        state.description = 'Wait 1 hour before sending another reminder.';
+        state.type = "error";
+      }
+    );
   },
 });
 
