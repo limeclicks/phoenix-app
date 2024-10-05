@@ -50,6 +50,7 @@ export interface ITrack {
   musicalKey?: string;
   processed?: string;
   draft?: Boolean;
+  status?: string;
 }
 
 export interface ICount {
