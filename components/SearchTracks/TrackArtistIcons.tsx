@@ -2,8 +2,7 @@ import React from "react";
 import { ITrack } from "../../store/tracksSlice";
 import Submit from "../Artists/music/Submit";
 import Remove from "../Artists/music/Remove";
-import { Button, Alert } from "antd";
-import AddTrackModal from "../Artists/music/AddTrackModal";
+import { Alert } from "antd";
 import EditTrackModal from "../Artists/music/EditTrackModal";
 
 interface ITrackProps {
@@ -11,6 +10,35 @@ interface ITrackProps {
 }
 
 const TrackArtistIcons = ({ track }: ITrackProps) => {
+  const renderStatusMessage = () => {
+    switch (track.status) {
+      case "approve":
+        return (
+          <Alert
+            style={{ textAlign: "center" }}
+            message="Track is approved."
+            type="success"
+          />
+        );
+      case "reject":
+        return (
+          <Alert
+            style={{ textAlign: "center" }}
+            message="Track has been rejected!"
+            type="error"
+          />
+        );
+      default:
+        return (
+          <Alert
+            style={{ textAlign: "center" }}
+            message="Under review for classification..."
+            type="warning"
+          />
+        );
+    }
+  };
+
   return (
     <>
       {track.processed ? (
@@ -22,11 +50,9 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
               <Submit id={track.id} />
             </div>
           ) : (
-            <Alert
-              style={{ textAlign: "center" }}
-              message="Under review for classification"
-              type="warning"
-            />
+            <>
+              {renderStatusMessage()}
+            </>
           )}
         </>
       ) : (

@@ -32,9 +32,8 @@ const Solutions = () => {
                 <div>
                   <h6>Audiosocket</h6>
                   <p>
-                    Audiosocket is a music licensing company that makes finding
-                    , licensing great music simple via its intuitive search,
-                    , unlimited music subscriptions.
+                    Audiosocket is a music licensing company that makes finding and
+                    licensing great music simple via its intuitive search and unlimited music subscriptions.
                   </p>
                 </div>
                 <Link href="/search" className="btn">
@@ -55,6 +54,8 @@ const Solutions = () => {
                     ASX is Audiosocket’s premium music catalog for ad agencies,
                     trailer houses, film/tv studios, music supervisors,
                     networks, brands, and more.
+                    <br />
+                    <br />
                   </p>
                 </div>
                 <a
@@ -79,6 +80,8 @@ const Solutions = () => {
                     Deliver high-quality music to your end-users with our robust
                     APIs, developer tools, white-label solutions and
                     globally-cleared catalog.
+                    <br />
+                    <br />
                   </p>
                 </div>
 
