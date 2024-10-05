@@ -51,7 +51,7 @@ const Solutions = () => {
                 <div>
                   <h6>ASX</h6>
                   <p>
-                    ASX is Audiosocket’s premium music catalog for ad agencies,
+                    ASX is Audiosocket&apos;s premium music catalog for ad agencies,
                     trailer houses, film/tv studios, music supervisors,
                     networks, brands, and more.
                     <br />
