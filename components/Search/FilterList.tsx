@@ -51,7 +51,7 @@ const FilterList = ({ type, list }: ICountProps) => {
     <div className='filter-items'>
       {list.map((item: IMapping) => {
         return <Dropdown className={`subs-dropdown ${(search.query.length > 0 && isActive(item)) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" key={item.value} >
-          <Button onClick={(e) => searchTracks(item)} size='sm' className={`filter-btn filter-item`}>
+          <Button onClick={(e) => searchTracks(item)} size='sm' className={`filter-btn filter-item ${type}-text`}>
             {item.key} <span>({search.isSFX ? item.SFXcount : item.count})</span>
           </Button>
           {(item && item.meta && item.meta.length > 0) &&
