@@ -10596,6 +10596,10 @@ ul.pagination {
   overflow-y: auto;
 }
 
+.tempo-text{
+  text-transform: uppercase;
+}
+
 @media #{$tablet-above} {
   .download-pdf-button-container{
     text-align: right;

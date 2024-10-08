@@ -34,7 +34,7 @@ const BPMSlider = () => {
     return value
   };
   // @ts-ignore
-  return <Slider range min={0} max={999} defaultValue={[0, 500]} tooltip={{ formatter }} onAfterChange={ (values) => searchBPMWise(values) } />
+  return <Slider range min={0} max={400} defaultValue={[0, 400]} tooltip={{ formatter }} onAfterChange={ (values) => searchBPMWise(values) } />
 }
 
 export default BPMSlider;
