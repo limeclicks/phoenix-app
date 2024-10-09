@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import AudioPlayer, { RHAP_UI } from "react-h5-audio-player";
 import styles from "./styles.module.scss";
 import Waveform from "./Waveform";
-import { RootState } from "../../store";
+import { AppDispatch, RootState } from "../../store";
 import { useDispatch, useSelector } from "react-redux";
 import {
   playingStatus,
@@ -18,9 +18,10 @@ import PlayerTrackIcons from "../SearchTracks/PlayerTrackIcons"
 import { FloatButton } from "antd";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import ArtistName from "../SearchTracks/ArtistName";
+import { recordEvent } from "../../store/services/events";
 
 const Audio = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
   const {
     id,
@@ -105,7 +106,20 @@ const Audio = () => {
               showJumpControls={false}
               onLoadedMetaData={(
                 e // @ts-ignore
-              ) => e.target && dispatch(updateDuration(e.target.duration))}
+              ) => {
+                if (e.target) {
+                  // @ts-ignore
+                  dispatch(updateDuration(e.target.duration))
+                  console.log(`ID......${id}`)
+                  dispatch(recordEvent({
+                    body: {
+                      eventType: 'played',
+                      trackIds: [id],
+                    },
+                    type: 'track'
+                  }));
+                }
+              }}
               onPlay={(e) => dispatch(playingStatus(true))}
               onPause={(e) => dispatch(playingStatus(false))}
               onListen={(
