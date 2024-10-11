@@ -37,12 +37,13 @@ const Audio = () => {
   } = useSelector((state: RootState) => state.player);
   const { tracks } = useSelector((state: RootState) => state.tracks);
   const { current } = useSelector((state: RootState) => state.playList);
+  const { user } = useSelector((state: RootState) => state.auth);
   const player = useRef();
 
   useEffect(() => {
     // Add a guard clause to return early if seekTo is undefined
     if (seekTo === undefined || seekTo === 0) return;
-  
+
     // Ensure the audio element and its metadata have loaded
     if (
       player.current &&
@@ -110,14 +111,15 @@ const Audio = () => {
                 if (e.target) {
                   // @ts-ignore
                   dispatch(updateDuration(e.target.duration))
-                  console.log(`ID......${id}`)
-                  dispatch(recordEvent({
-                    body: {
-                      eventType: 'played',
-                      trackIds: [id],
-                    },
-                    type: 'track'
-                  }));
+                  if (user) {
+                    dispatch(recordEvent({
+                      body: {
+                        eventType: 'played',
+                        trackIds: [id],
+                      },
+                      type: 'track'
+                    }));
+                  }
                 }
               }}
               onPlay={(e) => dispatch(playingStatus(true))}
@@ -144,7 +146,7 @@ const Audio = () => {
                 <div key={`AudioControl${item.id}`}>
                   <div>{title}</div>
                   <div className="sticky-player-artist-name" style={{ marginTop: '5px' }} >
-                  <ArtistName artist={item.artist} performedBy={item.performedBy} />
+                    <ArtistName artist={item.artist} performedBy={item.performedBy} />
 
                   </div>
                 </div>,
