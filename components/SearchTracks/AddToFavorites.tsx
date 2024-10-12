@@ -6,6 +6,7 @@ import { RiHeartsFill } from "react-icons/ri";
 import { AppDispatch, RootState } from "../../store";
 import { updateProfile } from "../../store/services/auth";
 import AuthRequired from "../Auth/AuthRequired";
+import { recordEvent } from "../../store/services/events";
 
 interface FavoritesProps {
   id: number;
@@ -44,6 +45,13 @@ const AddToFavorites = ({ id }: FavoritesProps) => {
       updatedUser.favoritesMusic = uniq(updatedUser.favoritesMusic);
       // @ts-ignore
       dispatch(updateProfile(updatedUser));
+      dispatch(recordEvent({
+        body: {
+          eventType: 'favourited',
+          trackIds: [id],
+        },
+        type: 'track'
+      }));
     }
   };
   return (
