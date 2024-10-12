@@ -22,14 +22,14 @@ const Filters = () => {
   const { loading } = useSelector((state: RootState) => state.tracks);
   const filters = !isSFX
     ? [
-        "vocals",
-        "genres",
-        "moods",
-        "themes",
-        "duration/bpm/Tempo",
-        "instruments",
-        "settings",
-      ]
+      "vocals",
+      "genres",
+      "moods",
+      "themes",
+      "duration/bpm/Tempo",
+      "instruments",
+      "settings",
+    ]
     : ["soundEffects", "soundDesign", "duration/bpm/Tempo"];
   const [active, setActive] = useState("");
 
@@ -90,12 +90,11 @@ const Filters = () => {
           return (
             <Button
               onClick={(e) => handleActive(filter)}
-              className={`filter-btn ${
-                active === filter ? "filter-active-btn" : ""
-              }`}
+              className={`filter-btn ${filter.replace(/\//g, '-')}-btn-txt ${active === filter ? "filter-active-btn" : ""
+                }`}
               key={filter}
             >
-              {filter} {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
+              {filter === 'duration/bpm/Tempo' ? 'duration/BPM/Tempo' : filter} {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
             </Button>
           );
         })}
