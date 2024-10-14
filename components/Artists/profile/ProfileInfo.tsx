@@ -19,7 +19,7 @@ import { getCountries } from "../../../utils/helpers";
 
 const { TextArea } = Input;
 
-const ProfileInfo = ({activeTab}) => {
+const ProfileInfo = ({ activeTab }) => {
   const dispatch = useDispatch();
   const [form] = Form.useForm();
   const { user, loading, collaborator } = useSelector((state: RootState) => {
@@ -41,7 +41,7 @@ const ProfileInfo = ({activeTab}) => {
   const countries = useMemo(() => getCountries(), []);
 
   useEffect(() => {
-    if(user) {
+    if (user) {
       form.setFieldsValue({
         name: user.firstName + ' ' + user.lastName,
         email: user.email,
@@ -53,10 +53,11 @@ const ProfileInfo = ({activeTab}) => {
         bio: user?.bio,
         keyFacts: user?.keyFacts,
         soundsLike: user?.soundsLike,
-        genre: user?.genre
+        genre: user?.genre,
+        customArtistID: user?.customArtistID
       });
 
-      if(user.avatar) {
+      if (user.avatar) {
         setDefaultProfileImage([{
           uid: uniqueId(),
           name: 'avatar',
@@ -64,7 +65,7 @@ const ProfileInfo = ({activeTab}) => {
         }]);
       }
 
-      if(user.banner) {
+      if (user.banner) {
         setDefaultBannerImage([{
           uid: uniqueId(),
           name: 'avatar',
@@ -72,7 +73,7 @@ const ProfileInfo = ({activeTab}) => {
         }]);
       }
 
-      if(user.additionalImages?.length && user.additionalImages?.length > 0) {
+      if (user.additionalImages?.length && user.additionalImages?.length > 0) {
         const images = user.additionalImages!.map((image, index) => {
           return {
             uid: uniqueId(),
@@ -83,16 +84,16 @@ const ProfileInfo = ({activeTab}) => {
         setDefaultAdditionalImages(images);
       }
     }
-  }, [user,activeTab])
+  }, [user, activeTab])
 
   useEffect(() => {
-    if(avatar) {
+    if (avatar) {
       setFieldValue('avatar', avatar);
     }
-    if(banner) {
+    if (banner) {
       setFieldValue('banner', banner);
     }
-    if(additionalImages && additionalImages?.length > 0) {
+    if (additionalImages && additionalImages?.length > 0) {
       setFieldValue('additionalImages', additionalImages);
     }
   }, [avatar, banner, additionalImages]);
@@ -118,7 +119,7 @@ const ProfileInfo = ({activeTab}) => {
       .replaceAll("[^A-Za-z0-9]", "")
       .replace(/ /g, "_");
 
-      dispatch(
+    dispatch(
       // @ts-ignore
       uploadBannerImage({
         filename: fileName,
@@ -139,7 +140,7 @@ const ProfileInfo = ({activeTab}) => {
       .replaceAll("[^A-Za-z0-9]", "")
       .replace(/ /g, "_");
 
-      dispatch(
+    dispatch(
       // @ts-ignore
       uploadProfileImage({
         filename: fileName,
@@ -160,7 +161,7 @@ const ProfileInfo = ({activeTab}) => {
       .replaceAll("[^A-Za-z0-9]", "")
       .replace(/ /g, "_");
 
-      dispatch(
+    dispatch(
       // @ts-ignore
       uploadAdditionalImages({
         filename: fileName,
@@ -217,7 +218,7 @@ const ProfileInfo = ({activeTab}) => {
               label="Artist Name"
               hasFeedback
             >
-              <Input placeholder="Artist Name" disabled/>
+              <Input placeholder="Artist Name" disabled />
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
@@ -242,19 +243,19 @@ const ProfileInfo = ({activeTab}) => {
         </Row>
         <Row gutter={[12, 12]}>
           <Col xs={24} sm={12}>
-            <Form.Item 
-              name="country" 
-              label="Country" 
+            <Form.Item
+              name="country"
+              label="Country"
               rules={[
                 {
                   required: true,
                   message: "Country is required",
                 },
-              ]} 
+              ]}
               initialValue={"United States"}
               hasFeedback
-              >
-              <Select showSearch  options={countries} />
+            >
+              <Select showSearch options={countries} />
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
@@ -277,7 +278,7 @@ const ProfileInfo = ({activeTab}) => {
                   required: true,
                   message: "Profile image is required",
                 },
-              ]} 
+              ]}
             >
               <UploadImage
                 form={form}
@@ -298,7 +299,7 @@ const ProfileInfo = ({activeTab}) => {
                   required: true,
                   message: "Banner image is required",
                 },
-              ]} 
+              ]}
             >
               <UploadImage
                 form={form}
@@ -324,7 +325,7 @@ const ProfileInfo = ({activeTab}) => {
                 allowClear
                 style={{ width: "100%" }}
                 placeholder="Please select"
-                onChange={() => {}}
+                onChange={() => { }}
                 options={options}
               />
             </Form.Item>
@@ -343,10 +344,22 @@ const ProfileInfo = ({activeTab}) => {
           </Col>
           <Col xs={24} sm={12}>
             <Form.Item name="keyFacts" label="Key Facts">
-              <TextArea rows={4} placeholder="Key Facts"/>
+              <TextArea rows={4} placeholder="Key Facts" />
             </Form.Item>
           </Col>
         </Row>
+        {
+          user && user.customArtistID &&
+          <Row gutter={[12, 12]}>
+            <Col xs={24} sm={12}>
+              <Form.Item name="customArtistID" label="Artist ID">
+                <Input placeholder="Artist ID" value={user.customArtistID} disabled={true} />
+              </Form.Item>
+            </Col>
+          </Row>
+        }
+
+
         <Form.Item>
           <Button loading={loading} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false} type="primary" onClick={handleOnFinish}>
             Save
