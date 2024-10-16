@@ -293,7 +293,17 @@ const PaymentInfo = ({ activeTab }) => {
           If you're based internationally, please provide your PayPal address or your TransferWise bank details.
         `}
         type="warning"
-        style={{ width: "100%", marginBottom: 30 }}
+        style={{ width: "100%", marginBottom: 5 }}
+      />
+      <Alert
+        description={
+          <div>
+            Where shall we send your Royalties to? We have a few ways we can pay you, please select your preferred method. If you have any questions, please do not hesitate to reach out at&nbsp;
+            <a href="mailto:artists@audiosocket.com">artists@audiosocket.com</a>.
+          </div>
+        }
+        type="info"
+        style={{ width: "100%", marginBottom: 15 }}
       />
 
       <Form
@@ -394,6 +404,29 @@ const PaymentInfo = ({ activeTab }) => {
           </Button>
         </Form.Item>
       </Form>
+      <Alert
+        message="DISCLAIMERS"
+        description={
+          <div>
+            <p>Our payments are made in <strong>USD</strong>.</p>
+            <p>
+              If you're outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
+            </p>
+            <p>
+              To learn which countries/regions/territories WISE can send money to, please consult&nbsp;
+              <a href="https://wise.com/help" target="_blank" rel="noopener noreferrer">THIS</a>
+              &nbsp;link.
+            </p>
+            <p>
+              To learn which countries/regions/territories PayPal can send money to, please consult&nbsp;
+              <a href="https://www.paypal.com/worldwide/" target="_blank" rel="noopener noreferrer">THIS</a>
+              &nbsp;link.
+            </p>
+          </div>
+        }
+        type="warning"
+        style={{ width: "100%", marginBottom: 20 }}
+      />
     </>
   );
 };
