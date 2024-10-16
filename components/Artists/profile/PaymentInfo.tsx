@@ -1,57 +1,115 @@
-import { Alert, Button, Col, Form, Input, Row, Radio } from "antd";
 import React, { useEffect } from "react";
+import { Alert, Button, Col, Form, Input, Row, Select } from "antd";
 import { updateArtistProfile } from "../../../store/services/auth";
-import { useDispatch } from "react-redux";
-import { useSelector } from "react-redux";
-import { RootState } from "../../../store";
+import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { isEmpty } from "lodash";
+import { RootState } from "../../../store";
+
+const { Option } = Select;
 
 const PaymentInfo = ({ activeTab }) => {
-  const { user, loading, collaborator } = useSelector((state: RootState) => {
-    return state.auth;
-  });
+  const { user, loading, collaborator } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
   const router = useRouter();
   const [form] = Form.useForm();
-  const [isUSCitizen, setIsUSCitizen] = React.useState(true);
 
-  useEffect(() => {
-    if (user) {
-      if (user?.paymentDetails.accountNumber) {
-        setIsUSCitizen(true);
-      } else if (user?.paymentDetails.paypalEmail) {
-        setIsUSCitizen(false);
-      } else {
-        setIsUSCitizen(true);
-      }
-      
-    }
-  }, [user]);
+  // Watch the values of 'isUSCitizen' and 'paymentMethod' from the form
+  const isUSCitizenValue = Form.useWatch("isUSCitizen", form);
+  const paymentMethodValue = Form.useWatch("paymentMethod", form);
+  const isUSCitizen = isUSCitizenValue === "us";
 
   useEffect(() => {
     if (user) {
       form.setFieldsValue({
+        isUSCitizen: user?.paymentDetails?.isUSCitizen,
+        paymentMethod: user?.paymentDetails?.paymentMethod,
         payee: user?.paymentDetails?.payee,
-        paypalEmail: user?.paymentDetails?.paypalEmail,
         bankName: user?.paymentDetails?.bankName,
-        routing: user.paymentDetails?.routing,
-        accountNumber: user.paymentDetails?.accountNumber
+        bankAddress: user?.paymentDetails?.bankAddress,
+        routing: user?.paymentDetails?.routing,
+        accountNumber: user?.paymentDetails?.accountNumber,
+        iban: user?.paymentDetails?.iban,
+        swift: user?.paymentDetails?.swift,
+        wisetag: user?.paymentDetails?.wisetag,
+        paypalEmail: user?.paymentDetails?.paypalEmail,
       });
     }
-  }, [user, activeTab]);
+  }, [user]);
+
+  // Reset fields when 'paymentMethod' or 'isUSCitizen' changes
+  useEffect(() => {
+    // Define fields to reset based on conditions
+    const resetFields = () => {
+      if (paymentMethodValue === "bank_transfer") {
+        if (isUSCitizen) {
+          // Reset non-US bank transfer fields
+          form.setFieldsValue({
+            bankAddress: undefined,
+            iban: undefined,
+            swift: undefined,
+            wisetag: undefined,
+            paypalEmail: undefined,
+          });
+        } else {
+          // Reset US bank transfer fields
+          form.setFieldsValue({
+            routing: undefined,
+            accountNumber: undefined,
+            paypalEmail: undefined,
+          });
+        }
+      } else if (paymentMethodValue === "paypal") {
+        // Reset all other fields
+        form.setFieldsValue({
+          payee: undefined,
+          bankName: undefined,
+          bankAddress: undefined,
+          routing: undefined,
+          accountNumber: undefined,
+          iban: undefined,
+          swift: undefined,
+          wisetag: undefined,
+        });
+      } else if (paymentMethodValue === "wise") {
+        // Reset fields not related to 'wise'
+        form.setFieldsValue({
+          bankName: undefined,
+          bankAddress: undefined,
+          routing: undefined,
+          accountNumber: undefined,
+          iban: undefined,
+          swift: undefined,
+          paypalEmail: undefined,
+        });
+      } else {
+        // Reset all fields if paymentMethod is undefined or unrecognized
+        form.resetFields([
+          "payee",
+          "bankName",
+          "bankAddress",
+          "routing",
+          "accountNumber",
+          "iban",
+          "swift",
+          "wisetag",
+          "paypalEmail",
+        ]);
+      }
+    };
+
+    resetFields();
+  }, [paymentMethodValue, isUSCitizen, form]);
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
       const data = {
         user: {
           paymentDetails: values,
-          artistStep: 2
+          artistStep: 2,
         },
-        onSuccess: handleOnSuccess
+        onSuccess: handleOnSuccess,
       };
-      //@ts-ignore
-      dispatch(updateArtistProfile(data));
+      // dispatch(updateArtistProfile(data));
     });
   };
 
@@ -59,33 +117,183 @@ const PaymentInfo = ({ activeTab }) => {
     router.push("/artists/partner");
   };
 
-  console.log("Is US",isUSCitizen)
+  console.log("Is US", isUSCitizen);
+
+  // Additional fields based on 'paymentMethod' and 'isUSCitizen'
+  const AdditionalFields = () => {
+    if (paymentMethodValue === "bank_transfer") {
+      if (isUSCitizen) {
+        // Fields for US bank transfer
+        return (
+          <Row gutter={16}>
+            {/* Payee Name */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="payee"
+                label="Payee Name"
+                rules={[{ required: true, message: "Payee Name is required" }]}
+              >
+                <Input placeholder="Enter Payee Name" />
+              </Form.Item>
+            </Col>
+            {/* Bank Name */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="bankName"
+                label="Bank Name"
+                rules={[{ required: true, message: "Bank Name is required" }]}
+              >
+                <Input placeholder="Enter Bank Name" />
+              </Form.Item>
+            </Col>
+            {/* Routing Number */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="routing"
+                label="Routing Number"
+                rules={[{ required: true, message: "Routing Number is required" }]}
+              >
+                <Input placeholder="Enter Routing Number" />
+              </Form.Item>
+            </Col>
+            {/* Account Number */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="accountNumber"
+                label="Account Number"
+                rules={[{ required: true, message: "Account Number is required" }]}
+              >
+                <Input placeholder="Enter Account Number" />
+              </Form.Item>
+            </Col>
+          </Row>
+        );
+      } else {
+        // Fields for international bank transfer
+        return (
+          <Row gutter={16}>
+            {/* Payee Name */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="payee"
+                label="Payee Name"
+                rules={[{ required: true, message: "Payee Name is required" }]}
+              >
+                <Input placeholder="Enter Payee Name" />
+              </Form.Item>
+            </Col>
+            {/* Bank Name */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="bankName"
+                label="Bank Name"
+                rules={[{ required: true, message: "Bank Name is required" }]}
+              >
+                <Input placeholder="Enter Bank Name" />
+              </Form.Item>
+            </Col>
+            {/* Bank Address */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="bankAddress"
+                label="Bank Address"
+                rules={[{ required: true, message: "Bank Address is required" }]}
+              >
+                <Input placeholder="Enter Bank Address" />
+              </Form.Item>
+            </Col>
+            {/* IBAN */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="iban"
+                label="IBAN"
+                rules={[{ required: true, message: "IBAN is required" }]}
+              >
+                <Input placeholder="Enter IBAN" />
+              </Form.Item>
+            </Col>
+            {/* SWIFT / BIC code */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="swift"
+                label="SWIFT / BIC code"
+                rules={[{ required: true, message: "SWIFT / BIC code is required" }]}
+              >
+                <Input placeholder="Enter SWIFT / BIC code" />
+              </Form.Item>
+            </Col>
+            {/* Wisetag */}
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="wisetag"
+                label="Wisetag"
+                rules={[{ required: true, message: "Wisetag is required" }]}
+              >
+                <Input placeholder="Enter Wisetag" />
+              </Form.Item>
+            </Col>
+          </Row>
+        );
+      }
+    } else if (paymentMethodValue === "paypal") {
+      // Fields for PayPal
+      return (
+        <Row gutter={16}>
+          {/* PayPal Email Account */}
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="paypalEmail"
+              label="PayPal Email Account"
+              rules={[
+                { required: true, message: "PayPal email account is required", type: "email" },
+              ]}
+            >
+              <Input placeholder="Enter PayPal Email Account" />
+            </Form.Item>
+          </Col>
+        </Row>
+      );
+    } else if (paymentMethodValue === "wise") {
+      // Fields for Wise
+      return (
+        <Row gutter={16}>
+          {/* Payee Name */}
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="payee"
+              label="Payee Name"
+              rules={[{ required: true, message: "Payee Name is required" }]}
+            >
+              <Input placeholder="Enter Payee Name" />
+            </Form.Item>
+          </Col>
+          {/* Wisetag */}
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="wisetag"
+              label="Wisetag"
+              rules={[{ required: true, message: "Wisetag is required" }]}
+            >
+              <Input placeholder="Enter Wisetag" />
+            </Form.Item>
+          </Col>
+        </Row>
+      );
+    } else {
+      return null;
+    }
+  };
 
   return (
     <>
       <Alert
-        message=""
         description={`
-          Please enter your US bank details if you're based in the USA, we offer payment via ACH/Direct Deposit.
+          Please enter your US bank details if you're based in the USA; we offer payment via ACH/Direct Deposit.
           If you're based internationally, please provide your PayPal address or your TransferWise bank details.
         `}
         type="warning"
-        style={{
-          width: "100%",
-          marginBottom: 30
-        }}
+        style={{ width: "100%", marginBottom: 30 }}
       />
-      <div style={{ textAlign: "center", marginBottom: "20px" }} key={`RadioGroup${isUSCitizen}`}  >
-        <Radio.Group
-          defaultValue={isUSCitizen}
-          onChange={(e) => setIsUSCitizen(e.target.value)}
-          buttonStyle="solid"
-          size="large"
-        >
-          <Radio.Button value={true}>USA Payments</Radio.Button>
-          <Radio.Button value={false}>International Payments</Radio.Button>
-        </Radio.Group>
-      </div>
 
       <Form
         form={form}
@@ -93,105 +301,92 @@ const PaymentInfo = ({ activeTab }) => {
         layout="vertical"
         className="profile-form-vertical"
         disabled={collaborator ? !collaborator?.invite?.canModify : false}
+        initialValues={user?.paymentDetails}
       >
-        {isUSCitizen ? (
-          <>
-            <Row gutter={12}>
-              <Col xs={24} sm={12}>
+        <Row gutter={16}>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="isUSCitizen"
+              rules={[
+                {
+                  required: true,
+                  message: "Citizenship is required!",
+                },
+              ]}
+              label="Select Citizenship"
+              hasFeedback
+            >
+              <Select placeholder="Select Citizen Type">
+                <Option value="us" key="UsCitizen">
+                  USA Payments
+                </Option>
+                <Option value="nonUS" key="InternationalPayments">
+                  International Payments
+                </Option>
+              </Select>
+            </Form.Item>
+          </Col>
+
+          <Col xs={24} sm={12}>
+            <Form.Item
+              shouldUpdate={(prevValues, currentValues) =>
+                prevValues.isUSCitizen !== currentValues.isUSCitizen
+              }
+            >
+              {() => (
                 <Form.Item
-                  name="payee"
+                  name="paymentMethod"
                   rules={[
                     {
-                      required: true,
-                      message: "Payee name is required"
-                    }
+                      required: !!form.getFieldValue("isUSCitizen"),
+                      message: "Payment Method is required",
+                    },
                   ]}
-                  label={`Payee Name`}
+                  label="Payment Method"
                   hasFeedback
                 >
-                  <Input placeholder={`Payee Name`} />
+                  <Select
+                    placeholder="Select Payment Method"
+                    disabled={!form.getFieldValue("isUSCitizen")}
+                  >
+                    {isUSCitizen ? (
+                      <>
+                        <Option value="bank_transfer" key="pm1">
+                          Bank Transfer (ACH - USA only)
+                        </Option>
+                        <Option value="wise" key="pm2">
+                          WISE (account)
+                        </Option>
+                        <Option value="paypal" key="pm3">
+                          PayPal
+                        </Option>
+                      </>
+                    ) : (
+                      <>
+                        <Option value="bank_transfer" key="pm1">
+                          Bank Transfer (International)
+                        </Option>
+                        <Option value="paypal" key="pm3">
+                          PayPal
+                        </Option>
+                      </>
+                    )}
+                  </Select>
                 </Form.Item>
-              </Col>
-              <Col xs={24} sm={12}>
-                <Form.Item
-                  name="bankName"
-                  rules={[
-                    {
-                      required: true,
-                      message: "Bank name is required"
-                    }
-                  ]}
-                  label={`Bank Name`}
-                  hasFeedback
-                >
-                  <Input placeholder={`Bank Name`} />
-                </Form.Item>
-              </Col>
-            </Row>
-            <Row gutter={12}>
-              <Col xs={24} sm={12}>
-                <Form.Item
-                  name="routing"
-                  rules={[
-                    {
-                      required: true,
-                      message: "Routing number is required"
-                    }
-                  ]}
-                  label={`Routing`}
-                  hasFeedback
-                >
-                  <Input placeholder={`Routing number is required`} />
-                </Form.Item>
-              </Col>
-              <Col xs={24} sm={12}>
-                <Form.Item
-                  name="accountNumber"
-                  rules={[
-                    {
-                      required: true,
-                      message: "Account number is required"
-                    }
-                  ]}
-                  label={`Account Number`}
-                  hasFeedback
-                >
-                  <Input placeholder={`Account Number`} />
-                </Form.Item>
-              </Col>
-            </Row>
-          </>
-        ) : (
-          <Row gutter={12}>
-            <Col xs={24}>
-              <Form.Item
-                label="Paypal Email"
-                name="paypalEmail"
-                rules={[
-                  {
-                    required: true,
-                    message: "Paypal email is required"
-                  },
-                  {
-                    type: "email",
-                    message: "E-mail is not valid"
-                  }
-                ]}
-                hasFeedback
-              >
-                <Input placeholder="Paypal Email" />
-              </Form.Item>
-            </Col>
-          </Row>
-        )}
+              )}
+            </Form.Item>
+          </Col>
+        </Row>
+
+        {/* Render additional fields based on 'paymentMethod' and 'isUSCitizen' */}
+        {paymentMethodValue && <AdditionalFields />}
 
         <Form.Item>
           <Button
             type="primary"
             onClick={handleOnFinish}
             disabled={
-              loading ||
-              (collaborator ? !collaborator?.invite?.canModify : false)
+              loading || (collaborator ? !collaborator?.invite?.canModify : false)
             }
           >
             Save

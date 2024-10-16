@@ -93,11 +93,17 @@ interface IUser {
   status?: string;
   state?: string;
   paymentDetails: {
+    isUSCitizen?: string;
     payee?: string;
     paypalEmail?: string;
     bankName?: string;
     routing?: string;
     accountNumber?: string;
+    paymentMethod?: string;
+    bankAddress?: string;
+    iban?: string;
+    swift?: string;
+    wisetag?: string;
   }
   collaborators?: [];
   publishers: [];
