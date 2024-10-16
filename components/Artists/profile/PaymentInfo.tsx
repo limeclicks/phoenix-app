@@ -305,7 +305,6 @@ const PaymentInfo = ({ activeTab }) => {
         type="info"
         style={{ width: "100%", marginBottom: 15 }}
       />
-
       <Form
         form={form}
         name="artist-contact-form"
@@ -410,7 +409,7 @@ const PaymentInfo = ({ activeTab }) => {
           <div>
             <p>Our payments are made in <strong>USD</strong>.</p>
             <p>
-              If you're outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
+              If you&apos;re outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
             </p>
             <p>
               To learn which countries/regions/territories WISE can send money to, please consult&nbsp;
@@ -427,6 +426,7 @@ const PaymentInfo = ({ activeTab }) => {
         type="warning"
         style={{ width: "100%", marginBottom: 20 }}
       />
+
     </>
   );
 };
