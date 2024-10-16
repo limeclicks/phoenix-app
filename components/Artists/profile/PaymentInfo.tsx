@@ -109,7 +109,8 @@ const PaymentInfo = ({ activeTab }) => {
         },
         onSuccess: handleOnSuccess,
       };
-      // dispatch(updateArtistProfile(data));
+      // @ts-ignore
+      dispatch(updateArtistProfile(data));
     });
   };
 
