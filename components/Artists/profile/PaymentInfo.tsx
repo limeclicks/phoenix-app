@@ -102,9 +102,15 @@ const PaymentInfo = ({ activeTab }) => {
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
+      // Add the updatedAt field with the current date
+      const updatedPaymentDetails = {
+        ...values,
+        updatedAt: new Date(),
+      };
+      
       const data = {
         user: {
-          paymentDetails: values,
+          paymentDetails: updatedPaymentDetails,
           artistStep: 2,
         },
         onSuccess: handleOnSuccess,
@@ -218,7 +224,6 @@ const PaymentInfo = ({ activeTab }) => {
               <Form.Item
                 name="swift"
                 label="SWIFT / BIC code"
-                rules={[{ required: true, message: "SWIFT / BIC code is required" }]}
               >
                 <Input placeholder="Enter SWIFT / BIC code" />
               </Form.Item>
@@ -228,7 +233,6 @@ const PaymentInfo = ({ activeTab }) => {
               <Form.Item
                 name="wisetag"
                 label="Wisetag"
-                rules={[{ required: true, message: "Wisetag is required" }]}
               >
                 <Input placeholder="Enter Wisetag" />
               </Form.Item>
@@ -287,24 +291,6 @@ const PaymentInfo = ({ activeTab }) => {
 
   return (
     <>
-      <Alert
-        description={`
-          Please enter your US bank details if you're based in the USA; we offer payment via ACH/Direct Deposit.
-          If you're based internationally, please provide your PayPal address or your TransferWise bank details.
-        `}
-        type="warning"
-        style={{ width: "100%", marginBottom: 5 }}
-      />
-      <Alert
-        description={
-          <div>
-            Where shall we send your Royalties to? We have a few ways we can pay you, please select your preferred method. If you have any questions, please do not hesitate to reach out at&nbsp;
-            <a href="mailto:artists@audiosocket.com">artists@audiosocket.com</a>.
-          </div>
-        }
-        type="info"
-        style={{ width: "100%", marginBottom: 15 }}
-      />
       <Form
         form={form}
         name="artist-contact-form"
@@ -323,15 +309,15 @@ const PaymentInfo = ({ activeTab }) => {
                   message: "Citizenship is required!",
                 },
               ]}
-              label="Select Citizenship"
+              label="Payment Delivery"
               hasFeedback
             >
               <Select placeholder="Select Citizen Type">
                 <Option value="us" key="UsCitizen">
-                  USA Payments
+                  USA Payment
                 </Option>
                 <Option value="nonUS" key="InternationalPayments">
-                  International Payments
+                  International Payment
                 </Option>
               </Select>
             </Form.Item>
@@ -407,9 +393,34 @@ const PaymentInfo = ({ activeTab }) => {
         message="DISCLAIMERS"
         description={
           <div>
+            {/* Existing content */}
             <p>Our payments are made in <strong>USD</strong>.</p>
             <p>
               If you&apos;re outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
+            </p>
+            <p>
+              To learn which countries/regions/territories WISE can send money to, please consult&nbsp;
+              <a href="https://wise.com/help" target="_blank" rel="noopener noreferrer">THIS</a>
+              &nbsp;link.
+            </p>
+            <p>
+              To learn which countries/regions/territories PayPal can send money to, please consult&nbsp;
+              <a href="https://www.paypal.com/worldwide/" target="_blank" rel="noopener noreferrer">THIS</a>
+              &nbsp;link.
+            </p>
+
+            {/* New content added below */}
+            <p><strong>Where shall we send your Royalties to?</strong></p>
+            <p>
+              We have a few ways we can pay you, please select your preferred method. If you have any questions, please do not hesitate to reach out at <a href="mailto:artists@audiosocket.com">artists@audiosocket.com</a>.
+            </p>
+            <p><strong>DISCLAIMERS:</strong></p>
+            <p>Our payments are made in <strong>USD</strong>.</p>
+            <p>
+              If you’re based in the USA, we offer payment via ACH, WISE, or PayPal.
+            </p>
+            <p>
+              If you're outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
             </p>
             <p>
               To learn which countries/regions/territories WISE can send money to, please consult&nbsp;
@@ -426,7 +437,6 @@ const PaymentInfo = ({ activeTab }) => {
         type="warning"
         style={{ width: "100%", marginBottom: 20 }}
       />
-
     </>
   );
 };
