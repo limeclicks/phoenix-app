@@ -414,7 +414,6 @@ const PaymentInfo = ({ activeTab }) => {
             <p>
               We have a few ways we can pay you, please select your preferred method. If you have any questions, please do not hesitate to reach out at <a href="mailto:artists@audiosocket.com">artists@audiosocket.com</a>.
             </p>
-            <p><strong>DISCLAIMERS:</strong></p>
             <p>Our payments are made in <strong>USD</strong>.</p>
             <p>
               If you’re based in the USA, we offer payment via ACH, WISE, or PayPal.
