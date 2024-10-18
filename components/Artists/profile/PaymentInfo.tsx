@@ -419,7 +419,7 @@ const PaymentInfo = ({ activeTab }) => {
               If you’re based in the USA, we offer payment via ACH, WISE, or PayPal.
             </p>
             <p>
-              If you're outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
+              If you&#39;re outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
             </p>
             <p>
               To learn which countries/regions/territories WISE can send money to, please consult&nbsp;
