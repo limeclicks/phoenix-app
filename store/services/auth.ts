@@ -16,39 +16,39 @@ export const signUp = createAsyncThunk(
   }
 )
 
-export const registerArtist = createAsyncThunk('auth/registerArtist', async (input: any, {dispatch, rejectWithValue}) => {
+export const registerArtist = createAsyncThunk('auth/registerArtist', async (input: any, { dispatch, rejectWithValue }) => {
   dispatch(setLoadingStatus(true));
   const { artist, onSuccess, onError } = input;
   try {
-    const response = await baseAxios.post('/register', artist);
+    const response = await baseAxios.post('/register/artist', artist);
     onSuccess(artist);
     dispatch(setLoadingStatus(false));
     return response.data;
-  } catch(err) {
+  } catch (err) {
     dispatch(setLoadingStatus(false));
     onError(err);
     return rejectWithValue(err);
   }
-})
+});
 
 export const signIn = createAsyncThunk(
   'auth/signIn',
   async (auth: any, thunkAPI) => {
     const response = await baseAxios.post('/login', auth);
-    
+
     if (response.data.token) {
       localStoreSave('audioSocketToken', response.data.token)
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
     }
 
-    if(response.data?.user.role === 'collaborator') {
+    if (response.data?.user.role === 'collaborator') {
       auth.onSuccess('/collaborator/artists');
     }
 
-    if(response.data?.user.role === 'artist') {
+    if (response.data?.user.role === 'artist') {
       auth.onSuccess('/artists');
     }
-  
+
     return response.data
   }
 )
@@ -113,7 +113,7 @@ export const reset = createAsyncThunk(
       localStoreSave('audioSocketToken', response.data.token)
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
     }
-    return {...response.data, type: body?.type}
+    return { ...response.data, type: body?.type }
   }
 )
 
@@ -125,24 +125,27 @@ export const updatePassword = createAsyncThunk(
   }
 )
 
-export const validateEmail =  async (email: string) => {
+export const validateEmail = async (email: string, checkArtist: boolean = false): Promise<boolean> => {
   try {
     await baseAxios.post('/check_email', {
-        email
+      email,
+      artistRequest: checkArtist,
     });
-  
+
     return true;
   } catch (error) {
     return false;
   }
-}
+};
 
-export const validateEmailUniqueness = async (_, email: string): Promise<boolean> => {
-  const valid = await validateEmail(email);
+export const validateEmailUniqueness = (checkArtist: boolean = false) => {
+  return async (_rule: any, email: string): Promise<void> => {
+    const valid = await validateEmail(email, checkArtist);
 
-  if (!valid) {
-    return Promise.reject('');
-  }
+    if (!valid) {
+      return Promise.reject('This email is already associated to an account');
+    }
 
-  return Promise.resolve(true);
+    return Promise.resolve();
+  };
 };

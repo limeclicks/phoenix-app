@@ -69,7 +69,6 @@ const ArtisitForm = ({ onRegistered }) => {
     artist = {
       ...artist,
       trackLink: tracks.map(t => t.text),
-      password: "12345678$",
       role: 'artist',
     }
     

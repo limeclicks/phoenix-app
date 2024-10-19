@@ -5,7 +5,7 @@ import { Modal } from "react-bootstrap";
 import { Alert, Row, Col, Button, Form, Input, Select } from "antd";
 import signup from "../../styles/Signup.module.scss";
 import { setLoadingStatus } from "../../store/authSlice";
-import {signUp, validateEmailUniqueness} from "../../store/services/auth";
+import { signUp, validateEmailUniqueness } from "../../store/services/auth";
 import { AppDispatch, RootState } from "../../store";
 import TermsConditionsLink from "../General/TermsConditionsLink";
 import PrivacyPolicyLink from "../General/PrivacyPolicyLink";
@@ -97,22 +97,17 @@ const SignUp = ({ changeForm }: IProps) => {
                     <Row gutter={12} className="mb-3">
                       <Col span={24}>
                         <Form.Item
-                            name="email"
-                            rules={[
-                              {
-                                type: "email",
-                                message: "The input is not valid E-mail!"
-                              },
-                              {
-                                required: true,
-                                message: "Please enter E-mail!"
-                              },
-                              { validator: validateEmailUniqueness, message: `This email is already associated to an account` }
-                            ]}
-                            hasFeedback
+                          name="email"
+                          rules={[
+                            { type: 'email', message: 'The input is not valid E-mail!' },
+                            { required: true, message: 'Please enter E-mail!' },
+                            { validator: validateEmailUniqueness() },
+                          ]}
+                          hasFeedback
                         >
                           <Input placeholder="Email" />
                         </Form.Item>
+
                       </Col>
                     </Row>
 

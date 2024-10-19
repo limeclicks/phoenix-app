@@ -3,7 +3,7 @@ import { Row, Col, Form, Input } from "antd";
 import { validateEmailUniqueness } from "../../../store/services/auth";
 
 const AboutForm = () => {
-  
+
   return (
     <>
       <Row gutter={12} className="mb-3" style={{ width: '100%' }} >
@@ -45,20 +45,15 @@ const AboutForm = () => {
             name="email"
             label="Email"
             rules={[
-              {
-                type: "email",
-                message: "The input is not valid E-mail!"
-              },
-              {
-                required: true,
-                message: "Please enter E-mail!"
-              },
-              { validator: validateEmailUniqueness, message: `This email is already associated to an account` }
+              { type: 'email', message: 'The input is not valid E-mail!' },
+              { required: true, message: 'Please enter E-mail!' },
+              { validator: validateEmailUniqueness(true) },
             ]}
             hasFeedback
           >
             <Input placeholder="Email" />
           </Form.Item>
+
         </Col>
       </Row>
     </>
