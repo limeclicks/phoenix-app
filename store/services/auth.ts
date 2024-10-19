@@ -20,7 +20,7 @@ export const registerArtist = createAsyncThunk('auth/registerArtist', async (inp
   dispatch(setLoadingStatus(true));
   const { artist, onSuccess, onError } = input;
   try {
-    const response = await baseAxios.post('/register', artist);
+    const response = await baseAxios.post('/register/artist', artist);
     onSuccess(artist);
     dispatch(setLoadingStatus(false));
     return response.data;
@@ -29,7 +29,7 @@ export const registerArtist = createAsyncThunk('auth/registerArtist', async (inp
     onError(err);
     return rejectWithValue(err);
   }
-})
+});
 
 export const signIn = createAsyncThunk(
   'auth/signIn',
@@ -149,4 +149,3 @@ export const validateEmailUniqueness = (checkArtist: boolean = false) => {
     return Promise.resolve();
   };
 };
-

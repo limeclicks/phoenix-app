@@ -10,7 +10,7 @@ import {
   fetchFavorites,
   updatePassword,
   registerArtist,
-  updateArtistProfile
+  updateArtistProfile,
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
 import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator, getArtistsList, becomeArtist, updateArtistInvite, switchArtist, addPublisher } from "./services/artist";
@@ -209,8 +209,6 @@ const authSlice = createSlice({
     builder.addCase(registerArtist.fulfilled, (state, action: PayloadAction<any>) => {
       if (action.payload.message) {
         state.error = action.payload.message;
-      } else {
-        state.artist = action.payload.user;
       }
       state.loading = false;
     });
