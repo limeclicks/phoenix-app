@@ -351,7 +351,7 @@ ol {
     a {
       border: 2px solid $blur-color;
       color: $blur-color;
-      border-radius: 14px;
+      border-radius: 25px;
       padding: 10px 20px;
       font-size: 16px;
       font-weight: 600;
@@ -388,7 +388,7 @@ ol {
   a {
     border: 2px solid $blur-color;
     color: $blur-color;
-    border-radius: 14px;
+    border-radius: 25px;
     padding: 10px 20px;
     font-size: 16px;
     font-weight: 600;
@@ -472,7 +472,7 @@ ol {
   .message-button {
     border: 2px solid $green-light;
     color: $green-light;
-    border-radius: 14px;
+    border-radius: 25px;
     padding: 10px 20px;
     font-size: 19px;
     font-weight: 600;
@@ -914,7 +914,7 @@ header {
 
         .dropdown-toggle {
           border: 2px solid $green-light;
-          border-radius: 14px;
+          border-radius: 25px;
           padding: 8px 16px;
           line-height: normal !important;
 
@@ -966,8 +966,8 @@ header {
       }
 
       .sign-up-btn {
-        border: 5px solid $green-light;
-        border-radius: 14px;
+        border: 2px solid $green-light;
+        border-radius: 25px;
         padding: 8px 16px;
       }
 
@@ -1114,7 +1114,7 @@ footer {
       .circularInput {
         border: 2px solid #ccc1b7;
         background-color: transparent;
-        border-radius: 14px;
+        border-radius: 25px;
         height: 55px;
         color: #ccc1b7;
         padding-left: 12px;
@@ -1405,7 +1405,7 @@ footer {
       .react-select__multi-value {
         background-color: $darkGrey;
         border: 1px solid $darkGrey;
-        border-radius: 14px;
+        border-radius: 25px;
 
         .react-select__multi-value__label {
           color: $grey;
@@ -1842,7 +1842,7 @@ footer {
     color: $white !important;
     border: 2px solid $white;
     background-color: transparent;
-    border-radius: 14px;
+    border-radius: 25px;
     height: 55px;
     font-size: 16px;
     font-weight: 400;
@@ -1871,7 +1871,7 @@ footer {
     background-color: transparent !important;
     color: $white;
     border: 2px solid $white;
-    border-radius: 14px;
+    border-radius: 25px;
 
     &:hover {
       color: $white;
@@ -3925,7 +3925,7 @@ hr {
 
       a {
         border: 2px solid $charcoal-color;
-        border-radius: 14px;
+        border-radius: 45px;
         padding: 16px 30px;
         font-size: 24px;
         font-weight: 600;
@@ -4015,7 +4015,7 @@ hr {
       a {
         border: 2px solid $blur-color;
         color: $blur-color;
-        border-radius: 14px;
+        border-radius: 25px;
         padding: 10px 20px;
         font-size: 20px;
         font-weight: 600;
@@ -4261,7 +4261,7 @@ hr {
               .btn-green {
                 border: 2px solid $green-light;
                 color: $green-light;
-                border-radius: 14px;
+                border-radius: 25px;
                 padding: 12px 20px;
                 margin-top: 20px;
                 font-size: 18px;
@@ -4312,7 +4312,7 @@ hr {
                 .circularInput {
                   border: 2px solid $white;
                   background-color: transparent;
-                  border-radius: 14px;
+                  border-radius: 25px;
                   height: 55px;
                   font-size: 16px;
                   font-weight: 400;
@@ -4418,7 +4418,7 @@ hr {
       max-width: 372px;
       background-color: $charcoal-color;
       border: 2px solid $white;
-      border-radius: 14px;
+      border-radius: 25px;
       padding: 60px 40px;
       position: relative;
       @include flexbox;
@@ -4495,7 +4495,7 @@ hr {
         .btn {
           border: 2px solid $green-light;
           color: $green-light;
-          border-radius: 14px;
+          border-radius: 25px;
           padding: 13px 20px;
           font-size: 19px;
           font-weight: 600;
@@ -4725,7 +4725,7 @@ hr {
       a {
         border: 2px solid $pink-color;
         color: $pink-color;
-        border-radius: 14px;
+        border-radius: 25px;
         padding: 10px 20px;
         font-size: 20px;
         font-weight: 600;
@@ -4884,7 +4884,7 @@ hr {
       background-color: transparent !important;
       border: 2px solid $white;
       color: $white;
-      border-radius: 14px;
+      border-radius: 25px;
       padding: 15px 30px;
       font-size: 24px;
       font-weight: 600;
@@ -4991,7 +4991,7 @@ hr {
     .btn {
       border: 2px solid $green-light;
       color: $green-light;
-      border-radius: 14px;
+      border-radius: 25px;
       padding: 16px 30px;
       font-size: 24px;
       font-weight: 600;
