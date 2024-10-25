@@ -23,6 +23,7 @@ const SimilarSearch = ({ track }: { track: ITrack }) => {
         value: `id:${track.id.toString()}`,
         type: "similar",
       }];
+      search.sort = null;
       dispatch(updateQuery(search));
       // @ts-ignore
       dispatch(fetchTracks(search));
