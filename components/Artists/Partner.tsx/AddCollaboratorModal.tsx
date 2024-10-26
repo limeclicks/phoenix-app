@@ -64,7 +64,7 @@ const AddCollaboratorModal = () => {
     collaboratorForm.validateFields().then((values) => {
       const body = {
         ...values,
-        role: "collaborator",
+        type: "collaborator",
         artistId: user?._id,
         hasDifferentName: hasOtherName,
         shouldAgree,
