@@ -53,7 +53,20 @@ const Partner = () => {
         </div>
       </div>
       {user?.agreementType?.toLowerCase() === 'exclusive' ? null :
-        <>
+      <>
+        <div className='mb-5'>
+          <div className={PartnerStyles.header}>
+            <h1>Publishers</h1>
+            <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openPublisherModal} type='primary'>
+              Add Publisher
+            </Button>
+          </div>
+          <Divider />
+          <div>
+            <CollaboratorsTable isPublisher={true} />
+          </div>
+        </div>
+        {/* <>
           <div className={PartnerStyles.header}>
             <h1>Publishers</h1>
             <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openPublisherModal} type='primary'>
@@ -64,10 +77,12 @@ const Partner = () => {
           <div>
             <PublishersTable />
           </div>
-        </>
+        </>       */}
+      </>
+
       }
       <AddCollaboratorModal />
-      <AddPublisherModal />
+      {/* <AddPublisherModal /> */}
       <SelfPublisherPROModal />
       <SelfWriterPROModal />
     </div>

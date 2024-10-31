@@ -1,26 +1,30 @@
-import React, { useEffect, useMemo, useState } from "react";
+// AddCollaboratorModal.jsx
+import React, { useEffect, useState } from "react";
 import { Button, Checkbox, Form, Input, Modal, Select } from "antd";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../../store";
 import {
   addCollaborator,
   updateCollaborator
 } from "../../../store/services/artist";
 import ConditionallyRender from "../../General/ConditionallyRender";
-import { useDispatch } from "react-redux";
 import {
   setShowCollaboratorModal,
+  setShowPublisherModal,
   setUpdateId
 } from "../../../store/artistSlice";
 import proOptions from "../../../utils/pro.json";
-import { validateEmailUniqueness } from "../../../store/services/auth";
-import { some } from "lodash";
 
 const AddCollaboratorModal = () => {
   const [currentCollaborator, setCurrentCollaborator] = useState<any>();
   const { user } = useSelector((state: RootState) => state.auth);
-  const { showCollaboratorModal, loading, updateId, resetFormTrigger } =
-    useSelector((state: RootState) => state.artist);
+  const {
+    showCollaboratorModal,
+    showPublisherModal,
+    loading,
+    updateId,
+    resetFormTrigger
+  } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
 
   const [collaboratorForm] = Form.useForm();
@@ -29,6 +33,9 @@ const AddCollaboratorModal = () => {
   const hasOtherName = Form.useWatch("hasDifferentName", collaboratorForm);
   const shouldAgree = Form.useWatch("shouldAgree", collaboratorForm);
   const canModify = Form.useWatch("canModify", collaboratorForm);
+
+  // Determine if we're adding a publisher based on showPublisherModal
+  const isPublisher = showPublisherModal;
 
   useEffect(() => {
     collaboratorForm.resetFields();
@@ -64,17 +71,18 @@ const AddCollaboratorModal = () => {
     collaboratorForm.validateFields().then((values) => {
       const body = {
         ...values,
-        type: "collaborator",
+        type: isPublisher ? "publisher" : values.type,
         artistId: user?._id,
         hasDifferentName: hasOtherName,
         shouldAgree,
         canModify
       };
+
       if (values.pro === "Other") {
         body.pro = values.pro_name;
       }
 
-      if (values.type !== "other") {
+      if (!isPublisher && values.type !== "other") {
         body.otherType = "";
       }
 
@@ -83,11 +91,9 @@ const AddCollaboratorModal = () => {
           id: updateId,
           body: body
         };
-
         // @ts-ignore
         dispatch(updateCollaborator(input));
       } else {
-        // updateStep: user?.publishers?.length && user?.publishers?.length > 0,
         let updateStep = false;
         if (body.type === "writer") {
           updateStep = true;
@@ -99,7 +105,12 @@ const AddCollaboratorModal = () => {
   };
 
   const closeCollaboratorModal = () => {
-    dispatch(setShowCollaboratorModal(false));
+    if (showPublisherModal) {
+      dispatch(setShowPublisherModal(false));
+    }
+    if (showCollaboratorModal) {
+      dispatch(setShowCollaboratorModal(false));
+    }
     collaboratorForm.resetFields();
     dispatch(setUpdateId(""));
   };
@@ -112,10 +123,10 @@ const AddCollaboratorModal = () => {
 
   return (
     <Modal
-      title="Add Collaborator"
-      open={showCollaboratorModal}
+      title={isPublisher ? "Add Publisher" : "Add Collaborator"}
+      open={showCollaboratorModal || showPublisherModal}
       onOk={onAddCollaborator}
-      confirmLoading={false}
+      confirmLoading={loading}
       onCancel={closeCollaboratorModal}
       footer={
         <div style={{ width: "100%", paddingTop: 10 }}>
@@ -145,31 +156,62 @@ const AddCollaboratorModal = () => {
         layout="vertical"
         style={{ maxHeight: 550, overflow: "scroll" }}
       >
+        {isPublisher && (
+          <Form.Item
+            name="entityName"
+            label="Entity Name"
+            rules={[
+              {
+                required: true,
+                message: "Entity Name is required"
+              }
+            ]}
+            hasFeedback
+          >
+            <Input placeholder="Entity Name" />
+          </Form.Item>
+        )}
         <Form.Item
           name="firstName"
-          rules={[
-            {
-              required: true,
-              message: "First name is required"
-            }
-          ]}
-          label={`First Name`}
+          label={
+            isPublisher ? "Publisher Contact First Name" : "First Name"
+          }
+          rules={
+            [
+              {
+                required: true,
+                message: "First name is required"
+              }
+            ]
+          }
           hasFeedback
         >
-          <Input placeholder={`First Name`} />
+          <Input
+            placeholder={
+              isPublisher ? "Publisher Contact First Name" : "First Name"
+            }
+          />
         </Form.Item>
         <Form.Item
           name="lastName"
-          rules={[
-            {
-              required: true,
-              message: "Last name is required"
-            }
-          ]}
-          label={`Last Name`}
+          label={
+            isPublisher ? "Publisher Contact Last Name" : "Last Name"
+          }
+          rules={
+            [
+              {
+                required: true,
+                message: "Last name is required"
+              }
+            ]
+          }
           hasFeedback
         >
-          <Input placeholder={`Last Name`} />
+          <Input
+            placeholder={
+              isPublisher ? "Publisher Contact Last Name" : "Last Name"
+            }
+          />
         </Form.Item>
         <Form.Item
           label="Email"
@@ -186,10 +228,11 @@ const AddCollaboratorModal = () => {
           ]}
           hasFeedback
         >
-          <Input placeholder="Email"
+          <Input
+            placeholder="Email"
             onChange={(e) =>
               collaboratorForm.setFieldsValue({
-                email: e.target.value.toLowerCase(),
+                email: e.target.value.toLowerCase()
               })
             }
           />
@@ -197,7 +240,7 @@ const AddCollaboratorModal = () => {
         <Form.Item
           name="pro"
           label="PRO"
-          help="Note: If you are not registered with PRO. Please select NS from the dropdown (no society)"
+          help="Note: If you are not registered with PRO, please select NS from the dropdown (no society)"
           rules={[
             {
               required: true,
@@ -218,10 +261,10 @@ const AddCollaboratorModal = () => {
                 message: "PRO is required"
               }
             ]}
-            label={`PRO`}
+            label="PRO"
             hasFeedback
           >
-            <Input placeholder={`Enter your PRO name`} />
+            <Input placeholder="Enter your PRO name" />
           </Form.Item>
         </ConditionallyRender>
         <ConditionallyRender condition={proField !== "NS (no society)"}>
@@ -233,42 +276,45 @@ const AddCollaboratorModal = () => {
                 message: "CAE/IPI is required"
               }
             ]}
-            label={`CAE/IPI`}
+            label="CAE/IPI"
             hasFeedback
           >
-            <Input placeholder={`CAE/IPI`} />
+            <Input placeholder="CAE/IPI" />
           </Form.Item>
         </ConditionallyRender>
-        <Form.Item
-          name="type"
-          label="Type"
-          // help="Note: If you are not registered with PRO. Please select NS from the dropdown (no society)"
-          rules={[
-            {
-              required: true,
-              message: "Type is required"
-            }
-          ]}
-          initialValue={"writer"}
-          hasFeedback
-        >
-          <Select options={types} />
-        </Form.Item>
-        <ConditionallyRender condition={typeField === "other"}>
+        {!isPublisher && (
           <Form.Item
-            name="otherType"
+            name="type"
+            label="Type"
             rules={[
               {
                 required: true,
                 message: "Type is required"
               }
             ]}
-            label={`Other`}
+            initialValue={"writer"}
             hasFeedback
           >
-            <Input placeholder={`Enter Type`} />
+            <Select options={types} />
           </Form.Item>
-        </ConditionallyRender>
+        )}
+        {!isPublisher && (
+          <ConditionallyRender condition={typeField === "other"}>
+            <Form.Item
+              name="otherType"
+              rules={[
+                {
+                  required: true,
+                  message: "Type is required"
+                }
+              ]}
+              label="Other"
+              hasFeedback
+            >
+              <Input placeholder="Enter Type" />
+            </Form.Item>
+          </ConditionallyRender>
+        )}
         <Form.Item
           name="hasDifferentName"
           valuePropName="checked"
@@ -296,11 +342,11 @@ const AddCollaboratorModal = () => {
                 message: "Name is required"
               }
             ]}
-            label={`Full Name`}
+            label="Full Name"
             hasFeedback
           >
             <Input
-              placeholder={`Full name registered with your PRO. Ex: First Middle Last`}
+              placeholder="Full name registered with your PRO. Ex: First Middle Last"
             />
           </Form.Item>
         )}
