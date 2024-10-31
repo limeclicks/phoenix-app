@@ -69,6 +69,12 @@ const evaluateVanityUrl = () => {
   if (window.location.hostname.includes('monster')) {
     return ['audiosocket','monster'];
   }
+  if (window.location.hostname.includes('dln')) {
+    return ['dln'];
+  }
+  if (window.location.hostname.includes('background')) {
+    return ['background'];
+  }
   return ['audiosocket'];
 }
 

@@ -1,86 +1,104 @@
+// CollaboratorsTable.tsx
 import React, { useEffect, useState } from "react";
-import { Button, Popconfirm, Space, Spin, Table, Tag } from "antd";
+import { Button, Popconfirm, Space, Table, Tag } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../../store";
-import { DeleteOutlined, EditOutlined, MailOutlined } from "@ant-design/icons";
-import { useDispatch } from "react-redux";
+import {
+  DeleteOutlined,
+  EditOutlined,
+  MailOutlined,
+} from "@ant-design/icons";
 import {
   setShowCollaboratorModal,
-  setUpdateId
+  setUpdateId,
 } from "../../../store/artistSlice";
 import {
   deleteCollaborator,
-  sendfollowUpEmail
+  sendfollowUpEmail,
 } from "../../../store/services/artist";
 import ConditionallyRender from "../../General/ConditionallyRender";
-import { updateSelfWriteModal } from "../../../store/authSlice";
+import { updateSelfPublisherModal, updateSelfWriteModal } from "../../../store/authSlice";
 import { useRouter } from "next/router";
 import { compact, isEmpty } from "lodash";
-import e from "express";
 
 interface DataType {
   email: string;
   name: string;
   permissions: string;
-  pro: number;
+  pro: number | string;
   cpi: string;
   _id: string;
   status: string;
   inviteId: string;
+  type?: string;
+  otherType?: string;
   self?: boolean;
 }
 
-const CollaboratorsTable: React.FC = () => {
+interface CollaboratorsTableProps {
+  isPublisher?: boolean; // Optional prop to determine the table mode
+}
+
+const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({
+  isPublisher = false, // Default to false (Collaborators)
+}) => {
   const router = useRouter();
   const { user, collaborator } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
-  const [data, setData] = useState<any>();
+  const [data, setData] = useState<DataType[]>([]);
 
   useEffect(() => {
     if (user?.collaborators && user?.collaborators.length > 0) {
-      const collaborators = user.collaborators.map((c: any) => {
+      // Filter collaborators based on the isPublisher prop
+      const filteredCollaborators = user.collaborators.filter((c: any) => {
+        if (isPublisher) {
+          return c.collaborator?.type === "publisher";
+        } else {
+          return c.collaborator?.type !== "publisher";
+        }
+      });
+
+      const collaborators = filteredCollaborators.map((c: any) => {
         const { collaborator, invite }: { collaborator: any; invite: any } = c;
-        console.log("collaborator", collaborator);
-        console.log("Invite", invite);
         return {
           _id: collaborator?._id,
-          name: collaborator?.firstName + " " + collaborator?.lastName,
+          name: `${collaborator?.firstName} ${collaborator?.lastName}`,
           email: collaborator?.email,
-          pro: (!isEmpty(collaborator?.pro) ? collaborator.pro : invite?.pro),
-          cpi: (!isEmpty(collaborator?.cpi) ? collaborator.cpi : invite?.cpi),
-          status: invite?.status,
+          pro: !isEmpty(collaborator?.pro) ? collaborator.pro : invite?.pro,
+          cpi: !isEmpty(collaborator?.cpi) ? collaborator.cpi : invite?.cpi,
+          status: invite?.status || "self", // Ensure status is defined
           permissions: collaborator?.canModify ? "read, write" : "read",
           inviteId: invite?._id,
           type: collaborator?.type,
-          otherType: collaborator?.otherType
-        }
+          otherType: collaborator?.otherType,
+        };
       });
 
       setData(compact(collaborators));
     }
-  }, [user?.collaborators]);
+  }, [user?.collaborators, isPublisher]);
 
   const handleUpdate = (id: string) => {
     dispatch(setUpdateId(id));
     dispatch(setShowCollaboratorModal(true));
   };
 
-  const followUpEmail = (id: string) => {
+  const followUpEmail = (email: string) => {
     // @ts-ignore
-    dispatch(sendfollowUpEmail(id));
+    dispatch(sendfollowUpEmail(email));
   };
 
   const columns: ColumnsType<DataType> = [
     {
       title: "Name",
       dataIndex: "name",
-      key: "name"
+      key: "name",
     },
     {
       title: "Permissions",
       dataIndex: "permissions",
-      key: "age"
+      key: "permissions",
     },
     {
       title: "PRO",
@@ -90,66 +108,128 @@ const CollaboratorsTable: React.FC = () => {
     {
       title: "IPI",
       dataIndex: "cpi",
-      key: "cpi"
+      key: "cpi",
     },
+    // Conditionally include the "Type" column based on isPublisher prop
+    ...(!isPublisher
+      ? [
+        {
+          title: "Type",
+          dataIndex: "type",
+          key: "type",
+          render: (_, record: DataType) => (
+            <ConditionallyRender
+              condition={record.type === "other"}
+              fallback={<>{record.type}</>}
+            >
+              <>{record.otherType}</>
+            </ConditionallyRender>
+          ),
+        },
+      ]
+      : []),
     {
-      title: "Type",
-      dataIndex: "type",
-      key: "type",
-      render: (_, record: any) => (
-        <ConditionallyRender
-          condition={record.type === "other"}
-          fallback={<>{record.type}</>}
-        >
-          <>{record.otherType}</>
-        </ConditionallyRender>
-      )
-    },
-    {
-      title: "Invitation status",
+      title: "Status",
       dataIndex: "status",
-      key: "status"
+      key: "status",
+      render: (status: string) => {
+        let color = "geekblue";
+        let displayStatus = "Self";
+
+        if (status) {
+          if (status === "accepted") {
+            color = "green";
+            displayStatus = "ACCEPTED";
+          } else if (status === "rejected") {
+            color = "volcano";
+            displayStatus = "REJECTED";
+          } else if (status === "pending") {
+            color = "orange";
+            displayStatus = "PENDING";
+          } else {
+            displayStatus = status.toUpperCase();
+          }
+        }
+
+        return <Tag color={color}>{displayStatus}</Tag>;
+      },
     },
     {
       title: "Action",
       key: "action",
       render: (_, record) => (
         <Space size="middle">
-          {
-            ( (record._id === user?._id) && isEmpty(user?.writerPRO) ) ? <Button size="small" onClick={() => dispatch(updateSelfWriteModal(true))} >ADD PRO/IPI INFO</Button> :
-              <ConditionallyRender condition={record.status === "pending"}>
+          {record._id === user?._id && (isEmpty(user?.writerPRO) || isEmpty(user?.publisherPRO)) ? (
+            <>
+              {isPublisher ?
+                <Button size="small" onClick={() => dispatch(updateSelfPublisherModal(true))} >
+                  ADD PRO/IPI INFO
+                  </Button>
+                :
                 <Button
-                  disabled={collaborator ? !collaborator?.invite?.canModify : false}
-                  onClick={() => followUpEmail(record.email)}
-                  icon={<MailOutlined />}
-                  style={{ marginRight: '10px' }}
-                ></Button>
-                <Button
-                  disabled={collaborator ? !collaborator?.invite?.canModify : false}
-                  onClick={() => handleUpdate(record._id)}
-                  icon={<EditOutlined />}
-                  style={{ marginRight: '10px' }}
-                ></Button>
-                <Popconfirm
-                  title="Delete this collaborator"
-                  description="Are you sure to delete this collaborator?"
-                  onConfirm={() => confirm(record._id)}
-                  onCancel={cancel}
-                  okText="Yes"
-                  cancelText="No"
+                  size="small"
+                  onClick={() => dispatch(updateSelfWriteModal(true))}
                 >
-                  <Button
-                    disabled={
-                      collaborator ? !collaborator?.invite?.canModify : false
-                    }
-                    icon={<DeleteOutlined />}
-                  ></Button>
-                </Popconfirm>
-              </ConditionallyRender>
-          }
+                  ADD PRO/IPI INFO
+                </Button>
+              }
+            </>
+          ) : (
+            <ConditionallyRender
+              condition={record.status === "pending"}
+              fallback={
+                <Tag color="processing">
+                  {record.status.toUpperCase()}
+                </Tag>
+              }
+            >
+              <Button
+                type="primary"
+                shape="circle"
+                icon={<MailOutlined />}
+                size="small"
+                disabled={
+                  collaborator ? !collaborator?.invite?.canModify : false
+                }
+                onClick={() => followUpEmail(record.email)}
+                title="Send Follow-Up Email"
+              />
+              <Button
+                type="default"
+                shape="circle"
+                icon={<EditOutlined />}
+                size="small"
+                disabled={
+                  collaborator ? !collaborator?.invite?.canModify : false
+                }
+                onClick={() => handleUpdate(record._id)}
+                title="Edit Collaborator"
+              />
+              <Popconfirm
+                title="Delete this collaborator"
+                description="Are you sure to delete this collaborator?"
+                onConfirm={() => confirm(record._id)}
+                onCancel={cancel}
+                okText="Yes"
+                cancelText="No"
+              >
+                <Button
+                  type="primary"
+                  danger
+                  shape="circle"
+                  icon={<DeleteOutlined />}
+                  size="small"
+                  disabled={
+                    collaborator ? !collaborator?.invite?.canModify : false
+                  }
+                  title="Delete Collaborator"
+                />
+              </Popconfirm>
+            </ConditionallyRender>
+          )}
         </Space>
-      )
-    }
+      ),
+    },
   ];
 
   const confirm = (id: string) => {
@@ -157,11 +237,19 @@ const CollaboratorsTable: React.FC = () => {
     dispatch(deleteCollaborator(id));
   };
 
-  const cancel = () => { };
+  const cancel = () => {
+    // Optional: Handle cancel action if needed
+  };
 
   return (
     <>
-      <Table columns={columns} dataSource={data} scroll={{ x: true }} />
+      <Table
+        columns={columns}
+        dataSource={data}
+        rowKey="_id"
+        pagination={{ pageSize: 10 }}
+        scroll={{ x: true }}
+      />
     </>
   );
 };

@@ -112,6 +112,7 @@ interface IUser {
   loginAsCollaborator?: boolean;
   isExclusiveArtist?: boolean;
   writerPRO?: string;
+  publisherPRO?: string;
   downloadPlaylist?: boolean;
   agreementType?: string;
   customArtistID?: string;

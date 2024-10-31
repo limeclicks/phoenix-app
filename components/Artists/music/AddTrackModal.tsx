@@ -151,21 +151,44 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
 
   const collaboratorOptions = useMemo(
     () =>
-      user?.collaborators?.map((c: any) => ({
-        label: c?.collaborator.firstName + " " + c?.collaborator.lastName,
-        value: c?.collaborator._id
-      })),
+      user?.collaborators
+        ?.filter((c: any) => c?.collaborator?.type !== "publisher")
+        .map((c: any) => ({
+          label: c?.collaborator.firstName + " " + c?.collaborator.lastName,
+          value: c?.collaborator._id
+        })),
     [user?.collaborators]
   );
 
   const publisherOptions = useMemo(
     () =>
-      user?.publishers?.map((c: any) => ({
-        label: c.entityName,
-        value: c._id
-      })),
-    [user?.publishers]
+      user?.collaborators
+        ?.filter((c: any) => {
+          if (c?.collaborator?.type !== "publisher") return false;
+          if (
+            user?.publisherPRO === "USA - ASCAP" &&
+            c?.collaborator?._id === user?._id
+          ) {
+            return false;
+          }
+          return true;
+        })
+        .map((c: any) => ({
+          label: `${c?.collaborator.firstName} ${c?.collaborator.lastName}`,
+          value: c?.collaborator._id
+        })),
+    [user?.collaborators, user?.publisherPRO]
   );
+  
+
+  // const publisherOptions = useMemo(
+  //   () =>
+  //     user?.publishers?.map((c: any) => ({
+  //       label: c.entityName,
+  //       value: c._id
+  //     })),
+  //   [user?.publishers]
+  // );
 
   const calculateTotal = (prefix) => {
     const type = (prefix === "collaboratorPercentage_") ? 'collaborators' : 'publishers';
