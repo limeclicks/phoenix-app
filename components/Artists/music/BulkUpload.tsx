@@ -108,13 +108,13 @@ const BulkUpload = () => {
 
   return (
     <>
-      <Button
+      {/* <Button
         onClick={() => dispatch(setShowBulkTrackModal(true))}
         type="primary"
         className="me-4"
       >
         Bulk Upload
-      </Button>
+      </Button> */}
       <Modal
         open={showBulkTrackModal}
         title="Upload Tracks"

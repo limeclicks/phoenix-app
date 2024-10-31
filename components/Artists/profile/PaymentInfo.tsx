@@ -107,7 +107,7 @@ const PaymentInfo = ({ activeTab }) => {
         ...values,
         updatedAt: new Date(),
       };
-      
+
       const data = {
         user: {
           paymentDetails: updatedPaymentDetails,
@@ -291,6 +291,37 @@ const PaymentInfo = ({ activeTab }) => {
 
   return (
     <>
+      <Alert
+        message="DISCLAIMERS"
+        description={
+          <div>
+            {/* New content added below */}
+            <p><strong>Where shall we send your Royalties to?</strong></p>
+            <p>
+              We have a few ways we can pay you, please select your preferred method. If you have any questions, please do not hesitate to reach out at <a href="mailto:artists@audiosocket.com">artists@audiosocket.com</a>.
+            </p>
+            <p>Our payments are made in <strong>USD</strong>.</p>
+            <p>
+              If you’re based in the USA, we offer payment via ACH, WISE, or PayPal.
+            </p>
+            <p>
+              If you&#39;re outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
+            </p>
+            <p>
+              To learn which countries/regions/territories WISE can send money to, please consult&nbsp;
+              <a href="https://wise.com/help" target="_blank" rel="noopener noreferrer">THIS</a>
+              &nbsp;link.
+            </p>
+            <p>
+              To learn which countries/regions/territories PayPal can send money to, please consult&nbsp;
+              <a href="https://www.paypal.com/worldwide/" target="_blank" rel="noopener noreferrer">THIS</a>
+              &nbsp;link.
+            </p>
+          </div>
+        }
+        type="warning"
+        style={{ width: "100%", marginBottom: 20 }}
+      />
       <Form
         form={form}
         name="artist-contact-form"
@@ -389,53 +420,6 @@ const PaymentInfo = ({ activeTab }) => {
           </Button>
         </Form.Item>
       </Form>
-      <Alert
-        message="DISCLAIMERS"
-        description={
-          <div>
-            {/* Existing content */}
-            <p>Our payments are made in <strong>USD</strong>.</p>
-            <p>
-              If you&apos;re outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
-            </p>
-            <p>
-              To learn which countries/regions/territories WISE can send money to, please consult&nbsp;
-              <a href="https://wise.com/help" target="_blank" rel="noopener noreferrer">THIS</a>
-              &nbsp;link.
-            </p>
-            <p>
-              To learn which countries/regions/territories PayPal can send money to, please consult&nbsp;
-              <a href="https://www.paypal.com/worldwide/" target="_blank" rel="noopener noreferrer">THIS</a>
-              &nbsp;link.
-            </p>
-
-            {/* New content added below */}
-            <p><strong>Where shall we send your Royalties to?</strong></p>
-            <p>
-              We have a few ways we can pay you, please select your preferred method. If you have any questions, please do not hesitate to reach out at <a href="mailto:artists@audiosocket.com">artists@audiosocket.com</a>.
-            </p>
-            <p>Our payments are made in <strong>USD</strong>.</p>
-            <p>
-              If you’re based in the USA, we offer payment via ACH, WISE, or PayPal.
-            </p>
-            <p>
-              If you&#39;re outside of the USA, we can only process the payment via <strong>WISE</strong> (to your bank or WISE account) or via <strong>PayPal</strong>. We recommend WISE as the preferred payment method.
-            </p>
-            <p>
-              To learn which countries/regions/territories WISE can send money to, please consult&nbsp;
-              <a href="https://wise.com/help" target="_blank" rel="noopener noreferrer">THIS</a>
-              &nbsp;link.
-            </p>
-            <p>
-              To learn which countries/regions/territories PayPal can send money to, please consult&nbsp;
-              <a href="https://www.paypal.com/worldwide/" target="_blank" rel="noopener noreferrer">THIS</a>
-              &nbsp;link.
-            </p>
-          </div>
-        }
-        type="warning"
-        style={{ width: "100%", marginBottom: 20 }}
-      />
     </>
   );
 };
