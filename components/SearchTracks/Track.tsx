@@ -20,14 +20,22 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
 
   const convertSecInToMin = (duration: number) => {
     if (duration != null) {
-      let minutes = Math.floor(duration / 60).toString();
-      minutes = minutes.length == 1 ? "0" + minutes : minutes;
-      let seconds =
-        parseFloat((duration - parseInt(minutes) * 60).toFixed(1)) || 0;
-
-      return minutes + `:${seconds > 10 ? "" : "0"}` + Math.ceil(seconds);
+      let minutes = Math.floor(duration / 60);
+      let seconds = Math.round(duration % 60); 
+  
+      if (seconds === 60) {
+        minutes += 1;
+        seconds = 0;
+      }
+      
+      const minuteStr = minutes.toString().padStart(2, "0");
+      const secondStr = seconds.toFixed(0).padStart(2, "0");
+  
+      return `${minuteStr}:${secondStr}`;
     }
   };
+  
+  
   return (
     <>
       <Row className="trackingRow">
