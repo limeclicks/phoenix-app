@@ -180,16 +180,6 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
     [user?.collaborators, user?.publisherPRO]
   );
   
-
-  // const publisherOptions = useMemo(
-  //   () =>
-  //     user?.publishers?.map((c: any) => ({
-  //       label: c.entityName,
-  //       value: c._id
-  //     })),
-  //   [user?.publishers]
-  // );
-
   const calculateTotal = (prefix) => {
     const type = (prefix === "collaboratorPercentage_") ? 'collaborators' : 'publishers';
     const ids = form.getFieldValue(type);
