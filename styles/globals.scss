@@ -904,7 +904,7 @@ header {
 
       .headerAccount {
         min-width: auto;
-        color: #1a1c1d;
+        color: $headerColor;
         border: none;
         color: $green-light;
         font-size: 16px;
@@ -981,7 +981,7 @@ header {
           display: inline-block;
           padding: 3px 3px 3px 2px;
           background: $green-light;
-          color: #1a1c1d;
+          color: $headerColor;
           border-radius: 50px;
           font-size: 11px;
           font-weight: 500;
@@ -1868,17 +1868,22 @@ footer {
     top: 0;
     right: 0;
     height: 55px;
-    background-color: transparent !important;
+    background-color: $white !important;
     color: $white;
     border: 2px solid $white;
     border-radius: 25px;
+    color: $headerColor;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
 
     &:hover {
-      color: $white;
+      background-color: $green-light;
     }
 
     &:focus {
-      color: $white;
+      background-color: $green-light;
     }
   }
 
@@ -2154,6 +2159,7 @@ hr {
 /******************* Filter bar *****************/
 .filterBar {
   position: relative;
+  border-radius: 30px;
   // border-bottom-left-radius: 0;
   // border-bottom-right-radius: 0;
   // border-bottom: none;
@@ -2860,7 +2866,7 @@ hr {
   font-weight: 500;
   line-height: 1.23;
   letter-spacing: -0.65px;
-  color: #1a1c1d;
+  color: $headerColor;
   margin-bottom: 0;
   padding-top: 15px;
   
@@ -3930,6 +3936,9 @@ hr {
         font-size: 24px;
         font-weight: 600;
         background-color: $pink-color;
+        &:hover{
+          color: $white;
+        }
       }
     }
 
@@ -4013,13 +4022,16 @@ hr {
       }
 
       a {
-        border: 2px solid $blur-color;
-        color: $blur-color;
+        border: 2px solid $headerColor;
+        color: $headerColor;
         border-radius: 25px;
         padding: 10px 20px;
         font-size: 20px;
         font-weight: 600;
-        background-color: #C1D72D;
+        background-color: $blur-color;
+        &:hover{
+          color: $white;
+        }
       }
   }
 }
@@ -4259,13 +4271,13 @@ hr {
               text-align: center;
               
               .btn-green {
-                border: 2px solid $green-light;
-                color: $green-light;
+                border: 2px solid $headerColor;
+                color: $headerColor;
                 border-radius: 25px;
                 padding: 12px 20px;
                 margin-top: 20px;
                 font-size: 18px;
-                background-color: transparent !important;
+                background-color: $green-light !important;
                 height: auto;
               }
             }
@@ -4493,13 +4505,13 @@ hr {
         text-align: center;
 
         .btn {
-          border: 2px solid $green-light;
-          color: $green-light;
+          border: 2px solid $headerColor;
+          color: $headerColor;
           border-radius: 25px;
           padding: 13px 20px;
-          font-size: 19px;
+          font-size: 18px;
           font-weight: 600;
-          background-color: transparent !important;
+          background-color: $green-light !important;
           height: auto;
           width: 100%;
         }
@@ -4723,13 +4735,13 @@ hr {
       }
 
       a {
-        border: 2px solid $pink-color;
-        color: $pink-color;
+        background-color: $pink-color;
+        border: 2px solid $headerColor;
+        color: $headerColor;
         border-radius: 25px;
         padding: 10px 20px;
-        font-size: 20px;
+        font-size: 18px;
         font-weight: 600;
-        background-color: transparent;
       }
     }
   }
@@ -4881,15 +4893,17 @@ hr {
     }
 
     .btnMainOutline {
-      background-color: transparent !important;
-      border: 2px solid $white;
-      color: $white;
+      background-color: $white !important;
+      color: $headerColor;
+      border: 2px solid $headerColor;
       border-radius: 25px;
       padding: 15px 30px;
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 600;
-      background-color: transparent;
       height: auto;
+      &:hover{
+        background-color: $green-light !important;
+      }
   }
 
     .MoodFilterDropdown {
@@ -4993,10 +5007,14 @@ hr {
       color: $green-light;
       border-radius: 25px;
       padding: 16px 30px;
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 600;
-      background-color: transparent !important;
       height: auto;
+      color: $headerColor;
+      border: 2px solid #252324;
+      &:hover{
+        color: $white;
+      }
     }
   }
 }
@@ -5544,7 +5562,7 @@ input[type="file"]::file-selector-button {
       left: 4px;
       width: 16px;
       height: 16px;
-      background: #1a1c1d;
+      background: $headerColor;
       border-radius: 16px;
       transition: 0.3s;
     }
@@ -9543,7 +9561,8 @@ ul.pagination {
     border: 2px solid $charcoal-color;
     background-color: $white;
     z-index: 1;
-
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
     &::placeholder {
       color: $charcoal-color;
     }
@@ -9597,9 +9616,9 @@ ul.pagination {
     font-size: 14px;
     color: $charcoal-color;
     height: 60px;
-    border-radius: 10px;
+    border-radius: 30px;
     border: 2px solid $charcoal-color;
-    background-color: $white;
+    background: $green-light;
     padding: 0px 20px;
     font-weight: 600;
 
@@ -9613,6 +9632,11 @@ ul.pagination {
     margin-left: -15px;
     z-index: 2;
     width: 149px;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    background-color: #d5e354;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
   }
 
   .upload-track-btn {
@@ -10208,7 +10232,7 @@ ul.pagination {
   font-weight: 500;
   font-style: normal !important;
   font-size: 14px;
-  color: #1a1c1d;
+  color: $headerColor;
   height: 43px;
   border-radius: 40px;
   padding: 0px 28px;
@@ -10581,7 +10605,7 @@ ul.pagination {
     font-weight: 500;
     font-style: normal !important;
     font-size: 14px;
-    color: #1a1c1d;
+    color: $headerColor;
     height: 43px;
     border-radius: 40px;
     margin-right: 10px;
