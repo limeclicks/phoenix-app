@@ -1377,7 +1377,7 @@ footer {
 
   .react-select__control {
     height: 60px;
-    border-radius: 10px;
+    border-radius: 30px;
     border: 2px solid #CCCCCC;
     background-color: white;
     padding: 0px 15px;
@@ -10626,6 +10626,11 @@ ul.pagination {
   height: 70vh;
   background-color: white;
   overflow-y: auto;
+}
+
+#react-select-2-listbox{
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 
 @media #{$tablet-above} {
