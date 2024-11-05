@@ -10657,3 +10657,13 @@ ul.pagination {
       border-radius: 30px;
   }
 }
+
+@media (max-width: 1300px) {
+  .auto-suggest-drop-down .txt-search-btn {
+    width: 130px;
+  }
+
+  .upload-track-search {
+    width: 160px;
+  }
+}

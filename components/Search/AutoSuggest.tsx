@@ -144,7 +144,7 @@ const AutoSuggest = () => {
   return (
     <div className="auto-suggest-drop-down">
       <Row style={{ border: "none" }}>
-        <Col xl={9} lg={8} md={7} sm={12} xs={12} className="p-0">
+        <Col xxl={9} xl={9} lg={9} md={12} className="p-0">
           <DebounceInput
             minLength={2}
             debounceTimeout={300}
@@ -191,7 +191,7 @@ const AutoSuggest = () => {
             </div>
           )}
         </Col>
-        <Col xl={3} lg={4} md={5} sm={12} xs={12} className="p-0 mob-flex-center">
+        <Col xxl={3} xl={3} lg={3} md={12} className="p-0 mob-flex-center justify-content-end">
           <Button
             type="primary"
             className="txt-search-btn"
