@@ -966,9 +966,11 @@ header {
       }
 
       .sign-up-btn {
-        border: 2px solid $green-light;
+        border: 2px solid $headerColor;
         border-radius: 25px;
         padding: 8px 16px;
+        background-color: $green-light !important;
+        color: $charcoal-color;
       }
 
       .cartItem {
@@ -5902,6 +5904,7 @@ input[type="number"]::-webkit-outer-spin-button {
     background-color: $white;
     border: 2px solid;
     height: 50px;
+    border-radius: 25px;
 
     &::placeholder {
       color: $clr-black;
@@ -5911,9 +5914,14 @@ input[type="number"]::-webkit-outer-spin-button {
   .stickyBtn {
     border-color: $clr-black; 
     color: $clr-black !important;
+    background-color: $green-light !important;
     border-radius: 10px;
     border: 2px solid;
     height: 50px;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
   }
 }
 
@@ -9624,7 +9632,7 @@ ul.pagination {
 
     &:hover {
       color: $charcoal-color;
-      background-color: $white;
+      background-color: $white !important;
     }
   }
 
@@ -10145,7 +10153,7 @@ ul.pagination {
   .filterBar {
     color: $clr-black;
     border: 2px solid $clr-black;
-    border-radius: 10px;
+    border-radius: 30px;
     background-color: $white;
     // max-width: 576px;
     width: 100%;
@@ -10632,5 +10640,20 @@ ul.pagination {
 @media #{$tablet-below} {
   .download-pdf-button{
     width: 100%;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 992px) {
+  .auto-suggest-drop-down .suggestion-input {
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 992px) {
+  .auto-suggest-drop-down .suggestion-input {
+    border-radius: 30px;    
+  }
+  .auto-suggest-drop-down .txt-search-btn  {
+      border-radius: 30px;
   }
 }

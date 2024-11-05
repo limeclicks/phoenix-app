@@ -76,6 +76,7 @@ const UploadTrack = () => {
             className="upload-track-search upload-track-width"
             loading={loading}
             onClick={showModal}
+            style={{ background: '#d5e354' }}
           >
             Upload Track
             <Image
@@ -104,6 +105,7 @@ const UploadTrack = () => {
                   type="primary"
                   className="upload-track-btn"
                   loading={loading}
+                  style={{ background: '#d5e354' }}
                 >
                   Upload Track
                 </Button>
@@ -120,6 +122,7 @@ const UploadTrack = () => {
           className="upload-track-search"
           loading={loading}
           onClick={() => dispatch(setStatus("in"))}
+          style={{ background: '#d5e354' }}
         >
           Upload Track
         </Button>
