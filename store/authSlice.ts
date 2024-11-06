@@ -116,6 +116,8 @@ interface IUser {
   downloadPlaylist?: boolean;
   agreementType?: string;
   customArtistID?: string;
+  writerIPI?: string;
+  publisherIPI?: string;
 }
 
 interface IAuth {
