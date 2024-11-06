@@ -15,7 +15,7 @@ import { RootState } from '../../../store';
 const Music = () => {
   const dispatch = useDispatch();
   const { collaborator } = useSelector((state: RootState) => state.auth);
-
+  
   const openMusicAlbumModal = () => {
     dispatch(setShowAddMusicModal(true));
   }

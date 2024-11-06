@@ -24,8 +24,8 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
         return (
           <Alert
             style={{ textAlign: "center" }}
-            message="Track has been rejected!"
-            type="error"
+            message="Under review for classification..."
+            type="warning"
           />
         );
       default:
