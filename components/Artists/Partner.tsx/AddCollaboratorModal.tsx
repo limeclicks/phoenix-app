@@ -179,7 +179,7 @@ const AddCollaboratorModal = () => {
           rules={
             [
               {
-                required: true,
+                required: showCollaboratorModal,
                 message: "First name is required"
               }
             ]
@@ -200,7 +200,7 @@ const AddCollaboratorModal = () => {
           rules={
             [
               {
-                required: true,
+                required: showCollaboratorModal,
                 message: "Last name is required"
               }
             ]

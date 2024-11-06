@@ -61,14 +61,39 @@ const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({
 
       const collaborators = filteredCollaborators.map((c: any) => {
         const { collaborator, invite }: { collaborator: any; invite: any } = c;
+        let pro: string;
+        let cpi: string;
+      
+        if (collaborator._id === user._id) {
+          // If the collaborator is the current user
+          if (collaborator.type === 'writer') {
+            pro = user.writerPRO || '';
+            cpi = user.writerIPI || '';
+          } else if (collaborator.type === 'publisher') {
+            pro = user.publisherPRO || '';
+            cpi = user.publisherIPI || '';
+          } else {
+            // Assign default values if role doesn't match
+            pro = '';
+            cpi = '';
+          }
+        } else {
+          // For other collaborators, use existing logic
+          pro = !isEmpty(collaborator?.pro) ? collaborator.pro : invite?.pro || '';
+          cpi = !isEmpty(collaborator?.cpi) ? collaborator.cpi : invite?.cpi || '';
+        }
+      
         return {
           _id: collaborator?._id,
-          name: `${collaborator?.firstName} ${collaborator?.lastName}`,
+          name:
+            collaborator.type === 'publisher' && collaborator._id !== user._id
+              ? collaborator.entityName
+              : `${collaborator?.firstName} ${collaborator?.lastName}`,
           email: collaborator?.email,
-          pro: !isEmpty(collaborator?.pro) ? collaborator.pro : invite?.pro,
-          cpi: !isEmpty(collaborator?.cpi) ? collaborator.cpi : invite?.cpi,
-          status: invite?.status || "self", // Ensure status is defined
-          permissions: collaborator?.canModify ? "read, write" : "read",
+          pro: pro,
+          cpi: cpi,
+          status: invite?.status || 'self', // Ensure status is defined
+          permissions: collaborator?.canModify ? 'read, write' : 'read',
           inviteId: invite?._id,
           type: collaborator?.type,
           otherType: collaborator?.otherType,
@@ -164,7 +189,7 @@ const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({
               {isPublisher ?
                 <Button size="small" onClick={() => dispatch(updateSelfPublisherModal(true))} >
                   ADD PRO/IPI INFO
-                  </Button>
+                </Button>
                 :
                 <Button
                   size="small"
