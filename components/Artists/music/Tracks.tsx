@@ -26,6 +26,7 @@ const Tracks = () => {
     loading,
     tracks,
   } = useSelector((state: RootState) => state.tracks);
+  const { collaborator } = useSelector((state: RootState) => state.auth);
   const router = useRouter();
   const albumId = router?.query?.id;
 
@@ -56,7 +57,7 @@ const Tracks = () => {
           <h1>Tracks</h1>
           <div>
             <BulkUpload />
-            <Button onClick={openTrackModal} type='primary'>
+            <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openTrackModal} type='primary'>
               Add Track
             </Button>
           </div>
