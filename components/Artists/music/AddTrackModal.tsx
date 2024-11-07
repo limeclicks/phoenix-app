@@ -174,7 +174,9 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
           return true;
         })
         .map((c: any) => ({
-          label: `${c?.collaborator.entityName}`,
+          label: isEmpty(c?.collaborator.entityName)
+            ? `${c?.collaborator.firstName} ${c?.collaborator.lastName}`
+            : `${c?.collaborator.entityName}`,
           value: c?.collaborator._id
         })),
     [user?.collaborators, user?.publisherPRO]

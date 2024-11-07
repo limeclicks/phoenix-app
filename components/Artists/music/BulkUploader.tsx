@@ -38,6 +38,7 @@ interface UserCollaborator {
 }
 
 interface User {
+  publisherPRO: string;
   _id: string;
   firstName: string;
   lastName: string;
@@ -50,7 +51,6 @@ interface TrackData {
   bitrate: string | null;
   haveLyrics: boolean;
   lyrics: string;
-  trackUrl: string | null;
   uid: string; // Added uid to match with fileList
   wavFile: string | null; // Added wavFile
 }
@@ -92,16 +92,26 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
         value: c?.collaborator._id,
       })) || [];
 
-  const publisherOptions =
-    user?.collaborators
-      ?.filter((c: UserCollaborator) => c?.collaborator?.type === "publisher")
-      .map((c: UserCollaborator) => ({
-        label: isEmpty(c?.collaborator.entityName)
-          ? `${c?.collaborator.firstName} ${c?.collaborator.lastName}`
-          : `${c?.collaborator.entityName}`,
-        value: c?.collaborator._id,
-      })) || [];
-
+      const publisherOptions =
+      user?.collaborators
+        ?.filter((c: UserCollaborator) => {
+          // Check if the collaborator is of type "publisher"
+          const isPublisher = c?.collaborator?.type === "publisher";
+    
+          // Check if the collaborator should be excluded
+          const shouldExclude =
+            user?.publisherPRO === "USA - ASCAP" &&
+            c?.collaborator?._id === user?._id;
+    
+          // Include only if it's a publisher and not excluded
+          return isPublisher && !shouldExclude;
+        })
+        .map((c: UserCollaborator) => ({
+          label: isEmpty(c?.collaborator.entityName)
+            ? `${c?.collaborator.firstName} ${c?.collaborator.lastName}`
+            : `${c?.collaborator.entityName}`,
+          value: c?.collaborator._id,
+        })) || [];
   const calculateBitrate = (format: Format): string | null => {
     const { sampleRate, bitsPerSample, numberOfChannels } = format;
     if (sampleRate && bitsPerSample && numberOfChannels) {
@@ -135,7 +145,6 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
         bitrate,
         haveLyrics: false,
         lyrics: "",
-        trackUrl: null,
         uid: file.uid,
         wavFile: null,
       };
@@ -165,15 +174,13 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
       .toDateString()
       .toLocaleLowerCase()
       .replace(/ /g, "_");
-    const fileKey = `artist/tracks/${
-      user?._id || "unknown_user"
-    }/${todayStr}/${fileName}`;
+    const fileKey = fileName;
 
     if (!user || !user._id) {
       onError("User ID is missing.");
       return;
     }
-
+    
     try {
       const trackUrl = await uploader(
         "tracks",
@@ -198,8 +205,7 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
           if (trackData.uid === uid) {
             return {
               ...trackData,
-              trackUrl: trackUrl,
-              wavFile: fileKey,
+              wavFile: trackUrl.split('s3.amazonaws.com/')[1],
             };
           }
           return trackData;
@@ -215,8 +221,9 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
 
   const handleSubmit = async (values: any) => {
     const allUploaded = tracksData.every(
-      (track) => track.trackUrl && track.wavFile
+      (track) => track.wavFile
     );
+    debugger
 
     if (!allUploaded) {
       message.error("Please wait until all files are uploaded.");
@@ -284,7 +291,7 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
         const trackValues = values.tracks[index];
 
         // Files are already uploaded, no need to upload here
-        if (!trackData.trackUrl || !trackData.wavFile) {
+        if (!trackData.wavFile) {
           // This should not happen, but handle it just in case
           message.error("File upload incomplete for some tracks.");
           setUploadingInProgress(false);
