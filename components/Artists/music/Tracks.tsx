@@ -14,6 +14,7 @@ import { setLoadStatus } from "../../../store/tracksSlice";
 import { fetchAlbumTrack } from "../../../store/services/track";
 import { hideStatus, setIsArtist } from "../../../store/playerSlice";
 import BulkUpload from "./BulkUpload";
+import Link from "next/link";
 
 const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
@@ -42,7 +43,7 @@ const Tracks = () => {
   const openTrackModal = () => {
     dispatch(setShowAddTrackModal(true));
   }
-  
+
   return (
     <div className={PartnerStyles.partner}>
       <div className='mt-4 mb-5'>
@@ -56,7 +57,9 @@ const Tracks = () => {
         <div className={PartnerStyles.header}>
           <h1>Tracks</h1>
           <div>
-            <BulkUpload />
+            <Button style={{ marginRight: '10px' }} disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => router.push(`/artists/tracks/${albumId}/bulk`)} type='primary' >
+              Bulk Track Upload
+            </Button>
             <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openTrackModal} type='primary'>
               Add Track
             </Button>
@@ -65,37 +68,37 @@ const Tracks = () => {
         <Divider />
         <div>
           <>
-          {!loading && tracks.length !== 0 && (
-            <>
-              <Row>
-                <Col lg={16} md={6} sm={4}>
-                  <div
-                    style={{ color: "#6e7377", paddingLeft: "25px" }}
-                    className="sortingHeading"
-                  >
-                    <div className="sortingArtistName">Track</div>
-                  </div>
-                </Col>
-                <Col lg={4} md={6} sm={8}>
-                  <div
-                    className="sortingHeadDuration"
-                    style={{
-                      marginBottom: "5px",
-                      color: "#6e7377",
-                    }}
-                  >
-                    <div className="sortingDuration">Duration</div>
-                  </div>
-                </Col>
-              </Row>
-            </>
-          )}
+            {!loading && tracks.length !== 0 && (
+              <>
+                <Row>
+                  <Col lg={16} md={6} sm={4}>
+                    <div
+                      style={{ color: "#6e7377", paddingLeft: "25px" }}
+                      className="sortingHeading"
+                    >
+                      <div className="sortingArtistName">Track</div>
+                    </div>
+                  </Col>
+                  <Col lg={4} md={6} sm={8}>
+                    <div
+                      className="sortingHeadDuration"
+                      style={{
+                        marginBottom: "5px",
+                        color: "#6e7377",
+                      }}
+                    >
+                      <div className="sortingDuration">Duration</div>
+                    </div>
+                  </Col>
+                </Row>
+              </>
+            )}
           </>
           <div>
             {tracks && tracks.map((track) => (
               <React.Fragment key={`track${track.id}`}>
                 <Track music={track} />
-                </React.Fragment>
+              </React.Fragment>
             ))}
             {loading && tracks && tracks.length === 0 && (
               <div className="loading-tracks">
@@ -116,7 +119,7 @@ const Tracks = () => {
         </div>
       </div>
 
-      <AddTrackModal albumId={router?.query?.id}/>
+      <AddTrackModal albumId={router?.query?.id} />
     </div>
   )
 };
