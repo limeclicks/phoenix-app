@@ -13,14 +13,15 @@ import {
   message,
 } from "antd";
 import { InboxOutlined, CloseOutlined } from "@ant-design/icons";
-import { useSelector, useDispatch } from "react-redux"; // Import useDispatch
+import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../../store";
 import { saveTrackAsync } from "../../../store/services/artist";
 import * as mm from "music-metadata-browser";
 import { isEmpty, uniqueId } from "lodash";
 import { UploadFile, RcFile } from "antd/lib/upload/interface";
 import { CheckboxChangeEvent } from "antd/lib/checkbox";
-import { uploader } from "../../../store/services/uploader"; // Import the uploader function
+import { uploader } from "../../../store/services/uploader";
+import { useRouter } from "next/router"; // Import useRouter from Next.js
 
 const { Dragger } = Upload;
 
@@ -80,7 +81,8 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
   const user = useSelector((state: RootState) => state.auth.user) as User;
   const loading = useSelector((state: RootState) => state.artist.loading);
   const [form] = Form.useForm();
-  const dispatch = useDispatch(); // Initialize dispatch
+  const dispatch = useDispatch();
+  const router = useRouter(); // Initialize router from Next.js
 
   const collaboratorOptions =
     user?.collaborators
@@ -332,6 +334,9 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
         console.error("Error submitting tracks", errors);
       } else {
         message.success("All tracks saved successfully.");
+
+        // Navigate back to the music page and reload data
+        router.push(`/artists/tracks/${albumId}`);
       }
 
       setTracksData(updatedTracksData);
@@ -430,7 +435,6 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
 
   return (
     <div>
-      <h1>{`Bulk Upload Tracks for ${user?.firstName} ${user?.lastName}`}</h1>
       <Form form={form} layout="vertical" onFinish={handleSubmit}>
         <Form.Item
           name="musicFiles"
