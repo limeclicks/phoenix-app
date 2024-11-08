@@ -57,8 +57,9 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
         </>
       ) : (
         <Alert
+          className='track-being-processed'
           style={{ textAlign: "center" }}
-          message="Track is processing...."
+          message="Track is processing"
           type="info"
         />
       )}
