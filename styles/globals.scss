@@ -9822,6 +9822,27 @@ ul.pagination {
   overflow-y: auto;
 }
 
+.track-being-processed::after {
+  content: " ";
+  display: inline-block;
+  animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% {
+    content: " ";
+  }
+  40% {
+    content: ".";
+  }
+  60% {
+    content: "..";
+  }
+  80%, 100% {
+    content: "...";
+  }
+}
+
 @media #{$tablet-above} {
   .download-pdf-button-container{
     text-align: right;
