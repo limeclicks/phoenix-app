@@ -11,8 +11,9 @@ import {
   InputNumber,
   Card,
   message,
+  Tooltip,
 } from "antd";
-import { InboxOutlined, CloseOutlined } from "@ant-design/icons";
+import { InboxOutlined, CloseOutlined, InfoCircleOutlined } from "@ant-design/icons";
 import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../../store";
 import { saveTrackAsync } from "../../../store/services/artist";
@@ -92,26 +93,26 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
         value: c?.collaborator._id,
       })) || [];
 
-      const publisherOptions =
-      user?.collaborators
-        ?.filter((c: UserCollaborator) => {
-          // Check if the collaborator is of type "publisher"
-          const isPublisher = c?.collaborator?.type === "publisher";
-    
-          // Check if the collaborator should be excluded
-          const shouldExclude =
-            user?.publisherPRO === "USA - ASCAP" &&
-            c?.collaborator?._id === user?._id;
-    
-          // Include only if it's a publisher and not excluded
-          return isPublisher && !shouldExclude;
-        })
-        .map((c: UserCollaborator) => ({
-          label: isEmpty(c?.collaborator.entityName)
-            ? `${c?.collaborator.firstName} ${c?.collaborator.lastName}`
-            : `${c?.collaborator.entityName}`,
-          value: c?.collaborator._id,
-        })) || [];
+  const publisherOptions =
+    user?.collaborators
+      ?.filter((c: UserCollaborator) => {
+        // Check if the collaborator is of type "publisher"
+        const isPublisher = c?.collaborator?.type === "publisher";
+
+        // Check if the collaborator should be excluded
+        const shouldExclude =
+          user?.publisherPRO === "USA - ASCAP" &&
+          c?.collaborator?._id === user?._id;
+
+        // Include only if it's a publisher and not excluded
+        return isPublisher && !shouldExclude;
+      })
+      .map((c: UserCollaborator) => ({
+        label: isEmpty(c?.collaborator.entityName)
+          ? `${c?.collaborator.firstName} ${c?.collaborator.lastName}`
+          : `${c?.collaborator.entityName}`,
+        value: c?.collaborator._id,
+      })) || [];
   const calculateBitrate = (format: Format): string | null => {
     const { sampleRate, bitsPerSample, numberOfChannels } = format;
     if (sampleRate && bitsPerSample && numberOfChannels) {
@@ -180,7 +181,7 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
       onError("User ID is missing.");
       return;
     }
-    
+
     try {
       const trackUrl = await uploader(
         "tracks",
@@ -529,7 +530,17 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
             md={8}
             style={{ display: "flex", flexDirection: "column" }}
           >
-            <Card style={{ marginBottom: 16, flex: 1 }}>
+            <Card
+              style={{ marginBottom: 16, flex: 1 }}
+              title={
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <span>Select Writer&#39;s</span>
+                  <Tooltip title="These writer(s) will be applied to all uploaded tracks.">
+                    <InfoCircleOutlined style={{ marginLeft: 8, color: 'rgba(0, 0, 0, 0.45)' }} />
+                  </Tooltip>
+                </div>
+              }
+            >
               {/* Select Writers */}
               <Form.Item
                 name="collaborators"
@@ -594,7 +605,17 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
             md={8}
             style={{ display: "flex", flexDirection: "column" }}
           >
-            <Card style={{ marginBottom: 16, flex: 1 }}>
+            <Card
+              style={{ marginBottom: 16, flex: 1 }}
+              title={
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <span>Select Publisher&#39;s</span>
+                  <Tooltip title="These publisher(s) will be applied to all uploaded tracks.">
+                    <InfoCircleOutlined style={{ marginLeft: 8, color: 'rgba(0, 0, 0, 0.45)' }} />
+                  </Tooltip>
+                </div>
+              }
+            >
               {/* Select Publishers */}
               <Form.Item name="publishers" label="Select Publishers">
                 <Select
@@ -647,7 +668,14 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
             md={8}
             style={{ display: "flex", flexDirection: "column" }}
           >
-            <Card style={{ marginBottom: 16, flex: 1 }}>
+            <Card
+              style={{ marginBottom: 16, flex: 1 }}
+              title={
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <span>Save Track&#39;s</span>
+                </div>
+              }
+            >
               {/* Explicit and Public Domain on the same line */}
               <Row gutter={16}>
                 <Col span={12}>
