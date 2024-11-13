@@ -87,7 +87,7 @@ const Tracks = () => {
       <div className='mt-4 mb-5'>
         <AlertBox>
           <p>
-            Please make sure you edit your track metadata carefully, make sure it looks the way you&apos;d like it to be seen in the player. Once you upload music and assign writers to the tracks, please remember to check the blue <strong>&ldquo;Submit To Classification&rdquo;</strong> button on each track and the music will become available to our team for review. If you forget this part, your music will not be available to us..
+            Please make sure you edit your track metadata carefully, make sure it looks the way you&apos;d like it to be seen in the player. Once you upload music and assign writers to the tracks, please remember to check the blue <strong>&ldquo;Submit for classification&rdquo;</strong> button on each track and the music will become available to our team for review. If you forget this part, your music will not be available to us..
           </p>
           <br />
           <p>
@@ -99,14 +99,14 @@ const Tracks = () => {
         <div className={PartnerStyles.header}>
           <h1>Tracks</h1>
           <div>
-            <Button
+            {/* <Button
               style={{ marginRight: '10px' }}
               disabled={collaborator ? !collaborator?.invite?.canModify : false}
               onClick={() => router.push(`/artists/tracks/${albumId}/bulk`)}
               type='primary'
             >
               Bulk Track Upload
-            </Button>
+            </Button> */}
             <Button
               disabled={collaborator ? !collaborator?.invite?.canModify : false}
               onClick={openTrackModal}
