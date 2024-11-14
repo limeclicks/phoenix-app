@@ -75,6 +75,9 @@ const evaluateVanityUrl = () => {
   if (window.location.hostname.includes('background')) {
     return ['background'];
   }
+  if (window.location.hostname.includes('asxmusic')) {
+    return ['unitedmasters'];
+  }
   return ['audiosocket'];
 }
 
