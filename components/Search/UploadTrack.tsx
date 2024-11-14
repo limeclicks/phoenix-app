@@ -124,7 +124,12 @@ const UploadTrack = () => {
           onClick={() => dispatch(setStatus("in"))}
           style={{ background: '#d5e354' }}
         >
-          Upload Track
+            Upload Track
+            <Image
+              src={UploadIcon}
+              width={32}
+              alt="upload"
+            />
         </Button>
       )}
     </>

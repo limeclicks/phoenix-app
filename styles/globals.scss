@@ -4710,12 +4710,15 @@ hr {
       margin: 0 auto;
 
       img {
-        width: 100%;
+        width: 100%;              
+        height: auto;     
+        max-height: 100px;
+        object-fit: contain; 
       }
 
       .maas-img {
         width: 60%;
-        height: 57%;
+        height: auto;
       }      
     }
 
@@ -6802,28 +6805,33 @@ input[type="number"]::-webkit-outer-spin-button {
       border-top-left-radius: 10px;
       border-bottom-left-radius: 10px;
     }
+
+    .ant-input-affix-wrapper {
+      border-color: #EEEEEE;
+    }
   }
 
   .ant-input-affix-wrapper, .ant-select, .end-client-input, textarea {
-    border: 2px solid #CCCCCC;
+    border: 2px solid #EEEEEE;
     border-radius: 10px;
     height: 47px;
 
     &:hover {
       border-inline-end-width: -1px !important;
-      border-color: #CCCCCC;
-      border-right: 2px solid #CCCCCC;
+      border-color: #EEEEEE;
+      border-right: 2px solid #EEEEEE;
     }
 
     &:focus {
       border-inline-end-width: -1px !important;
-      border-color: #CCCCCC;
-      border-right: 2px solid #CCCCCC;
+      border-color: #EEEEEE;
+      border-right: 2px solid #EEEEEE;
     }
   }
 
   textarea {
     min-height: 100px;
+    resize: none;
   }
 
   .ant-select-selector {
@@ -9163,6 +9171,8 @@ ul.pagination {
   background-color: $charcoal-color;
   color: #fff;
   padding: 15px 10px 15px 10px;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
 
   .filter-item {
     font-size: 14px;
