@@ -63,7 +63,7 @@ const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({
         const { collaborator, invite }: { collaborator: any; invite: any } = c;
         let pro: string;
         let cpi: string;
-      
+
         if (collaborator._id === user._id) {
           // If the collaborator is the current user
           if (collaborator.type === 'writer') {
@@ -82,7 +82,7 @@ const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({
           pro = !isEmpty(collaborator?.pro) ? collaborator.pro : invite?.pro || '';
           cpi = !isEmpty(collaborator?.cpi) ? collaborator.cpi : invite?.cpi || '';
         }
-      
+
         return {
           _id: collaborator?._id,
           name:
@@ -184,20 +184,18 @@ const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({
       key: "action",
       render: (_, record) => (
         <Space size="middle">
-          {record._id === user?._id && (isEmpty(user?.writerPRO) || isEmpty(user?.publisherPRO)) ? (
+          {record._id === user?._id ? (
             <>
-              {isPublisher ?
-                <Button size="small" onClick={() => dispatch(updateSelfPublisherModal(true))} >
+              {isEmpty(user?.publisherPRO) && isPublisher && (
+                <Button size="small" onClick={() => dispatch(updateSelfPublisherModal(true))}>
                   ADD PRO/IPI INFO
                 </Button>
-                :
-                <Button
-                  size="small"
-                  onClick={() => dispatch(updateSelfWriteModal(true))}
-                >
+              )}
+              {isEmpty(user?.writerPRO) && !isPublisher && (
+                <Button size="small" onClick={() => dispatch(updateSelfWriteModal(true))}>
                   ADD PRO/IPI INFO
                 </Button>
-              }
+              )}
             </>
           ) : (
             <ConditionallyRender

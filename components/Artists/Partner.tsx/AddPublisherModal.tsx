@@ -178,16 +178,28 @@ const AddPublisherModal = () => {
         <ConditionallyRender condition={proField !== 'NS (no society)'}>
           <Form.Item
             name="cpi"
+            label="CAE/IPI"
+            hasFeedback
             rules={[
               {
-                required: proField !== 'NS (no society)',
+                required: true,
                 message: "CAE/IPI is required",
               },
+              {
+                pattern: /^\d+$/,
+                message: "Only numbers are allowed",
+              },
+              {
+                validator(_, value) {
+                  if (!value || (value.length >= 9 && value.length <= 11)) {
+                    return Promise.resolve();
+                  }
+                  return Promise.reject(new Error("CAE/IPI must be between 9 and 11 digits"));
+                },
+              },
             ]}
-            label={`CAE/IPI`}
-            hasFeedback
           >
-            <Input placeholder={`CAE/IPI`} />
+            <Input placeholder="CAE/IPI" />
           </Form.Item>
         </ConditionallyRender>
       </Form>
