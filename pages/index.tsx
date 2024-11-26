@@ -174,8 +174,10 @@ const Home: NextPage = () => {
       },
       {
         breakpoint: 550,
-        settings: { slidesToShow: 1, slidesToScroll: 1, centerMode: false, centerPadding: "0px", arrows: true ,nextArrow: <NextArrow />, 
-        prevArrow: <PrevArrow /> }
+        settings: {
+          slidesToShow: 1, slidesToScroll: 1, centerMode: false, centerPadding: "0px", arrows: true, nextArrow: <NextArrow />,
+          prevArrow: <PrevArrow />
+        }
       }
     ],
     beforeChange: (current: any, next: SetStateAction<number>) => setImageIndex(next)
@@ -226,7 +228,7 @@ const Home: NextPage = () => {
 
   const breakPoints = [
     { width: 1, itemsToShow: 1 },
-    { width: 550, itemsToShow: 2},
+    { width: 550, itemsToShow: 2 },
     { width: 768, itemsToShow: 4 },
     { width: 1200, itemsToShow: 5 },
   ];
@@ -288,9 +290,9 @@ const Home: NextPage = () => {
           <div className="fixed-container">
             <h1>Find & easily license great music.</h1>
             <p>
-              Bring your visions to life with access to over 100,000 songs and
-              sound effects used by the world’s biggest brands, influencers and
-              top Hollywood studios. Your musical journey awaits.
+              Bring your vision to life with access to over 85,000 songs and 25,000 sound effects used by the world&rsquo;s biggest brands,
+              influencers and top Hollywood studios. <br />
+              Your musical journey awaits.
             </p>
             <div>
               <LinkSearch />
@@ -316,8 +318,7 @@ const Home: NextPage = () => {
               <div className="moodText">
                 <h2>Curated Playlists</h2>
                 <p>
-                  Flip through some of our most popular playlists to listen to
-                  the high-quality tracks we offer.
+                  Browse our most popular playlists to discover exclusive tracks for any vibe.
                 </p>
               </div>
               <div className="moodFilters hideOntablet">
@@ -425,7 +426,7 @@ const Home: NextPage = () => {
               ref={carouselRef}
               onPrevStart={onPrevStart}
               onNextStart={onNextStart}
-              // disableArrowsOnEnd={false}
+            // disableArrowsOnEnd={false}
             >
               {filter(playlists, (playlist) => {
                 return playlist.showOnHomePage;
@@ -437,16 +438,16 @@ const Home: NextPage = () => {
                   >
                     <div className="moodSlide">
                       <div>
-                      <img
-                        src={playlist.thumbnail}
-                        alt={playlist.title}
-                        style={{
-                          height: "275px",
-                          maxWidth: "100%",
-                          objectFit: "cover",
-                          maxHeight: "100%",
-                        }}
-                      />
+                        <img
+                          src={playlist.thumbnail}
+                          alt={playlist.title}
+                          style={{
+                            height: "275px",
+                            maxWidth: "100%",
+                            objectFit: "cover",
+                            maxHeight: "100%",
+                          }}
+                        />
                       </div>
                       <span className="moodOverlayText">{playlist.title}</span>
                     </div>
@@ -471,16 +472,12 @@ const Home: NextPage = () => {
           <div className="row">
             <div className="col-md-12 col-lg-6 col-one">
               <div className="textContent">
-                <h1>Every song has a story, together, we bring them to life</h1>
+                <h1>Viral sounds, at the ready.</h1>
                 <span></span>
                 <p>
-                  Dive into a world where music truly matters. Our artists boast
-                  millions of streams across TikTok, Spotify, and YouTube,
-                  capturing the pulse of today&#39;s trends. This isn&#39;t
-                  stock music, our catalog is an emotive mix of expertly-curated
-                  songs that span 250 genres designed to elevate your creative
-                  vision. Check out our &#34;Trending & Viral&#34; playlist to
-                  hear the latest.
+                  Our artists boast millions of streams across TikTok, Spotify, and YouTube, capturing the pulse of today&#39;s trends.
+                  This isn&#39;t stock music—our catalog is an emotive mix of expertly-curated songs that span
+                  250 genres designed to elevate your creative vision.
                 </p>
                 <Link
                   href="/playlist/all/64e644b7bc4be85e8b483f8f"
