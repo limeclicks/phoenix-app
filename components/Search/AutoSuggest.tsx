@@ -111,6 +111,7 @@ const AutoSuggest = () => {
             },
           ];
         }
+        search.sort = null;        
       } else {
         search.query.push({
           key: searchTerm,

@@ -40,8 +40,10 @@ const TaxInfo = ({ activeTab }) => {
       <Alert
         message=""
         description={`
-          Please enter your US bank details if you're based in the USA, we offer payment via ACH/Direct Deposit.
-          If you're based internationally, please provide your PayPal address or your TransferWise bank details.
+          A Tax form is required by the US Government, 
+          for the payee associated with your account. 
+          If you're in the USA, please fill out a W9; if you're an international payee, please fill out a W-8BEN. 
+          Commercial forms are also available. You can use the form below to safely provide this information.
         `}
         type="warning"
         style={{
