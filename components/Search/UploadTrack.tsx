@@ -41,6 +41,7 @@ const UploadTrack = () => {
           type: "similar",
         },
       ];
+      search.sort = null;
       setIsModalOpen(false);
       dispatch(updateQuery(search));
       dispatch(fetchTracks(search));
