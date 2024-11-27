@@ -8,6 +8,7 @@ import {
 import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
+import { useRouter } from "next/router";
 import { RootState } from "../../../store";
 
 const ContactInfo = ({ activeTab }) => {
@@ -17,6 +18,7 @@ const ContactInfo = ({ activeTab }) => {
     return state.auth;
   });
   const dispatch = useDispatch();
+  const router = useRouter();
   const [form] = Form.useForm();
 
   useEffect(() => {
@@ -41,10 +43,13 @@ const ContactInfo = ({ activeTab }) => {
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
       const input = {
-        user: values
+        user: values,
+        artistStep: 2,
       };
       //@ts-ignore
-      dispatch(updateArtistProfile(input));
+      dispatch(updateArtistProfile(input)).then(() => {
+        router.push("/artists/partner");
+      });
     });
   };
 
