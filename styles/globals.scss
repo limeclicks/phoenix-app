@@ -7923,6 +7923,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
   .searchFormMain {
     width: 322px !important;
+    text-align: center;
 
     .form-control {
       padding-left: 10px;
@@ -7933,6 +7934,7 @@ input[type="number"]::-webkit-outer-spin-button {
     .btn {
       position: unset;
       margin-top: 12px;
+      border-radius: 40px;
     }
   }
 
