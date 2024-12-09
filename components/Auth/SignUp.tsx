@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import ReCAPTCHA from 'react-google-recaptcha';
 import { useSelector, useDispatch } from "react-redux";
 import Link from "next/link";
 import { Modal } from "react-bootstrap";
@@ -19,6 +20,7 @@ const Option = Select.Option;
 const SignUp = ({ changeForm }: IProps) => {
   const { loading, error } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch<AppDispatch>();
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const contentTypeOptions = [
     { label: "Ads", value: "Ads" },
@@ -37,6 +39,9 @@ const SignUp = ({ changeForm }: IProps) => {
 
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true));
+    const recaptchaValue = recaptchaRef.current?.getValue();
+    const payload = { ...values, recaptcha: recaptchaValue }
+    debugger
     // @ts-ignore
     dispatch(signUp(values));
   };
@@ -190,6 +195,17 @@ const SignUp = ({ changeForm }: IProps) => {
                         />
                       </Row>
                     )}
+                    <Row gutter={12} className="mt-2 mb-0">
+                      <Col span={24}>
+                        <Form.Item>
+                          <ReCAPTCHA
+                            ref={recaptchaRef}
+                            sitekey={process.env.googleRecaptcha}
+                          // onChange={(value) => console.log("Captcha value:", value)} // optional
+                          />
+                        </Form.Item>
+                      </Col>
+                    </Row>
 
                     <Row gutter={12}>
                       <Col span={24}>

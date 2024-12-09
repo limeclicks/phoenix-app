@@ -13,8 +13,9 @@ import { fetchProfile } from "../../store/services/auth";
 import { localStoreGet } from "../../store/services/baseAxios";
 import { setCartItems } from "../../store/cartSlice";
 import Link from "next/link";
+import { setStatus } from '../../store/authSlice';
 
-const AuthControl = ({handleNavClose}) => {
+const AuthControl = ({ handleNavClose }) => {
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const { loading, user } = useSelector((state: RootState) => state.auth);
@@ -270,27 +271,7 @@ const AuthControl = ({handleNavClose}) => {
             </>
           ) : (
             <>
-              {isPortal ? <></> : <>
-                <AuthPopUp type="in">
-                  <Button variant="default" className="nav-link">
-                    Sign in
-                  </Button>
-                </AuthPopUp>
-                {store && store.internal ? (
-                  <></>
-                ) : (
-                  <AuthPopUp type="up">
-                    <Button
-                      variant="primary"
-                      className="headerAccount btn btnMainSmall sign-up-btn"
-                    >
-                      Sign up
-                    </Button>
-                  </AuthPopUp>
-                )}
-              </>}
-
-
+              <AuthPopUp />
             </>
           )}
         </>
