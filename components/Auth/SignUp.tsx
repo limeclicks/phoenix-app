@@ -21,6 +21,7 @@ const SignUp = ({ changeForm }: IProps) => {
   const { loading, error } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch<AppDispatch>();
   const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [isRecaptchaVerified, setIsRecaptchaVerified] = useState(false);
 
   const contentTypeOptions = [
     { label: "Ads", value: "Ads" },
@@ -40,14 +41,17 @@ const SignUp = ({ changeForm }: IProps) => {
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true));
     const recaptchaValue = recaptchaRef.current?.getValue();
-    const payload = { ...values, recaptcha: recaptchaValue }
-    debugger
+    const payload = { ...values, recaptcha: recaptchaValue };
     // @ts-ignore
-    dispatch(signUp(values));
+    dispatch(signUp(payload));
   };
 
   const onFinishFailed = (errorInfo: any) => {
     console.log("Failed:", errorInfo);
+  };
+
+  const onRecaptchaChange = (value: string | null) => {
+    setIsRecaptchaVerified(!!value);
   };
 
   return (
@@ -185,7 +189,7 @@ const SignUp = ({ changeForm }: IProps) => {
                     </Form.Item>
 
                     {error !== "" && (
-                      <Row gutter={12}>
+                      <Row gutter={12} className="mt-2" >
                         <Col span={24}></Col>
                         <Alert
                           message={error}
@@ -201,7 +205,7 @@ const SignUp = ({ changeForm }: IProps) => {
                           <ReCAPTCHA
                             ref={recaptchaRef}
                             sitekey={process.env.googleRecaptcha}
-                          // onChange={(value) => console.log("Captcha value:", value)} // optional
+                            onChange={onRecaptchaChange}
                           />
                         </Form.Item>
                       </Col>
@@ -216,6 +220,7 @@ const SignUp = ({ changeForm }: IProps) => {
                             htmlType="submit"
                             className="pop-up-submit"
                             loading={loading}
+                            disabled={!isRecaptchaVerified}
                           >
                             Sign Up
                           </Button>
