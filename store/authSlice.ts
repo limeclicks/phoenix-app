@@ -181,6 +181,9 @@ const authSlice = createSlice({
       state.token = "";
       state.faliure = true;
     },
+    updateArtist(state, action) {
+      state.user = action.payload;
+    },
     updateArtistStep(state, action) {
       state.user!.artistStep = action.payload;
     },
@@ -503,6 +506,7 @@ export const {
   setCurrentStep,
   updateArtistStep,
   updateSelfWriteModal,
-  updateSelfPublisherModal
+  updateSelfPublisherModal,
+  updateArtist
 } = authSlice.actions;
 export default authSlice.reducer;

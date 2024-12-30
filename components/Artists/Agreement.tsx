@@ -8,6 +8,8 @@ import html2pdf from 'html2pdf.js';
 import { useRouter } from 'next/router';
 import { useDispatch } from 'react-redux';
 import { updateAgreementStatus } from '../../store/services/artist';
+import { cloneDeep } from 'lodash';
+import { updateArtist } from '../../store/authSlice';
 
 const Agreement = () => {
   const [isMobileView, setIsMobileView] = useState(false);
@@ -31,6 +33,9 @@ const Agreement = () => {
   }, []);
 
   const changeAgreementStatus = (status: string) => {
+    let cloned = cloneDeep(user!);
+    cloned.status = status;
+    dispatch(updateArtist(cloned));
     // @ts-ignore
     dispatch(updateAgreementStatus({ status, onSuccess }));
   }
