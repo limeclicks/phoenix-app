@@ -78,6 +78,9 @@ const evaluateVanityUrl = () => {
   if (window.location.hostname.includes('asxmusic')) {
     return ['unitedmasters'];
   }
+  if (window.location.hostname.includes('songtradr')) {
+    return ['songtradr'];
+  }
   return ['audiosocket'];
 }
 
