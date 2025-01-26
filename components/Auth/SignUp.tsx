@@ -8,8 +8,6 @@ import signup from "../../styles/Signup.module.scss";
 import { setLoadingStatus } from "../../store/authSlice";
 import { signUp, validateEmailUniqueness } from "../../store/services/auth";
 import { AppDispatch, RootState } from "../../store";
-import TermsConditionsLink from "../General/TermsConditionsLink";
-import PrivacyPolicyLink from "../General/PrivacyPolicyLink";
 
 interface IProps {
   changeForm(): (type: string) => void;
@@ -44,6 +42,8 @@ const SignUp = ({ changeForm }: IProps) => {
     const payload = { ...values, recaptcha: recaptchaValue };
     // @ts-ignore
     dispatch(signUp(payload));
+    // @ts-ignore
+    window.fpr('referral', { email: payload.email });
   };
 
   const onFinishFailed = (errorInfo: any) => {
