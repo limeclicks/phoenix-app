@@ -47,9 +47,7 @@ const ContactInfo = ({ activeTab }) => {
         artistStep: 2,
       };
       //@ts-ignore
-      dispatch(updateArtistProfile(input)).then(() => {
-        router.push("/artists/partner");
-      });
+      dispatch(updateArtistProfile(input)).then();
     });
   };
 

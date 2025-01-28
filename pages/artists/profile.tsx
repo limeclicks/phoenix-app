@@ -12,6 +12,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../../store';
 import { ProfileTabs, setActiveTab } from '../../store/artistSlice';
 import { useDispatch } from 'react-redux';
+import PayIframe from '../../components/Artists/profile/PayIframe';
 
 
 
@@ -67,16 +68,11 @@ const Profile = () => {
       label: 'Contact Info',
       children: <ContactInfo activeTab={activeTab}/>,
     },
-    // {
-    //   key: ProfileTabs.Payment,
-    //   label: 'Payment Info',
-    //   children: <PaymentInfo activeTab={activeTab}/>,
-    // },
-    // {
-    //   key: ProfileTabs.Tax,
-    //   label: 'Tax Info',
-    //   children: <TaxInfo activeTab={activeTab}/>,
-    // },
+    {
+      key: ProfileTabs.Payment,
+      label: 'Payment Info',
+      children: <PayIframe activeTab={activeTab} />,
+    },
     {
       key: ProfileTabs.Security,
       label: 'Security',
