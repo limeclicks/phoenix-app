@@ -3,12 +3,12 @@ import ArtistLayout from '../../components/Artists/layout/ArtistLayout';
 import ArtistFaqs from '../../components/Artists/ArtistFaqs';
 import PayIframe from '../../components/Artists/profile/PayIframe';
 
-const Faqs = () => {
+const Payment = () => {
   return (
-    <ArtistLayout step={4} page='faqs'>
+    <ArtistLayout step={2} page='payment'>
       <PayIframe />
     </ArtistLayout>
   )
 };
 
-export default Faqs;
+export default Payment;

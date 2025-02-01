@@ -23,7 +23,6 @@ export const addCollaborator = createAsyncThunk(
   async (input: any, thunkAPI) => {
     try {
       const response = await baseAxios.post('/register/collaborator', input?.body);
-      debugger
       thunkAPI.dispatch(fireResetForm());
       if (input.updateStep) {
         thunkAPI.dispatch(updateArtistProfile({

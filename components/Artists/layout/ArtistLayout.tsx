@@ -151,10 +151,11 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
       }
     }
   }, [user, router, dispatch]);
-  
+
   const items = [
     { label: "Agreement", path: "/artists/agreement" },
     { label: "Artist", path: "/artists/profile" },
+    { label: "Payment Info", path: "/artists/payment" },
     { label: "Writers & Publishers", path: "/artists/partner" },
     { label: "Music", path: "/artists/music" },
     { label: "FAQs", path: "/artists/faqs" },
@@ -175,12 +176,14 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
         return ["0"];
       case "profile":
         return ["1"];
-      case "partner":
+      case "payment":
         return ["2"];
-      case "music":
+      case "partner":
         return ["3"];
-      case "faqs":
+      case "music":
         return ["4"];
+      case "faqs":
+        return ["5"];
     }
   }, []);
 
