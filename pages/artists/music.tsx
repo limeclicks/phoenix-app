@@ -4,7 +4,7 @@ import Music from '../../components/Artists/music';
 
 const ArtistMusic = () => {
   return (
-    <ArtistLayout step={3} page='music'>
+    <ArtistLayout step={5} page='music'>
       <Music />
     </ArtistLayout>
   )

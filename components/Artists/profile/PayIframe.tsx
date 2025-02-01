@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
 
-const PayIframe = ({ activeTab }) => {
+const PayIframe = () => {
   const { user, loading } = useSelector((state: RootState) => {
     return state.auth;
   });

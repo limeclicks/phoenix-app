@@ -4,17 +4,12 @@ import { Tabs } from 'antd';
 import type { TabsProps } from 'antd';
 import ProfileInfo from '../../components/Artists/profile/ProfileInfo';
 import ContactInfo from '../../components/Artists/profile/ContactInfo';
-import PaymentInfo from '../../components/Artists/profile/PaymentInfo';
-import TaxInfo from '../../components/Artists/profile/TaxInfo';
 import Security from '../../components/profile/Security';
 import SocialMediaInfo from '../../components/Artists/profile/SocialMediaInfo';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store';
 import { ProfileTabs, setActiveTab } from '../../store/artistSlice';
 import { useDispatch } from 'react-redux';
-import PayIframe from '../../components/Artists/profile/PayIframe';
-
-
 
 const Profile = () => {
   const { user, collaborator } = useSelector((state: RootState) => state.auth);
@@ -67,11 +62,6 @@ const Profile = () => {
       key: ProfileTabs.Contact,
       label: 'Contact Info',
       children: <ContactInfo activeTab={activeTab}/>,
-    },
-    {
-      key: ProfileTabs.Payment,
-      label: 'Payment Info',
-      children: <PayIframe activeTab={activeTab} />,
     },
     {
       key: ProfileTabs.Security,

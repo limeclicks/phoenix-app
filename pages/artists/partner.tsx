@@ -4,7 +4,7 @@ import Partner from '../../components/Artists/Partner.tsx';
 
 const PartnerInfo = () => {
   return (
-    <ArtistLayout step={3} page='partner'>
+    <ArtistLayout step={4} page='partner'>
       <Partner />
     </ArtistLayout>
   )
