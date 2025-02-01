@@ -1,7 +1,7 @@
 import { PayloadAction, createSlice, isAnyOf } from "@reduxjs/toolkit";
 import { addCollaborator, addMusicAlbum, sendfollowUpEmail, updateCollaborator,
    updateMusicAlbum, uploadAdditionalImages, uploadArtworkImage, uploadBannerImage, 
-   uploadProfileImage, uploadTrackAsync, saveTrackAsync, deleteTrackAsync, getTaxProForm } from "./services/artist";
+   uploadProfileImage, uploadTrackAsync, saveTrackAsync, deleteTrackAsync, getTaxProForm, fetchTipaltiIframeUrl } from "./services/artist";
 import { updateArtistProfile } from "./services/auth";
 
 export enum ProfileTabs {
@@ -35,6 +35,7 @@ interface IArtist {
   trackList: Array<{
     id: string;
   }>;
+  tipaltiIframeUrl: string;
 }
 
 const initialState: IArtist = {
@@ -56,7 +57,8 @@ const initialState: IArtist = {
   showBulkTrackModal: false,
   track: '',
   trackUploading: false,
-  trackList: []
+  trackList: [],
+  tipaltiIframeUrl: '',
 }
 const artistSlice = createSlice({
   name: 'artistSlice',
@@ -222,6 +224,16 @@ const artistSlice = createSlice({
         state.showAddTrackModal = false;
       }
     );
+    builder.addCase(fetchTipaltiIframeUrl.pending, (state) => {
+      state.loading = true;
+    });
+    builder.addCase(fetchTipaltiIframeUrl.fulfilled, (state, action: PayloadAction<any>) => {
+      state.loading = false;
+      state.tipaltiIframeUrl = action.payload.iframeUrl || action.payload;
+    });
+    builder.addCase(fetchTipaltiIframeUrl.rejected, (state) => {
+      state.loading = false;
+    });
     builder.addMatcher(
       isAnyOf(
         addMusicAlbum.fulfilled, 

@@ -224,7 +224,6 @@ const BulkUpload: React.FC<BulkUploadProps> = ({
     const allUploaded = tracksData.every(
       (track) => track.wavFile
     );
-    debugger
 
     if (!allUploaded) {
       message.error("Please wait until all files are uploaded.");

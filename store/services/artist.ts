@@ -286,3 +286,15 @@ export const getTaxProForm = createAsyncThunk(
     return response.data
   }
 )
+
+export const fetchTipaltiIframeUrl = createAsyncThunk(
+  'artist/fetchTipaltiIframeUrl',
+  async (_, thunkAPI) => {
+    try {
+      const response = await baseAxios.get('/tipalti/fetch/iframe-url');
+      return response.data;
+    } catch (error: any) {
+      return thunkAPI.rejectWithValue(error.response?.data);
+    }
+  }
+);
