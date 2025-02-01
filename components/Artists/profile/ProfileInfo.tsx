@@ -54,7 +54,8 @@ const ProfileInfo = ({ activeTab }) => {
         keyFacts: user?.keyFacts,
         soundsLike: user?.soundsLike,
         genre: user?.genre,
-        customArtistID: user?.customArtistID
+        customArtistID: user?.customArtistID,
+        artistName: user.artistName
       });
 
       if (user.avatar) {
@@ -214,7 +215,7 @@ const ProfileInfo = ({ activeTab }) => {
                   message: "Artist name is required",
                 },
               ]}
-              name="name"
+              name="artistName"
               label="Artist Name"
               hasFeedback
             >
