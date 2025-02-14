@@ -15,6 +15,11 @@ import jim from "../images/jim.jpeg";
 import josh from "../images/josh.jpeg";
 import craig from "../images/craig.jpeg";
 import muaaz from "../images/muaaz.jpeg";
+import ashley from "../images/Ashley.png";
+import aiden from "../images/Aiden.jpg";
+import ahmad from "../images/Ahmad.jpeg";
+import dylan from "../images/Dylan.png";
+import grace from "../images/grace.jpg";
 import fplaceholder from "../images/fplaceholder.png";
 
 const About: NextPage = () => {
@@ -75,6 +80,34 @@ const About: NextPage = () => {
               <div className="staffBio">
                 <p className="name">Bryan Osuszek</p>
                 <p className="designation">VP, Marketing</p>
+              </div>
+            </div>
+
+            <div className="staffItem">
+              <div className="staffImg">
+                <Image
+                  src={ashley}
+                  alt="About Us"
+                  className="staffItemImg"
+                ></Image>
+              </div>
+              <div className="staffBio">
+                <p className="name">Ashley Burghardt</p>
+                <p className="designation">Director of Operations</p>
+              </div>
+            </div>
+
+            <div className="staffItem">
+              <div className="staffImg">
+                <Image
+                  src={dylan}
+                  alt="About Us"
+                  className="staffItemImg"
+                ></Image>
+              </div>
+              <div className="staffBio">
+                <p className="name">Dylan Hundley</p>
+                <p className="designation">Head of Business Development</p>
               </div>
             </div>
 
@@ -225,6 +258,34 @@ const About: NextPage = () => {
             <div className="staffItem">
               <div className="staffImg">
                 <Image
+                  src={grace}
+                  alt="About Us"
+                  className="staffItemImg"
+                ></Image>
+              </div>
+              <div className="staffBio">
+                <p className="name">Grace Bergeron</p>
+                <p className="designation">Artist & Catalog Administrator</p>
+              </div>
+            </div>
+
+            <div className="staffItem">
+              <div className="staffImg">
+                <Image
+                  src={aiden}
+                  alt="About Us"
+                  className="staffItemImg"
+                ></Image>
+              </div>
+              <div className="staffBio">
+                <p className="name">Aiden Shufman</p>
+                <p className="designation">Marketing & Creative Assistant</p>
+              </div>
+            </div>
+
+            <div className="staffItem">
+              <div className="staffImg">
+                <Image
                   src={muaaz}
                   alt="About Us"
                   className="staffItemImg"
@@ -233,11 +294,27 @@ const About: NextPage = () => {
               <div className="staffBio">
                 <p className="name">Muaaz Rafi</p>
                 <p className="designation">
-                  Director of engineering <br />
+                  Director of engineering
                 </p>
               </div>
             </div>
-        
+
+            <div className="staffItem">
+              <div className="staffImg">
+                <Image
+                  src={ahmad}
+                  alt="About Us"
+                  className="staffItemImg"
+                ></Image>
+              </div>
+              <div className="staffBio">
+                <p className="name">Ahmad Hayat</p>
+                <p className="designation">
+                  Technical Project Manager
+                </p>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
