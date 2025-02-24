@@ -1,0 +1,355 @@
+.join-now {
+  .btn {
+    background-color: $green-light;
+    color: $clr-black;
+    border-radius: 14px;
+    padding: 12px 30px;
+    font-size: 20px;
+    font-weight: 600;
+    height: auto;
+    color: $headerColor;
+
+    &:focus {
+      color: $white;
+    }
+  }
+}
+
+.pink-outline {
+  display: inline-block;
+  width: 70px;
+  height: 18px;
+  background-color: #de308f;
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+.blue-outline {
+  display: inline-block;
+  width: 70px;
+  height: 18px;
+  background-color: #3b5ee0;
+  margin-top: 5px;
+  margin-bottom: 30px;
+}
+
+.content-center {
+  text-align: center;
+  height: 100%;
+  @include flexbox;
+  @include justify-content(center);
+}
+
+.content-section {
+  h1 {
+    font-size: 54px;
+    font-weight: 500;
+    letter-spacing: normal;
+    color: $white;
+  }
+
+  p {
+    width: 100%;
+    font-size: 18px;
+    line-height: 1.5;
+    color: $white;
+  }
+}
+
+.bluebg-section {
+  background: url("../images/blue-bg.jpg");
+  background-position: center;
+}
+
+.empower-section {
+  padding: 13em 0;
+
+  p {
+    padding: 2rem 4rem;
+  }
+}
+
+.partner-section {
+  position: relative;
+  padding: 8em 0;
+  background: url("../images/charcoal-bg.jpg");
+  background-position: center;
+
+  h4 {
+    color: $green-light;
+  }
+
+  ul {
+    color: $green-light;
+    list-style-type: inherit;
+
+    li {
+      font-size: 18px;
+    }
+  }
+
+  .img-area {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+}
+
+.influence-section {
+  .textContent {
+    position: relative;
+    background-color: $green-light;
+    height: 100%;
+    padding: 7rem 2rem;
+
+    .join-now .btn {
+      background-color: $white;
+      color: $clr-black;
+    }
+  }
+
+  .artists-area {
+    background: url("../images/affiliate/influence-img.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+  }
+
+  p {
+    color: $clr-black;
+  }
+
+  ul {
+    list-style-type: inherit;
+
+    li {
+      font-size: 18px;
+      padding-right: 7rem;
+      color: $clr-black;
+
+      span {
+        color: $white;
+      }
+    }
+  }
+
+  .imgDiv {
+    position: relative;
+    height: 100%;
+
+    .imgArrows {
+      position: absolute;
+      right: 0px;
+      height: 100%;
+      width: 100px;
+    }
+  }
+}
+
+.publisher-section {
+  border-bottom: 4px solid white;
+
+  .blue-bg {
+    background: url("../images/blue-bg.jpg");
+    background-position: center;
+  }
+
+  .textContent {
+    height: 100%;
+    padding: 7rem 4rem;
+  }
+
+  .artists-area {
+    background: url("../images/affiliate/publisher-img.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+  }
+
+  p {
+    color: $white;
+  }
+
+  ul {
+    list-style-type: inherit;
+
+    li {
+      font-size: 18px;
+      padding-right: 7rem;
+      color: $white;
+
+      span {
+        color: $green-light;
+      }
+    }
+  }
+
+  .imgDiv {
+    position: relative;
+    height: 100%;
+
+    .imgArrows {
+      position: absolute;
+      right: 0px;
+      height: 100%;
+      width: 100px;
+    }
+  }
+}
+
+.accordion-section {
+  padding: 3rem;
+  background: #222021;
+
+  .about-accordion {
+    padding: 1rem 8rem 0 3rem;
+    border-radius: 4px;
+
+    h1 {
+      font-size: 54px;
+      font-weight: 500;
+      color: $white;
+    }
+  }
+
+  .accordion-item {
+    background-color: #313031;
+    border: none;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+  }
+
+  .accordion-header .accordion-button {
+    background-color: #313031;
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    padding: 2rem;
+    box-shadow: none;
+    font-size: 20px;
+  }
+
+  .accordion-button:focus {
+    box-shadow: none;
+  }
+
+  .accordion-button:not(.collapsed) {
+    background-color: #313031;
+    color: #fff !important;
+  }
+
+  .accordion-body {
+    background-color: #313031;
+    color: #fff;
+    border-top: none;
+    padding: 2rem;
+    padding-top: 0;
+    font-size: 16px;
+    line-height: 1.2;
+    padding-right: 8rem;
+  }
+
+  .accordion-button::after {
+    content: "";
+    margin-left: auto;
+    background-image: url("data:image/svg+xml,%3Csvg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 2rem !important;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .accordion-button:not(.collapsed)::after {
+    transform: rotate(-180deg) !important;
+  }
+
+  .about-container {
+    margin: 1rem auto;
+  }
+
+  .content-section {
+    position: relative;
+    background: linear-gradient(180deg, rgba(59, 94, 224, 1) 0%, rgba(132, 255, 255, 1) 100%);
+    color: #fff;
+    border-radius: 20px;
+
+    .image-wrapper {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      padding: 1rem;
+
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+      }
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    p {
+      line-height: 2;
+      margin-bottom: 1rem;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .text-content {
+      padding: 18.2rem 2rem 0.2rem 2rem;
+      color: $white;
+      position: relative;
+    }
+  }
+}
+
+.signup-section {
+  padding: 4rem 0;
+
+  p {
+    font-size: 34px;
+    padding: 1rem 0;
+  }
+}
+
+@media #{$mid-point-tablet} {
+  .img-area {
+    display: none;
+  }
+
+  .influence-section ul li {
+    padding-right: 0;
+  }
+
+  .publisher-section {
+    .textContent {
+      padding: 7rem 2rem;
+    }
+
+    ul li {
+      padding-right: 0;
+    }
+  }
+
+  .accordion-section {
+    .content-section {
+      .image-wrapper {
+        position: static;
+      }
+
+      .text-content {
+        padding-top: 1rem;
+      }
+    }
+
+    .about-accordion {
+      padding: 3rem 0 0 0;
+    }
+  }
+}
