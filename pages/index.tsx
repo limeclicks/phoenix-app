@@ -288,10 +288,10 @@ const Home: NextPage = () => {
       <section className="heroSection">
         <div className="heroContent">
           <div className="fixed-container">
-            <h1>Find & easily license great music.</h1>
+            <h1>Your Story. Their Sound. A Perfect Match.</h1>
             <p>
-              Bring your vision to life with access to over 85,000 songs and 25,000 sound effects used by the world&rsquo;s biggest brands,
-              influencers and top Hollywood studios. <br />
+              Every creator deserves a soundtrack that amplifies their vision. At Audiosocket, we connect creators with
+              world-class artists and bands to deliver powerful music that leaves a lasting impression.
               Your musical journey awaits.
             </p>
             <div>
