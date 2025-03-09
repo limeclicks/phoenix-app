@@ -68,7 +68,7 @@ const Agreement = () => {
           <div id="agreement-content" dangerouslySetInnerHTML={{ __html: agreement as string }} className={`mt-2 ${isMobileView ? 'px-1' : 'px-5'}`}></div>
         </ConditionallyRender>
       </div>
-      <ConditionallyRender condition={!user?.artistStep}>
+      <ConditionallyRender condition={user?.status === 'approved'}>
         <div className="mt-4 mb-4">
           <Row justify={'center'} align={'middle'} gutter={12}>
             <Col xs={12} sm={6}>

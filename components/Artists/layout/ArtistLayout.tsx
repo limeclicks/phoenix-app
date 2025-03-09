@@ -58,7 +58,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
         router.push('/artists/agreement');
         dispatch(
           setNotification({
-            message: 'Please accept the agreement!',
+            message: '',
             description: 'You must accept the agreement before continuing.',
             type: 'error',
           })
@@ -155,9 +155,9 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   const items = [
     { label: "Agreement", path: "/artists/agreement" },
     { label: "Artist", path: "/artists/profile" },
-    { label: "Payment Info", path: "/artists/payment" },
     { label: "Writers & Publishers", path: "/artists/partner" },
     { label: "Music", path: "/artists/music" },
+    { label: "Payment Info", path: "/artists/payment" },
     { label: "FAQs", path: "/artists/faqs" },
   ].map((text, index) => ({
     key: String(index),
@@ -176,11 +176,11 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
         return ["0"];
       case "profile":
         return ["1"];
-      case "payment":
-        return ["2"];
       case "partner":
-        return ["3"];
+        return ["2"];
       case "music":
+        return ["3"];
+      case "payment":
         return ["4"];
       case "faqs":
         return ["5"];
