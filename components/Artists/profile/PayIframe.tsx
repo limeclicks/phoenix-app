@@ -16,6 +16,7 @@ const PayIframe = () => {
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
+      console.log("Received updated URL from iframe:", event.data.url);
       if (event.data && event.data.status === "done") {
         router.push("/thank-you");
       }
@@ -25,31 +26,21 @@ const PayIframe = () => {
     return () => window.removeEventListener("message", handleMessage);
   }, [router]);
 
+  window.addEventListener("hashchange", () => {
+    window.parent.postMessage({ url: window.location.href }, "*");
+    console.log("Check URL change:", window.location.href);
+  });
+
   useEffect(() => {
     const iframe = iframeRef.current;
     if (!iframe) return;
-    
+
     const handleIframeLoad = () => {
-      try {
-        const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
-        if (iframeDoc) {
-          const style = iframeDoc.createElement("style");
-          style.textContent = `
-            .next-button {
-              background-color: #c1d72e !important;
-              color: #1a1c1d !important;
-              border-radius: 50px !important; /* Adjust the value to achieve the roundness you desire */
-              /* You can add more custom styles as needed */
-            }
-          `;
-          iframeDoc.head.appendChild(style);
-        }
-      } catch (error) {
-        console.error("Unable to inject styles into the iframe:", error);
-      }
+      // The load event fires when the iframe navigates to a new page
+      console.log("Iframe loaded:", iframe.src);
+      // Trigger your API call here if needed
     };
 
-    // Add load event listener so we know when the content is ready
     iframe.addEventListener("load", handleIframeLoad);
     return () => {
       iframe.removeEventListener("load", handleIframeLoad);
