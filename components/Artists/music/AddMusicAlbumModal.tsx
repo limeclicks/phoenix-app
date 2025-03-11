@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, DatePicker, Form, Input, Modal, UploadFile, Switch, Popover } from 'antd';
+import { Button, DatePicker, Form, Input, Modal, UploadFile, Radio, Popover } from 'antd';
 import { useDispatch, useSelector } from 'react-redux';
 import { setShowAddMusicModal, setUpdateId } from '../../../store/artistSlice';
 import { RootState } from '../../../store';
@@ -16,7 +16,6 @@ const AddMusicAlbumModal = () => {
   const { cover, updateId, showAddMusicModal, loading, resetFormTrigger } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [form] = Form.useForm();
-  const { setFieldValue } = form;
 
   // Clear active popover when modal is hidden.
   useEffect(() => {
@@ -25,10 +24,12 @@ const AddMusicAlbumModal = () => {
     }
   }, [showAddMusicModal]);
 
+  // Reset fields on external trigger
   useEffect(() => {
     form.resetFields();
-  }, [resetFormTrigger]);
+  }, [resetFormTrigger, form]);
 
+  // If updating an existing album, populate fields
   useEffect(() => {
     if (updateId) {
       const musicAlbums = user?.musicAlbums || [];
@@ -52,11 +53,19 @@ const AddMusicAlbumModal = () => {
   }, [updateId, form, user]);
 
   useEffect(() => {
-    if (cover) {
-      setFieldValue('cover', cover);
+    if (showAddMusicModal) {
+      setRadioSelections({});
     }
-  }, [cover, setFieldValue]);
+  }, [showAddMusicModal, form]);
 
+  // If a cover is uploaded
+  useEffect(() => {
+    if (cover) {
+      form.setFieldValue('cover', cover);
+    }
+  }, [cover, form]);
+
+  // Submit form
   const onAddMusicAlbum = () => {
     form.validateFields().then((values) => {
       const body = {
@@ -74,14 +83,15 @@ const AddMusicAlbumModal = () => {
     });
   };
 
+  // Close modal
   const closeMusicModal = () => {
     form.resetFields();
-    setActivePopover(null); // Clear popovers when closing the modal.
+    setActivePopover(null);
     dispatch(setShowAddMusicModal(false));
     dispatch(setUpdateId(''));
   };
 
-  // @ts-ignore
+  // Upload artwork
   const uploadArtwork = async (file, onError, onSuccess, onProgress) => {
     const fileName = file.name
       .toLocaleLowerCase()
@@ -100,7 +110,10 @@ const AddMusicAlbumModal = () => {
     onSuccess('200');
   };
 
-  // Helper to render each question with popover and switch on separate lines.
+  // Helper to render each question with popover & radio buttons
+  // At the top of your component, initialize a state object for radio selections.
+  const [radioSelections, setRadioSelections] = useState<{ [key: string]: string }>({});
+
   const renderQuestion = (
     fieldName: string,
     popoverTitle: string,
@@ -109,12 +122,9 @@ const AddMusicAlbumModal = () => {
   ) => (
     <Form.Item labelCol={{ span: 24 }} wrapperCol={{ span: 24 }}>
       <div style={{ width: '100%' }}>
+        {/* Label + info icon */}
         <div style={{ display: 'flex', alignItems: 'center' }}>
-          <div
-            onClick={(e) => {
-              e.stopPropagation();
-            }}
-          >
+          <div onClick={(e) => e.stopPropagation()}>
             <Popover
               title={popoverTitle}
               content={popoverContent}
@@ -135,20 +145,65 @@ const AddMusicAlbumModal = () => {
           </div>
           <span>{questionText}</span>
         </div>
+
+        {/* Radio Buttons */}
         <div style={{ textAlign: 'right', marginTop: 8, marginRight: '15px' }}>
           <Form.Item
             name={fieldName}
             noStyle
-            rules={[{ required: true, message: 'This field is required' }]}
-            valuePropName="checked"
-            getValueFromEvent={(checked) => (checked ? 'yes' : 'no')}
+            rules={[
+              {
+                required: true,
+                message: 'Answer is required',
+              },
+              {
+                validator: (_, value) => {
+                  // If user didn't choose or chose 'no', pass
+                  if (!value || value === 'no') {
+                    return Promise.resolve();
+                  }
+                  // If user explicitly chose 'yes', reject
+                  return Promise.reject('By confirming this, we cannot accept your album');
+                },
+              },
+            ]}
           >
-            <Switch checkedChildren="Yes" unCheckedChildren="No" />
+            <Radio.Group
+              value={radioSelections[fieldName]}
+              onChange={(e) => {
+                const value = e.target.value;
+                setRadioSelections((prev) => ({ ...prev, [fieldName]: value }));
+                // Sync with the form's value.
+                form.setFieldValue(fieldName, value);
+              }}
+            >
+              <Radio.Button
+                value="yes"
+                style={
+                  radioSelections[fieldName] === 'yes'
+                    ? { backgroundColor: 'red', color: 'white', borderColor: 'red' }
+                    : {}
+                }
+              >
+                Yes
+              </Radio.Button>
+              <Radio.Button
+                value="no"
+                style={
+                  radioSelections[fieldName] === 'no'
+                    ? { backgroundColor: '#c1d72d', color: 'black', borderColor: '#c1d72d' }
+                    : {}
+                }
+              >
+                No
+              </Radio.Button>
+            </Radio.Group>
           </Form.Item>
         </div>
       </div>
     </Form.Item>
   );
+
 
   return (
     <Modal
@@ -218,26 +273,26 @@ const AddMusicAlbumModal = () => {
             description=""
           />
         </Form.Item>
+
         <br />
-        {/* Render the three questions */}
+
+        {/* Questions */}
         {renderQuestion(
           'usedAI',
           'AI Usage Info',
-          'This pertains to the use of generative AI tools and systems of any kind that may have been used to create the song, including for the assistance and/or generation of melodies, harmonies, and even lyrics. Audiosocket will only consider music where You are the right-holder of the entire copyright, owner and original composer of this Composition.',
+          'If you used or were inspired by AI in creating this track, please let us know. Audiosocket will only consider music where you are the right-holder of the entire copyright.',
           'Did you use AI to create or be inspired by for this track?'
         )}
-
         {renderQuestion(
           'isCover',
           'Cover Song Info',
           'A cover of a copyrighted (non-Public Domain) song may require specific permissions.',
           'Is this track a Cover of a Copyrighted Song (non-Public Domain)?'
         )}
-
         {renderQuestion(
           'usedSamples',
           'Uncleared Samples Info',
-          'This pertains to the use of uncleared Samples from 3rd party Sample libraries and other composers/producers not listed as co-owners of this Song, including the use of Samples, Interpolations, and even Copyrighted and unauthorized spoken-word tracks. Audiosocket will only consider music where You are the right-holder of the entire copyright, owner and original composer of this Composition.',
+          'If you used any uncleared samples, Audiosocket cannot accept your album. Please confirm below.',
           'Did you use uncleared Samples in this Song?'
         )}
       </Form>
