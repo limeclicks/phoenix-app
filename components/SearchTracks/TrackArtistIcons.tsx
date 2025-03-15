@@ -2,7 +2,8 @@ import React from "react";
 import { ITrack } from "../../store/tracksSlice";
 import Submit from "../Artists/music/Submit";
 import Remove from "../Artists/music/Remove";
-import { Alert } from "antd";
+import { Alert, Popover } from "antd";
+import { FaInfoCircle } from "react-icons/fa";
 import EditTrackModal from "../Artists/music/EditTrackModal";
 
 interface ITrackProps {
@@ -10,34 +11,6 @@ interface ITrackProps {
 }
 
 const TrackArtistIcons = ({ track }: ITrackProps) => {
-  const renderStatusMessage = () => {
-    switch (track.status) {
-      case "approve":
-        return (
-          <Alert
-            style={{ textAlign: "center" }}
-            message="Track is approved."
-            type="success"
-          />
-        );
-      case "reject":
-        return (
-          <Alert
-            style={{ textAlign: "center" }}
-            message="Track submitted."
-            type="success"
-          />
-        );
-      default:
-        return (
-          <Alert
-            style={{ textAlign: "center" }}
-            message="Under review for classification..."
-            type="warning"
-          />
-        );
-    }
-  };
 
   return (
     <>
@@ -51,7 +24,9 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
             </div>
           ) : (
             <>
-              {renderStatusMessage()}
+              <Popover content="Track is submitted." title="Status">
+                <FaInfoCircle size={20} />
+              </Popover>
             </>
           )}
         </>
