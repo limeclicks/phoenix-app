@@ -15,13 +15,10 @@ const Affiliate: NextPage = () => {
             <h1>Empower Creators, Inspire</h1>
             <h1>Audiences and Earn Rewards</h1>
             <p>
-              Join a community of creators and influencers who are transforming
-              the creative industry by sharing Audiosocket&rsquo;s vast library of
-              85,000+ songs and 25,000+ sound effects. Inspire others and earn
-              rewards while doing what you love!
+              Join a community of creators and influencers who are earning with Audiosocket and helping other creatives level up their content by sharing our vast catalog of 85,000+ songs and 25,000+ sound effects.
             </p>
             <div className="join-now">
-              <Link href="" className="btn">
+              <Link href="https://audiosocket.firstpromoter.com/" className="btn">
                 Join Now
               </Link>
             </div>
@@ -64,7 +61,7 @@ const Affiliate: NextPage = () => {
                   </div>
 
                   <div className="join-now">
-                    <Link href="" className="btn">
+                    <Link href="https://audiosocket.firstpromoter.com/" className="btn">
                       Join Now
                     </Link>
                   </div>
@@ -119,7 +116,7 @@ const Affiliate: NextPage = () => {
                     </ul>
                   </div>
                   <div className="join-now">
-                    <Link href="" className="btn">
+                    <Link href="https://audiosocket.firstpromoter.com/" className="btn">
                       Join Now
                     </Link>
                   </div>
@@ -160,7 +157,7 @@ const Affiliate: NextPage = () => {
                     </ul>
                   </div>
                   <div className="join-now">
-                    <Link href="" className="btn">
+                    <Link href="https://audiosocket.firstpromoter.com/" className="btn">
                       Join Now
                     </Link>
                   </div>
@@ -222,14 +219,14 @@ const Affiliate: NextPage = () => {
                   <Accordion.Item eventKey="1">
                     <Accordion.Header>Your Role in Their Journey</Accordion.Header>
                     <Accordion.Body>
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                      When you share Audiosocket, you&apos;re doing more than promoting an indie music company—you&apos;re helping creators thrive. Every new subscriber you refer directly contributes to the livelihoods of the musicians and sound designers who provide the emotional backbone of Audiosocket&apos;s catalog.
                     </Accordion.Body>
                   </Accordion.Item>
 
                   <Accordion.Item eventKey="2">
                     <Accordion.Header>Transforming Stories, Together</Accordion.Header>
                     <Accordion.Body>
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                      From Hollywood blockbusters to indie projects and viral videos, the music you promote powers moments that resonate with audiences everywhere. As an affiliate, you become part of a mission to amplify artists, inspire creators, and elevate storytelling to new heights.
                     </Accordion.Body>
                   </Accordion.Item>
                 </Accordion>
@@ -247,7 +244,7 @@ const Affiliate: NextPage = () => {
               Sign up for the Audiosocket Affiliate Program today!
             </p>
             <div className="join-now">
-              <Link href="" className="btn">
+              <Link href="https://audiosocket.firstpromoter.com/" className="btn">
                 Join Now
               </Link>
             </div>
