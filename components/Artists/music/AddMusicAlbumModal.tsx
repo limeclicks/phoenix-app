@@ -154,7 +154,7 @@ const AddMusicAlbumModal = () => {
             rules={[
               {
                 required: true,
-                message: 'Answer is required',
+                message: 'Audiosocket does not consider music with these characteristics. We only accept songs where you hold full rights to the entire track.',
               },
               {
                 validator: (_, value) => {
