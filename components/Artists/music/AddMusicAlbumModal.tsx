@@ -163,7 +163,7 @@ const AddMusicAlbumModal = () => {
                     return Promise.resolve();
                   }
                   // If user explicitly chose 'yes', reject
-                  return Promise.reject('By confirming this, we cannot accept your album');
+                  return Promise.reject('Audiosocket does not consider music with these characteristics. We only accept songs where you hold full rights to the entire track.');
                 },
               },
             ]}
