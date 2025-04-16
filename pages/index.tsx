@@ -285,15 +285,16 @@ const Home: NextPage = () => {
         />
       </Head>
 
-      <section className="heroSection">
+      <section className={`heroSection ${isSyncHit && 'syncHits'}`}>
         <div className="heroContent">
           <div className="fixed-container">
             <h1>{isSyncHit ? 'High-Quality Music and Sound Effects for Creators' : 'Your Story. Their Sound. A Perfect Match.'} </h1>
             <p>
               {isSyncHit ?
-                "Every creator deserves a soundtrack that amplifies their vision. At Audiosocket, we connect creators with world-class artists and bands to deliver powerful music that leaves a lasting impression. Your musical journey awaits."
-                :
                 "Every creator deserves a sound that fits their vision. SyncHits delivers a curated collection of music and sound effects designed to elevate your content—whether you’re making videos, podcasts, ads, or social media. This is fast, focused music licensing made for creators like you."
+                :
+                "Every creator deserves a soundtrack that amplifies their vision. At Audiosocket, we connect creators with world-class artists and bands to deliver powerful music that leaves a lasting impression. Your musical journey awaits."
+
               }
             </p>
             <div>
