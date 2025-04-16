@@ -9,12 +9,11 @@ import DownloadPopup from "../Download/DownloadPopup";
 import React from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
-import PrivacyPolicyLink from "./PrivacyPolicyLink";
-import CookiePolicyLink from "./CookiePolicyLink";
-import TermsConditionsLink from "./TermsConditionsLink";
 
 const Footer = () => {
   const { user } = useSelector((state: RootState) => state.auth);
+  const { isSyncHit } = useSelector((state: RootState) => state.stores);
+
   return (
     <>
       <footer>
@@ -113,7 +112,9 @@ const Footer = () => {
                     </li>
                     {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
                       <li>
-                        <Link href="/pricing">pricing</Link>
+                        {
+                          isSyncHit ? null : <Link href="/pricing">pricing</Link>
+                        }
                       </li>
                     ) : null}
                     <li>
