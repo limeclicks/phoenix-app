@@ -1,18 +1,17 @@
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import styles from "../../styles/Home.module.scss";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "../../images/logoAudiosocket.svg";
-import { LoaderImage } from "./LoaderImage";
 import DownloadPopup from "../Download/DownloadPopup";
 import React from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
+import { InfinitySpin } from "react-loader-spinner";
 
 const Footer = () => {
   const { user } = useSelector((state: RootState) => state.auth);
-  const { store } = useSelector((state: RootState) => state.stores);
+  const { loading, store } = useSelector((state: RootState) => state.stores);
 
   return (
     <>
@@ -20,13 +19,35 @@ const Footer = () => {
         <div className="fixed-container">
           <div className="row">
             <div className="footer-logo col-md-12 col-lg-3">
-              <Image
-                loader={LoaderImage}
-                src={logo}
-                alt="LOGO"
-                className="logo-icon"
-                unoptimized
-              />
+              {loading ? (
+                <InfinitySpin
+                  // @ts-ignore
+                  height="100"
+                  width="100"
+                  color="#C1D72E"
+                  ariaLabel="audio-loading"
+                  wrapperStyle={{}}
+                  wrapperClass="wrapper-class"
+                  visible={true}
+                />
+              ) : (
+                <>
+                  {store ? (
+                    <Link href="/">
+                      <img className="logo-icon" src={store.logo} alt="logo" />
+                    </Link>
+                  ) : (
+                    <Link href="/">
+                      <Image
+                        src={logo}
+                        unoptimized={true}
+                        alt="LOGO"
+                        className="logo-icon"
+                      />
+                    </Link>
+                  )}
+                </>
+              )}
             </div>
             <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links">
               <div className="footerListPack">
