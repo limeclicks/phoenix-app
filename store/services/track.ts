@@ -45,8 +45,7 @@ export const fetchTracks = createAsyncThunk(
     query = query + `&isSFX=${isSFX}`;
 
     let response = await baseAxios.get(
-      `/v1/tracks/?page=${search.page}&limit=${
-        search.limit
+      `/v1/tracks/?page=${search.page}&limit=${search.limit
       }&sort=${JSON.stringify(search.sort)}${query}`
     );
     if (response.data.order.length > 0) {
@@ -65,9 +64,9 @@ export const fetchTracks = createAsyncThunk(
 const evaluateVanityUrl = () => {
   if (window.location.hostname.includes('watermelon') || window.location.hostname.includes('intunes') || window.location.hostname.includes('stingray')) {
     return ['watermelon'];
-  }  
+  }
   if (window.location.hostname.includes('monster')) {
-    return ['audiosocket','monster'];
+    return ['audiosocket', 'monster'];
   }
   if (window.location.hostname.includes('dln')) {
     return ['dln'];
@@ -80,6 +79,9 @@ const evaluateVanityUrl = () => {
   }
   if (window.location.hostname.includes('songtradr')) {
     return ['songtradr'];
+  }
+  if (window.location.hostname.includes('synchits')) {
+    return ['synchits'];
   }
   return ['audiosocket'];
 }
@@ -102,7 +104,7 @@ export const uploadTrackAsync = createAsyncThunk(
 )
 
 export const getTracksSignedUrl = async (filename: string) => {
-  return baseAxios.post(`/users/tracks/signed_url`, {filename: filename });
+  return baseAxios.post(`/users/tracks/signed_url`, { filename: filename });
 };
 
 export const saveTrackAsync = createAsyncThunk(
