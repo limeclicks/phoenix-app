@@ -318,10 +318,18 @@ const Home: NextPage = () => {
           <div className="testimonialContainer">
             <div className="moodContent">
               <div className="moodText">
-                <h2>Curated Playlists</h2>
-                <p>
-                  Browse our most popular playlists to discover exclusive tracks for any vibe.
-                </p>
+                <h2>Curated Playlists</h2>4
+                {
+                  isSyncHit ?
+                    <p>
+                      Explore our most popular playlists to find ready-to-use tracks for every mood, moment, and media type.
+                    </p>
+                    :
+                    <p>
+                      Browse our most popular playlists to discover exclusive tracks for any vibe.
+                    </p>
+                }
+
               </div>
               <div className="moodFilters hideOntablet">
                 {/* <Link legacyBehavior href="/playlist/creatorKits">
