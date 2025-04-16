@@ -1208,9 +1208,9 @@ const Home: NextPage = () => {
         </div>
       </section>
 
-      <Solutions />
       {!store?.internal &&
         <>
+          <Solutions />
           <Plans />
           <section className="slickSlider p-0">
             <div className="featuredPlacementSection">
