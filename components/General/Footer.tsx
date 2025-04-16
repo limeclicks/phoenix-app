@@ -34,7 +34,7 @@ const Footer = () => {
                 <>
                   {store ? (
                     <Link href="/">
-                      <img className="logo-icon" src={store.logo} alt="logo" />
+                      <img className="logo-icon" src={store.logo} alt="logo" style={{ width: '200px' }} />
                     </Link>
                   ) : (
                     <Link href="/">
