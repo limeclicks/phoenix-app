@@ -1208,37 +1208,42 @@ const Home: NextPage = () => {
       </section>
 
       <Solutions />
-      {!store?.internal && <Plans />}
-
-      <section className="slickSlider p-0">
-        <div className="featuredPlacementSection">
-          {/* <div className="stars">
+      {!store?.internal &&
+        <>
+          <Plans />
+          <section className="slickSlider p-0">
+            <div className="featuredPlacementSection">
+              {/* <div className="stars">
             <Image src={stars} alt="stars" />
           </div> */}
 
-          <div className="slickContent">
-            <h2>Featured Placements</h2>
-            {/* <p>
+              <div className="slickContent">
+                <h2>Featured Placements</h2>
+                {/* <p>
               A strong storyline and script can move us, but the soundtrack
               transports us. If you love cinema as much as us, check out some of
               our featured placements. <br />
               Let the music inspire your next masterpiece!
             </p> */}
-          </div>
-          <Slider {...settings2}>
-            {images.map((img: StaticImageData, idx) => (
-              <div
-                className={idx === imageIndex ? "slide activeSlide" : "slide"}
-                key={idx}
-              >
-                <div className="slickSlides">
-                  <Image src={img} alt={img} />
-                </div>
               </div>
-            ))}
-          </Slider>
-        </div>
-      </section>
+              <Slider {...settings2}>
+                {images.map((img: StaticImageData, idx) => (
+                  <div
+                    className={idx === imageIndex ? "slide activeSlide" : "slide"}
+                    key={idx}
+                  >
+                    <div className="slickSlides">
+                      <Image src={img} alt={img} />
+                    </div>
+                  </div>
+                ))}
+              </Slider>
+            </div>
+          </section>
+        </>
+      }
+
+
     </>
   );
 };
