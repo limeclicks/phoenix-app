@@ -12,7 +12,7 @@ import { RootState } from "../../store";
 
 const Footer = () => {
   const { user } = useSelector((state: RootState) => state.auth);
-  const { isSyncHit } = useSelector((state: RootState) => state.stores);
+  const { store } = useSelector((state: RootState) => state.stores);
 
   return (
     <>
@@ -113,7 +113,7 @@ const Footer = () => {
                     {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
                       <li>
                         {
-                          isSyncHit ? null : <Link href="/pricing">pricing</Link>
+                          store?.internal ? null : <Link href="/pricing">pricing</Link>
                         }
                       </li>
                     ) : null}
