@@ -91,7 +91,7 @@ function toggleClass(e: {
 const Home: NextPage = () => {
   const router = useRouter();
   const { playlists } = useSelector((state: RootState) => state.playList);
-  const { isPortal } = useSelector((state: RootState) => state.stores);
+  const { isPortal, isSyncHit, store } = useSelector((state: RootState) => state.stores);
   const dispatch = useDispatch<AppDispatch>();
 
   let genresArray = [
@@ -288,14 +288,16 @@ const Home: NextPage = () => {
       <section className="heroSection">
         <div className="heroContent">
           <div className="fixed-container">
-            <h1>Your Story. Their Sound. A Perfect Match.</h1>
+            <h1>{isSyncHit ? 'High-Quality Music and Sound Effects for Creators' : 'Your Story. Their Sound. A Perfect Match.'} </h1>
             <p>
-              Every creator deserves a soundtrack that amplifies their vision. At Audiosocket, we connect creators with
-              world-class artists and bands to deliver powerful music that leaves a lasting impression.
-              Your musical journey awaits.
+              {isSyncHit ?
+                "Every creator deserves a soundtrack that amplifies their vision. At Audiosocket, we connect creators with world-class artists and bands to deliver powerful music that leaves a lasting impression. Your musical journey awaits."
+                :
+                "Every creator deserves a sound that fits their vision. SyncHits delivers a curated collection of music and sound effects designed to elevate your content—whether you’re making videos, podcasts, ads, or social media. This is fast, focused music licensing made for creators like you."
+              }
             </p>
             <div>
-              <LinkSearch />
+              <LinkSearch placeholder={(isSyncHit ? "Enter a keyword to seach..." : "Enter a keyword, YouTube link, or Spotify song link…")} />
             </div>
           </div>
         </div>
@@ -472,13 +474,20 @@ const Home: NextPage = () => {
           <div className="row">
             <div className="col-md-12 col-lg-6 col-one">
               <div className="textContent">
-                <h1>Viral sounds, at the ready.</h1>
+                <h1> {isSyncHit ? 'On-Trend Sounds, Zero Hassle.' : 'Viral sounds, at the ready.'}</h1>
                 <span></span>
-                <p>
-                  Our artists boast millions of streams across TikTok, Spotify, and YouTube, capturing the pulse of today&#39;s trends.
-                  This isn&#39;t stock music—our catalog is an emotive mix of expertly-curated songs that span
-                  250 genres designed to elevate your creative vision.
-                </p>
+                {isSyncHit ? <p>
+                  Our artists have millions of streams across TikTok, Spotify, and YouTube.
+                  The SyncHits catalog is packed with catchy hooks, emotional builds, and viral energy—no generic stock music here.
+                  Everything is cleared, curated, and creator-ready.
+                </p> :
+                  <p>
+                    Our artists boast millions of streams across TikTok, Spotify, and YouTube, capturing the pulse of today&#39;s trends.
+                    This isn&#39;t stock music—our catalog is an emotive mix of expertly-curated songs that span
+                    250 genres designed to elevate your creative vision.
+                  </p>
+                }
+
                 <Link
                   href="/playlist/all/64e644b7bc4be85e8b483f8f"
                   className="btn"
@@ -510,13 +519,18 @@ const Home: NextPage = () => {
             <div className="col-lg-6 p-0">
               <div className="textContent">
                 {/* <Image src={fire} alt="fire" className="imgFire" /> */}
-                <h1>Artists are the heartbeat of Audiosocket.</h1>
+                <h1> {isSyncHit ? 'Creators First. Always.' : 'Artists are the heartbeat of Audiosocket.'}</h1>
                 <span className="blueBar"></span>
-                <p>
-                  Every strum, beat, rhyme, and melody is our lifeblood,
-                  igniting creativity and connection. Join us in celebrating and
-                  supporting the diverse voices behind the sounds.
-                </p>
+                {isSyncHit ? <p>
+                  SyncHits was made for today’s creators—YouTubers, podcasters, streamers, and storytellers who need music that connects.
+                  Your content deserves more than background noise. It deserves sound that enhances, elevates, and inspires.
+                </p> :
+                  <p>
+                    Every strum, beat, rhyme, and melody is our lifeblood,
+                    igniting creativity and connection. Join us in celebrating and
+                    supporting the diverse voices behind the sounds.
+                  </p>
+                }
                 <Link
                   href='/search'
                   className="btn"
@@ -1176,7 +1190,7 @@ const Home: NextPage = () => {
                     <a href="" className="tryOut">
                       Try it Out
                     </a>
-                    <LinkSearch />
+                    <LinkSearch placeholder={(isSyncHit ? "Enter a keyword to seach..." : "Enter a keyword, YouTube link, or Spotify song link…")} />
                   </div>
                 </div>
               </div>
@@ -1186,8 +1200,7 @@ const Home: NextPage = () => {
       </section>
 
       <Solutions />
-
-      <Plans />
+      {!store?.internal && <Plans />}
 
       <section className="slickSlider p-0">
         <div className="featuredPlacementSection">

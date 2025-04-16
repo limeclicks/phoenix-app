@@ -20,13 +20,14 @@ export interface IStore {
   active: boolean,
   licensingType: string,
   licenses: Array<ILicense>
-  primary?: boolean 
+  primary?: boolean
 }
 
 export interface IStores {
   store?: IStore,
   loading: boolean,
   isPortal: boolean
+  isSyncHit: boolean
 }
 
 
@@ -36,20 +37,25 @@ const initialState = {
 } as IStores
 
 const storesSlice = createSlice({
-	name: 'stores',
-	initialState,
-	reducers: {
+  name: 'stores',
+  initialState,
+  reducers: {
     setLoadingStatus(state, action: PayloadAction<boolean>) {
       state.loading = action.payload
     },
     setIsPortal(state, action: PayloadAction<boolean>) {
       state.isPortal = action.payload
     },
+    setIsSyncHit(state, action: PayloadAction<boolean>) {
+      state.isSyncHit = action.payload
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(fetchStore.fulfilled, (state, action: PayloadAction<IStore>) => {
       state.loading = false;
       state.store = action.payload;
+      if (action.payload.vanityUrl.includes('synchits'))
+        state.isSyncHit = true;
     });
     builder.addCase(fetchStore.rejected, (state, action: PayloadAction<any>) => {
       state.loading = false;
@@ -57,5 +63,5 @@ const storesSlice = createSlice({
   },
 })
 
-export const { setLoadingStatus, setIsPortal } = storesSlice.actions
+export const { setLoadingStatus, setIsPortal, setIsSyncHit } = storesSlice.actions
 export default storesSlice.reducer

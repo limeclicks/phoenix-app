@@ -36,6 +36,7 @@ const AutoSuggest = () => {
   const { suggestions, loading, isSFX } = useSelector(
     (state: RootState) => state.search
   );
+  const { isSyncHit } = useSelector((state: RootState) => state.stores);
   const tLoading = useSelector((state: RootState) => state.tracks.loading);
   const [freeSearch, setFreeSearch] = useState("");
   const [filters, setFilters] = useState([]);
@@ -111,7 +112,7 @@ const AutoSuggest = () => {
             },
           ];
         }
-        search.sort = null;        
+        search.sort = null;
       } else {
         search.query.push({
           key: searchTerm,
@@ -151,7 +152,7 @@ const AutoSuggest = () => {
             debounceTimeout={300}
             onChange={(event) => triggerSearch(event.target.value)}
             className="suggestion-input"
-            placeholder={ !isSFX ? "Enter a keyword, YouTube link, or Spotify song link…" : "Search by keyword to find animal sounds, background noises, vehicles, etc." }
+            placeholder={!isSFX ? (isSyncHit ? "Enter a keyword to seach..." : "Enter a keyword, YouTube link, or Spotify song link…") : "Search by keyword to find animal sounds, background noises, vehicles, etc."}
             value={freeSearch}
             forceNotifyByEnter={false}
             onKeyDown={(e) => searchOnEnter(e)}
@@ -167,11 +168,11 @@ const AutoSuggest = () => {
               // @ts-ignore
               visible={false}
             />
-            { !isSFX && !loading && suggestions.length > 0 && freeSearch !== "" && (
+            {!isSFX && !loading && suggestions.length > 0 && freeSearch !== "" && (
               <MdCancel onClick={removeSuggestion} size={32} />
             )}
           </div>
-          { !isSFX && suggestions.length > 0 && freeSearch !== "" && (
+          {!isSFX && suggestions.length > 0 && freeSearch !== "" && (
             <div className="suggestions">
               {filters.map((filter) => {
                 return (
@@ -206,7 +207,7 @@ const AutoSuggest = () => {
               alt="search"
             />
           </Button>
-          {!isSFX && <UploadTrack />}
+          {(isSFX || isSyncHit) ? <></> : <UploadTrack />}
         </Col>
       </Row>
     </div>
