@@ -1,3 +1,4 @@
+import { isEmpty } from 'lodash';
 import { setLoadingStatus } from '../authSlice';
 import baseAxios, { localStoreSave, localStoreGet } from './baseAxios'
 import {
@@ -6,8 +7,9 @@ import {
 
 export const signUp = createAsyncThunk(
   'auth/signUp',
-  async (user, thunkAPI) => {
-    const response = await baseAxios.post('/register', user)
+  async (user: any, thunkAPI) => {
+    const path = !isEmpty(user?.appSumoCode) ? '/appsumo/register' : '/register';
+    const response = await baseAxios.post(path, user)
     if (response.data.token) {
       localStoreSave('audioSocketToken', response.data.token)
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;

@@ -1,26 +1,54 @@
-// components/AppsumoSignUp.tsx
 import React, { useState, useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useSelector, useDispatch } from "react-redux";
 import Link from "next/link";
-import { Alert, Row, Col, Button, Form, Input, Select } from "antd";
+import { Alert, Row, Col, Button, Form, Input } from "antd";
 import { setLoadingStatus } from "../../store/authSlice";
 import { signUp, validateEmailUniqueness } from "../../store/services/auth";
 import type { AppDispatch, RootState } from "../../store";
 import styles from "../../styles/Signup.module.scss";
+import { useRouter } from "next/router";
+import { setNotification } from "../../store/notificationSlice";
 
 const AppsumoSignUp = () => {
   const { loading, error } = useSelector((s: RootState) => s.auth);
   const dispatch = useDispatch<AppDispatch>();
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const [isRecaptchaVerified, setIsRecaptchaVerified] = useState(false);
+  const router = useRouter();
+  const { code } = router.query;
+
+  if (!router.isReady) {
+    return null;
+  }
+
+  if (!code) {
+    return (
+      <div className={styles.signupWrapper}>
+        <Alert
+          message="No AppSumo license found"
+          description="We couldn't detect a valid AppSumo code. Please make sure you signed up through the correct link."
+          type="error"
+          showIcon
+        />
+      </div>
+    );
+  }
 
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true));
     const recaptchaValue = recaptchaRef.current?.getValue();
-    const payload = { ...values, recaptcha: recaptchaValue };
-    // @ts-ignore
-    dispatch(signUp(payload) as any);
+    const payload = { ...values, recaptcha: recaptchaValue, appSumoCode: code };
+    dispatch(signUp(payload) as any).then(() => {
+      dispatch(
+        setNotification({
+          message: 'Congrau;Congratulations!',
+          description: 'You have successfully activated appsumo subscription.',
+          type: 'success',
+        })
+      );
+      router.push('/search?query=[]&sort={"featured":-1,"createdAt":-1}', undefined, { shallow: true })
+    });
   };
 
   const onRecaptchaChange = (value: string | null) => {
@@ -111,7 +139,7 @@ const AppsumoSignUp = () => {
 
         {error && (
           <Alert
-            message={error}
+            message="No AppSumo license found. Please contact support."
             type="error"
             showIcon
             style={{ marginBottom: 16 }}
@@ -140,8 +168,8 @@ const AppsumoSignUp = () => {
       </Form>
 
       <p className="mt-2 text-center text-sm">
-        By creating an account you agree to{" "}
-        <Link href="/termsconditions">Terms of Use</Link> and{" "}
+        By creating an account you agree to {" "}
+        <Link href="/termsconditions">Terms of Use</Link> and {" "}
         <Link href="/privacypolicy">Privacy Policy</Link>.
       </p>
     </div>
