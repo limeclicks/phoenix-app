@@ -4,7 +4,7 @@ import { RootState } from "../../store";
 
 const AppSumoSubsInfo = () => {
   const { user, loading } = useSelector((state: RootState) => state.auth);
-
+  
   const headerStyle: React.CSSProperties = {
     backgroundColor: "#333333",
     color: "#ffffff",
