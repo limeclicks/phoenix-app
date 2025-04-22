@@ -1,15 +1,16 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
 import ProfileForm from "../../components/profile/ProfileForm";
 import Security from "../../components/profile/Security";
 import Settings from "../../components/profile/Settings";
 import Subscription from "../../components/profile/Subscription";
+import AppSumoSubsInfo from "../../components/profile/AppSumoSubsInfo";
 
 const Edit: NextPage = () => {
   const { store } = useSelector((state: RootState) => state.stores);
+  const { user } = useSelector((state: RootState) => state.auth);
 
   return (
     <>
@@ -41,11 +42,13 @@ const Edit: NextPage = () => {
               <Subscription />
             </div>
           )}
-
-          <div className="boxWithShadow">
-            <div className="boxHeading">Settings</div>
-            <Settings />
-          </div>
+          {
+            user?.appSumoSubStatus ? <AppSumoSubsInfo /> :
+              <div className="boxWithShadow">
+                <div className="boxHeading">Settings</div>
+                <Settings />
+              </div>
+          }
         </div>
       </div>
     </>

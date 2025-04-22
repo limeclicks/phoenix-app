@@ -118,6 +118,8 @@ interface IUser {
   customArtistID?: string;
   writerIPI?: string;
   publisherIPI?: string;
+  appSumoSubStatus?: boolean;
+  appSumoSubTier?: number;
 }
 
 interface IAuth {
