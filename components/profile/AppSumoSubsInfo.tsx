@@ -5,8 +5,6 @@ import { RootState } from "../../store";
 const AppSumoSubsInfo = () => {
   const { user, loading } = useSelector((state: RootState) => state.auth);
 
-  debugger
-
   const headerStyle: React.CSSProperties = {
     backgroundColor: "#333333",
     color: "#ffffff",
@@ -78,6 +76,9 @@ const AppSumoSubsInfo = () => {
           </tr>
         </tbody>
       </table>
+      <div style={{ textAlign: 'center', paddingTop: '25px' }} >
+        <a className="btn btnMainSmall" href='https://appsumo.com/account/products/' target="_blank" >Manage Subscription</a>
+      </div>
     </div>
   );
 };
