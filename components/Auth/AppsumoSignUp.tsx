@@ -73,7 +73,7 @@ const AppsumoSignUp = () => {
   };
 
   return (
-    <div className={styles.signupWrapper}>
+    <div className={`appsumo-redemption ${styles.signupWrapper}`}>
       <h2 className="mb-4">Create Account</h2>
       <Form
         name="appsumo-signup"

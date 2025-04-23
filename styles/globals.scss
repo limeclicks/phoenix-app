@@ -10764,6 +10764,12 @@ ul.pagination {
   animation: dots 1.5s steps(5, end) infinite;
 }
 
+.appsumo-redemption {
+  .ant-form-item-with-help {
+    margin-bottom: 24px !important;
+  }
+}
+
 @keyframes dots {
 
   0%,
