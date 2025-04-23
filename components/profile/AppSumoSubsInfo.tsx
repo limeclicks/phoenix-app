@@ -4,7 +4,9 @@ import { RootState } from "../../store";
 
 const AppSumoSubsInfo = () => {
   const { user, loading } = useSelector((state: RootState) => state.auth);
-  
+
+  debugger
+
   const headerStyle: React.CSSProperties = {
     backgroundColor: "#333333",
     color: "#ffffff",
@@ -44,7 +46,7 @@ const AppSumoSubsInfo = () => {
           </tr>
           <tr style={{ backgroundColor: "#f2f2f2" }}>
             <td style={cellStyle}>License Type</td>
-            <td style={cellStyle}>Personal</td>
+            <td style={cellStyle}>{(user?.appSumoSubTier === 2) ? 'Commercial' : 'Personal'}</td>
           </tr>
           <tr style={{ backgroundColor: "#ffffff" }}>
             <td style={cellStyle}>
@@ -66,7 +68,7 @@ const AppSumoSubsInfo = () => {
           </tr>
           <tr style={{ backgroundColor: "#f2f2f2" }}>
             <td style={cellStyle}>
-              Commercial license (Website, social media, web ads)
+              {(user?.appSumoSubTier === 2) ? 'Commercial license (Website, social media, web ads)' : 'Limited commercial license (<50 employees)'}
             </td>
             <td style={cellStyle}>✔️</td>
           </tr>

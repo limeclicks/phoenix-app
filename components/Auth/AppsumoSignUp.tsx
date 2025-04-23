@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useSelector, useDispatch } from "react-redux";
 import Link from "next/link";
@@ -11,12 +11,25 @@ import { useRouter } from "next/router";
 import { setNotification } from "../../store/notificationSlice";
 
 const AppsumoSignUp = () => {
-  const { loading, error } = useSelector((s: RootState) => s.auth);
+  const { user, loading, error } = useSelector((s: RootState) => s.auth);
   const dispatch = useDispatch<AppDispatch>();
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const [isRecaptchaVerified, setIsRecaptchaVerified] = useState(false);
   const router = useRouter();
   const { code } = router.query;
+
+  useEffect(() => {
+    if (user) {
+      dispatch(
+        setNotification({
+          message: 'Already Logged In!',
+          description: 'You are already logged in.',
+          type: 'warning',
+        })
+      );
+      router.push('/search?query=[]&sort={"featured":-1,"createdAt":-1}', undefined, { shallow: true });
+    }
+  }, [user])
 
   if (!router.isReady) {
     return null;
@@ -42,7 +55,7 @@ const AppsumoSignUp = () => {
     dispatch(signUp(payload) as any).then(() => {
       dispatch(
         setNotification({
-          message: 'Congrau;Congratulations!',
+          message: 'Congratulations!',
           description: 'You have successfully activated appsumo subscription.',
           type: 'success',
         })
