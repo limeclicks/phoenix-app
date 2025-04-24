@@ -40,12 +40,14 @@ function Header() {
       user &&
       user.store &&
       !user.store.primary &&
+      !window.location.hostname.includes("synchits") &&
       window.location.hostname !== user.store.vanityUrl
     ) {
       let url = new URL(window.location.href);
       url.searchParams.forEach((value, key) => {
         url.searchParams.delete(key);
       });
+      debugger
       url.host = user.store.vanityUrl;
       const token = localStoreGet("audioSocketToken") || "";
       url.searchParams.set("fingerPrintForMove", token);
@@ -128,20 +130,18 @@ function Header() {
                   <Nav.Link
                     eventKey="1"
                     onClick={() => RefreshTo("/search")}
-                    className={`${
-                      router.pathname.toLowerCase() === "/search"
-                        ? "active"
-                        : ""
-                    }`}
+                    className={`${router.pathname.toLowerCase() === "/search"
+                      ? "active"
+                      : ""
+                      }`}
                   >
                     Music
                   </Nav.Link>
                   <Nav.Link
                     eventKey="2"
                     onClick={() => RefreshTo("/sfx")}
-                    className={`${
-                      router.pathname.toLowerCase() === "/sfx" ? "active" : ""
-                    }`}
+                    className={`${router.pathname.toLowerCase() === "/sfx" ? "active" : ""
+                      }`}
                   >
                     SFX
                   </Nav.Link>
@@ -170,13 +170,12 @@ function Header() {
                       {user ? (
                         <Link
                           href="/playlists/list/my"
-                          className={`${
-                            router.pathname.toLowerCase() ===
+                          className={`${router.pathname.toLowerCase() ===
                             "/playlists/list/my"
-                              ? " active"
-                              : ""
-                              }`}
-                            onClick={handleNavClose}
+                            ? " active"
+                            : ""
+                            }`}
+                          onClick={handleNavClose}
                         >
                           <span>My Playlists</span>
                         </Link>
@@ -205,11 +204,10 @@ function Header() {
                       onClick={() => {
                         router.push("/pricing", undefined, { shallow: true });
                       }}
-                      className={`${
-                        router.pathname.toLowerCase() === "/pricing"
-                          ? "active"
-                          : ""
-                      }`}
+                      className={`${router.pathname.toLowerCase() === "/pricing"
+                        ? "active"
+                        : ""
+                        }`}
                     >
                       Pricing
                     </Nav.Link>

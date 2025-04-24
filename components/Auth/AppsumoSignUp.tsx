@@ -60,6 +60,7 @@ const AppsumoSignUp = () => {
           type: 'success',
         })
       );
+
       router.push('/search?query=[]&sort={"featured":-1,"createdAt":-1}', undefined, { shallow: true });
     });
   };
