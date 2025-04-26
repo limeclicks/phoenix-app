@@ -40,6 +40,7 @@ function Header() {
       user &&
       user.store &&
       !user.store.primary &&
+      user.store.name !== 'synchits' &&
       !window.location.hostname.includes("synchits") &&
       window.location.hostname !== user.store.vanityUrl
     ) {
@@ -47,7 +48,6 @@ function Header() {
       url.searchParams.forEach((value, key) => {
         url.searchParams.delete(key);
       });
-      debugger
       url.host = user.store.vanityUrl;
       const token = localStoreGet("audioSocketToken") || "";
       url.searchParams.set("fingerPrintForMove", token);

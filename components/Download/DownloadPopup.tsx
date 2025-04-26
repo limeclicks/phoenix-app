@@ -17,6 +17,7 @@ const DownloadPopup = () => {
   const { popup, track, loading, downloadable } = useSelector(
     (state: RootState) => state.download
   );
+  const { user } = useSelector((state: RootState) => state.auth);
 
   useEffect(() => {
     if (!loading && downloadable !== "") {
@@ -74,7 +75,7 @@ const DownloadPopup = () => {
               Download MP3
             </Button>
           )}
-          {track?.wavFile && (
+          {track?.wavFile && !user?.appSumoSubStatus && (
             <Button
               onClick={() => downloadRequest("wav")}
               type="primary"

@@ -51,6 +51,24 @@ const AddToCart = ({ track }: { track: ITrack }) => {
   };
 
   const openSinglePopUp = () => {
+    if (store?.name === 'synchits' && !track.collections?.includes('synchits')) {
+      Report.failure(
+        "Oops!",
+        "This track is not available for download. <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
+        "Close",
+        {
+          plainText: false,
+        }
+      );
+      return true;
+    }
+
+    if (store?.primary && user && user.canDownload && !(user.stripeSubscriptionStatus === 'active')) {
+      dispatch(setCurrentTrack(track));
+      dispatch(setDrawerStatus(true));
+      return true;
+    }
+
     store && !store.primary ? storeFrontCart() : subsCart();
   };
 
@@ -105,9 +123,9 @@ const AddToCart = ({ track }: { track: ITrack }) => {
     } else {
       selectLicense
         ? tempItems.push({
-            license: selectLicense,
-            track: track
-          })
+          license: selectLicense,
+          track: track
+        })
         : "";
     }
     dispatch(setCartItems(tempItems));

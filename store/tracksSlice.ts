@@ -51,6 +51,7 @@ export interface ITrack {
   processed?: string;
   draft?: Boolean;
   status?: string;
+  collections?: Array<string>;
 }
 
 export interface ICount {

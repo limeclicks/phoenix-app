@@ -20,9 +20,28 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
   const [api, contextHolder] = notification.useNotification();
 
   const openPopup = () => {
+    if (store?.name === 'synchits' && !track.collections?.includes('synchits')) {
+      Report.failure(
+        "Oops!",
+        "This track is not available for download. <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
+        "Close",
+        {
+          plainText: false,
+        }
+      );
+      return true;
+    }
+
+    if (store?.primary && user && user.canDownload && !(user.stripeSubscriptionStatus === 'active')) {
+      dispatch(setCurrentTrack(track));
+      dispatch(setDrawerStatus(true));
+      return true;
+    }
+
     if (user && user.canDownload) {
       dispatch(setPopupStatus(true));
       dispatch(setTrack(track));
+
     } else {
       if (store && !store.primary) {
         Report.failure(
