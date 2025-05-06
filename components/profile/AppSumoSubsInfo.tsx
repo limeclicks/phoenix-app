@@ -66,9 +66,9 @@ const AppSumoSubsInfo = () => {
           </tr>
           <tr style={{ backgroundColor: "#f2f2f2" }}>
             <td style={cellStyle}>
-              {(user?.appSumoSubTier === 2) ? 'Commercial license (Website, social media, web ads)' : 'Limited commercial license (<50 employees)'}
+              Limited commercial license (Less than 50 employees)
             </td>
-            <td style={cellStyle}>✔️</td>
+            <td style={cellStyle}>{user?.appSumoSubTier === 2 ? "✔️" : "❌"}</td>
           </tr>
           <tr style={{ backgroundColor: "#ffffff" }}>
             <td style={cellStyle}>SFX library</td>
