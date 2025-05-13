@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
@@ -28,6 +28,7 @@ import logo from "../../../images/logoAudiosocket.svg";
 import DownloadPopup from "../../../components/Playlists/DownloadPopup";
 import DuplicatePlaylist from "../../../components/Playlists/DuplicatePlaylist";
 
+
 const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
 });
@@ -39,6 +40,14 @@ const Details: NextPage = () => {
   const { user } = useSelector((state: RootState) => state.auth);
 
   const router = useRouter();
+  const [collection, setCollection] = useState<string[]>(['audiosocket']);
+
+  useEffect(() => {
+    import("../../../store/services/track").then(({ evaluateVanityUrl }) => {
+      setCollection(evaluateVanityUrl());
+    });
+  }, []);
+
   useEffect(() => {
     if (router.query.id) {
       dispatch(show(router.query.id));
@@ -249,6 +258,7 @@ const Details: NextPage = () => {
                     </div>
                   </Col>
                 </Row>
+
                 {canEdit ? (
                   <DragDropContext onDragEnd={handleOnDragEnd}>
                     <Droppable droppableId="tracks">
@@ -287,9 +297,15 @@ const Details: NextPage = () => {
                   </DragDropContext>
                 ) : (
                   <>
-                    {current.trackItems.map((track: ITrack) => (
-                      <Track music={track} key={track.id} />
-                    ))}
+                    {current.trackItems
+                      .filter(track =>
+                        Array.isArray(track.collections) &&
+                        track.collections.some(col => collection.includes(col))
+                      )
+                      .map(track => (
+                        <Track music={track} key={track.id} />
+                      ))
+                    }
                   </>
                 )}
               </div>

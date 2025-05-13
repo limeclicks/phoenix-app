@@ -61,7 +61,7 @@ export const fetchTracks = createAsyncThunk(
   }
 );
 
-const evaluateVanityUrl = () => {
+export const evaluateVanityUrl = () => {
   if (window.location.hostname.includes('watermelon') || window.location.hostname.includes('intunes') || window.location.hostname.includes('stingray')) {
     return ['watermelon'];
   }
