@@ -15,12 +15,13 @@ import { createLicense } from "../../store/services/license";
 import TrackInfo from "../SearchTracks/TrackInfo";
 import TrackPlay from "../SearchTracks/TrackPlay";
 
-const Cart = ({}) => {
+const Cart = ({ }) => {
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
   const { loading, items, workingTitle, redirect } = useSelector(
     (state: RootState) => state.cart
   );
+  const { user } = useSelector((state: RootState) => state.auth);
   const [workingTitleSwtich, setworkingTitleSwtich] = useState(true);
 
   useEffect(() => {
@@ -116,9 +117,9 @@ const Cart = ({}) => {
           <Col lg={4} md={6} sm={6} className="text-center">
             License Type
           </Col>
-          <Col lg={3} md={4} sm={2} className="text-center">
+          {user && user.appSumoSubStatus ? <></> : <Col lg={3} md={4} sm={2} className="text-center">
             Price
-          </Col>
+          </Col>}
           <Col lg={2}></Col>
         </Row>
         {items.map((item) => {
@@ -138,9 +139,11 @@ const Cart = ({}) => {
               <Col span={4} className="pt-4 text-center">
                 {item.license.name}
               </Col>
-              <Col span={3} className="pt-4 text-center">
-                ${item.license.price}
-              </Col>
+              {user && user.appSumoSubStatus ? <></> :
+                <Col span={3} className="pt-4 text-center">
+                  ${item.license.price}
+                </Col>
+              }
               <Col span={2} className="pt-4" style={{ textAlign: "center" }}>
                 <TrackInfo track={item.track} />
                 <Popconfirm
@@ -194,17 +197,20 @@ const Cart = ({}) => {
                 onClick={() => checkOutCart()}
                 loading={loading}
               >
-                Checkout and License Tracks - $
-                {sumBy(items, (item) => {
-                  return item.license.price;
-                })}
+                {user && user.appSumoSubStatus ? <>Checkout and License Tracks</> : <>
+                  Checkout and License Tracks - $
+                  {sumBy(items, (item) => {
+                    return item.license.price;
+                  })}
+                </>}
+
               </Button>
               <p className="mt-1 text-center">
                 By clicking checkout, you agree to your <a>license terms</a>.
               </p>
             </Card>
           </Col>
-          <Col lg={12} md={12} sm={12} xs={24} className="priceColumn">
+          {user && user.appSumoSubStatus ? <></> : <Col lg={12} md={12} sm={12} xs={24} className="priceColumn">
             <div className="totalPrice">
               <span>
                 Total:
@@ -221,6 +227,7 @@ const Cart = ({}) => {
               </span>
             </div>
           </Col>
+          }
         </Row>
       </div>
     </div>
