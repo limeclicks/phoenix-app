@@ -20,6 +20,7 @@ const Filters = () => {
   const { isSFX } = useSelector((state: RootState) => state.search);
   const { mappings } = useSelector((state: RootState) => state.mappings);
   const { loading } = useSelector((state: RootState) => state.tracks);
+
   const filters = !isSFX
     ? [
       "vocals",

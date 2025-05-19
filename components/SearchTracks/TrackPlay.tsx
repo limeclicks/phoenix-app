@@ -7,7 +7,7 @@ import PlayIcon from "../../images/playIcon.svg";
 import PauseIcon from "../../images/pause.svg";
 import { changeTrack, playingStatus } from "../../store/playerSlice";
 import { AppDispatch, RootState } from "../../store";
-import { Checkbox } from "antd";
+import { Checkbox, Tooltip } from "antd";
 import { BiMove } from "react-icons/bi";
 import { CheckboxChangeEvent } from "antd/es/checkbox";
 import { cloneDeep, findIndex } from "lodash";
@@ -82,9 +82,13 @@ const TrackPlay = ({
           <div className='PlayTitle'>
             <Link className={`PlayHref ${wrapTitle && "wrap-txt"}`} href={`/tracks/${music.title.replace(/[^a-zA-Z0-9 ]/g, "").replace(/ /g, "_").toLowerCase()}/${music.id}`} >
               {music.title}
-            </Link>          
+            </Link>
           </div>
-          {wrapTitle ? "" : music.featured && <a className="fire"></a>}
+          {!wrapTitle && music.featured && (
+            <Tooltip title="Featured">
+              <a className="fire" />
+            </Tooltip>
+          )}
           <ArtistName artist={music.artist} performedBy={music.performedBy} />
         </div>
       )}
