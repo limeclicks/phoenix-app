@@ -43,12 +43,12 @@ const Edit: NextPage = () => {
             </div>
           )}
           {
-            user?.appSumoSubStatus ? <AppSumoSubsInfo /> :
-              <div className="boxWithShadow">
-                <div className="boxHeading">Settings</div>
-                <Settings />
-              </div>
+            user?.appSumoSubStatus ? <AppSumoSubsInfo /> : <></>
           }
+          <div className="boxWithShadow">
+            <div className="boxHeading">Settings</div>
+            <Settings />
+          </div>
         </div>
       </div>
     </>
