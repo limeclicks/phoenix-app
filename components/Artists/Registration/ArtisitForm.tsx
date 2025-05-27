@@ -63,15 +63,15 @@ const ArtisitForm = ({ onRegistered }) => {
   const handleSubmit = () => {
     const flattedDetails = artistDetails.reduce(
       (obj, item) => Object.assign(obj, item), {});
-    
-    const { licensingCompanies, otherLicensing,tracks, ...rest } = flattedDetails;
+
+    const { licensingCompanies, otherLicensing, tracks, ...rest } = flattedDetails;
     let artist = rest;
     artist = {
       ...artist,
-      trackLink: tracks.map(t => t.text),
+      trackLink: tracks.filter(t => t && t.text).map(t => t.text),
       role: 'artist',
     }
-    
+
     if (otherLicensing) {
       artist = {
         ...artist,
