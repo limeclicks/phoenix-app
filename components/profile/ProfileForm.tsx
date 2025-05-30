@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Form, Row, Col, Input, Button } from "antd";
+import { Form, Row, Col, Input, Button, Modal } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import { setLoadingStatus } from "../../store/authSlice";
@@ -10,6 +10,15 @@ import { OverlayTrigger, Tooltip } from "react-bootstrap";
 const ProfileForm = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { user, loading } = useSelector((state: RootState) => state.auth);
+  const [isModalOpen, setIsModalOpen] = React.useState(false);
+
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
 
   const onFinish = (values: any) => {
     dispatch(setLoadingStatus(true));
@@ -137,32 +146,19 @@ const ProfileForm = () => {
           <Row gutter={12} className="mb-3">
             <Col span={24}>
               <h4 className="profileInput">
-                Youtube URL
-                <OverlayTrigger
-                  overlay={
-                    <Tooltip>
-                      Please copy / paste your full YouTube channel here. You
-                      must see the word &#39;channel&#39; in the URL as seen in this
-                      example: https://www.youtube.com/channel/UC4T7FyXI4_mshXbofn6ivGg.
-                      YouTube shortened channel links or handles will not work
-                      for whitelisting.
-                    </Tooltip>
-                  }
-                >
-                  <a className={userStyle.info}></a>
-                </OverlayTrigger>
+                Youtube Channel ID
+                <a className={userStyle.info} onClick={showModal} style={{ marginLeft: '8px' }}></a>
               </h4>
               <Form.Item
                 name="youtubeUrl"
                 rules={[
                   {
-                    pattern:
-                      /^(https?|ftp):\/\/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?\/(channel\/UC([a-zA-Z0-9_-]{22})|c\/[a-zA-Z0-9_-]+|user\/[a-zA-Z0-9_-]+)$/,
-                    message: "Invalid YouTube channel URL!",
+                    pattern: /^UC[a-zA-Z0-9_-]{22}$/,
+                    message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters)",
                   },
                 ]}
               >
-                <Input className="inputProfile" placeholder="Enter here" />
+                <Input className="inputProfile" placeholder="Enter YouTube channel ID" />
               </Form.Item>
             </Col>
           </Row>
@@ -182,6 +178,137 @@ const ProfileForm = () => {
           </Row>
         </Form>
       )}
+
+      <Modal
+        title="How to Find Your YouTube Channel ID"
+        open={isModalOpen}
+        onCancel={handleCancel}
+        footer={[
+          <Button key="close" onClick={handleCancel}>
+            Close
+          </Button>
+        ]}
+        width={800}
+        centered
+      >
+        <div className="mb-4">
+          <p style={{ fontSize: '16px', marginBottom: '16px' }}>Follow these steps to find your YouTube channel ID:</p>
+          <ol style={{
+            listStyle: 'none',
+            padding: 0,
+            counterReset: 'step-counter'
+          }}>
+            <li style={{
+              position: 'relative',
+              paddingLeft: '35px',
+              marginBottom: '12px',
+              counterIncrement: 'step-counter'
+            }}>
+              <span style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                width: '24px',
+                height: '24px',
+                backgroundColor: '#c1d72e',
+                color: 'white',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '14px',
+                fontWeight: 'bold'
+              }}>
+                {String.fromCharCode(65 + 0)}
+              </span>
+              Go to your YouTube channel
+            </li>
+            <li style={{
+              position: 'relative',
+              paddingLeft: '35px',
+              marginBottom: '12px',
+              counterIncrement: 'step-counter'
+            }}>
+              <span style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                width: '24px',
+                height: '24px',
+                backgroundColor: '#c1d72e',
+                color: 'white',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '14px',
+                fontWeight: 'bold'
+              }}>
+                {String.fromCharCode(65 + 1)}
+              </span>
+              Click more options
+            </li>
+            <li style={{
+              position: 'relative',
+              paddingLeft: '35px',
+              marginBottom: '12px',
+              counterIncrement: 'step-counter'
+            }}>
+              <span style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                width: '24px',
+                height: '24px',
+                backgroundColor: '#c1d72e',
+                color: 'white',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '14px',
+                fontWeight: 'bold'
+              }}>
+                {String.fromCharCode(65 + 2)}
+              </span>
+              Locate Share Channel Option
+            </li>
+            <li style={{
+              position: 'relative',
+              paddingLeft: '35px',
+              marginBottom: '12px',
+              counterIncrement: 'step-counter'
+            }}>
+              <span style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                width: '24px',
+                height: '24px',
+                backgroundColor: '#c1d72e',
+                color: 'white',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '14px',
+                fontWeight: 'bold'
+              }}>
+                {String.fromCharCode(65 + 3)}
+              </span>
+              Copy the Channel ID
+            </li>
+          </ol>
+        </div>
+        <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden' }}>
+          <iframe
+            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+            src="https://www.youtube.com/embed/TkrIdtEGTnU"
+            title="YouTube video"
+            allowFullScreen
+          ></iframe>
+        </div>
+      </Modal>
     </>
   );
 };
