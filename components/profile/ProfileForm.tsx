@@ -154,7 +154,7 @@ const ProfileForm = () => {
                 rules={[
                   {
                     pattern: /^UC[a-zA-Z0-9_-]{22}$/,
-                    message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters)",
+                    message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
                   },
                 ]}
               >
