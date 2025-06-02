@@ -76,7 +76,7 @@ const Settings = () => {
             <OverlayTrigger
               overlay={
                 <Tooltip>
-                  If you're monetizing your YouTube channel, please add your
+                  If you&#39;re monetizing your YouTube channel, please add your
                   YouTube URL to the Profile Info, enable this whitelisting
                   toggle and click Update Settings.
                 </Tooltip>
