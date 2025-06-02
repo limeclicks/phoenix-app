@@ -2,7 +2,7 @@ import type { NextPage } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { Row, Col } from "react-bootstrap";
-import React, { useEffect } from "react";
+import React, { useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import dynamic from "next/dynamic";
 import { RootState, AppDispatch } from "../store";
@@ -10,7 +10,7 @@ import { fetchTracks } from "../store/services/track";
 import { updatePage, updateQuery, setSFXStatus } from "../store/searchSlice";
 import { setLoadStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
-import { cloneDeep, times } from "lodash";
+import { times } from "lodash";
 import Filters from "../components/SearchTracks/Filters";
 import SearchTrack from "../components/SearchTracks/SearchTrack";
 import SortBy from "../components/Search/SortBy";
@@ -20,9 +20,7 @@ import { Skeleton } from "antd";
 
 const AltVersionTrack = dynamic(
   () => import("../components/SearchTracks/AltVersionTrack"),
-  {
-    ssr: false,
-  }
+  { ssr: false }
 );
 const Track = dynamic(() => import("../components/SearchTracks/Track"), {
   ssr: false,
@@ -30,6 +28,9 @@ const Track = dynamic(() => import("../components/SearchTracks/Track"), {
 
 const Search: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const router = useRouter();
+
+  // Pull everything directly from Redux
   const {
     loading,
     tracks,
@@ -39,54 +40,109 @@ const Search: NextPage = () => {
     limit,
     tracksRecords,
   } = useSelector((state: RootState) => state.tracks);
-  const router = useRouter();
-  let search = cloneDeep(useSelector((state: RootState) => state.search));
-  const originalSearch = useSelector((state: RootState) => state.search);
+  const search = useSelector((state: RootState) => state.search);
+  const { user } = useSelector((state: RootState) => state.auth);
 
+  // 1) On mount: parse URL query & load first page
   useEffect(() => {
-    const tempQuery = router.asPath.split("?query=");
-    if (tempQuery.length === 2) {
-      const rawQuery = tempQuery[1].split("&sort=");
-      search.query = JSON.parse(decodeURI(rawQuery[0]));
-      search.sort = JSON.parse(decodeURI(rawQuery[1]));
-      dispatch(updateQuery(search));
+    // Look for ?query=<encodedJSON>&sort=<encodedJSON>
+    const asPath = router.asPath;
+    const queryPart = asPath.split("?query=");
+    if (queryPart.length === 2) {
+      const [rawQueryEncoded, rest] = queryPart[1].split("&sort=");
+      try {
+        const newQuery = JSON.parse(decodeURIComponent(rawQueryEncoded));
+        const newSort = JSON.parse(decodeURIComponent(rest));
+        dispatch(updateQuery({ ...search, query: newQuery, sort: newSort }));
+      } catch {
+        // ignore parse errors
+      }
     }
+
+    // Trigger initial fetch
     if (!loading) {
       dispatch(setLoadStatus(true));
       dispatch(fetchTracks(search));
     }
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // empty array: only on initial mount
 
+  // 2) Whenever the path changes, set SFX status
   useEffect(() => {
-    dispatch(setSFXStatus(window.location.pathname === "/sfx"));
-  }, [router.pathname]);
+    const isSFX = window.location.pathname === "/sfx";
+    dispatch(setSFXStatus(isSFX));
+  }, [router.pathname, dispatch]);
 
+  // 3) Whenever `search` in Redux changes (query or sort), reflect in URL
   useEffect(() => {
+    const encodedQuery = encodeURIComponent(JSON.stringify(search.query));
+    const encodedSort = encodeURIComponent(JSON.stringify(search.sort));
+
     router.push(
-      `?query=${JSON.stringify(search.query)}&sort=${JSON.stringify(
-        search.sort
-      )}`,
+      `?query=${encodedQuery}&sort=${encodedSort}`,
       undefined,
-      {
-        shallow: true,
-      }
+      { shallow: true }
     );
-  }, [originalSearch]);
+  }, [search.query, search.sort, router]);
 
-  const handlePageClick = (event: { selected: number }) => {
-    search.page = event.selected + 1;
-    dispatch(setLoadStatus(true));
-    dispatch(updatePage(search));
-    dispatch(fetchTracks(search));
-    window.scrollTo(0, 0);
-  };
+  // 4) If user becomes eligible for YouTube filter, add it—but only once
+  useEffect(() => {
+    if (user?.youtubeClearedContent) {
+      const alreadyHasFilter = search.query.some(
+        (f) => f.key === "YouTube ContentID Cleared"
+      );
+
+      if (!alreadyHasFilter) {
+        // Create a new array copy so we don't mutate Redux state directly
+        const newFilters = [
+          ...search.query,
+          {
+            key: "YouTube ContentID Cleared",
+            value: "youTubeCidCleared",
+            type: "switches",
+          },
+        ];
+        dispatch(
+          updateQuery({
+            ...search,
+            query: newFilters,
+          })
+        );
+        dispatch(fetchTracks({ ...search, query: newFilters }));
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.youtubeClearedContent]); // only fire when that flag changes
+
+  // 5) Pagination handler
+  const handlePageClick = useCallback(
+    (event: { selected: number }) => {
+      const nextPage = event.selected + 1;
+      // Create a shallow copy, updating only `page`
+      const updatedSearch = {
+        ...search,
+        page: nextPage,
+      };
+      dispatch(setLoadStatus(true));
+      dispatch(updatePage(updatedSearch));
+      dispatch(fetchTracks(updatedSearch));
+      window.scrollTo(0, 0);
+    },
+    [dispatch, search]
+  );
 
   return (
     <>
       <Head>
         <title>Our Music | Discover New Artists & Bands | Audiosocket</title>
-        <meta name="description" content="Search our deep and diverse catalog of trending music from top indie artists and bands. Discover the perfect soundtrack for your content. " />
-        <meta name="keywords" content="soundtracks for videos, music for videos, music licensing, music for content creators, music discovery, pop music, rock music, hip hop music, electronic music, trending indie artists" />
+        <meta
+          name="description"
+          content="Search our deep and diverse catalog of trending music from top indie artists and bands. Discover the perfect soundtrack for your content."
+        />
+        <meta
+          name="keywords"
+          content="soundtracks for videos, music for videos, music licensing, music for content creators, music discovery, pop music, rock music, hip hop music, electronic music, trending indie artists"
+        />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -94,16 +150,20 @@ const Search: NextPage = () => {
       <div className="generalContent">
         <div className="fixed-container">
           {/* <MusicJourney /> */}
-          
+
           <h1 className="searchedMusic">Search Music</h1>
           <br />
           <Filters />
           <br />
+
           {!loading && tracks.length !== 0 && (
             <>
               <Row className="mt-4" style={{ marginBottom: "25px" }}>
                 <Col lg={9}>
-                  <h2 className="totalTracking">Tracks <span className="grey-text">({tracksRecords})</span></h2>
+                  <h2 className="totalTracking">
+                    Tracks{" "}
+                    <span className="grey-text">({tracksRecords})</span>
+                  </h2>
                 </Col>
                 <Col className="featuringTrack" lg={3}>
                   <SortBy />
@@ -121,10 +181,7 @@ const Search: NextPage = () => {
                 <Col lg={4} md={6} sm={8}>
                   <div
                     className="sortingHeadDuration"
-                    style={{
-                      marginBottom: "5px",
-                      color: "#6e7377",
-                    }}
+                    style={{ marginBottom: "5px", color: "#6e7377" }}
                   >
                     <div className="sortingDuration">Duration</div>
                   </div>
@@ -132,29 +189,31 @@ const Search: NextPage = () => {
               </Row>
             </>
           )}
+
           <div>
             {tracks.map((track) => (
               <React.Fragment key={`track${track.id}`}>
                 <Track music={track} />
                 <AltVersionTrack track={track} />
-                </React.Fragment>
+              </React.Fragment>
             ))}
+
             {loading && tracks.length === 0 && (
               <div className="loading-tracks">
-                {times(10).map((itr) => {
-                  return (
-                    <Skeleton
-                      avatar
-                      paragraph={{ rows: 0 }}
-                      active
-                      key={`TSkeleton-${itr}`}
-                    />
-                  );
-                })}
+                {times(10).map((itr) => (
+                  <Skeleton
+                    avatar
+                    paragraph={{ rows: 0 }}
+                    active
+                    key={`TSkeleton-${itr}`}
+                  />
+                ))}
               </div>
             )}
+
             {!loading && tracks.length === 0 && <h2>No Tracks Found</h2>}
           </div>
+
           {totalRecords > 0 && (
             <Row>
               <Col md={4} className="d-flex pageColumn justify-content-end">
@@ -167,7 +226,7 @@ const Search: NextPage = () => {
                   marginPagesDisplayed={2}
                   pageRangeDisplayed={3}
                   breakClassName={"break-me"}
-                  pageCount={Math.ceil(totalRecords / search.limit)}
+                  pageCount={Math.ceil(totalRecords / limit)}
                   onPageChange={handlePageClick}
                   containerClassName={"pagination"}
                   activeClassName={"active"}

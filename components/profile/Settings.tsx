@@ -15,17 +15,20 @@ const Settings = () => {
   const { user, loading } = useSelector((state: RootState) => state.auth);
   const [youtubeWhiteListing, setYoutubeWhiteListing] = useState(false);
   const [marketingEmail, setMarketingEmail] = useState(false);
+  const [youtubeClearedContent, setYoutubeClearedContent] = useState(false);
 
   useEffect(() => {
     if (user) {
       setYoutubeWhiteListing(user?.youtubeWhiteListing);
       setMarketingEmail(user?.marketingEmail);
+      setYoutubeClearedContent(user?.youtubeClearedContent);
     }
   }, [user]);
 
   const onFinish = (values: any) => {
     values.youtubeWhiteListing = youtubeWhiteListing;
     values.marketingEmail = marketingEmail;
+    values.youtubeClearedContent = youtubeClearedContent;
     dispatch(setLoadingStatus(true));
     dispatch(updateProfile(values));
   };
@@ -73,9 +76,24 @@ const Settings = () => {
             <OverlayTrigger
               overlay={
                 <Tooltip>
-                  If you’re monetizing your YouTube channel, please add your
+                  If you're monetizing your YouTube channel, please add your
                   YouTube URL to the Profile Info, enable this whitelisting
                   toggle and click Update Settings.
+                </Tooltip>
+              }
+            >
+              <a className={userStyle.info}></a>
+            </OverlayTrigger>
+          </Form.Item>
+          <Form.Item label="" valuePropName="checked" name="youtubeClearedContent">
+            <Switch checked={youtubeClearedContent} onChange={setYoutubeClearedContent} />
+            <span className="profile-settings-switch-span">
+              Show YouTube Cleared Content
+            </span>
+            <OverlayTrigger
+              overlay={
+                <Tooltip>
+                  Enable this option to view music that has been pre-cleared for use on YouTube. This helps you find tracks that are ready to use in your YouTube videos.
                 </Tooltip>
               }
             >

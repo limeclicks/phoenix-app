@@ -71,6 +71,7 @@ interface IUser {
   stripeValidity: string;
   youtubeWhiteListing: boolean;
   marketingEmail: boolean;
+  youtubeClearedContent: boolean;
   planId: string;
   cancelSubDate?: string
   artistStep?: number;
