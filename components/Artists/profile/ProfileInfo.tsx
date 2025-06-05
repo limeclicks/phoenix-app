@@ -13,7 +13,10 @@ import { useDispatch } from "react-redux";
 import { fetchMappings } from "../../../store/services/mappings";
 import { unique } from "next/dist/build/utils";
 import { uniqueId } from "lodash";
-import { updateArtistProfile, updateProfile } from "../../../store/services/auth";
+import {
+  updateArtistProfile,
+  updateProfile,
+} from "../../../store/services/auth";
 import { ProfileTabs, setActiveTab } from "../../../store/artistSlice";
 import { getCountries } from "../../../utils/helpers";
 
@@ -25,11 +28,19 @@ const ProfileInfo = ({ activeTab }) => {
   const { user, loading, collaborator } = useSelector((state: RootState) => {
     return state.auth;
   });
-  console.log("collaab::", collaborator, user)
-  const { banner, avatar, additionalImages } = useSelector((state: RootState) => state.artist);
-  const [defaultProfileImage, setDefaultProfileImage] = useState<Array<UploadFile>>([]);
-  const [defaultBannerImage, setDefaultBannerImage] = useState<Array<UploadFile>>([]);
-  const [defaultAdditionalImages, setDefaultAdditionalImages] = useState<Array<UploadFile>>([]);
+  console.log("collaab::", collaborator, user);
+  const { banner, avatar, additionalImages } = useSelector(
+    (state: RootState) => state.artist
+  );
+  const [defaultProfileImage, setDefaultProfileImage] = useState<
+    Array<UploadFile>
+  >([]);
+  const [defaultBannerImage, setDefaultBannerImage] = useState<
+    Array<UploadFile>
+  >([]);
+  const [defaultAdditionalImages, setDefaultAdditionalImages] = useState<
+    Array<UploadFile>
+  >([]);
   const mappings = useSelector((state: RootState) => state.mappings?.mappings);
   const { setFieldValue } = form;
 
@@ -43,7 +54,7 @@ const ProfileInfo = ({ activeTab }) => {
   useEffect(() => {
     if (user) {
       form.setFieldsValue({
-        name: user.firstName + ' ' + user.lastName,
+        name: user.firstName + " " + user.lastName,
         email: user.email,
         country: user.country,
         pro: user.pro,
@@ -55,23 +66,27 @@ const ProfileInfo = ({ activeTab }) => {
         soundsLike: user?.soundsLike,
         genre: user?.genre,
         customArtistID: user?.customArtistID,
-        artistName: user.artistName
+        artistName: user.artistName,
       });
 
       if (user.avatar) {
-        setDefaultProfileImage([{
-          uid: uniqueId(),
-          name: 'avatar',
-          url: user.avatar,
-        }]);
+        setDefaultProfileImage([
+          {
+            uid: uniqueId(),
+            name: "avatar",
+            url: user.avatar,
+          },
+        ]);
       }
 
       if (user.banner) {
-        setDefaultBannerImage([{
-          uid: uniqueId(),
-          name: 'avatar',
-          url: user.banner
-        }]);
+        setDefaultBannerImage([
+          {
+            uid: uniqueId(),
+            name: "avatar",
+            url: user.banner,
+          },
+        ]);
       }
 
       if (user.additionalImages?.length && user.additionalImages?.length > 0) {
@@ -80,22 +95,22 @@ const ProfileInfo = ({ activeTab }) => {
             uid: uniqueId(),
             name: `additionalImage-${index}`,
             url: image,
-          }
-        })
+          };
+        });
         setDefaultAdditionalImages(images);
       }
     }
-  }, [user, activeTab])
+  }, [user, activeTab]);
 
   useEffect(() => {
     if (avatar) {
-      setFieldValue('avatar', avatar);
+      setFieldValue("avatar", avatar);
     }
     if (banner) {
-      setFieldValue('banner', banner);
+      setFieldValue("banner", banner);
     }
     if (additionalImages && additionalImages?.length > 0) {
-      setFieldValue('additionalImages', additionalImages);
+      setFieldValue("additionalImages", additionalImages);
     }
   }, [avatar, banner, additionalImages]);
 
@@ -104,14 +119,12 @@ const ProfileInfo = ({ activeTab }) => {
     [mappings?.length]
   );
 
-
   const options = useMemo(() => {
     return genres.map((genre) => ({
       label: genre.key,
       value: genre.value,
     }));
   }, [genres.length]);
-
 
   // @ts-ignore
   const uploadBanner = async (file, onError, onSuccess, onProgress) => {
@@ -179,8 +192,8 @@ const ProfileInfo = ({ activeTab }) => {
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
       const input = {
-        user: values
-      }
+        user: values,
+      };
       //@ts-ignore
       dispatch(updateArtistProfile(input));
     });
@@ -188,13 +201,13 @@ const ProfileInfo = ({ activeTab }) => {
 
   const removeAvatar = () => {
     setDefaultProfileImage([]);
-    setFieldValue('avatar', '');
-  }
+    setFieldValue("avatar", "");
+  };
 
   const removeBanner = () => {
     setDefaultBannerImage([]);
-    setFieldValue('banner', '');
-  }
+    setFieldValue("banner", "");
+  };
 
   return (
     <div>
@@ -202,7 +215,7 @@ const ProfileInfo = ({ activeTab }) => {
         form={form}
         name="artist-profile"
         layout="vertical"
-        style={{ width: '100%' }}
+        style={{ width: "100%" }}
         className="profile-form-vertical"
         disabled={collaborator ? !collaborator?.invite?.canModify : false}
       >
@@ -222,7 +235,7 @@ const ProfileInfo = ({ activeTab }) => {
               <Input placeholder="Artist Name" disabled />
             </Form.Item>
           </Col>
-          <Col xs={24} sm={12}>
+          {/* <Col xs={24} sm={12}>
             <Form.Item
               label="Email"
               name="email"
@@ -240,7 +253,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <Input placeholder="Email" />
             </Form.Item>
-          </Col>
+          </Col> */}
         </Row>
         <Row gutter={[12, 12]}>
           <Col xs={24} sm={12}>
@@ -260,10 +273,7 @@ const ProfileInfo = ({ activeTab }) => {
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
-            <Form.Item
-              name="soundsLike"
-              label="Sounds Like"
-            >
+            <Form.Item name="soundsLike" label="Sounds Like">
               <Input placeholder="Sounds Like" />
             </Form.Item>
           </Col>
@@ -316,24 +326,30 @@ const ProfileInfo = ({ activeTab }) => {
         </Row>
         <Row gutter={[12, 12]}>
           <Col xs={24} sm={12}>
-            <Form.Item
-              label="Genre"
-              name="genre"
-              className="pt-4"
-            >
+            <Form.Item label="Genre" name="genre" className="pt-4">
               <Select
                 mode="multiple"
                 allowClear
                 style={{ width: "100%" }}
                 placeholder="Please select"
-                onChange={() => { }}
+                onChange={() => {}}
                 options={options}
               />
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
-            <Form.Item name='additionalImages' label="Additional Images" className='mt-4'>
-              <UploadImage name={'additionalImages'} handleUpload={uploadAdditional} form={form} multiple initialValue={defaultAdditionalImages} />
+            <Form.Item
+              name="additionalImages"
+              label="Additional Images"
+              className="mt-4"
+            >
+              <UploadImage
+                name={"additionalImages"}
+                handleUpload={uploadAdditional}
+                form={form}
+                multiple
+                initialValue={defaultAdditionalImages}
+              />
             </Form.Item>
           </Col>
         </Row>
@@ -349,20 +365,29 @@ const ProfileInfo = ({ activeTab }) => {
             </Form.Item>
           </Col>
         </Row>
-        {
-          user && user.customArtistID &&
+        {user && user.customArtistID && (
           <Row gutter={[12, 12]}>
             <Col xs={24} sm={12}>
               <Form.Item name="customArtistID" label="Artist ID">
-                <Input placeholder="Artist ID" value={user.customArtistID} disabled={true} />
+                <Input
+                  placeholder="Artist ID"
+                  value={user.customArtistID}
+                  disabled={true}
+                />
               </Form.Item>
             </Col>
           </Row>
-        }
-
+        )}
 
         <Form.Item>
-          <Button loading={loading} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false} type="primary" onClick={handleOnFinish}>
+          <Button
+            loading={loading}
+            disabled={
+              loading || collaborator ? !collaborator?.invite?.canModify : false
+            }
+            type="primary"
+            onClick={handleOnFinish}
+          >
             Save
           </Button>
         </Form.Item>

@@ -13,7 +13,7 @@ import { fetchProfile } from "../../store/services/auth";
 import { localStoreGet } from "../../store/services/baseAxios";
 import { setCartItems } from "../../store/cartSlice";
 import Link from "next/link";
-import { setStatus } from '../../store/authSlice';
+import { setStatus } from "../../store/authSlice";
 
 const AuthControl = ({ handleNavClose }) => {
   const router = useRouter();
@@ -40,7 +40,7 @@ const AuthControl = ({ handleNavClose }) => {
   const signOut = () => {
     dispatch(logout(true));
     localStoreDelete("audioSocketToken");
-    router.push("/")
+    router.push("/");
   };
 
   return (
@@ -74,7 +74,9 @@ const AuthControl = ({ handleNavClose }) => {
                 >
                   <Link
                     href={
-                      user?.role == "artist" ? "/artists/profile" : "/user/edit"
+                      user?.role == "artist"
+                        ? "/artists/profiles"
+                        : "/user/edit"
                     }
                     onClick={handleNavClose}
                   >
@@ -156,8 +158,9 @@ const AuthControl = ({ handleNavClose }) => {
                 <Nav.Item>
                   <Link
                     href="/cart"
-                    className={`cartItem${router.pathname.toLowerCase() === "/cart" ? " active" : ""
-                      }`}
+                    className={`cartItem${
+                      router.pathname.toLowerCase() === "/cart" ? " active" : ""
+                    }`}
                     onClick={handleNavClose}
                   >
                     <svg
@@ -259,7 +262,7 @@ const AuthControl = ({ handleNavClose }) => {
                         className="cartBadge"
                         style={{
                           marginTop: "-8px",
-                          marginLeft: "-2px"
+                          marginLeft: "-2px",
                         }}
                       >
                         {items.length}

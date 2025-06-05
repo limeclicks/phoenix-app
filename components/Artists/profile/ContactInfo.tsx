@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   getCountries,
   getStateByCountryCode,
-  regex
+  regex,
 } from "../../../utils/helpers";
 import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
@@ -31,7 +31,7 @@ const ContactInfo = ({ activeTab }) => {
         state: user.state,
         postal: user.postal,
         phone: user.phone,
-        city: user.city
+        city: user.city,
       });
       if (user.country) {
         const found = countries.find((c) => c.value === user.country);
@@ -86,8 +86,8 @@ const ContactInfo = ({ activeTab }) => {
             rules={[
               {
                 required: true,
-                message: "Address is required"
-              }
+                message: "Address is required",
+              },
             ]}
             label={`Address`}
             hasFeedback
@@ -95,6 +95,28 @@ const ContactInfo = ({ activeTab }) => {
             <Input placeholder={`Address`} />
           </Form.Item>
         </Col>
+
+        <Col xs={24} sm={12}>
+          <Form.Item
+            label="Email"
+            name="email"
+            rules={[
+              {
+                required: true,
+                message: "Email is required",
+              },
+              {
+                type: "email",
+                message: "The input is not a valid email!",
+              },
+            ]}
+            hasFeedback
+          >
+            <Input placeholder="Email" />
+          </Form.Item>
+        </Col>
+      </Row>
+      <Row gutter={12}>
         <Col xs={24} sm={12}>
           <Form.Item
             name="country"
@@ -102,8 +124,8 @@ const ContactInfo = ({ activeTab }) => {
             rules={[
               {
                 required: true,
-                message: "Country is required"
-              }
+                message: "Country is required",
+              },
             ]}
             hasFeedback
           >
@@ -112,6 +134,12 @@ const ContactInfo = ({ activeTab }) => {
               onSelect={(v) => handleCountrySelect(v)}
               options={countries}
             />
+          </Form.Item>
+        </Col>
+
+        <Col xs={24} sm={12}>
+          <Form.Item name="city" label="City">
+            <Input placeholder={`City`} />
           </Form.Item>
         </Col>
       </Row>
@@ -123,8 +151,8 @@ const ContactInfo = ({ activeTab }) => {
             rules={[
               {
                 required: true,
-                message: "State is required"
-              }
+                message: "State is required",
+              },
             ]}
             hasFeedback
           >
@@ -135,21 +163,15 @@ const ContactInfo = ({ activeTab }) => {
             />
           </Form.Item>
         </Col>
-        <Col xs={24} sm={12}>
-          <Form.Item name="city" label="City">
-            <Input placeholder={`City`} />
-          </Form.Item>
-        </Col>
-      </Row>
-      <Row gutter={12}>
+
         <Col xs={24} sm={12}>
           <Form.Item
             name="postal"
             rules={[
               {
                 required: true,
-                message: "Postal code is required"
-              }
+                message: "Postal code is required",
+              },
             ]}
             label={`Postal code`}
             hasFeedback
@@ -163,8 +185,8 @@ const ContactInfo = ({ activeTab }) => {
             rules={[
               {
                 required: true,
-                message: "Phone number is required"
-              }
+                message: "Phone number is required",
+              },
             ]}
             label={`Phone`}
             hasFeedback

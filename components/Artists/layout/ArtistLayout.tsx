@@ -53,14 +53,14 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   useEffect(() => {
     if (!user?.firstName) return;
 
-    if (router.route === '/artists/profile') {
-      if (user.status !== 'accepted') {
-        router.push('/artists/agreement');
+    if (router.route === "/artists/profile") {
+      if (user.status !== "accepted") {
+        router.push("/artists/agreement");
         dispatch(
           setNotification({
-            message: '',
-            description: 'You must accept the agreement before continuing.',
-            type: 'error',
+            message: "",
+            description: "You must accept the agreement before continuing.",
+            type: "error",
           })
         );
         return;
@@ -71,24 +71,25 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     //    otherwise:
     //    - if user.status !== "accepted": redirect back to /artists/agreement
     //    - if user.status === "accepted" but address is missing: redirect to /artists/profile
-    if (router.route === '/artists/partner') {
-      if (user.status !== 'accepted') {
-        router.push('/artists/agreement');
+    if (router.route === "/artists/partner") {
+      if (user.status !== "accepted") {
+        router.push("/artists/agreement");
         dispatch(
           setNotification({
-            message: 'Please accept the agreement!',
-            description: 'You must accept the agreement before continuing.',
-            type: 'error',
+            message: "Please accept the agreement!",
+            description: "You must accept the agreement before continuing.",
+            type: "error",
           })
         );
         return;
       } else if (isEmpty(user.address)) {
-        router.push('/artists/profile');
+        router.push("/artists/profile");
         dispatch(
           setNotification({
-            message: 'Please complete your profile!',
-            description: 'You must fill out your profile address before continuing.',
-            type: 'error',
+            message: "Please complete your profile!",
+            description:
+              "You must fill out your profile address before continuing.",
+            type: "error",
           })
         );
         return;
@@ -96,33 +97,35 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     }
 
     // 3) /artists/music or any /artists/tracks route:
-    //    - We still need to check that user is "accepted" AND has a non-empty address 
+    //    - We still need to check that user is "accepted" AND has a non-empty address
     //      before even checking for a writer with PRO.
     //    - If those conditions fail, redirect and show appropriate notifications.
     //    - Then check for the presence of at least one writer with PRO.
     if (
-      (router.route === '/artists/music' || router.route.includes('/artists/tracks'))
+      router.route === "/artists/music" ||
+      router.route.includes("/artists/tracks")
     ) {
       // a) Check if user is accepted
-      if (user.status !== 'accepted') {
-        router.push('/artists/agreement');
+      if (user.status !== "accepted") {
+        router.push("/artists/agreement");
         dispatch(
           setNotification({
-            message: 'Please accept the agreement!',
-            description: 'You must accept the agreement before continuing.',
-            type: 'error',
+            message: "Please accept the agreement!",
+            description: "You must accept the agreement before continuing.",
+            type: "error",
           })
         );
         return;
       }
 
       if (isEmpty(user.address)) {
-        router.push('/artists/profile');
+        router.push("/artists/profile");
         dispatch(
           setNotification({
-            message: 'Please complete your profile!',
-            description: 'You must fill out your profile address before continuing.',
-            type: 'error',
+            message: "Please complete your profile!",
+            description:
+              "You must fill out your profile address before continuing.",
+            type: "error",
           })
         );
         return;
@@ -132,19 +135,19 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
       if (user.collaborators) {
         const hasProWriter = user.collaborators.some((collaborator: any) => {
           return (
-            collaborator.collaborator.type === 'writer' &&
+            collaborator.collaborator.type === "writer" &&
             collaborator.collaborator.pro &&
-            collaborator.collaborator.pro.trim() !== ''
+            collaborator.collaborator.pro.trim() !== ""
           );
         });
 
         if (!hasProWriter && isEmpty(user?.writerPRO)) {
-          router.push('/artists/partner');
+          router.push("/artists/partner");
           dispatch(
             setNotification({
-              message: 'One Writer with PRO Required!',
-              description: 'Please add one writer with PRO details.',
-              type: 'error',
+              message: "One Writer with PRO Required!",
+              description: "Please add one writer with PRO details.",
+              type: "error",
             })
           );
         }
@@ -154,11 +157,17 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
 
   const items = [
     { label: "Agreement", path: "/artists/agreement" },
-    { label: "Artist", path: "/artists/profile" },
+    { label: "Profile", path: "/artists/profiles" },
+
+    // { label: "Artist", path: "/artists/profile" },
     { label: "Writers & Publishers", path: "/artists/partner" },
     { label: "Music", path: "/artists/music" },
     // { label: "Payment Info", path: "/artists/payment" },
     { label: "FAQs", path: "/artists/faqs" },
+    {
+      label: "Security",
+      path: "/artists/security",
+    },
   ].map((text, index) => ({
     key: String(index),
     label: text.label,
@@ -189,8 +198,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
 
   const handleSwitchArtist = () => {
     // @ts-ignore
-    dispatch(switchArtist({ onSuccess: handleSuccess })
-    );
+    dispatch(switchArtist({ onSuccess: handleSuccess }));
   };
 
   const handleSuccess = (redirectTo) => {
@@ -292,7 +300,12 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
             </ConfigProvider>
           </Sider>
         )}
-        <Content style={{ padding: isMobileView ? "10px" : "0 50px", backgroundColor: "white" }}>
+        <Content
+          style={{
+            padding: isMobileView ? "10px" : "0 50px",
+            backgroundColor: "white",
+          }}
+        >
           {children}
         </Content>
       </Layout>

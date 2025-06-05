@@ -1,19 +1,33 @@
-import React, { useEffect, useState } from 'react';
-import { Button, DatePicker, Form, Input, Modal, UploadFile, Radio, Popover } from 'antd';
-import { useDispatch, useSelector } from 'react-redux';
-import { setShowAddMusicModal, setUpdateId } from '../../../store/artistSlice';
-import { RootState } from '../../../store';
-import UploadImage from '../../General/UploadImage';
-import { addMusicAlbum, updateMusicAlbum, uploadArtworkImage } from '../../../store/services/artist';
-import { uniqueId } from 'lodash';
-import dayjs from 'dayjs';
-import { FaInfoCircle } from 'react-icons/fa';
+import React, { useEffect, useState } from "react";
+import {
+  Button,
+  DatePicker,
+  Form,
+  Input,
+  Modal,
+  UploadFile,
+  Radio,
+  Popover,
+} from "antd";
+import { useDispatch, useSelector } from "react-redux";
+import { setShowAddMusicModal, setUpdateId } from "../../../store/artistSlice";
+import { RootState } from "../../../store";
+import UploadImage from "../../General/UploadImage";
+import {
+  addMusicAlbum,
+  updateMusicAlbum,
+  uploadArtworkImage,
+} from "../../../store/services/artist";
+import { uniqueId } from "lodash";
+import dayjs from "dayjs";
+import { FaInfoCircle } from "react-icons/fa";
 
 const AddMusicAlbumModal = () => {
   const [defaultArtwork, setDefaultArtwork] = useState<Array<UploadFile>>();
   const [activePopover, setActivePopover] = useState<string | null>(null);
   const { user } = useSelector((state: RootState) => state.auth);
-  const { cover, updateId, showAddMusicModal, loading, resetFormTrigger } = useSelector((state: RootState) => state.artist);
+  const { cover, updateId, showAddMusicModal, loading, resetFormTrigger } =
+    useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
   const [form] = Form.useForm();
 
@@ -44,7 +58,7 @@ const AddMusicAlbumModal = () => {
         setDefaultArtwork([
           {
             uid: uniqueId(),
-            name: 'cover',
+            name: "cover",
             url: currentAlbum.cover,
           },
         ]);
@@ -61,7 +75,7 @@ const AddMusicAlbumModal = () => {
   // If a cover is uploaded
   useEffect(() => {
     if (cover) {
-      form.setFieldValue('cover', cover);
+      form.setFieldValue("cover", cover);
     }
   }, [cover, form]);
 
@@ -88,15 +102,15 @@ const AddMusicAlbumModal = () => {
     form.resetFields();
     setActivePopover(null);
     dispatch(setShowAddMusicModal(false));
-    dispatch(setUpdateId(''));
+    dispatch(setUpdateId(""));
   };
 
   // Upload artwork
   const uploadArtwork = async (file, onError, onSuccess, onProgress) => {
     const fileName = file.name
       .toLocaleLowerCase()
-      .replaceAll('[^A-Za-z0-9]', '')
-      .replace(/ /g, '_');
+      .replaceAll("[^A-Za-z0-9]", "")
+      .replace(/ /g, "_");
     dispatch(
       // @ts-ignore
       uploadArtworkImage({
@@ -107,12 +121,14 @@ const AddMusicAlbumModal = () => {
       })
     );
     await new Promise((r) => setTimeout(r, 2500));
-    onSuccess('200');
+    onSuccess("200");
   };
 
   // Helper to render each question with popover & radio buttons
   // At the top of your component, initialize a state object for radio selections.
-  const [radioSelections, setRadioSelections] = useState<{ [key: string]: string }>({});
+  const [radioSelections, setRadioSelections] = useState<{
+    [key: string]: string;
+  }>({});
 
   const renderQuestion = (
     fieldName: string,
@@ -121,9 +137,9 @@ const AddMusicAlbumModal = () => {
     questionText: string
   ) => (
     <Form.Item labelCol={{ span: 24 }} wrapperCol={{ span: 24 }}>
-      <div style={{ width: '100%' }}>
+      <div style={{ width: "100%" }}>
         {/* Label + info icon */}
-        <div style={{ display: 'flex', alignItems: 'center' }}>
+        <div style={{ display: "flex", alignItems: "center" }}>
           <div onClick={(e) => e.stopPropagation()}>
             <Popover
               title={popoverTitle}
@@ -131,7 +147,7 @@ const AddMusicAlbumModal = () => {
               trigger="click"
               visible={activePopover === fieldName}
               destroyTooltipOnHide
-              overlayInnerStyle={{ width: '320px' }}
+              overlayInnerStyle={{ width: "320px" }}
               onVisibleChange={(visible) => {
                 if (visible) {
                   setActivePopover(fieldName);
@@ -140,30 +156,35 @@ const AddMusicAlbumModal = () => {
                 }
               }}
             >
-              <FaInfoCircle style={{ fontSize: 20, cursor: 'pointer', marginRight: 8 }} />
+              <FaInfoCircle
+                style={{ fontSize: 20, cursor: "pointer", marginRight: 8 }}
+              />
             </Popover>
           </div>
           <span>{questionText}</span>
         </div>
 
         {/* Radio Buttons */}
-        <div style={{ textAlign: 'right', marginTop: 8, marginRight: '15px' }}>
+        <div style={{ textAlign: "right", marginTop: 8, marginRight: "15px" }}>
           <Form.Item
             name={fieldName}
             noStyle
             rules={[
               {
                 required: true,
-                message: 'Audiosocket does not consider music with these characteristics. We only accept songs where you hold full rights to the entire track.',
+                message:
+                  "Audiosocket does not consider music with these characteristics. We only accept songs where you hold full rights to the entire track.",
               },
               {
                 validator: (_, value) => {
                   // If user didn't choose or chose 'no', pass
-                  if (!value || value === 'no') {
+                  if (!value || value === "no") {
                     return Promise.resolve();
                   }
                   // If user explicitly chose 'yes', reject
-                  return Promise.reject('Audiosocket does not consider music with these characteristics. We only accept songs where you hold full rights to the entire track.');
+                  return Promise.reject(
+                    "Audiosocket does not consider music with these characteristics. We only accept songs where you hold full rights to the entire track."
+                  );
                 },
               },
             ]}
@@ -180,8 +201,12 @@ const AddMusicAlbumModal = () => {
               <Radio.Button
                 value="yes"
                 style={
-                  radioSelections[fieldName] === 'yes'
-                    ? { backgroundColor: 'red', color: 'white', borderColor: 'red' }
+                  radioSelections[fieldName] === "yes"
+                    ? {
+                        backgroundColor: "red",
+                        color: "white",
+                        borderColor: "red",
+                      }
                     : {}
                 }
               >
@@ -190,8 +215,12 @@ const AddMusicAlbumModal = () => {
               <Radio.Button
                 value="no"
                 style={
-                  radioSelections[fieldName] === 'no'
-                    ? { backgroundColor: '#c1d72d', color: 'black', borderColor: '#c1d72d' }
+                  radioSelections[fieldName] === "no"
+                    ? {
+                        backgroundColor: "#c1d72d",
+                        color: "black",
+                        borderColor: "#c1d72d",
+                      }
                     : {}
                 }
               >
@@ -203,7 +232,6 @@ const AddMusicAlbumModal = () => {
       </div>
     </Form.Item>
   );
-
 
   return (
     <Modal
@@ -218,8 +246,12 @@ const AddMusicAlbumModal = () => {
       onCancel={closeMusicModal}
       maskClosable={false}
       footer={
-        <div style={{ width: '100%', paddingTop: 10 }}>
-          <Button onClick={closeMusicModal} type="text" style={{ width: '45%' }}>
+        <div style={{ width: "100%", paddingTop: 10 }}>
+          <Button
+            onClick={closeMusicModal}
+            type="text"
+            style={{ width: "45%" }}
+          >
             Cancel
           </Button>
           <Button
@@ -227,9 +259,9 @@ const AddMusicAlbumModal = () => {
             loading={loading}
             onClick={onAddMusicAlbum}
             type="primary"
-            style={{ width: '45%' }}
+            style={{ width: "45%" }}
           >
-            {updateId ? 'Update Album' : 'Create Album'}
+            {updateId ? "Update Album" : "Create Album"}
           </Button>
         </div>
       }
@@ -239,11 +271,11 @@ const AddMusicAlbumModal = () => {
         name="add-collaborator-form"
         form={form}
         layout="vertical"
-        style={{ maxHeight: 550, overflow: 'scroll' }}
+        style={{ maxHeight: 550, overflow: "scroll" }}
       >
         <Form.Item
           name="name"
-          rules={[{ required: true, message: 'Album name is required' }]}
+          rules={[{ required: true, message: "Album name is required" }]}
           label="Album Name"
           hasFeedback
         >
@@ -252,11 +284,11 @@ const AddMusicAlbumModal = () => {
 
         <Form.Item
           name="releaseDate"
-          rules={[{ required: true, message: 'Release Date is required' }]}
+          rules={[{ required: true, message: "Release Date is required" }]}
           label="Release Date"
           hasFeedback
         >
-          <DatePicker size="large" picker="date" style={{ width: '100%' }} />
+          <DatePicker size="large" picker="date" style={{ width: "100%" }} />
         </Form.Item>
 
         <Form.Item
@@ -278,22 +310,22 @@ const AddMusicAlbumModal = () => {
 
         {/* Questions */}
         {renderQuestion(
-          'usedAI',
-          'AI Usage Info',
-          'If you used or were inspired by AI in creating this track, please let us know. Audiosocket will only consider music where you are the right-holder of the entire copyright.',
-          'Did you use AI to create or be inspired by for this track?'
+          "usedAI",
+          "AI Usage Info",
+          "If you used or were inspired by AI in creating this track, please let us know. Audiosocket will only consider music where you are the right-holder of the entire copyright.",
+          "Did you use AI to create or be inspired by for this track?"
         )}
         {renderQuestion(
-          'isCover',
-          'Cover Song Info',
-          'A cover of a copyrighted (non-Public Domain) song may require specific permissions.',
-          'Is this track a Cover of a Copyrighted Song (non-Public Domain)?'
+          "isCover",
+          "Cover Song Info",
+          "A cover of a copyrighted (non-Public Domain) song may require specific permissions.",
+          "Is this track a Cover of a Copyrighted Song (non-Public Domain)?"
         )}
         {renderQuestion(
-          'usedSamples',
-          'Uncleared Samples Info',
-          'If you used any uncleared samples, Audiosocket cannot accept your album. Please confirm below.',
-          'Did you use uncleared Samples in this Song?'
+          "usedSamples",
+          "Uncleared Samples Info",
+          "If you used any uncleared samples, Audiosocket cannot accept your album. Please confirm below.",
+          "Did you use uncleared Samples in this Song?"
         )}
       </Form>
     </Modal>
