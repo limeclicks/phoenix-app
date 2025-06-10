@@ -1,0 +1,47 @@
+import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
+import { Button, Modal, notification } from 'antd';
+import { RootState } from '../../store';
+import { exportPartner } from '../../store/services/playlist';
+import { FaExternalLinkAlt } from 'react-icons/fa';
+
+const ExportPartner = () => {
+  const { current } = useSelector((state: RootState) => state.playList);
+  const [isExporting, setIsExporting] = useState(false);
+
+  const handleExport = async () => {
+    Modal.confirm({
+      title: 'Confirm Export',
+      content: 'Once confirmed, this playlist will be updated on partner end.',
+      onOk: async () => {
+        setIsExporting(true);
+        try {
+          await exportPartner(current._id);
+          notification.success({
+            message: 'Publish Enqueued',
+            description: 'Your playlist has been queued for publishing and will be updated shortly.',
+            duration: 4.5
+          });
+        } finally {
+          setIsExporting(false);
+        }
+      }
+    });
+  };
+
+  return (
+    <>
+      <Button
+        className='btn btn-primary btn-theme-color'
+        size='large'
+        style={{ borderRadius: '20px', padding: '20px' }}
+        onClick={handleExport}
+        loading={isExporting}
+      >
+        <FaExternalLinkAlt /> Publish To Partner
+      </Button>
+    </>
+  );
+};
+
+export default ExportPartner;
