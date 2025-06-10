@@ -13,6 +13,7 @@ import cartSlice from "./cartSlice";
 import checkoutSlice from "./checkoutSlice";
 import pricingSlice from "./pricingSlice";
 import artistSlice from "./artistSlice";
+import profileSlice from "./profileSlice";
 
 export const store = configureStore({
   reducer: {
@@ -29,7 +30,8 @@ export const store = configureStore({
     stores: storesSlice,
     checkout: checkoutSlice,
     pricing: pricingSlice,
-    artist: artistSlice
+    artist: artistSlice,
+    profile: profileSlice,
   },
 });
 

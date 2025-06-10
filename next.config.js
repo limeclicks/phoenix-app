@@ -18,10 +18,20 @@ const nextConfig = {
     ablyKey: process.env.ABLY_KEY,
     googleRecaptcha: process.env.GOOGLE_RECAPTCHA,
   },
-}
 
-module.exports = nextConfig
+  // setting below images for profile cdn image
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "cdn.example.com",
+        pathname: "/**",
+      },
+    ],
+  },
+};
 
+module.exports = nextConfig;
 
 // Injected content via Sentry wizard below
 
