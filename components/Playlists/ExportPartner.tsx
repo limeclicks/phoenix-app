@@ -5,9 +5,17 @@ import { RootState } from '../../store';
 import { exportPartner } from '../../store/services/playlist';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 
+const AUTHORIZED_EMAILS = [
+  'matt@flowplay.com',
+  // Add more authorized emails here as needed
+];
+
 const ExportPartner = () => {
   const { current } = useSelector((state: RootState) => state.playList);
+  const { user } = useSelector((state: RootState) => state.auth);
   const [isExporting, setIsExporting] = useState(false);
+
+  const isAuthorized = user?.email && AUTHORIZED_EMAILS.includes(user.email);
 
   const handleExport = async () => {
     Modal.confirm({
@@ -28,6 +36,10 @@ const ExportPartner = () => {
       }
     });
   };
+
+  if (!isAuthorized) {
+    return null;
+  }
 
   return (
     <>
