@@ -12,7 +12,6 @@ import logo from "../../images/staticThumb.png";
 
 const EditProfile = () => {
   const router = useRouter();
-  const [viewType, setViewType] = useState("list");
 
   const handleRouteChange = (key: string) => {
     const selectedItemPath = ProfileItems.find(
@@ -36,168 +35,99 @@ const EditProfile = () => {
   if (profile.error) return <div>Error: {profile.error}</div>;
 
   return (
-    // <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
-    //   {ProfileItems.map((item) => {
-    //     return (
-    //       <div
-    //         key={item.key}
-    //         onClick={() => handleRouteChange(item.key)}
-    //         style={{
-    //           display: "flex",
-    //           justifyContent: "center",
-    //           alignItems: "center",
-    //           gap: "5px",
-    //           height: "100px",
-    //           width: "100px",
-    //           borderRadius: "50px",
-    //           border: "1px solid black",
-    //           borderStyle: "dashed",
-    //           boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
-    //           cursor: "pointer",
-    //         }}
-    //       >
-    //         {item.icon}
-    //         {item.label}
-    //       </div>
-    //     );
-    //   })}
+    <>
+      <section style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
+        {ProfileItems.map((item) => {
+          return (
+            <div
+              key={item.key}
+              onClick={() => handleRouteChange(item.key)}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "5px",
+                height: "100px",
+                width: "100px",
+                borderRadius: "50px",
+                border: "1px solid black",
+                borderStyle: "dashed",
+                boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
+                cursor: "pointer",
+              }}
+            >
+              {item.icon}
+              {item.label}
+            </div>
+          );
+        })}
+      </section>
 
-    //   {profile.profiles.map((Item, index) => {
-    //     return (
-    //       <div key={index}>
-    //         <p>{Item.artistName}</p>
-    //       </div>
-    //     );
-    //   })}
-    // </div>
-
-    <section className="pb-5">
-      <div className="generalContainer">
-        <div className="fixed-container">
-          <Row gutter={[16, 32]} style={{ margin: "0px auto", paddingTop: 20 }}>
-            {viewType == "grid"
-              ? profile.profiles.map((playlist) => {
-                  return (
-                    <Col lg={6} md={8} sm={12} xs={12} key={playlist._id}>
-                      <Link
-                        href={`/artists/profile/${playlist._id}`}
-                        className="tileOverlay"
-                      >
-                        <div
-                          className="moodSlide"
-                          style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
-                            gap: "5px",
-                            height: "100px",
-                            width: "100px",
-                            borderRadius: "50px",
-                            border: "1px solid black",
-                            borderStyle: "dashed",
-                            boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
-                            cursor: "pointer",
-                          }}
-                        >
-                          {playlist.bannerImage && (
-                            // <img
-                            //   src={playlist.bannerImage}
-                            //   alt={playlist.artistName}
-                            //   width="100%"
-                            //   height="100%"
-                            //   style={{ objectFit: "cover" }}
-                            // />
-                            <Image
-                              src={playlist.bannerImage}
-                              alt={playlist.artistName}
-                              width={80}
-                              height={80}
-                              style={{
-                                objectFit: "cover",
-                                borderRadius: 10,
-                              }}
-                            />
-                          )}
-                          <span className="moodOverlayText">
-                            {playlist.artistName}
-                          </span>
-                        </div>
-                      </Link>
-                    </Col>
-                  );
-                })
-              : profile.profiles.map((playlist) => {
-                  return (
-                    <Col xs={22} key={playlist._id}>
-                      <Link href={`/artists/profile/${playlist._id}`}>
-                        <div
-                          style={{
-                            color: "white",
-                            display: "flex",
-                            // justifyContent: "space-between",
-                            alignItems: "center",
-                          }}
-                        >
-                          {playlist.profileImage ? (
-                            // <img
-                            //   src={playlist.bannerImage}
-                            //   alt={playlist.artistName}
-                            //   width="80px"
-                            //   height="80px"
-                            //   style={{
-                            //     objectFit: "cover",
-                            //     borderRadius: 10,
-                            //   }}
-                            // />
-
-                            <Image
-                              src={playlist.bannerImage}
-                              alt={playlist.artistName}
-                              width={80}
-                              height={80}
-                              style={{
-                                objectFit: "cover",
-                                borderRadius: 10,
-                              }}
-                            />
-                          ) : (
-                            <Image
-                              src={logo}
-                              alt="test"
-                              style={{
-                                width: 80,
-                                height: 80,
-                                borderRadius: 10,
-                              }}
-                            />
-                          )}
-                          <div
-                            style={{
-                              fontSize: 20,
-                              marginLeft: 20,
-                              color: "black",
-                            }}
-                          >
-                            {playlist.artistName}
-                          </div>
-                        </div>
-                      </Link>
-
-                      <div
+      <section className="pb-5 ">
+        {/* <div className="generalContainer">
+        <div className="fixed-container"> */}
+        <Row gutter={[24, 24]} style={{ margin: "0px auto", paddingTop: 20 }}>
+          {profile.profiles.map((playlist) => {
+            return (
+              <Col xs={24} sm={12} lg={8} key={playlist._id}>
+                <Link
+                  href={`/artists/profile/${playlist._id}`}
+                  // className="tileOverlay"
+                >
+                  <div
+                    // className="moodSlide"
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      alignContent: "center",
+                      // gap: "5px",
+                      // height: "100px",
+                      // width: "100px",
+                      // borderRadius: "50px",
+                      // border: "1px solid black",
+                      // borderStyle: "dashed",
+                      // boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
+                      // cursor: "pointer",
+                    }}
+                  >
+                    {playlist.profileImage && (
+                      <Image
+                        src={playlist.profileImage}
+                        alt={playlist.artistName}
+                        width={80}
+                        height={80}
                         style={{
-                          height: 1,
-                          backgroundColor: "grey",
-                          width: "100%",
-                          margin: 10,
+                          objectFit: "cover",
+                          // borderRadius: 10,
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          alignContent: "center",
+                          gap: "5px",
+                          height: "200px",
+                          width: "200px",
+                          borderRadius: "100px",
+                          border: "1px solid black",
+                          borderStyle: "dashed",
+                          boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
+                          cursor: "pointer",
                         }}
-                      ></div>
-                    </Col>
-                  );
-                })}
-          </Row>
-        </div>
-      </div>
-    </section>
+                      />
+                    )}
+                    <span className="moodOverlayText">
+                      {playlist.artistName}
+                    </span>
+                  </div>
+                </Link>
+              </Col>
+            );
+          })}
+        </Row>
+        {/* </div>
+      </div> */}
+      </section>
+    </>
   );
 };
 

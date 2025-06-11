@@ -24,8 +24,13 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "cdn.example.com",
+        hostname: "cdn.example.com", // keep existing if needed
         pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "s3.amazonaws.com", // ✅ this is the new one needed
+        pathname: "/audio-socket-public-assets/**", // adjust if needed
       },
     ],
   },

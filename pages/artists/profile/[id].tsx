@@ -1,6 +1,7 @@
 import React from "react";
 import ArtistLayout from "../../../components/Artists/layout/ArtistLayout";
 import { useRouter } from "next/router";
+import Profile from "../profile";
 
 const SingleProfile = () => {
   const { query } = useRouter();
@@ -9,9 +10,9 @@ const SingleProfile = () => {
   console.log("getting idsss", id);
 
   return (
-    <ArtistLayout step={1} page="profile">
-      <h2>hello pakistan</h2>
-    </ArtistLayout>
+    <>
+      <Profile />
+    </>
   );
 };
 

@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { getProfile } from "./services/profile";
+import { create, getProfile, updateProfile } from "./services/profile";
 
 export interface profile {
   _id: string;
@@ -14,20 +14,29 @@ export interface profile {
   bio: string;
   keyFacts: string;
   loading: boolean;
-  loader: boolean;
+  // loader: boolean;
+  items: Array<any>;
   error: string | null;
+  current: any;
+  existing: any;
 }
 
 interface ProfileState {
   profiles: profile[];
   loading: boolean;
+  items: [];
   error: string | null;
+  current: profile | null;
+  existing: profile | null;
 }
 
 const initialState: ProfileState = {
   profiles: [],
   loading: false,
+  items: [],
   error: null,
+  current: null,
+  existing: null,
 };
 
 const profileSlice = createSlice({
@@ -37,6 +46,11 @@ const profileSlice = createSlice({
     setLoadingStatus(state, action: PayloadAction<boolean>) {
       state.loading = action.payload;
     },
+
+    // post profile
+    updateCurrent(state, action: PayloadAction<profile>) {
+      state.current = action.payload;
+    },
   },
 
   extraReducers: (builder) => {
@@ -45,6 +59,7 @@ const profileSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
+      // get profile
       .addCase(
         getProfile.fulfilled,
         (state, action: PayloadAction<profile[]>) => {
@@ -56,9 +71,23 @@ const profileSlice = createSlice({
       .addCase(getProfile.rejected, (state, action: any) => {
         state.loading = false;
         state.error = action.payload || "Failed to fetch profile";
+      })
+
+      // Create profile
+      .addCase(create.fulfilled, (state, action: PayloadAction<profile>) => {
+        state.profiles.push(action.payload);
+        state.loading = false;
       });
+
+    // update profile
+    // .addCase(
+    //   updateProfile.fulfilled,
+    //   (state, action: PayloadAction<profile[]>) => {
+    //     if(state.current &&  (state.current._id === a))
+    //   }
+    // );
   },
 });
 
-export const { setLoadingStatus } = profileSlice.actions;
+export const { setLoadingStatus, updateCurrent } = profileSlice.actions;
 export default profileSlice.reducer;

@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import proOptions from "../../../utils/pro.json";
 import UploadImage from "../../General/UploadImage";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../store";
+import { AppDispatch, RootState } from "../../../store";
 import {
   uploadAdditionalImages,
   uploadBannerImage,
@@ -19,11 +19,18 @@ import {
 } from "../../../store/services/auth";
 import { ProfileTabs, setActiveTab } from "../../../store/artistSlice";
 import { getCountries } from "../../../utils/helpers";
+import { useRouter } from "next/router";
+import { create } from "../../../store/services/profile";
 
 const { TextArea } = Input;
 
 const ProfileInfo = ({ activeTab }) => {
-  const dispatch = useDispatch();
+  const { query } = useRouter();
+  const id = query.id;
+
+  console.log("getting id in profile info", id);
+  const dispatch = useDispatch<AppDispatch>();
+  // const dispatch = useDispatch();
   const [form] = Form.useForm();
   const { user, loading, collaborator } = useSelector((state: RootState) => {
     return state.auth;
@@ -51,68 +58,68 @@ const ProfileInfo = ({ activeTab }) => {
 
   const countries = useMemo(() => getCountries(), []);
 
-  useEffect(() => {
-    if (user) {
-      form.setFieldsValue({
-        name: user.firstName + " " + user.lastName,
-        email: user.email,
-        country: user.country,
-        pro: user.pro,
-        cpi: user.cpi,
-        avatar: user.avatar,
-        banner: user.banner,
-        bio: user?.bio,
-        keyFacts: user?.keyFacts,
-        soundsLike: user?.soundsLike,
-        genre: user?.genre,
-        customArtistID: user?.customArtistID,
-        artistName: user.artistName,
-      });
+  // useEffect(() => {
+  //   if (user) {
+  //     form.setFieldsValue({
+  //       name: user.firstName + " " + user.lastName,
+  //       email: user.email,
+  //       country: user.country,
+  //       pro: user.pro,
+  //       cpi: user.cpi,
+  //       avatar: user.avatar,
+  //       banner: user.banner,
+  //       bio: user?.bio,
+  //       keyFacts: user?.keyFacts,
+  //       soundsLike: user?.soundsLike,
+  //       genre: user?.genre,
+  //       customArtistID: user?.customArtistID,
+  //       artistName: user.artistName,
+  //     });
 
-      if (user.avatar) {
-        setDefaultProfileImage([
-          {
-            uid: uniqueId(),
-            name: "avatar",
-            url: user.avatar,
-          },
-        ]);
-      }
+  //     if (user.avatar) {
+  //       setDefaultProfileImage([
+  //         {
+  //           uid: uniqueId(),
+  //           name: "avatar",
+  //           url: user.avatar,
+  //         },
+  //       ]);
+  //     }
 
-      if (user.banner) {
-        setDefaultBannerImage([
-          {
-            uid: uniqueId(),
-            name: "avatar",
-            url: user.banner,
-          },
-        ]);
-      }
+  //     if (user.banner) {
+  //       setDefaultBannerImage([
+  //         {
+  //           uid: uniqueId(),
+  //           name: "avatar",
+  //           url: user.banner,
+  //         },
+  //       ]);
+  //     }
 
-      if (user.additionalImages?.length && user.additionalImages?.length > 0) {
-        const images = user.additionalImages!.map((image, index) => {
-          return {
-            uid: uniqueId(),
-            name: `additionalImage-${index}`,
-            url: image,
-          };
-        });
-        setDefaultAdditionalImages(images);
-      }
-    }
-  }, [user, activeTab]);
+  //     if (user.additionalImages?.length && user.additionalImages?.length > 0) {
+  //       const images = user.additionalImages!.map((image, index) => {
+  //         return {
+  //           uid: uniqueId(),
+  //           name: `additionalImage-${index}`,
+  //           url: image,
+  //         };
+  //       });
+  //       setDefaultAdditionalImages(images);
+  //     }
+  //   }
+  // }, [user, activeTab]);
 
-  useEffect(() => {
-    if (avatar) {
-      setFieldValue("avatar", avatar);
-    }
-    if (banner) {
-      setFieldValue("banner", banner);
-    }
-    if (additionalImages && additionalImages?.length > 0) {
-      setFieldValue("additionalImages", additionalImages);
-    }
-  }, [avatar, banner, additionalImages]);
+  // useEffect(() => {
+  //   if (avatar) {
+  //     setFieldValue("avatar", avatar);
+  //   }
+  //   if (banner) {
+  //     setFieldValue("banner", banner);
+  //   }
+  //   if (additionalImages && additionalImages?.length > 0) {
+  //     setFieldValue("additionalImages", additionalImages);
+  //   }
+  // }, [avatar, banner, additionalImages]);
 
   const genres = useMemo(
     () => mappings.filter((mapping) => mapping.type === "genres"),
@@ -191,22 +198,30 @@ const ProfileInfo = ({ activeTab }) => {
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
-      const input = {
-        user: values,
-      };
+      // const input = {
+      //   user: values,
+      // };
       //@ts-ignore
-      dispatch(updateArtistProfile(input));
+
+      console.log("testinfg all values", values);
+      if (!id) {
+        dispatch(create(values));
+      }
+      // else {
+
+      //   dispatch(updateArtistProfile(input));
+      // }
     });
   };
 
   const removeAvatar = () => {
     setDefaultProfileImage([]);
-    setFieldValue("avatar", "");
+    setFieldValue("profileImage", "");
   };
 
   const removeBanner = () => {
     setDefaultBannerImage([]);
-    setFieldValue("banner", "");
+    setFieldValue("bannerImage", "");
   };
 
   return (
@@ -282,7 +297,7 @@ const ProfileInfo = ({ activeTab }) => {
           <Col xs={24} sm={12}>
             <Form.Item
               label="Profile Image"
-              name={"avatar"}
+              name={"profileImage"}
               className="mt-4"
               rules={[
                 {
@@ -293,7 +308,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <UploadImage
                 form={form}
-                name={"avatar"}
+                name={"profileImage"}
                 handleUpload={uploadProfile}
                 initialValue={defaultProfileImage}
                 onRemove={removeAvatar}
@@ -303,7 +318,7 @@ const ProfileInfo = ({ activeTab }) => {
           <Col xs={24} sm={12}>
             <Form.Item
               label="Banner Image"
-              name={"banner"}
+              name={"bannerImage"}
               className="mt-4"
               rules={[
                 {
@@ -314,7 +329,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <UploadImage
                 form={form}
-                name={"banner"}
+                name={"bannerImage"}
                 minWidth="1440px"
                 minHeight="448px"
                 handleUpload={uploadBanner}
