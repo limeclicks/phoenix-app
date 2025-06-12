@@ -8,19 +8,17 @@ import {
   uploadAdditionalImages,
   uploadBannerImage,
   uploadProfileImage,
-} from "../../../store/services/artist";
+} from "../../../store/services/profile";
 import { useDispatch } from "react-redux";
 import { fetchMappings } from "../../../store/services/mappings";
 import { unique } from "next/dist/build/utils";
 import { uniqueId } from "lodash";
-import {
-  updateArtistProfile,
-  updateProfile,
-} from "../../../store/services/auth";
 import { ProfileTabs, setActiveTab } from "../../../store/artistSlice";
 import { getCountries } from "../../../utils/helpers";
 import { useRouter } from "next/router";
 import { create } from "../../../store/services/profile";
+import { Profile } from "../../../store/profileSlice";
+import { updateArtistProfile } from "../../../store/services/auth";
 
 const { TextArea } = Input;
 
@@ -30,15 +28,18 @@ const ProfileInfo = ({ activeTab }) => {
 
   console.log("getting id in profile info", id);
   const dispatch = useDispatch<AppDispatch>();
-  // const dispatch = useDispatch();
   const [form] = Form.useForm();
   const { user, loading, collaborator } = useSelector((state: RootState) => {
     return state.auth;
   });
   console.log("collaab::", collaborator, user);
-  const { banner, avatar, additionalImages } = useSelector(
-    (state: RootState) => state.artist
-  );
+
+  // getting profile response id
+  const current = useSelector((state: RootState) => {
+    return state.profile?.profiles[0]?._id;
+  });
+  console.log("current id testing", current);
+
   const [defaultProfileImage, setDefaultProfileImage] = useState<
     Array<UploadFile>
   >([]);
@@ -57,6 +58,9 @@ const ProfileInfo = ({ activeTab }) => {
   }, []);
 
   const countries = useMemo(() => getCountries(), []);
+  // console.log("bannerImage", bannerImage);
+  // console.log("profileImage", profileImage);
+  // console.log("additionalImages", additionalImages);
 
   // useEffect(() => {
   //   if (user) {
@@ -134,14 +138,32 @@ const ProfileInfo = ({ activeTab }) => {
   }, [genres.length]);
 
   // @ts-ignore
+  // const uploadBanner = async (file, onError, onSuccess, onProgress) => {
+  //   const fileName = file.name
+  //     .toLocaleLowerCase()
+  //     .replaceAll("[^A-Za-z0-9]", "")
+  //     .replace(/ /g, "_");
+
+  //   dispatch(
+  //     // @ts-ignore
+  //     uploadBannerImage({
+  //       filename: fileName,
+  //       filetype: file.type,
+  //       src: file,
+  //       userId: user?._id,
+  //     })
+  //   );
+
+  //   await new Promise((r) => setTimeout(r, 2500));
+  //   onSuccess("200");
+  // };
   const uploadBanner = async (file, onError, onSuccess, onProgress) => {
     const fileName = file.name
       .toLocaleLowerCase()
       .replaceAll("[^A-Za-z0-9]", "")
       .replace(/ /g, "_");
 
-    dispatch(
-      // @ts-ignore
+    const result = await dispatch(
       uploadBannerImage({
         filename: fileName,
         filetype: file.type,
@@ -150,19 +172,43 @@ const ProfileInfo = ({ activeTab }) => {
       })
     );
 
-    await new Promise((r) => setTimeout(r, 2500));
+    const imageUrl = result.payload;
+    if (imageUrl) {
+      form.setFieldValue("bannerImage", imageUrl); // ✅ this line is essential
+    }
+
+    await new Promise((r) => setTimeout(r, 500));
     onSuccess("200");
   };
 
   // @ts-ignore
+  // const uploadProfile = async (file, onError, onSuccess, onProgress) => {
+  //   const fileName = file.name
+  //     .toLocaleLowerCase()
+  //     .replaceAll("[^A-Za-z0-9]", "")
+  //     .replace(/ /g, "_");
+
+  //   dispatch(
+  //     // @ts-ignore
+  //     uploadProfileImage({
+  //       filename: fileName,
+  //       filetype: file.type,
+  //       src: file,
+  //       userId: user?._id,
+  //     })
+  //   );
+
+  //   await new Promise((r) => setTimeout(r, 2500));
+  //   onSuccess("200");
+  // };
+
   const uploadProfile = async (file, onError, onSuccess, onProgress) => {
     const fileName = file.name
       .toLocaleLowerCase()
       .replaceAll("[^A-Za-z0-9]", "")
       .replace(/ /g, "_");
 
-    dispatch(
-      // @ts-ignore
+    const result = await dispatch(
       uploadProfileImage({
         filename: fileName,
         filetype: file.type,
@@ -171,19 +217,43 @@ const ProfileInfo = ({ activeTab }) => {
       })
     );
 
-    await new Promise((r) => setTimeout(r, 2500));
+    const imageUrl = result.payload;
+    if (imageUrl) {
+      form.setFieldValue("profileImage", imageUrl); // ✅ this line is essential
+    }
+
+    await new Promise((r) => setTimeout(r, 500));
     onSuccess("200");
   };
 
   // @ts-ignore
+  // const uploadAdditional = async (file, onError, onSuccess, onProgress) => {
+  //   const fileName = file.name
+  //     .toLocaleLowerCase()
+  //     .replaceAll("[^A-Za-z0-9]", "")
+  //     .replace(/ /g, "_");
+
+  //   dispatch(
+  //     // @ts-ignore
+  //     uploadAdditionalImages({
+  //       filename: fileName,
+  //       filetype: file.type,
+  //       src: file,
+  //       userId: user?._id,
+  //     })
+  //   );
+
+  //   await new Promise((r) => setTimeout(r, 2500));
+  //   onSuccess("200");
+  // };
+
   const uploadAdditional = async (file, onError, onSuccess, onProgress) => {
     const fileName = file.name
       .toLocaleLowerCase()
       .replaceAll("[^A-Za-z0-9]", "")
       .replace(/ /g, "_");
 
-    dispatch(
-      // @ts-ignore
+    const result = await dispatch(
       uploadAdditionalImages({
         filename: fileName,
         filetype: file.type,
@@ -192,7 +262,13 @@ const ProfileInfo = ({ activeTab }) => {
       })
     );
 
-    await new Promise((r) => setTimeout(r, 2500));
+    const imageUrl = result.payload;
+    if (imageUrl) {
+      const existing = form.getFieldValue("additionalImages") || [];
+      form.setFieldValue("additionalImages", [...existing, imageUrl]);
+    }
+
+    await new Promise((r) => setTimeout(r, 500));
     onSuccess("200");
   };
 
@@ -203,13 +279,14 @@ const ProfileInfo = ({ activeTab }) => {
       // };
       //@ts-ignore
 
-      console.log("testinfg all values", values);
+      console.log("testing all values", values);
       if (!id) {
         dispatch(create(values));
+        dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
       }
       // else {
 
-      //   dispatch(updateArtistProfile(input));
+      // dispatch(updateArtistProfile);
       // }
     });
   };
@@ -247,10 +324,13 @@ const ProfileInfo = ({ activeTab }) => {
               label="Artist Name"
               hasFeedback
             >
-              <Input placeholder="Artist Name" disabled />
+              <Input
+                placeholder="Artist Name"
+                // disabled
+              />
             </Form.Item>
           </Col>
-          {/* <Col xs={24} sm={12}>
+          <Col xs={24} sm={12}>
             <Form.Item
               label="Email"
               name="email"
@@ -268,7 +348,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <Input placeholder="Email" />
             </Form.Item>
-          </Col> */}
+          </Col>
         </Row>
         <Row gutter={[12, 12]}>
           <Col xs={24} sm={12}>

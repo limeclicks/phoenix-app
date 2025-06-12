@@ -1,9 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import baseAxios from "./baseAxios";
-import { profile } from "../profileSlice";
+import { Profile } from "../profileSlice";
+import { uploader } from "./uploader";
 
 //  get profile
-export const getProfile = createAsyncThunk<profile[]>(
+export const getProfile = createAsyncThunk<Profile[]>(
   "profile/get",
   async (_, thunkAPI) => {
     try {
@@ -17,7 +18,7 @@ export const getProfile = createAsyncThunk<profile[]>(
 );
 
 // create profile
-export const create = createAsyncThunk<profile, Partial<profile>>(
+export const create = createAsyncThunk<Profile, Partial<Profile>>(
   "profile/create",
   async (payload, thunkAPI) => {
     const response = await baseAxios.post(`/profiles/`, payload);
@@ -29,7 +30,41 @@ export const create = createAsyncThunk<profile, Partial<profile>>(
 export const updateProfile = createAsyncThunk(
   "profile/update",
   async (payload: any, thunkAPI) => {
-    const response = await baseAxios.patch(`/profiles/${payload.id}`, payload);
+    const response = await baseAxios.put(`/profiles/${payload.id}`, payload);
     return response.data;
+  }
+);
+
+// below 3 services come from artist service file
+export const uploadBannerImage = createAsyncThunk(
+  "profile/uploadBannerImage",
+  async (file: any, thunkAPI) => {
+    // @ts-ignore
+    const upload = await uploader("bannerImage", file, "profile");
+    console.log("testing upload banner", upload);
+
+    return upload;
+  }
+);
+
+export const uploadProfileImage = createAsyncThunk(
+  "profile/uploadProfileImage",
+  async (file: any, thunkAPI) => {
+    // @ts-ignore
+    const upload = await uploader("profileImage", file, "profile");
+    console.log("testing upload profile", upload);
+
+    return upload;
+  }
+);
+
+export const uploadAdditionalImages = createAsyncThunk(
+  "profile/uploadAdditionalImages",
+  async (file: any, thunkAPI) => {
+    // @ts-ignore
+    const upload = await uploader("additionalImages", file, "profile");
+    console.log("testing upload additional", upload);
+
+    return upload;
   }
 );

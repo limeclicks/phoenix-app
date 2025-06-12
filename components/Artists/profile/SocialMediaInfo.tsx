@@ -1,11 +1,11 @@
 import { Button, Col, Form, Input, Row } from "antd";
-import React, { useEffect } from 'react';
-import { regex } from '../../../utils/helpers';
+import React, { useEffect } from "react";
+import { regex } from "../../../utils/helpers";
 import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../store";
-
+import { updateProfile } from "../../../store/services/profile";
 
 const SocialMediaInfo = ({ activeTab }) => {
   const { user, loading, collaborator } = useSelector((state: RootState) => {
@@ -14,6 +14,12 @@ const SocialMediaInfo = ({ activeTab }) => {
   const dispatch = useDispatch();
   const [form] = Form.useForm();
 
+  // getting profile response id
+  const current_id = useSelector((state: RootState) => {
+    return state.profile?.profiles[0]?._id;
+  });
+  console.log("current id testing", current_id);
+
   useEffect(() => {
     if (user) {
       form.setFieldsValue({
@@ -21,7 +27,7 @@ const SocialMediaInfo = ({ activeTab }) => {
         facebookLink: user.facebookLink,
         instagramLink: user.instagramLink,
         twitterLink: user.twitterLink,
-        webLink: user.webLink
+        webLink: user.webLink,
       });
     }
   }, [user, activeTab]);
@@ -29,10 +35,12 @@ const SocialMediaInfo = ({ activeTab }) => {
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
       const input = {
-        user: values
-      }
+        ...values,
+        id: current_id,
+      };
       //@ts-ignore
-      dispatch(updateArtistProfile(input));
+      // dispatch(updateArtistProfile(input));
+      dispatch(updateProfile(input));
     });
   };
 
@@ -142,12 +150,18 @@ const SocialMediaInfo = ({ activeTab }) => {
         </Col>
       </Row>
       <Form.Item>
-        <Button type="primary" onClick={handleOnFinish} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false}>
+        <Button
+          type="primary"
+          onClick={handleOnFinish}
+          disabled={
+            loading || collaborator ? !collaborator?.invite?.canModify : false
+          }
+        >
           Save
         </Button>
       </Form.Item>
     </Form>
-  )
+  );
 };
 
 export default SocialMediaInfo;

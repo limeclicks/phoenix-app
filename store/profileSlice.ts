@@ -1,7 +1,15 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { create, getProfile, updateProfile } from "./services/profile";
+import {
+  create,
+  getProfile,
+  updateProfile,
+  uploadAdditionalImages,
+  uploadBannerImage,
+  uploadProfileImage,
+} from "./services/profile";
 
-export interface profile {
+// types.ts
+export interface Profile {
   _id: string;
   artistName: string;
   email: string;
@@ -9,25 +17,19 @@ export interface profile {
   soundsLike: string;
   profileImage: string;
   bannerImage: string;
-  additionalImages: Array<any>;
-  genre: Array<any>;
+  additionalImages: string[];
+  genre: string[];
   bio: string;
   keyFacts: string;
-  loading: boolean;
-  // loader: boolean;
-  items: Array<any>;
-  error: string | null;
-  current: any;
-  existing: any;
 }
 
 interface ProfileState {
-  profiles: profile[];
+  profiles: Profile[];
   loading: boolean;
-  items: [];
+  items: any[];
   error: string | null;
-  current: profile | null;
-  existing: profile | null;
+  current: Profile | null;
+  existing: Profile | null;
 }
 
 const initialState: ProfileState = {
@@ -48,7 +50,12 @@ const profileSlice = createSlice({
     },
 
     // post profile
-    updateCurrent(state, action: PayloadAction<profile>) {
+    updateCurrent(state, action: PayloadAction<Profile>) {
+      state.current = action.payload;
+    },
+
+    // update profile
+    updateProfiles(state, action) {
       state.current = action.payload;
     },
   },
@@ -62,7 +69,7 @@ const profileSlice = createSlice({
       // get profile
       .addCase(
         getProfile.fulfilled,
-        (state, action: PayloadAction<profile[]>) => {
+        (state, action: PayloadAction<Profile[]>) => {
           state.profiles = action.payload;
           state.loading = false;
           state.error = null;
@@ -74,20 +81,71 @@ const profileSlice = createSlice({
       })
 
       // Create profile
-      .addCase(create.fulfilled, (state, action: PayloadAction<profile>) => {
+      .addCase(create.fulfilled, (state, action: PayloadAction<Profile>) => {
         state.profiles.push(action.payload);
         state.loading = false;
-      });
+      })
 
-    // update profile
-    // .addCase(
-    //   updateProfile.fulfilled,
-    //   (state, action: PayloadAction<profile[]>) => {
-    //     if(state.current &&  (state.current._id === a))
-    //   }
-    // );
+      // upload banner image
+      .addCase(
+        uploadBannerImage.fulfilled,
+        (state, action: PayloadAction<string>) => {
+          if (state.current) {
+            state.current.bannerImage = action.payload;
+          }
+        }
+      )
+
+      // upload profile image
+      .addCase(
+        uploadProfileImage.fulfilled,
+        (state, action: PayloadAction<string>) => {
+          if (state.current) {
+            state.current.profileImage = action.payload;
+          }
+        }
+      )
+
+      // upload additional images
+      .addCase(
+        uploadAdditionalImages.fulfilled,
+        (state, action: PayloadAction<string>) => {
+          if (state.current) {
+            state.current.additionalImages.push(action.payload);
+          }
+        }
+      )
+
+      // update profile
+
+      .addCase(updateProfile.fulfilled, (state, action: PayloadAction<any>) => {
+        state.loading = false;
+        if (action.payload) {
+          const updatedList = state.profiles.map((profile) => {
+            return profile._id === action.payload._id
+              ? action.payload
+              : profile;
+          });
+          state.profiles = updatedList;
+
+          // Update current if it's the one being modified
+          if (state.current?._id === action.payload._id) {
+            state.current = action.payload;
+          }
+        }
+      })
+
+      .addCase(updateProfile.pending, (state) => {
+        state.loading = true;
+      })
+
+      .addCase(updateProfile.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message ?? "Update failed";
+      });
   },
 });
 
-export const { setLoadingStatus, updateCurrent } = profileSlice.actions;
+export const { setLoadingStatus, updateCurrent, updateProfiles } =
+  profileSlice.actions;
 export default profileSlice.reducer;
