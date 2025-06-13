@@ -50,110 +50,110 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     4: "/artists/faqs",
   };
 
-  useEffect(() => {
-    if (!user?.firstName) return;
+  // useEffect(() => {
+  //   if (!user?.firstName) return;
 
-    if (router.route === "/artists/profile") {
-      if (user.status !== "accepted") {
-        router.push("/artists/agreement");
-        dispatch(
-          setNotification({
-            message: "",
-            description: "You must accept the agreement before continuing.",
-            type: "error",
-          })
-        );
-        return;
-      }
-    }
+  //   if (router.route === "/artists/profile") {
+  //     if (user.status !== "accepted") {
+  //       router.push("/artists/agreement");
+  //       dispatch(
+  //         setNotification({
+  //           message: "",
+  //           description: "You must accept the agreement before continuing.",
+  //           type: "error",
+  //         })
+  //       );
+  //       return;
+  //     }
+  //   }
 
-    // 2) /artists/partner can only be accessed if user.status === "accepted" AND user.address is not empty
-    //    otherwise:
-    //    - if user.status !== "accepted": redirect back to /artists/agreement
-    //    - if user.status === "accepted" but address is missing: redirect to /artists/profile
-    if (router.route === "/artists/partner") {
-      if (user.status !== "accepted") {
-        router.push("/artists/agreement");
-        dispatch(
-          setNotification({
-            message: "Please accept the agreement!",
-            description: "You must accept the agreement before continuing.",
-            type: "error",
-          })
-        );
-        return;
-      } else if (isEmpty(user.address)) {
-        router.push("/artists/profile");
-        dispatch(
-          setNotification({
-            message: "Please complete your profile!",
-            description:
-              "You must fill out your profile address before continuing.",
-            type: "error",
-          })
-        );
-        return;
-      }
-    }
+  //   // 2) /artists/partner can only be accessed if user.status === "accepted" AND user.address is not empty
+  //   //    otherwise:
+  //   //    - if user.status !== "accepted": redirect back to /artists/agreement
+  //   //    - if user.status === "accepted" but address is missing: redirect to /artists/profile
+  //   if (router.route === "/artists/partner") {
+  //     if (user.status !== "accepted") {
+  //       router.push("/artists/agreement");
+  //       dispatch(
+  //         setNotification({
+  //           message: "Please accept the agreement!",
+  //           description: "You must accept the agreement before continuing.",
+  //           type: "error",
+  //         })
+  //       );
+  //       return;
+  //     } else if (isEmpty(user.address)) {
+  //       router.push("/artists/profile");
+  //       dispatch(
+  //         setNotification({
+  //           message: "Please complete your profile!",
+  //           description:
+  //             "You must fill out your profile address before continuing.",
+  //           type: "error",
+  //         })
+  //       );
+  //       return;
+  //     }
+  //   }
 
-    // 3) /artists/music or any /artists/tracks route:
-    //    - We still need to check that user is "accepted" AND has a non-empty address
-    //      before even checking for a writer with PRO.
-    //    - If those conditions fail, redirect and show appropriate notifications.
-    //    - Then check for the presence of at least one writer with PRO.
-    if (
-      router.route === "/artists/music" ||
-      router.route.includes("/artists/tracks")
-    ) {
-      // a) Check if user is accepted
-      if (user.status !== "accepted") {
-        router.push("/artists/agreement");
-        dispatch(
-          setNotification({
-            message: "Please accept the agreement!",
-            description: "You must accept the agreement before continuing.",
-            type: "error",
-          })
-        );
-        return;
-      }
+  //   // 3) /artists/music or any /artists/tracks route:
+  //   //    - We still need to check that user is "accepted" AND has a non-empty address
+  //   //      before even checking for a writer with PRO.
+  //   //    - If those conditions fail, redirect and show appropriate notifications.
+  //   //    - Then check for the presence of at least one writer with PRO.
+  //   if (
+  //     router.route === "/artists/music" ||
+  //     router.route.includes("/artists/tracks")
+  //   ) {
+  //     // a) Check if user is accepted
+  //     if (user.status !== "accepted") {
+  //       router.push("/artists/agreement");
+  //       dispatch(
+  //         setNotification({
+  //           message: "Please accept the agreement!",
+  //           description: "You must accept the agreement before continuing.",
+  //           type: "error",
+  //         })
+  //       );
+  //       return;
+  //     }
 
-      if (isEmpty(user.address)) {
-        router.push("/artists/profile");
-        dispatch(
-          setNotification({
-            message: "Please complete your profile!",
-            description:
-              "You must fill out your profile address before continuing.",
-            type: "error",
-          })
-        );
-        return;
-      }
+  //     if (isEmpty(user.address)) {
+  //       router.push("/artists/profile");
+  //       dispatch(
+  //         setNotification({
+  //           message: "Please complete your profile!",
+  //           description:
+  //             "You must fill out your profile address before continuing.",
+  //           type: "error",
+  //         })
+  //       );
+  //       return;
+  //     }
 
-      // c) Finally, check for the presence of at least one writer with a PRO
-      if (user.collaborators) {
-        const hasProWriter = user.collaborators.some((collaborator: any) => {
-          return (
-            collaborator.collaborator.type === "writer" &&
-            collaborator.collaborator.pro &&
-            collaborator.collaborator.pro.trim() !== ""
-          );
-        });
+  //     // c) Finally, check for the presence of at least one writer with a PRO
+  //     if (user.collaborators) {
+  //       const hasProWriter = user.collaborators.some((collaborator: any) => {
+  //         return (
+  //           collaborator.collaborator.type === "writer" &&
+  //           collaborator.collaborator.pro &&
+  //           collaborator.collaborator.pro.trim() !== ""
+  //         );
+  //       });
 
-        if (!hasProWriter && isEmpty(user?.writerPRO)) {
-          router.push("/artists/partner");
-          dispatch(
-            setNotification({
-              message: "One Writer with PRO Required!",
-              description: "Please add one writer with PRO details.",
-              type: "error",
-            })
-          );
-        }
-      }
-    }
-  }, [user, router, dispatch]);
+  //       if (!hasProWriter && isEmpty(user?.writerPRO)) {
+  //         router.push("/artists/partner");
+  //         dispatch(
+  //           setNotification({
+  //             message: "One Writer with PRO Required!",
+  //             description: "Please add one writer with PRO details.",
+  //             type: "error",
+  //           })
+  //         );
+  //       }
+  //     }
+  //   }
+  // }, [user, router, dispatch]);
 
   const items = [
     { label: "Agreement", path: "/artists/agreement" },
@@ -163,11 +163,11 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     { label: "Writers & Publishers", path: "/artists/partner" },
     { label: "Music", path: "/artists/music" },
     // { label: "Payment Info", path: "/artists/payment" },
-    { label: "FAQs", path: "/artists/faqs" },
     {
       label: "Security",
       path: "/artists/security",
     },
+    { label: "FAQs", path: "/artists/faqs" },
   ].map((text, index) => ({
     key: String(index),
     label: text.label,

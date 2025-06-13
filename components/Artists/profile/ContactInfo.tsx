@@ -10,46 +10,108 @@ import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/router";
 import { RootState } from "../../../store";
+import {
+  existingProfile,
+  updateProfile,
+} from "../../../store/services/profile";
+import { toast } from "react-toastify";
 
 const ContactInfo = ({ activeTab }) => {
   const [selectedCountryCode, setSelectedCountryCode] = useState("");
 
-  const { user, loading, collaborator } = useSelector((state: RootState) => {
-    return state.auth;
-  });
+  // const { user, loading, collaborator } = useSelector((state: RootState) => {
+  //   return state.auth;
+  // });
   const dispatch = useDispatch();
   const router = useRouter();
+
+  const { query } = useRouter();
+  const profile_id = query.id;
+  console.log("getting id in contact info", profile_id);
+
   const [form] = Form.useForm();
 
   useEffect(() => {
-    if (user) {
+    if (profile_id) {
+      //@ts-ignore
+      dispatch(existingProfile(profile_id));
+    }
+  }, [profile_id]);
+
+  const currentProfileData = useSelector((state: RootState) => {
+    return state.profile.current;
+  });
+  //  for prefilled data
+  useEffect(() => {
+    if (profile_id) {
       form.setFieldsValue({
-        name: user.firstName + " " + user.lastName,
-        email: user.email,
-        address: user.address,
-        country: user.country,
-        state: user.state,
-        postal: user.postal,
-        phone: user.phone,
-        city: user.city,
+        // name: currentProfileData?.firstName + " " + currentProfileData?.lastName,
+        email: currentProfileData?.email,
+        address: currentProfileData?.address,
+        country: currentProfileData?.country,
+        state: currentProfileData?.state,
+        postalCode: currentProfileData?.postalCode,
+        phone: currentProfileData?.phone,
+        city: currentProfileData?.city,
       });
-      if (user.country) {
-        const found = countries.find((c) => c.value === user.country);
+      if (currentProfileData?.country) {
+        const found = countries.find(
+          (c) => c.value === currentProfileData.country
+        );
         setSelectedCountryCode(found?.code as string);
       }
     }
-  }, [user, activeTab]);
+  }, [currentProfileData, activeTab]);
+
+  // getting profile response id
+  const current_id = useSelector((state: RootState) => {
+    return state.profile.current?._id;
+  });
+  console.log("current id in contact", current_id);
+
+  // const handleOnFinish = () => {
+  //   form.validateFields().then((values) => {
+  //     const input = {
+  //       ...values,
+  //     };
+  //     //@ts-ignore
+  //     // dispatch(updateArtistProfile(input)).then();
+  //     dispatch(updateProfile({ id: current_id, data: input }));
+  //   });
+  // };
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
       const input = {
-        user: values,
-        artistStep: 2,
+        ...values,
       };
+
       //@ts-ignore
-      dispatch(updateArtistProfile(input)).then();
+      dispatch(updateProfile({ id: current_id, data: input }))
+        .unwrap()
+        .then(() => {
+          console.log("Showing success toast");
+          toast.success("Profile updated successfully!");
+          router.push("/artists/partner");
+        })
+        .catch((err: any) => {
+          toast.error("Failed to update profile!");
+          console.error("Update error:", err);
+        });
     });
   };
+
+  // const handleOnFinish = () => {
+  //   form.validateFields().then((values) => {
+  //     const input = {
+  //       ...values,
+  //     };
+  //     //@ts-ignore
+  //     // dispatch(updateArtistProfile(input));
+  //     dispatch(updateProfile({ id: current_id, data: input }));
+  //     dispatch(setActiveTab(ProfileTabs.Contact)); // 👈 go to Social Info tab
+  //   });
+  // };
 
   const countries = useMemo(() => getCountries(), []);
   const states = useMemo(
@@ -61,14 +123,14 @@ const ContactInfo = ({ activeTab }) => {
     const found = countries.find((c) => c.value === country);
     form.setFieldValue("state", "");
     form.setFieldValue("city", "");
-    form.setFieldValue("postal", "");
+    form.setFieldValue("postalCode", "");
     form.setFieldValue("phone", "");
     setSelectedCountryCode(found?.code as string);
   };
 
   const handleStateSelect = (state) => {
     form.setFieldValue("city", "");
-    form.setFieldValue("postal", "");
+    form.setFieldValue("postalCode", "");
   };
 
   return (
@@ -77,7 +139,7 @@ const ContactInfo = ({ activeTab }) => {
       name="artist-contact-form"
       layout="vertical"
       className="profile-form-vertical"
-      disabled={collaborator ? !collaborator?.invite?.canModify : false}
+      // disabled={collaborator ? !collaborator?.invite?.canModify : false}
     >
       <Row gutter={12}>
         <Col xs={24} sm={12}>
@@ -166,7 +228,7 @@ const ContactInfo = ({ activeTab }) => {
 
         <Col xs={24} sm={12}>
           <Form.Item
-            name="postal"
+            name="postalCode"
             rules={[
               {
                 required: true,
@@ -199,9 +261,9 @@ const ContactInfo = ({ activeTab }) => {
         <Button
           type="primary"
           onClick={handleOnFinish}
-          disabled={
-            loading || (collaborator ? !collaborator?.invite?.canModify : false)
-          }
+          // disabled={
+          //   loading || (collaborator ? !collaborator?.invite?.canModify : false)
+          // }
         >
           Save
         </Button>

@@ -29,8 +29,20 @@ export const create = createAsyncThunk<Profile, Partial<Profile>>(
 // update profile
 export const updateProfile = createAsyncThunk(
   "profile/update",
-  async (payload: any, thunkAPI) => {
-    const response = await baseAxios.put(`/profiles/${payload.id}`, payload);
+  async ({ id, data }: { id: any; data: any }, thunkAPI) => {
+    const response = await baseAxios.put(`/profiles/${id}`, data);
+    console.log("profile update in service", response.data);
+    return response.data;
+  }
+);
+
+// get profile by id
+export const existingProfile = createAsyncThunk(
+  "profile/existingProfile",
+  async (profileId: any, thunkAPI) => {
+    const response = await baseAxios.get(`/profiles/${profileId}`);
+    console.log("get data by id", response.data);
+
     return response.data;
   }
 );

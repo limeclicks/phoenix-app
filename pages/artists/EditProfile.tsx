@@ -69,7 +69,7 @@ const EditProfile = () => {
         <Row gutter={[24, 24]} style={{ margin: "0px auto", paddingTop: 20 }}>
           {profile.profiles.map((playlist) => {
             return (
-              <Col xs={24} sm={12} lg={8} key={playlist._id}>
+              <Col xs={12} sm={8} lg={4} key={playlist._id}>
                 <Link
                   href={`/artists/profile/${playlist._id}`}
                   // className="tileOverlay"
@@ -81,7 +81,8 @@ const EditProfile = () => {
                       justifyContent: "center",
                       alignItems: "center",
                       alignContent: "center",
-                      // gap: "5px",
+                      flexDirection: "column",
+                      gap: "10px",
                       // height: "100px",
                       // width: "100px",
                       // borderRadius: "50px",
@@ -105,8 +106,8 @@ const EditProfile = () => {
                           alignItems: "center",
                           alignContent: "center",
                           gap: "5px",
-                          height: "200px",
-                          width: "200px",
+                          height: "120px",
+                          width: "120px",
                           borderRadius: "100px",
                           border: "1px solid black",
                           borderStyle: "dashed",
@@ -115,7 +116,16 @@ const EditProfile = () => {
                         }}
                       />
                     )}
-                    <span className="moodOverlayText">
+                    <span
+                      className=""
+                      style={{
+                        fontSize: "18px",
+                        fontWeight: "bold",
+                        letterSpacing: "-0.45px",
+                        lineHeight: "1.28",
+                        marginBottom: "10px",
+                      }}
+                    >
                       {playlist.artistName}
                     </span>
                   </div>

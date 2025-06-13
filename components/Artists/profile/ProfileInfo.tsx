@@ -5,6 +5,8 @@ import UploadImage from "../../General/UploadImage";
 import { useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
 import {
+  existingProfile,
+  updateProfile,
   uploadAdditionalImages,
   uploadBannerImage,
   uploadProfileImage,
@@ -24,9 +26,9 @@ const { TextArea } = Input;
 
 const ProfileInfo = ({ activeTab }) => {
   const { query } = useRouter();
-  const id = query.id;
+  const profile_id = query.id;
 
-  console.log("getting id in profile info", id);
+  console.log("getting id in profile info", profile_id);
   const dispatch = useDispatch<AppDispatch>();
   const [form] = Form.useForm();
   const { user, loading, collaborator } = useSelector((state: RootState) => {
@@ -36,7 +38,7 @@ const ProfileInfo = ({ activeTab }) => {
 
   // getting profile response id
   const current = useSelector((state: RootState) => {
-    return state.profile?.profiles[0]?._id;
+    return state.profile.current?._id;
   });
   console.log("current id testing", current);
 
@@ -52,66 +54,83 @@ const ProfileInfo = ({ activeTab }) => {
   const mappings = useSelector((state: RootState) => state.mappings?.mappings);
   const { setFieldValue } = form;
 
-  useEffect(() => {
-    //@ts-ignore
-    dispatch(fetchMappings());
-  }, []);
+  // useEffect(() => {
+  //   //@ts-ignore
+  //   dispatch(fetchMappings());
+  // }, []);
 
   const countries = useMemo(() => getCountries(), []);
-  // console.log("bannerImage", bannerImage);
-  // console.log("profileImage", profileImage);
-  // console.log("additionalImages", additionalImages);
 
-  // useEffect(() => {
-  //   if (user) {
-  //     form.setFieldsValue({
-  //       name: user.firstName + " " + user.lastName,
-  //       email: user.email,
-  //       country: user.country,
-  //       pro: user.pro,
-  //       cpi: user.cpi,
-  //       avatar: user.avatar,
-  //       banner: user.banner,
-  //       bio: user?.bio,
-  //       keyFacts: user?.keyFacts,
-  //       soundsLike: user?.soundsLike,
-  //       genre: user?.genre,
-  //       customArtistID: user?.customArtistID,
-  //       artistName: user.artistName,
-  //     });
+  // const getProfile = dispatch(existingProfile(profile_id));
+  // console.log("get profile by id", getProfile);
+  useEffect(() => {
+    if (profile_id) {
+      //@ts-ignore
+      dispatch(existingProfile(profile_id));
+    }
+  }, [profile_id]);
 
-  //     if (user.avatar) {
-  //       setDefaultProfileImage([
-  //         {
-  //           uid: uniqueId(),
-  //           name: "avatar",
-  //           url: user.avatar,
-  //         },
-  //       ]);
-  //     }
+  const currentProfileData = useSelector((state: RootState) => {
+    return state.profile.current;
+  });
 
-  //     if (user.banner) {
-  //       setDefaultBannerImage([
-  //         {
-  //           uid: uniqueId(),
-  //           name: "avatar",
-  //           url: user.banner,
-  //         },
-  //       ]);
-  //     }
+  console.log("current profile data", currentProfileData);
 
-  //     if (user.additionalImages?.length && user.additionalImages?.length > 0) {
-  //       const images = user.additionalImages!.map((image, index) => {
-  //         return {
-  //           uid: uniqueId(),
-  //           name: `additionalImage-${index}`,
-  //           url: image,
-  //         };
-  //       });
-  //       setDefaultAdditionalImages(images);
-  //     }
-  //   }
-  // }, [user, activeTab]);
+  useEffect(() => {
+    if (profile_id) {
+      form.setFieldsValue({
+        // name: currentProfileData.firstName + " " + currentProfileData.lastName,
+        email: currentProfileData?.email,
+
+        // pro: user.pro,
+        // cpi: user.cpi,
+        profileImage: currentProfileData?.profileImage,
+        bannerImage: currentProfileData?.bannerImage,
+        bio: currentProfileData?.bio,
+        keyFacts: currentProfileData?.keyFacts,
+        soundsLike: currentProfileData?.soundsLike,
+        genre: currentProfileData?.genre,
+        // customArtistID: user?.customArtistID,
+        artistName: currentProfileData?.artistName,
+      });
+
+      if (currentProfileData?.profileImage) {
+        setDefaultProfileImage([
+          {
+            uid: uniqueId(),
+            name: "profileImage",
+            url: currentProfileData.profileImage,
+          },
+        ]);
+      }
+
+      if (currentProfileData?.bannerImage) {
+        setDefaultBannerImage([
+          {
+            uid: uniqueId(),
+            name: "bannerImage",
+            url: currentProfileData.bannerImage,
+          },
+        ]);
+      }
+
+      if (
+        currentProfileData?.additionalImages?.length &&
+        currentProfileData.additionalImages?.length > 0
+      ) {
+        const images = currentProfileData.additionalImages!.map(
+          (image, index) => {
+            return {
+              uid: uniqueId(),
+              name: `additionalImage-${index}`,
+              url: image,
+            };
+          }
+        );
+        setDefaultAdditionalImages(images);
+      }
+    }
+  }, [currentProfileData, activeTab]);
 
   // useEffect(() => {
   //   if (avatar) {
@@ -137,26 +156,7 @@ const ProfileInfo = ({ activeTab }) => {
     }));
   }, [genres.length]);
 
-  // @ts-ignore
-  // const uploadBanner = async (file, onError, onSuccess, onProgress) => {
-  //   const fileName = file.name
-  //     .toLocaleLowerCase()
-  //     .replaceAll("[^A-Za-z0-9]", "")
-  //     .replace(/ /g, "_");
-
-  //   dispatch(
-  //     // @ts-ignore
-  //     uploadBannerImage({
-  //       filename: fileName,
-  //       filetype: file.type,
-  //       src: file,
-  //       userId: user?._id,
-  //     })
-  //   );
-
-  //   await new Promise((r) => setTimeout(r, 2500));
-  //   onSuccess("200");
-  // };
+  // banner upload function
   const uploadBanner = async (file, onError, onSuccess, onProgress) => {
     const fileName = file.name
       .toLocaleLowerCase()
@@ -181,27 +181,7 @@ const ProfileInfo = ({ activeTab }) => {
     onSuccess("200");
   };
 
-  // @ts-ignore
-  // const uploadProfile = async (file, onError, onSuccess, onProgress) => {
-  //   const fileName = file.name
-  //     .toLocaleLowerCase()
-  //     .replaceAll("[^A-Za-z0-9]", "")
-  //     .replace(/ /g, "_");
-
-  //   dispatch(
-  //     // @ts-ignore
-  //     uploadProfileImage({
-  //       filename: fileName,
-  //       filetype: file.type,
-  //       src: file,
-  //       userId: user?._id,
-  //     })
-  //   );
-
-  //   await new Promise((r) => setTimeout(r, 2500));
-  //   onSuccess("200");
-  // };
-
+  // profile upload function
   const uploadProfile = async (file, onError, onSuccess, onProgress) => {
     const fileName = file.name
       .toLocaleLowerCase()
@@ -226,27 +206,7 @@ const ProfileInfo = ({ activeTab }) => {
     onSuccess("200");
   };
 
-  // @ts-ignore
-  // const uploadAdditional = async (file, onError, onSuccess, onProgress) => {
-  //   const fileName = file.name
-  //     .toLocaleLowerCase()
-  //     .replaceAll("[^A-Za-z0-9]", "")
-  //     .replace(/ /g, "_");
-
-  //   dispatch(
-  //     // @ts-ignore
-  //     uploadAdditionalImages({
-  //       filename: fileName,
-  //       filetype: file.type,
-  //       src: file,
-  //       userId: user?._id,
-  //     })
-  //   );
-
-  //   await new Promise((r) => setTimeout(r, 2500));
-  //   onSuccess("200");
-  // };
-
+  // Additional image upload function
   const uploadAdditional = async (file, onError, onSuccess, onProgress) => {
     const fileName = file.name
       .toLocaleLowerCase()
@@ -274,20 +234,16 @@ const ProfileInfo = ({ activeTab }) => {
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
-      // const input = {
-      //   user: values,
-      // };
-      //@ts-ignore
-
       console.log("testing all values", values);
-      if (!id) {
+      if (!profile_id) {
         dispatch(create(values));
         dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
+      } else {
+        // dispatch(updateArtistProfile);
+        const { artistName, ...updateData } = values; // <-- Remove artistName
+        dispatch(updateProfile({ id: profile_id, data: updateData }));
+        dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
       }
-      // else {
-
-      // dispatch(updateArtistProfile);
-      // }
     });
   };
 
@@ -351,7 +307,7 @@ const ProfileInfo = ({ activeTab }) => {
           </Col>
         </Row>
         <Row gutter={[12, 12]}>
-          <Col xs={24} sm={12}>
+          {/* <Col xs={24} sm={12}>
             <Form.Item
               name="country"
               label="Country"
@@ -366,10 +322,23 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <Select showSearch options={countries} />
             </Form.Item>
-          </Col>
+          </Col> */}
           <Col xs={24} sm={12}>
             <Form.Item name="soundsLike" label="Sounds Like">
               <Input placeholder="Sounds Like" />
+            </Form.Item>
+          </Col>
+
+          <Col xs={24} sm={12}>
+            <Form.Item label="Genre" name="genre" className="pt-4">
+              <Select
+                mode="multiple"
+                allowClear
+                style={{ width: "100%" }}
+                placeholder="Please select"
+                onChange={() => {}}
+                options={options}
+              />
             </Form.Item>
           </Col>
         </Row>
@@ -420,7 +389,7 @@ const ProfileInfo = ({ activeTab }) => {
           </Col>
         </Row>
         <Row gutter={[12, 12]}>
-          <Col xs={24} sm={12}>
+          {/* <Col xs={24} sm={12}>
             <Form.Item label="Genre" name="genre" className="pt-4">
               <Select
                 mode="multiple"
@@ -431,7 +400,7 @@ const ProfileInfo = ({ activeTab }) => {
                 options={options}
               />
             </Form.Item>
-          </Col>
+          </Col> */}
           <Col xs={24} sm={12}>
             <Form.Item
               name="additionalImages"

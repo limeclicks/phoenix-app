@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import {
   create,
+  existingProfile,
   getProfile,
   updateProfile,
   uploadAdditionalImages,
@@ -21,6 +22,17 @@ export interface Profile {
   genre: string[];
   bio: string;
   keyFacts: string;
+
+  tiktokLink: string;
+  twitterLink: string;
+  facebookLink: string;
+  instagramLink: string;
+  websiteLink: string;
+  address: string;
+  state: string;
+  postalCode: string;
+  phone: string;
+  city: string;
 }
 
 interface ProfileState {
@@ -142,7 +154,16 @@ const profileSlice = createSlice({
       .addCase(updateProfile.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message ?? "Update failed";
-      });
+      })
+
+      // get profile by id
+      .addCase(
+        existingProfile.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.loading = false;
+          state.current = action.payload;
+        }
+      );
   },
 });
 
