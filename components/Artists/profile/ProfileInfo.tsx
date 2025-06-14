@@ -37,10 +37,6 @@ const ProfileInfo = ({ activeTab }) => {
   console.log("collaab::", collaborator, user);
 
   // getting profile response id
-  const current = useSelector((state: RootState) => {
-    return state.profile.current?._id;
-  });
-  console.log("current id testing", current);
 
   const [defaultProfileImage, setDefaultProfileImage] = useState<
     Array<UploadFile>
@@ -54,10 +50,10 @@ const ProfileInfo = ({ activeTab }) => {
   const mappings = useSelector((state: RootState) => state.mappings?.mappings);
   const { setFieldValue } = form;
 
-  // useEffect(() => {
-  //   //@ts-ignore
-  //   dispatch(fetchMappings());
-  // }, []);
+  useEffect(() => {
+    //@ts-ignore
+    dispatch(fetchMappings());
+  }, []);
 
   const countries = useMemo(() => getCountries(), []);
 
@@ -70,6 +66,11 @@ const ProfileInfo = ({ activeTab }) => {
     }
   }, [profile_id]);
 
+  const current = useSelector((state: RootState) => {
+    return state.profile.current?._id;
+  });
+  console.log("current id testing", current);
+
   const currentProfileData = useSelector((state: RootState) => {
     return state.profile.current;
   });
@@ -80,7 +81,7 @@ const ProfileInfo = ({ activeTab }) => {
     if (profile_id) {
       form.setFieldsValue({
         // name: currentProfileData.firstName + " " + currentProfileData.lastName,
-        email: currentProfileData?.email,
+        // email: currentProfileData?.email,
 
         // pro: user.pro,
         // cpi: user.cpi,
@@ -286,7 +287,7 @@ const ProfileInfo = ({ activeTab }) => {
               />
             </Form.Item>
           </Col>
-          <Col xs={24} sm={12}>
+          {/* <Col xs={24} sm={12}>
             <Form.Item
               label="Email"
               name="email"
@@ -304,7 +305,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <Input placeholder="Email" />
             </Form.Item>
-          </Col>
+          </Col> */}
         </Row>
         <Row gutter={[12, 12]}>
           {/* <Col xs={24} sm={12}>
@@ -330,7 +331,7 @@ const ProfileInfo = ({ activeTab }) => {
           </Col>
 
           <Col xs={24} sm={12}>
-            <Form.Item label="Genre" name="genre" className="pt-4">
+            <Form.Item label="Genre" name="genre" className="">
               <Select
                 mode="multiple"
                 allowClear

@@ -4,18 +4,31 @@ import { Profile } from "../profileSlice";
 import { uploader } from "./uploader";
 
 //  get profile
-export const getProfile = createAsyncThunk<Profile[]>(
-  "profile/get",
-  async (_, thunkAPI) => {
-    try {
-      const response = await baseAxios.get(`/profiles`);
-      console.log("testing data", response.data);
-      return response.data; // assuming this returns a single profile
-    } catch (error: any) {
-      return thunkAPI.rejectWithValue(error.response?.data || error.message);
-    }
-  }
-);
+// export const getProfile = createAsyncThunk<Profile[]>(
+//   "profile/get",
+//   async (_, thunkAPI) => {
+//     try {
+//       const response = await baseAxios.get(`/profiles`);
+//       console.log("testing data", response.data);
+//       return response.data; // assuming this returns a single profile
+//     } catch (error: any) {
+//       return thunkAPI.rejectWithValue(error.response?.data || error.message);
+//     }
+//   }
+// );
+
+export const getProfile = createAsyncThunk<
+  {
+    data: Profile[];
+    page: number;
+    limit: number;
+    total: number;
+  },
+  void
+>("profile/getProfile", async (_, thunkAPI) => {
+  const response = await baseAxios.get("/profiles");
+  return response.data; // Make sure this is { data, page, limit, total }
+});
 
 // create profile
 export const create = createAsyncThunk<Profile, Partial<Profile>>(
@@ -30,7 +43,7 @@ export const create = createAsyncThunk<Profile, Partial<Profile>>(
 export const updateProfile = createAsyncThunk(
   "profile/update",
   async ({ id, data }: { id: any; data: any }, thunkAPI) => {
-    const response = await baseAxios.put(`/profiles/${id}`, data);
+    const response = await baseAxios.patch(`/profiles/${id}`, data);
     console.log("profile update in service", response.data);
     return response.data;
   }

@@ -9,7 +9,7 @@ import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { RootState } from "../../../store";
+import { AppDispatch, RootState } from "../../../store";
 import {
   existingProfile,
   updateProfile,
@@ -22,7 +22,8 @@ const ContactInfo = ({ activeTab }) => {
   // const { user, loading, collaborator } = useSelector((state: RootState) => {
   //   return state.auth;
   // });
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
+
   const router = useRouter();
 
   const { query } = useRouter();
@@ -48,15 +49,15 @@ const ContactInfo = ({ activeTab }) => {
         // name: currentProfileData?.firstName + " " + currentProfileData?.lastName,
         email: currentProfileData?.email,
         address: currentProfileData?.address,
-        country: currentProfileData?.country,
+        countryContact: currentProfileData?.countryContact,
         state: currentProfileData?.state,
         postalCode: currentProfileData?.postalCode,
         phone: currentProfileData?.phone,
         city: currentProfileData?.city,
       });
-      if (currentProfileData?.country) {
+      if (currentProfileData?.countryContact) {
         const found = countries.find(
-          (c) => c.value === currentProfileData.country
+          (c) => c.value === currentProfileData.countryContact
         );
         setSelectedCountryCode(found?.code as string);
       }
@@ -69,33 +70,24 @@ const ContactInfo = ({ activeTab }) => {
   });
   console.log("current id in contact", current_id);
 
-  // const handleOnFinish = () => {
-  //   form.validateFields().then((values) => {
-  //     const input = {
-  //       ...values,
-  //     };
-  //     //@ts-ignore
-  //     // dispatch(updateArtistProfile(input)).then();
-  //     dispatch(updateProfile({ id: current_id, data: input }));
-  //   });
-  // };
-
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
-      const input = {
-        ...values,
-      };
+      const { artistName, ...updateData } = values; //Remove artistName
 
-      //@ts-ignore
-      dispatch(updateProfile({ id: current_id, data: input }))
+      const id = profile_id || current_id;
+      if (!id) {
+        toast.error("Profile ID is missing!");
+        return;
+      }
+
+      dispatch(updateProfile({ id, data: updateData }))
         .unwrap()
         .then(() => {
-          console.log("Showing success toast");
-          toast.success("Profile updated successfully!");
+          toast.success("Profile updated successfully");
           router.push("/artists/partner");
         })
         .catch((err: any) => {
-          toast.error("Failed to update profile!");
+          toast.error("Profile update failed");
           console.error("Update error:", err);
         });
     });
@@ -181,7 +173,7 @@ const ContactInfo = ({ activeTab }) => {
       <Row gutter={12}>
         <Col xs={24} sm={12}>
           <Form.Item
-            name="country"
+            name="countryContact"
             label="Country"
             rules={[
               {

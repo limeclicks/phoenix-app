@@ -4,13 +4,14 @@ import { regex } from "../../../utils/helpers";
 import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../store";
+import { AppDispatch, RootState } from "../../../store";
 import {
   existingProfile,
   updateProfile,
 } from "../../../store/services/profile";
 import { ProfileTabs, setActiveTab } from "../../../store/artistSlice";
 import { useRouter } from "next/router";
+import { toast } from "react-toastify";
 
 const SocialMediaInfo = ({ activeTab }) => {
   const { query } = useRouter();
@@ -21,12 +22,13 @@ const SocialMediaInfo = ({ activeTab }) => {
   // const { user, loading, collaborator } = useSelector((state: RootState) => {
   //   return state.auth;
   // });
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
+
   const [form] = Form.useForm();
 
   // getting profile response id
   const current_id = useSelector((state: RootState) => {
-    return state.profile.current?._id;
+    return state.profile?.current?._id;
   });
   console.log("current id testing in social media", current_id);
 
@@ -55,25 +57,33 @@ const SocialMediaInfo = ({ activeTab }) => {
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
-      const input = {
-        ...values,
-      };
-      //@ts-ignore
-      // dispatch(updateArtistProfile(input));
-      dispatch(updateProfile({ id: current_id, data: input }));
-      dispatch(setActiveTab(ProfileTabs.Contact)); // 👈 go to Social Info tab
+      const { artistName, ...rest } = values;
+
+      // Filter out undefined, null, or empty strings
+      const updateData = Object.entries(rest).reduce((acc, [key, value]) => {
+        if (value !== undefined && value !== null && value !== "") {
+          acc[key] = value;
+        }
+        return acc;
+      }, {} as Record<string, any>);
+
+      const id = profile_id || current_id;
+      if (!id) {
+        toast.error("Profile ID is missing!");
+        return;
+      }
+
+      dispatch(updateProfile({ id, data: updateData }))
+        .unwrap()
+        .then(() => {
+          // toast.success("Profile updated successfully");
+          dispatch(setActiveTab(ProfileTabs.Contact));
+        })
+        .catch(() => {
+          toast.error("Profile update failed");
+        });
     });
   };
-
-  // if (!profile_id) {
-  //   dispatch(create(values));
-  //   dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
-  // } else {
-  //   // dispatch(updateArtistProfile);
-  //   const { artistName, ...updateData } = values; // <-- Remove artistName
-  //   dispatch(updateProfile({ id: profile_id, data: updateData }));
-  //   dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
-  // }
 
   return (
     <Form

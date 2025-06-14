@@ -14,7 +14,7 @@ export interface Profile {
   _id: string;
   artistName: string;
   email: string;
-  country: string;
+  countryContact: string;
   soundsLike: string;
   profileImage: string;
   bannerImage: string;
@@ -35,8 +35,14 @@ export interface Profile {
   city: string;
 }
 
+interface Pagination {
+  page: number;
+  limit: number;
+  total: number;
+}
 interface ProfileState {
   profiles: Profile[];
+  pagination: Pagination;
   loading: boolean;
   items: any[];
   error: string | null;
@@ -46,6 +52,7 @@ interface ProfileState {
 
 const initialState: ProfileState = {
   profiles: [],
+  pagination: { page: 1, limit: 40, total: 0 },
   loading: false,
   items: [],
   error: null,
@@ -79,10 +86,32 @@ const profileSlice = createSlice({
         state.error = null;
       })
       // get profile
+      // .addCase(
+      //   getProfile.fulfilled,
+      //   (state, action: PayloadAction<Profile[]>) => {
+      //     state.profiles = action.payload;
+      //     state.loading = false;
+      //     state.error = null;
+      //   }
+      // )
+
       .addCase(
         getProfile.fulfilled,
-        (state, action: PayloadAction<Profile[]>) => {
-          state.profiles = action.payload;
+        (
+          state,
+          action: PayloadAction<{
+            data: Profile[];
+            page: number;
+            limit: number;
+            total: number;
+          }>
+        ) => {
+          state.profiles = action.payload.data;
+          state.pagination = {
+            page: action.payload.page,
+            limit: action.payload.limit,
+            total: action.payload.total,
+          };
           state.loading = false;
           state.error = null;
         }
@@ -95,6 +124,7 @@ const profileSlice = createSlice({
       // Create profile
       .addCase(create.fulfilled, (state, action: PayloadAction<Profile>) => {
         state.profiles.push(action.payload);
+        state.current = action.payload; // ✅ Add this line save created profile in current
         state.loading = false;
       })
 
