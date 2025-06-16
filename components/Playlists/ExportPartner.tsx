@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { Button, Modal, notification } from 'antd';
-import { RootState } from '../../store';
+import { RootState, AppDispatch } from '../../store';
 import { exportPartner } from '../../store/services/playlist';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 
@@ -14,6 +14,7 @@ const ExportPartner = () => {
   const { current } = useSelector((state: RootState) => state.playList);
   const { user } = useSelector((state: RootState) => state.auth);
   const [isExporting, setIsExporting] = useState(false);
+  const dispatch = useDispatch<AppDispatch>();
 
   const isAuthorized = user?.email && AUTHORIZED_EMAILS.includes(user.email);
 
@@ -24,10 +25,17 @@ const ExportPartner = () => {
       onOk: async () => {
         setIsExporting(true);
         try {
-          await exportPartner(current._id);
+          await dispatch(exportPartner({ id: current._id })).unwrap();
           notification.success({
             message: 'Publish Enqueued',
             description: 'Your playlist has been queued for publishing and will be updated shortly.',
+            duration: 4.5
+          });
+        } catch (error) {
+          console.error('Error exporting playlist:', error);
+          notification.error({
+            message: 'Error Exporting',
+            description: 'An error occurred while exporting the playlist.',
             duration: 4.5
           });
         } finally {
