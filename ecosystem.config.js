@@ -14,7 +14,7 @@ module.exports = {
 
   deploy: {
     staging: {
-      user: 'deploy-user',
+      user: 'ubuntu',
       host: '185.217.126.238',
       ref: 'origin/staging',
       repo: process.env.GITHUB_URL,
