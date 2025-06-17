@@ -1,0 +1,29 @@
+require('dotenv').config();
+
+module.exports = {
+  apps: [
+    {
+      name: 'audiosocket',
+      script: 'npm',
+      args: 'start',
+      env: {
+        NODE_ENV: 'production',
+      },
+    },
+  ],
+
+  deploy: {
+    staging: {
+      user: 'deploy-user',
+      host: '185.217.126.238',
+      ref: 'origin/staging',
+      repo: process.env.GITHUB_URL,
+      path: '/home/ubuntu/phoenix-app',
+      'post-deploy':
+        'npm install && npm run build && pm2 reload ecosystem.config.js --env production',
+      env: {
+        NODE_ENV: 'production',
+      },
+    }
+  }
+};
