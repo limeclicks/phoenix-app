@@ -27,6 +27,7 @@
     "bootstrap": "^5.2.2",
     "country-state-city": "^3.2.1",
     "dayjs": "^1.11.10",
+    "dotenv": "^16.5.0",
     "file-saver": "^2.0.5",
     "html2canvas": "^1.4.1",
     "html2pdf.js": "^0.10.1",
