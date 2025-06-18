@@ -23,6 +23,7 @@ module.exports = {
         'npm install && npm run build && pm2 reload ecosystem.config.js --env production',
       env: {
         NODE_ENV: 'production',
+        PORT: 6500,
       },
     }
   }
