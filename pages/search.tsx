@@ -10,7 +10,7 @@ import { fetchTracks } from "../store/services/track";
 import { updatePage, updateQuery, setSFXStatus } from "../store/searchSlice";
 import { setLoadStatus } from "../store/tracksSlice";
 import ReactPaginate from "react-paginate";
-import { times } from "lodash";
+import { cloneDeep, times } from "lodash";
 import Filters from "../components/SearchTracks/Filters";
 import SearchTrack from "../components/SearchTracks/SearchTrack";
 import SortBy from "../components/Search/SortBy";
@@ -48,12 +48,14 @@ const Search: NextPage = () => {
     // Look for ?query=<encodedJSON>&sort=<encodedJSON>
     const asPath = router.asPath;
     const queryPart = asPath.split("?query=");
+    let newSearch = cloneDeep(search);
     if (queryPart.length === 2) {
       const [rawQueryEncoded, rest] = queryPart[1].split("&sort=");
       try {
         const newQuery = JSON.parse(decodeURIComponent(rawQueryEncoded));
         const newSort = JSON.parse(decodeURIComponent(rest));
-        dispatch(updateQuery({ ...search, query: newQuery, sort: newSort }));
+        newSearch = { ...search, query: newQuery, sort: newSort }
+        dispatch(updateQuery(newSearch));
       } catch {
         // ignore parse errors
       }
@@ -62,7 +64,7 @@ const Search: NextPage = () => {
     // Trigger initial fetch
     if (!loading) {
       dispatch(setLoadStatus(true));
-      dispatch(fetchTracks(search));
+      dispatch(fetchTracks(newSearch));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // empty array: only on initial mount

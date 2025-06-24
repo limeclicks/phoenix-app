@@ -85,9 +85,17 @@ export const remove = createAsyncThunk(
 )
 
 export const copyOver = createAsyncThunk(
-  'playList/create',
+  'playList/copy',
   async (payload: any, thunkAPI) => {
     const response = await baseAxios.post(`/playlists/duplicate/${payload.id}`, { title: payload.title })
+    return response.data
+  }
+)
+
+export const exportPartner = createAsyncThunk(
+  'playList/export',
+  async (payload: any, thunkAPI) => {
+    const response = await baseAxios.get(`/playlists/v1/published/${payload.id}`)
     return response.data
   }
 )

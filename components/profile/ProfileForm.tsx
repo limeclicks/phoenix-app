@@ -143,7 +143,7 @@ const ProfileForm = () => {
                 </Col>
               </Row>
             </>}
-          <Row gutter={12} className="mb-3">
+          {/* <Row gutter={12} className="mb-3">
             <Col span={24}>
               <h4 className="profileInput">
                 Youtube Channel ID
@@ -161,7 +161,7 @@ const ProfileForm = () => {
                 <Input className="inputProfile" placeholder="Enter YouTube channel ID" />
               </Form.Item>
             </Col>
-          </Row>
+          </Row> */}
           <Row gutter={12}>
             <Col span={24}>
               <Form.Item>

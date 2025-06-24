@@ -27,6 +27,7 @@ import DownloadPlaylist from "../../../components/Playlists/DownloadPlaylist";
 import logo from "../../../images/logoAudiosocket.svg";
 import DownloadPopup from "../../../components/Playlists/DownloadPopup";
 import DuplicatePlaylist from "../../../components/Playlists/DuplicatePlaylist";
+import ExportPartner from "../../../components/Playlists/ExportPartner";
 
 const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
@@ -212,6 +213,7 @@ const Details: NextPage = () => {
                             </Button>
                             <DuplicatePlaylist />
                             <RemovePlaylist />
+                            <ExportPartner />
                           </>
                         )}
                       </div>

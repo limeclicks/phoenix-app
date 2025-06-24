@@ -14,6 +14,7 @@ import checkoutSlice from "./checkoutSlice";
 import pricingSlice from "./pricingSlice";
 import artistSlice from "./artistSlice";
 import profileSlice from "./profileSlice";
+import channelSlice from "./channelSlice";
 
 export const store = configureStore({
   reducer: {
@@ -29,6 +30,7 @@ export const store = configureStore({
     notification: notificationSlice,
     stores: storesSlice,
     checkout: checkoutSlice,
+    channels: channelSlice,
     pricing: pricingSlice,
     artist: artistSlice,
     profile: profileSlice,
