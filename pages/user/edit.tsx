@@ -7,6 +7,7 @@ import Security from "../../components/profile/Security";
 import Settings from "../../components/profile/Settings";
 import Subscription from "../../components/profile/Subscription";
 import AppSumoSubsInfo from "../../components/profile/AppSumoSubsInfo";
+import Channels from "../../components/profile/Channels";
 
 const Edit: NextPage = () => {
   const { store } = useSelector((state: RootState) => state.stores);
@@ -31,8 +32,8 @@ const Edit: NextPage = () => {
             />
           </div>
           <div className="boxWithShadow">
-            <div className="boxHeading">Profile Security</div>
-            <Security />
+            <div className="boxHeading">WhiteList Youtube Channels</div>
+            <Channels />
           </div>
         </div>
         <div className="boxColumn">
@@ -48,6 +49,10 @@ const Edit: NextPage = () => {
           <div className="boxWithShadow">
             <div className="boxHeading">Settings</div>
             <Settings />
+          </div>
+          <div className="boxWithShadow">
+            <div className="boxHeading">Profile Security</div>
+            <Security />
           </div>
         </div>
       </div>
