@@ -2,7 +2,7 @@ import React from "react";
 import { ITrack } from "../../store/tracksSlice";
 import Submit from "../Artists/music/Submit";
 import Remove from "../Artists/music/Remove";
-import { Alert, Popover } from "antd";
+import { Alert, Popover, Tag } from "antd";
 import { FaInfoCircle } from "react-icons/fa";
 import EditTrackModal from "../Artists/music/EditTrackModal";
 
@@ -11,7 +11,6 @@ interface ITrackProps {
 }
 
 const TrackArtistIcons = ({ track }: ITrackProps) => {
-
   return (
     <>
       {track.processed ? (
@@ -27,6 +26,14 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
               <Popover content="Track is submitted." title="Status">
                 <FaInfoCircle size={20} />
               </Popover>
+              {track.classified ? (
+                <Tag
+                  style={{ marginLeft: 8 }}
+                  color={track.published ? 'green' : 'red'}
+                >
+                  {track.published ? 'Published' : 'Unpublished'}
+                </Tag>
+              ) : null}
             </>
           )}
         </>
