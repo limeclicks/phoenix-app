@@ -52,6 +52,8 @@ export interface ITrack {
   draft?: Boolean;
   status?: string;
   collections?: Array<string>;
+  published?: boolean;
+  classified?: boolean;
 }
 
 export interface ICount {
