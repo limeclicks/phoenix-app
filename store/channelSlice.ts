@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import { getChannels } from "./services/channel";
+import { getChannels, createChannel, updateChannel, removeChannel } from "./services/channel";
 
 export interface IChannel {
   _id: string;
@@ -27,6 +27,27 @@ const channelSlice = createSlice({
       getChannels.fulfilled,
       (state, action: PayloadAction<any[]>) => {
         state.channels = action.payload;
+      }
+    );
+    builder.addCase(
+      createChannel.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.channels.push(action.payload);
+      }
+    );
+    builder.addCase(
+      updateChannel.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        const index = state.channels.findIndex(ch => ch._id === action.payload._id);
+        if (index !== -1) {
+          state.channels[index] = action.payload;
+        }
+      }
+    );
+    builder.addCase(
+      removeChannel.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.channels = state.channels.filter(ch => ch._id !== action.payload._id);
       }
     );
   },

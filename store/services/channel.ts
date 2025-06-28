@@ -6,3 +6,18 @@ export const getChannels = createAsyncThunk("channel/all", async (thunkAPI) => {
   return response.data;
 });
 
+export const createChannel = createAsyncThunk("channel/create", async (channelId: string, thunkAPI) => {
+  const response = await baseAxios.post(`/api/v1/youtube_whitelisting/channels`, { channel: channelId });
+  return response.data;
+});
+
+export const updateChannel = createAsyncThunk("channel/update", async (payload: { id: string; channel: string }, thunkAPI) => {
+  const response = await baseAxios.patch(`/api/v1/youtube_whitelisting/channels/${payload.id}`, { channel: payload.channel });
+  return response.data;
+});
+
+export const removeChannel = createAsyncThunk("channel/remove", async (channelId: string, thunkAPI) => {
+  const response = await baseAxios.delete(`/api/v1/youtube_whitelisting/channels/${channelId}`);
+  return response.data;
+});
+
