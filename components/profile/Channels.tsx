@@ -27,32 +27,52 @@ const Channels = () => {
     setFormLoading(true);
     try {
       const channelIds = [values.channelId1, values.channelId2, values.channelId3].filter(Boolean);
+      const operations: Promise<any>[] = [];
 
-      // Handle create operations for new channels
+      // Create a map of existing channels by their channel ID for easy lookup
+      const existingChannelsMap = new Map();
+      channels.forEach((channel, index) => {
+        existingChannelsMap.set(index, channel);
+      });
+
+      // Handle create and update operations for form channels
       for (let i = 0; i < channelIds.length; i++) {
         const channelId = channelIds[i];
-        const originalChannel = channels[i];
+        const existingChannel = existingChannelsMap.get(i);
 
-        if (!originalChannel) {
-          // Create new channel
-          await dispatch(createChannel(channelId)).unwrap();
-        } else if (originalChannel.channel !== channelId) {
-          // Update existing channel
-          await dispatch(updateChannel({ id: originalChannel._id, channel: channelId })).unwrap();
+        if (!existingChannel) {
+          // Create new channel - no existing channel at this position
+          operations.push(dispatch(createChannel(channelId)).unwrap());
+        } else if (existingChannel.channel !== channelId) {
+          // Update existing channel - channel ID changed
+          operations.push(dispatch(updateChannel({ id: existingChannel._id, channel: channelId })).unwrap());
         }
+        // If channel exists and ID is the same, no operation needed
       }
 
-      // Handle remove operations for removed channels
+      // Handle delete operations for removed channels
       for (let i = channelIds.length; i < channels.length; i++) {
         const channelToRemove = channels[i];
         if (channelToRemove) {
-          await dispatch(removeChannel(channelToRemove._id)).unwrap();
+          operations.push(dispatch(removeChannel(channelToRemove._id)).unwrap());
         }
       }
 
+      // Execute all operations in parallel
+      if (operations.length > 0) {
+        await Promise.all(operations);
+      }
+
       message.success("Channels updated successfully!");
-      // Refresh channels after operations
-      dispatch(getChannels());
+
+      // Update the original values to match current form state
+      const newOriginalValues: any = {};
+      channelIds.forEach((channelId, index) => {
+        if (channelId) {
+          newOriginalValues[`channelId${index + 1}`] = channelId;
+        }
+      });
+      setOriginalValues(newOriginalValues);
     } catch (error) {
       message.error("Failed to update channels. Please try again.");
       console.error("Channel update error:", error);
@@ -81,9 +101,19 @@ const Channels = () => {
           formValues[`channelId${index + 1}`] = channel.channel;
         }
       });
-      setOriginalValues(formValues);
-      form.setFieldsValue(formValues);
-    } else {
+
+      // Only update form if the channels data is different from current form values
+      const currentFormValues = form.getFieldsValue();
+      const hasChanges = Object.keys(formValues).some(key =>
+        formValues[key] !== currentFormValues[key]
+      );
+
+      if (hasChanges) {
+        setOriginalValues(formValues);
+        form.setFieldsValue(formValues);
+      }
+    } else if (channels && channels.length === 0) {
+      // If no channels exist, clear the form
       form.resetFields();
       setOriginalValues({});
     }
