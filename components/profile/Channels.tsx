@@ -103,21 +103,32 @@ const Channels = () => {
       });
 
       // Only update form if the channels data is different from current form values
+      // AND if we're not in the middle of a form submission
       const currentFormValues = form.getFieldsValue();
       const hasChanges = Object.keys(formValues).some(key =>
         formValues[key] !== currentFormValues[key]
       );
 
-      if (hasChanges) {
+      // Check if the current form values match what we expect after a successful submission
+      const expectedFormValues = { ...originalValues };
+      const formMatchesExpected = Object.keys(expectedFormValues).every(key =>
+        currentFormValues[key] === expectedFormValues[key]
+      );
+
+      // Only update if there are actual changes AND the form doesn't match our expected state
+      // This prevents overwriting the form when channels have been intentionally removed
+      if (hasChanges && !formMatchesExpected && !formLoading) {
         setOriginalValues(formValues);
         form.setFieldsValue(formValues);
       }
     } else if (channels && channels.length === 0) {
-      // If no channels exist, clear the form
-      form.resetFields();
-      setOriginalValues({});
+      // If no channels exist, clear the form only if we're not loading
+      if (!formLoading) {
+        form.resetFields();
+        setOriginalValues({});
+      }
     }
-  }, [channels, form]);
+  }, [channels, form, originalValues, formLoading]);
 
   return (
     <div className="security-form-area">
