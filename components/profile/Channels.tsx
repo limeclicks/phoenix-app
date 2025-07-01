@@ -7,7 +7,7 @@ import { getChannels, createChannel, updateChannel, removeChannel } from "../../
 
 const Channels = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading } = useSelector((state: RootState) => state.auth);
+  const { user } = useSelector((state: RootState) => state.auth);
   const channels = useSelector((state: RootState) => state.channels.channels);
   const [apiLoading, setApiLoading] = useState(false);
   const [formLoading, setFormLoading] = useState(false);
