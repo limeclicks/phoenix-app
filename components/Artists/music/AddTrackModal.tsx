@@ -11,14 +11,14 @@ import {
   Col,
   Row,
   Space,
-  InputNumber
+  InputNumber,
 } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { setUpdateId, setShowAddTrackModal } from "../../../store/artistSlice";
-import { RootState } from "../../../store";
+import { AppDispatch, RootState } from "../../../store";
 import {
   saveTrackAsync,
-  uploadTrackAsync
+  uploadTrackAsync,
 } from "../../../store/services/artist";
 import { filter, includes, isEmpty, some, uniqueId } from "lodash";
 import ConditionallyRender from "../../General/ConditionallyRender";
@@ -26,21 +26,24 @@ import UploadImage from "../../General/UploadImage";
 import * as mm from "music-metadata-browser";
 import { fetchAlbumTrack } from "../../../store/services/track";
 import { setLoadStatus } from "../../../store/tracksSlice";
+import { getProfile } from "../../../store/services/profile";
 
 const AddTrackModal = ({ albumId, showUploader = true }) => {
   const [defaultTrack, setDefaultTrack] = useState<Array<UploadFile>>();
   const [uploadingInProgress, setUploadingInProgress] = useState(false);
   const [publishers, setPublishers] = useState([]);
   const [collaborators, setCollaborators] = useState([]);
+  const [selectedProfiles, setSelectedProfiles] = useState([]);
   const { user } = useSelector((state: RootState) => state.auth);
   const { cover, updateId, showAddTrackModal, loading, track, trackList } =
     useSelector((state: RootState) => state.artist);
   const [percentageValidationError, setPercentageValidationError] = useState({
     collaborator: "",
-    publisher: ""
+    publisher: "",
   });
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const [form] = Form.useForm();
   const { setFieldValue } = form;
   const haveLyrics = Form.useWatch("haveLyrics", form);
@@ -62,27 +65,28 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         form.setFields([
           {
             name: "collaborators",
-            errors: ["At least one writer is required"]
-          }
+            errors: ["At least one writer is required"],
+          },
         ]);
         return;
       }
-      if (calculateTotal('collaboratorPercentage_') > 100) {
-        validateTotalPercentage('collaboratorPercentage_');
+      if (calculateTotal("collaboratorPercentage_") > 100) {
+        validateTotalPercentage("collaboratorPercentage_");
         return;
       }
-      if (calculateTotal('publisherPercentage_') > 100) {
-        validateTotalPercentage('publisherPercentage_');
+      if (calculateTotal("publisherPercentage_") > 100) {
+        validateTotalPercentage("publisherPercentage_");
         return;
       }
       const collaborators = values.collaborators.map((id) => ({
         id,
-        percentage: values[`collaboratorPercentage_${id}`]
+        percentage: values[`collaboratorPercentage_${id}`],
       }));
-      const rawPublishers = (values && values.publishers) ? values.publishers : [];
+      const rawPublishers =
+        values && values.publishers ? values.publishers : [];
       const publishers = rawPublishers.map((id) => ({
         id,
-        percentage: values[`publisherPercentage_${id}`]
+        percentage: values[`publisherPercentage_${id}`],
       }));
 
       const body = {
@@ -96,7 +100,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         lyrics: values.lyrics,
         ExplicitTrack: !!values.ExplicitTrack,
         PublicDomain: !!values?.PublicDomain,
-        haveLyrics: !!+values?.haveLyrics
+        haveLyrics: !!+values?.haveLyrics,
       };
       console.log("body:::::", body);
 
@@ -107,7 +111,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
           // @ts-ignore
           dispatch(fetchAlbumTrack(albumId));
         })
-        .catch((error) => { });
+        .catch((error) => {});
       form.resetFields();
     });
   };
@@ -136,7 +140,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         filename: fileName,
         filetype: file.type,
         src: file,
-        userId: user?._id
+        userId: user?._id,
       })
     )
       .then((response) => {
@@ -155,10 +159,30 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         ?.filter((c: any) => c?.collaborator?.type !== "publisher")
         .map((c: any) => ({
           label: c?.collaborator.firstName + " " + c?.collaborator.lastName,
-          value: c?.collaborator._id
+          value: c?.collaborator._id,
         })),
     [user?.collaborators]
   );
+
+  const profile = useSelector((state: RootState) => state.profile);
+
+  useEffect(() => {
+    dispatch(getProfile());
+  }, [dispatch]);
+
+  // Handler for profile change
+  const handleProfileChange = (value) => {
+    setSelectedProfiles(value); // Store the selected profile ids
+    console.log("Selected profiles: ", value); // You can use this value to do something else
+  };
+
+  // Function to map profiles into Select options
+  const generateProfileOptions = (profiles: any[]) => {
+    return profiles?.map((profileItem) => ({
+      label: profileItem.artistName, // Label as artist name
+      value: profileItem._id, // Value as profile ID
+    }));
+  };
 
   const publisherOptions = useMemo(
     () =>
@@ -177,13 +201,14 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
           label: isEmpty(c?.collaborator.entityName)
             ? `${c?.collaborator.firstName} ${c?.collaborator.lastName}`
             : `${c?.collaborator.entityName}`,
-          value: c?.collaborator._id
+          value: c?.collaborator._id,
         })),
     [user?.collaborators, user?.publisherPRO]
   );
-  
+
   const calculateTotal = (prefix) => {
-    const type = (prefix === "collaboratorPercentage_") ? 'collaborators' : 'publishers';
+    const type =
+      prefix === "collaboratorPercentage_" ? "collaborators" : "publishers";
     const ids = form.getFieldValue(type);
     if (!isEmpty(ids)) {
       return ids.reduce((total, id) => {
@@ -200,12 +225,12 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
       if (prefix === "collaboratorPercentage_") {
         setPercentageValidationError({
           ...percentageValidationError,
-          collaborator: "The total percentage should be 100%"
+          collaborator: "The total percentage should be 100%",
         });
       } else {
         setPercentageValidationError({
           ...percentageValidationError,
-          publisher: "The total percentage should be 100%"
+          publisher: "The total percentage should be 100%",
         });
       }
       return;
@@ -214,7 +239,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
     setPercentageValidationError({
       ...percentageValidationError,
       collaborator: "",
-      publisher: ""
+      publisher: "",
     });
     return Promise.resolve();
   };
@@ -252,14 +277,14 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
       footer={
         <div style={{ width: "100%", paddingTop: 10 }}>
           <Row>
-            <Col span={12} style={{ textAlign: "left" }} >
+            <Col span={12} style={{ textAlign: "left" }}>
               <Button
                 disabled={loading || uploadingInProgress}
                 loading={loading || uploadingInProgress}
                 onClick={() => handleSubmit(true)}
                 type="primary"
                 style={{
-                  backgroundColor: 'lightgrey'
+                  backgroundColor: "lightgrey",
                 }}
               >
                 Save As Draft
@@ -292,8 +317,8 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
             rules={[
               {
                 required: false,
-                message: "Music Track is required"
-              }
+                message: "Music Track is required",
+              },
             ]}
             label={`Select Music`}
             hasFeedback
@@ -312,8 +337,8 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
           rules={[
             {
               required: true,
-              message: "Title is required"
-            }
+              message: "Title is required",
+            },
           ]}
           label={`Title`}
           hasFeedback
@@ -323,12 +348,12 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         {/* Collaborators Selection */}
         <Form.Item
           name="collaborators"
-          label="Select Writer's"
+          label="Select Writer's "
           rules={[
             {
               required: true,
-              message: "Please select at least one collaborator!"
-            }
+              message: "Please select at least one collaborator!",
+            },
           ]}
         >
           <Select
@@ -338,13 +363,32 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
           />
         </Form.Item>
 
+        {/* Profile Selection */}
+        <Form.Item
+          name="Profiles"
+          label="Select Profile's "
+          rules={[
+            {
+              required: true,
+              message: "Please select at least one profile!",
+            },
+          ]}
+        >
+          <Select
+            mode="multiple"
+            options={generateProfileOptions(profile.profiles)} // Generate the options dynamically
+            onChange={handleProfileChange} // If you want to handle the profile change
+          />
+        </Form.Item>
+
         {/* Dynamically Generated Collaborator Percentage Inputs */}
         {collaborators.map((id) => (
           <Row key={id} gutter={24} align={"middle"} className="mx-0 mb-4">
             <Col span={12} style={{ maxHeight: 32 }}>
               <label>
-                {`Percentage for ${collaboratorOptions?.find((c) => c.value === id)?.label
-                  }`}
+                {`Percentage for ${
+                  collaboratorOptions?.find((c) => c.value === id)?.label
+                }`}
               </label>
             </Col>
             <Col span={12} style={{ maxHeight: 32 }}>
@@ -355,9 +399,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
               >
                 <InputNumber
                   onChange={() =>
-                    validateTotalPercentage(
-                      "collaboratorPercentage_"
-                    )
+                    validateTotalPercentage("collaboratorPercentage_")
                   }
                   min={1}
                   max={100}
@@ -375,26 +417,25 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
             </ConditionallyRender>
           </Row>
         ))}
-        {
-          (user?.agreementType?.toLowerCase() === 'exclusive') ? <></> :
-            <Form.Item
-              name="publishers"
-              label="Select Publishers"
-            >
-              <Select
-                mode="multiple"
-                options={publisherOptions}
-                onChange={handlePublisherChange}
-              />
-            </Form.Item>
-        }
+        {user?.agreementType?.toLowerCase() === "exclusive" ? (
+          <></>
+        ) : (
+          <Form.Item name="publishers" label="Select Publishers">
+            <Select
+              mode="multiple"
+              options={publisherOptions}
+              onChange={handlePublisherChange}
+            />
+          </Form.Item>
+        )}
         {/* Dynamically Generated Publisher Percentage Inputs */}
         {publishers.map((id) => (
           <Row key={id} gutter={24} align={"middle"} className="mx-0 mb-4">
             <Col span={12} style={{ maxHeight: 32 }}>
               <label>
-                {`Percentage for ${publisherOptions?.find((p) => p.value === id)?.label
-                  }`}
+                {`Percentage for ${
+                  publisherOptions?.find((p) => p.value === id)?.label
+                }`}
               </label>
             </Col>
             <Col span={12} style={{ maxHeight: 32 }}>
@@ -404,9 +445,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
               >
                 <InputNumber
                   onChange={() =>
-                    validateTotalPercentage(
-                      "publisherPercentage_"
-                    )
+                    validateTotalPercentage("publisherPercentage_")
                   }
                   min={1}
                   max={100}
@@ -450,8 +489,8 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
                 rules={[
                   {
                     required: true,
-                    message: "Please input the lyrics of the song"
-                  }
+                    message: "Please input the lyrics of the song",
+                  },
                 ]}
               >
                 <Input.TextArea rows={4} placeholder="Enter lyrics here" />
