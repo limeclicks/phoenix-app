@@ -36,7 +36,7 @@ const Playlists = () => {
 
   const responsive = [
     { width: 1, itemsToShow: 1 },
-    { width: 550, itemsToShow: 2},
+    { width: 550, itemsToShow: 2 },
     { width: 768, itemsToShow: 4 },
     { width: 1200, itemsToShow: 5 },
   ];
@@ -45,10 +45,10 @@ const Playlists = () => {
     if (router.query.subtype) {
       dispatch(setLoadingStatus(true));
       if (router.query.subtype === "my") {
-        setViewType('list');
+        setViewType("list");
         dispatch(my());
       } else {
-        setViewType('grid');
+        setViewType("grid");
         dispatch(curated());
       }
     }
@@ -63,6 +63,7 @@ const Playlists = () => {
         }
       });
       setFilterPlaylists(filtered);
+
       setPlaylistsData(filtered);
     } else if (playlists.length > 0) {
       setFilterPlaylists(playlists);
@@ -109,6 +110,7 @@ const Playlists = () => {
       carouselRef.current.goTo(filterPlaylists.length);
     }
   };
+  console.log("filterPlaylists", filterPlaylists);
 
   return (
     <>
@@ -166,15 +168,17 @@ const Playlists = () => {
                   <div className="col-sm-12 col-md-6">
                     <div className="filterBar mt-4">
                       <br />
-                      <Image
-                        src={ToggleIcon}
-                        width={35}
-                        alt="toggle"
-                      />
-                      <Link href="/playlists/list/all" className="parents-menu-a">
+                      <Image src={ToggleIcon} width={35} alt="toggle" />
+                      <Link
+                        href="/playlists/list/all"
+                        className="parents-menu-a"
+                      >
                         All playlists
                       </Link>
-                      <Link href="/playlists/list/mood" className="parents-menu-a">
+                      <Link
+                        href="/playlists/list/mood"
+                        className="parents-menu-a"
+                      >
                         Moods
                       </Link>
                       <Dropdown>
@@ -193,7 +197,9 @@ const Playlists = () => {
                                     key={`mood${playlist._id}`}
                                   >
                                     <Dropdown.Item>
-                                      <Link href={`/playlist/music/${playlist._id}`}>
+                                      <Link
+                                        href={`/playlist/music/${playlist._id}`}
+                                      >
                                         {playlist.title}
                                       </Link>
                                     </Dropdown.Item>
@@ -204,7 +210,10 @@ const Playlists = () => {
                           </Dropdown.Menu>
                         </>
                       </Dropdown>
-                      <Link href="/playlists/list/genre" className="parents-menu-a">
+                      <Link
+                        href="/playlists/list/genre"
+                        className="parents-menu-a"
+                      >
                         Genres
                       </Link>
                       <Dropdown>
@@ -223,7 +232,9 @@ const Playlists = () => {
                                     key={`mood${playlist._id}`}
                                   >
                                     <Dropdown.Item>
-                                      <Link href={`/playlist/music/${playlist._id}`}>
+                                      <Link
+                                        href={`/playlist/music/${playlist._id}`}
+                                      >
                                         {playlist.title}
                                       </Link>
                                     </Dropdown.Item>
@@ -234,7 +245,10 @@ const Playlists = () => {
                           </Dropdown.Menu>
                         </>
                       </Dropdown>
-                      <Link href="/playlists/list/theme" className="parents-menu-a">
+                      <Link
+                        href="/playlists/list/theme"
+                        className="parents-menu-a"
+                      >
                         Themes
                       </Link>
                       <Dropdown>
@@ -253,7 +267,9 @@ const Playlists = () => {
                                     key={`mood${playlist._id}`}
                                   >
                                     <Dropdown.Item>
-                                      <Link href={`/playlist/music/${playlist._id}`}>
+                                      <Link
+                                        href={`/playlist/music/${playlist._id}`}
+                                      >
                                         {playlist.title}
                                       </Link>
                                     </Dropdown.Item>
@@ -268,8 +284,9 @@ const Playlists = () => {
                   </div>
 
                   <div className="col-sm-12 col-md-6">
-                    <div className="mt-4"
-                    //  style={{ width: "42%", marginLeft: 20 }}
+                    <div
+                      className="mt-4"
+                      //  style={{ width: "42%", marginLeft: 20 }}
                     >
                       <Search
                         searchQuery={searchQuery}
@@ -290,7 +307,7 @@ const Playlists = () => {
           {router.query.subtype !== "my" && (
             <section
               className="moodSlider playlistsMoodSlider bg-none"
-              style={{ backgroundColor: "#1a1c1d"}}
+              style={{ backgroundColor: "#1a1c1d" }}
             >
               <div className="testimonialContainer">
                 <div className="fixed-container arrow-position">
@@ -321,11 +338,12 @@ const Playlists = () => {
                               <img
                                 src={playlist.thumbnail}
                                 alt={playlist.title}
-                                style={{  
-                                height: "275px",
-                                maxWidth: "100%",
-                                objectFit: "cover",
-                                maxHeight: "100%", }}
+                                style={{
+                                  height: "275px",
+                                  maxWidth: "100%",
+                                  objectFit: "cover",
+                                  maxHeight: "100%",
+                                }}
                               />
                             </div>
                             <span className="moodOverlayText">
@@ -346,9 +364,15 @@ const Playlists = () => {
               <div className="fixed-container">
                 {router.query.subtype !== "my" && (
                   <div
-                    style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
                   >
-                    <h2 className="color-green-light featuredPlay pt-4">All Playlists</h2>
+                    <h2 className="color-green-light featuredPlay pt-4">
+                      All Playlists
+                    </h2>
                     <GirdListToggle
                       value={viewType}
                       onChange={handleViewChange}
@@ -361,82 +385,88 @@ const Playlists = () => {
                 >
                   {viewType == "grid"
                     ? filterPlaylists.map((playlist) => {
-                      return (
-                        <Col lg={6} md={8} sm={12} xs={12} key={playlist._id}>
-                          <Link
-                            href={`/playlist/${router.query.subtype}/${playlist._id}`}
-                            className="tileOverlay"
-                          >
-                            <div className="moodSlide">
-                              {playlist.thumbnail && (
-                                <img
-                                  src={playlist.thumbnail}
-                                  alt={playlist.title}
-                                  width="100%"
-                                  height="100%"
-                                  style={{ objectFit: "cover" }}
-                                />
-                              )}
-                              <span className="moodOverlayText">
-                                {playlist.title}
-                              </span>
-                            </div>
-                          </Link>
-                        </Col>
-                      );
-                    })
+                        return (
+                          <Col lg={6} md={8} sm={12} xs={12} key={playlist._id}>
+                            <Link
+                              href={`/playlist/${router.query.subtype}/${playlist._id}`}
+                              className="tileOverlay"
+                            >
+                              <div className="moodSlide">
+                                {playlist.thumbnail && (
+                                  <img
+                                    src={playlist.thumbnail}
+                                    alt={playlist.title}
+                                    width="100%"
+                                    height="100%"
+                                    style={{ objectFit: "cover" }}
+                                  />
+                                )}
+                                <span className="moodOverlayText">
+                                  {playlist.title}
+                                </span>
+                              </div>
+                            </Link>
+                          </Col>
+                        );
+                      })
                     : filterPlaylists.map((playlist) => {
-                      return (
-                        <Col xs={22} key={playlist._id}>
-                          <Link
-                            href={`/playlist/${router.query.subtype}/${playlist._id}`}
-                          >
+                        return (
+                          <Col xs={22} key={playlist._id}>
+                            <Link
+                              href={`/playlist/${router.query.subtype}/${playlist._id}`}
+                            >
+                              <div
+                                style={{
+                                  color: "white",
+                                  display: "flex",
+                                  // justifyContent: "space-between",
+                                  alignItems: "center",
+                                }}
+                              >
+                                {playlist.thumbnail ? (
+                                  <img
+                                    src={playlist.thumbnail}
+                                    alt={playlist.title}
+                                    width="80px"
+                                    height="80px"
+                                    style={{
+                                      objectFit: "cover",
+                                      borderRadius: 10,
+                                    }}
+                                  />
+                                ) : (
+                                  <Image
+                                    src={logo}
+                                    style={{
+                                      width: 80,
+                                      height: 80,
+                                      borderRadius: 10,
+                                    }}
+                                  />
+                                )}
+                                <div
+                                  style={{
+                                    fontSize: 20,
+                                    marginLeft: 20,
+                                    color: "black",
+                                  }}
+                                >
+                                  {playlist.title}
+                                </div>
+                              </div>
+                            </Link>
+
                             <div
                               style={{
-                                color: "white",
-                                display: "flex",
-                                // justifyContent: "space-between",
-                                alignItems: "center",
+                                height: 1,
+                                backgroundColor: "grey",
+                                width: "100%",
+                                margin: 10,
                               }}
-                            >
-                              {playlist.thumbnail ? (
-                                <img
-                                  src={playlist.thumbnail}
-                                  alt={playlist.title}
-                                  width="80px"
-                                  height="80px"
-                                  style={{
-                                    objectFit: "cover",
-                                    borderRadius: 10,
-                                  }}
-                                />
-                              ) : (
-                                <Image
-                                  src={logo}
-                                  style={{
-                                    width: 80,
-                                    height: 80,
-                                    borderRadius: 10,
-                                  }}
-                                />
-                              )}
-                              <div style={{ fontSize: 20, marginLeft: 20, color: "black" }}>
-                                {playlist.title}
-                              </div>
-                            </div>
-                          </Link>
-
-                          <div
-                            style={{
-                              height: 1,
-                              backgroundColor: "grey",
-                              width: "100%",
-                              margin: 10,
-                            }}
-                          ></div>
-                        </Col>
-                      );
-                    })}
+                            ></div>
+                          </Col>
+                        );
+                      })}
                 </Row>
               </div>
             </div>

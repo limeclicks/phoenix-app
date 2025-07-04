@@ -7,7 +7,7 @@ import { SaveTrackPayload, updateTrackPayload } from "../tracksSlice";
 import { uploader } from "./uploader";
 
 export const fetchTracks = createAsyncThunk(
-  'tracks/fetchTracks',
+  "tracks/fetchTracks",
   async (search: ISearch, thunkAPI) => {
     let query = "";
     let reconstructQuery = {};
@@ -37,7 +37,7 @@ export const fetchTracks = createAsyncThunk(
         );
       }
     }
-    reconstructQuery['collections'] = evaluateVanityUrl();
+    reconstructQuery["collections"] = evaluateVanityUrl();
     query = `&query=${JSON.stringify(reconstructQuery)}`;
 
     // Adding isSFX to the query string
@@ -45,7 +45,8 @@ export const fetchTracks = createAsyncThunk(
     query = query + `&isSFX=${isSFX}`;
 
     let response = await baseAxios.get(
-      `/v1/tracks/?page=${search.page}&limit=${search.limit
+      `/v1/tracks/?page=${search.page}&limit=${
+        search.limit
       }&sort=${JSON.stringify(search.sort)}${query}`
     );
     if (response.data.order.length > 0) {
@@ -57,84 +58,91 @@ export const fetchTracks = createAsyncThunk(
       response.data.tracks = compact(reOrderTracks);
     }
 
+    console.log("response of tracks", response.data);
     return response.data;
   }
 );
 
 export const evaluateVanityUrl = () => {
-  if (window.location.hostname.includes('watermelon') || window.location.hostname.includes('intunes') || window.location.hostname.includes('stingray')) {
-    return ['watermelon'];
+  if (
+    window.location.hostname.includes("watermelon") ||
+    window.location.hostname.includes("intunes") ||
+    window.location.hostname.includes("stingray")
+  ) {
+    return ["watermelon"];
   }
-  if (window.location.hostname.includes('monster')) {
-    return ['audiosocket', 'monster'];
+  if (window.location.hostname.includes("monster")) {
+    return ["audiosocket", "monster"];
   }
-  if (window.location.hostname.includes('dln')) {
-    return ['dln'];
+  if (window.location.hostname.includes("dln")) {
+    return ["dln"];
   }
-  if (window.location.hostname.includes('background')) {
-    return ['background'];
+  if (window.location.hostname.includes("background")) {
+    return ["background"];
   }
-  if (window.location.hostname.includes('asxmusic')) {
-    return ['unitedmasters'];
+  if (window.location.hostname.includes("asxmusic")) {
+    return ["unitedmasters"];
   }
-  if (window.location.hostname.includes('songtradr')) {
-    return ['songtradr'];
+  if (window.location.hostname.includes("songtradr")) {
+    return ["songtradr"];
   }
-  if (window.location.hostname.includes('synchits')) {
-    return ['synchits'];
+  if (window.location.hostname.includes("synchits")) {
+    return ["synchits"];
   }
-  return ['audiosocket'];
-}
-
+  return ["audiosocket"];
+};
 
 export const fetchTrack = createAsyncThunk(
-  'tracks/fetchTrack',
+  "tracks/fetchTrack",
   async (id: any, thunkAPI) => {
-    const response = await baseAxios.get(`/v1/tracks/${id}`)
-    return response.data
+    const response = await baseAxios.get(`/v1/tracks/${id}`);
+    return response.data;
   }
-)
+);
 
 export const uploadTrackAsync = createAsyncThunk(
-  'artist/uploadTrack',
+  "artist/uploadTrack",
   async (file: any, thunkAPI) => {
-    const upload = await uploader('albumArtwork', file, 'artist')
-    return upload
+    const upload = await uploader("albumArtwork", file, "artist");
+    return upload;
   }
-)
+);
 
 export const getTracksSignedUrl = async (filename: string) => {
   return baseAxios.post(`/users/tracks/signed_url`, { filename: filename });
 };
 
 export const saveTrackAsync = createAsyncThunk(
-  'tracks/saveTrackAsync',
+  "tracks/saveTrackAsync",
   async (track: SaveTrackPayload, thunkAPI) => {
-    const response = await baseAxios.post(`/users/tracks/`, track)
-    return response.data
+    const response = await baseAxios.post(`/users/tracks/`, track);
+    return response.data;
   }
-)
+);
 
 export const updateTrackAsync = createAsyncThunk(
-  'tracks/updateTrackAsync',
+  "tracks/updateTrackAsync",
   async (track: updateTrackPayload, thunkAPI) => {
-    const response = await baseAxios.put(`/users/tracks/${track.id}`, track.payload)
-    return response.data
+    const response = await baseAxios.put(
+      `/users/tracks/${track.id}`,
+      track.payload
+    );
+    return response.data;
   }
-)
+);
 
 export const removeTrackAsync = createAsyncThunk(
-  'tracks/removeTrackAsync',
+  "tracks/removeTrackAsync",
   async (id: number, thunkAPI) => {
-    const response = await baseAxios.delete(`/users/tracks/${id}`)
-    return response.data
+    const response = await baseAxios.delete(`/users/tracks/${id}`);
+    return response.data;
   }
-)
+);
 
 export const fetchAlbumTrack = createAsyncThunk(
-  'tracks/fetchAlbumTrack',
+  "tracks/fetchAlbumTrack",
   async (id: any, thunkAPI) => {
-    const response = await baseAxios.get(`/users/albums/tracks/${id}`)
-    return response.data
+    const response = await baseAxios.get(`/users/albums/tracks/${id}`);
+    return response.data;
   }
-)
+);

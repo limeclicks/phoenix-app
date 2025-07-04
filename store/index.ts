@@ -13,6 +13,7 @@ import cartSlice from "./cartSlice";
 import checkoutSlice from "./checkoutSlice";
 import pricingSlice from "./pricingSlice";
 import artistSlice from "./artistSlice";
+import profileSlice from "./profileSlice";
 import channelSlice from "./channelSlice";
 
 export const store = configureStore({
@@ -31,7 +32,8 @@ export const store = configureStore({
     checkout: checkoutSlice,
     channels: channelSlice,
     pricing: pricingSlice,
-    artist: artistSlice
+    artist: artistSlice,
+    profile: profileSlice,
   },
 });
 

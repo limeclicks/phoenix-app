@@ -18,10 +18,25 @@ const nextConfig = {
     ablyKey: process.env.ABLY_KEY,
     googleRecaptcha: process.env.GOOGLE_RECAPTCHA,
   },
-}
 
-module.exports = nextConfig
+  // setting below images for profile cdn image
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "cdn.example.com", // keep existing if needed
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "s3.amazonaws.com", // ✅ this is the new one needed
+        pathname: "/audio-socket-public-assets/**", // adjust if needed
+      },
+    ],
+  },
+};
 
+module.exports = nextConfig;
 
 // Injected content via Sentry wizard below
 

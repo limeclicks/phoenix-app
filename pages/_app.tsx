@@ -6,6 +6,8 @@ import { store } from "../store";
 import Layout from "../components/General/Layout";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const stripePromise = loadStripe(`${process.env.STRIPE_PUBLICE_KEY}`);
 
@@ -26,6 +28,8 @@ function MyApp({ Component, pageProps }: AppProps) {
           </Layout>
         </Elements>
       </ConfigProvider>
+
+      <ToastContainer />
     </Provider>
   );
 }

@@ -1,38 +1,87 @@
 import { Button, Col, Form, Input, Row } from "antd";
-import React, { useEffect } from 'react';
-import { regex } from '../../../utils/helpers';
+import React, { useEffect } from "react";
+import { regex } from "../../../utils/helpers";
 import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../store";
-
+import { AppDispatch, RootState } from "../../../store";
+import {
+  existingProfile,
+  updateProfile,
+} from "../../../store/services/profile";
+import { ProfileTabs, setActiveTab } from "../../../store/artistSlice";
+import { useRouter } from "next/router";
+import { toast } from "react-toastify";
 
 const SocialMediaInfo = ({ activeTab }) => {
-  const { user, loading, collaborator } = useSelector((state: RootState) => {
-    return state.auth;
-  });
-  const dispatch = useDispatch();
+  const { query } = useRouter();
+  const profile_id = query.id;
+
+  console.log("getting id in social media info", profile_id);
+
+  // const { user, loading, collaborator } = useSelector((state: RootState) => {
+  //   return state.auth;
+  // });
+  const dispatch = useDispatch<AppDispatch>();
+
   const [form] = Form.useForm();
 
+  // getting profile response id
+  const current_id = useSelector((state: RootState) => {
+    return state.profile?.current?._id;
+  });
+  console.log("current id testing in social media", current_id);
+
   useEffect(() => {
-    if (user) {
+    if (profile_id) {
+      //@ts-ignore
+      dispatch(existingProfile(profile_id));
+    }
+  }, [profile_id]);
+
+  const currentProfileData = useSelector((state: RootState) => {
+    return state.profile.current;
+  });
+
+  useEffect(() => {
+    if (profile_id) {
       form.setFieldsValue({
-        tiktokLink: user.tiktokLink,
-        facebookLink: user.facebookLink,
-        instagramLink: user.instagramLink,
-        twitterLink: user.twitterLink,
-        webLink: user.webLink
+        tiktokLink: currentProfileData?.tiktokLink,
+        facebookLink: currentProfileData?.facebookLink,
+        instagramLink: currentProfileData?.instagramLink,
+        twitterLink: currentProfileData?.twitterLink,
+        webLink: currentProfileData?.websiteLink,
       });
     }
-  }, [user, activeTab]);
+  }, [currentProfileData, activeTab]);
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
-      const input = {
-        user: values
+      const { artistName, ...rest } = values;
+
+      // Filter out undefined, null, or empty strings
+      const updateData = Object.entries(rest).reduce((acc, [key, value]) => {
+        if (value !== undefined && value !== null && value !== "") {
+          acc[key] = value;
+        }
+        return acc;
+      }, {} as Record<string, any>);
+
+      const id = profile_id || current_id;
+      if (!id) {
+        toast.error("Profile ID is missing!");
+        return;
       }
-      //@ts-ignore
-      dispatch(updateArtistProfile(input));
+
+      dispatch(updateProfile({ id, data: updateData }))
+        .unwrap()
+        .then(() => {
+          // toast.success("Profile updated successfully");
+          dispatch(setActiveTab(ProfileTabs.Contact));
+        })
+        .catch(() => {
+          toast.error("Profile update failed");
+        });
     });
   };
 
@@ -42,7 +91,7 @@ const SocialMediaInfo = ({ activeTab }) => {
       name="artist-profile"
       layout="vertical"
       className="profile-form-vertical"
-      disabled={collaborator ? !collaborator?.invite?.canModify : false}
+      // disabled={collaborator ? !collaborator?.invite?.canModify : false}
     >
       <Row gutter={[12, 12]}>
         <Col xs={24} sm={12}>
@@ -127,7 +176,7 @@ const SocialMediaInfo = ({ activeTab }) => {
       <Row gutter={[12, 12]}>
         <Col xs={24} sm={12}>
           <Form.Item
-            name="webLink"
+            name="websiteLink"
             rules={[
               {
                 pattern: regex.linkValidationRegex,
@@ -142,12 +191,18 @@ const SocialMediaInfo = ({ activeTab }) => {
         </Col>
       </Row>
       <Form.Item>
-        <Button type="primary" onClick={handleOnFinish} disabled={loading || collaborator ? !collaborator?.invite?.canModify : false}>
+        <Button
+          type="primary"
+          onClick={handleOnFinish}
+          // disabled={
+          //   loading || collaborator ? !collaborator?.invite?.canModify : false
+          // }
+        >
           Save
         </Button>
       </Form.Item>
     </Form>
-  )
+  );
 };
 
 export default SocialMediaInfo;

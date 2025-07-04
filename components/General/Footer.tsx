@@ -34,7 +34,12 @@ const Footer = () => {
                 <>
                   {store ? (
                     <Link href="/">
-                      <img className="logo-icon" src={store.logo} alt="logo" style={{ width: '200px' }} />
+                      <img
+                        className="logo-icon"
+                        src={store.logo}
+                        alt="logo"
+                        style={{ width: "200px" }}
+                      />
                     </Link>
                   ) : (
                     <Link href="/">
@@ -80,7 +85,8 @@ const Footer = () => {
                         Contact Us
                       </Link>
                     </li>
-                    {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
+                    {user === undefined ||
+                    (user.role !== "artist" && user.role !== "collaborator") ? (
                       <li>
                         <Link href="/faqs">FAQs</Link>
                       </li>
@@ -88,15 +94,14 @@ const Footer = () => {
                   </ul>
                 </div>
               </div>
-              {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
+              {user === undefined ||
+              (user.role !== "artist" && user.role !== "collaborator") ? (
                 <div className="footerListPack">
                   <span className="footer-heading">Contribute</span>
                   <div className="footer-list">
                     <ul>
                       <li>
-                        <Link href="/artists/registration">
-                          Submit Music
-                        </Link>
+                        <Link href="/artists/registration">Submit Music</Link>
                       </li>
                       <li>
                         <a href="https://audiosocket.firstpromoter.com">
@@ -131,11 +136,12 @@ const Footer = () => {
                         our work
                       </a>
                     </li>
-                    {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
+                    {user === undefined ||
+                    (user.role !== "artist" && user.role !== "collaborator") ? (
                       <li>
-                        {
-                          store?.internal ? null : <Link href="/pricing">pricing</Link>
-                        }
+                        {store?.internal ? null : (
+                          <Link href="/pricing">pricing</Link>
+                        )}
                       </li>
                     ) : null}
                     <li>
@@ -150,7 +156,8 @@ const Footer = () => {
                   </ul>
                 </div>
               </div>
-              {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
+              {user === undefined ||
+              (user.role !== "artist" && user.role !== "collaborator") ? (
                 <div className="footerListPack">
                   <span className="footer-heading">Technology</span>
                   <div className="footer-list">
@@ -358,7 +365,8 @@ const Footer = () => {
                   </ul>
                 </div>
               </div>
-              {user === undefined || (user.role !== "artist" && user.role !== "collaborator") ? (
+              {user === undefined ||
+              (user.role !== "artist" && user.role !== "collaborator") ? (
                 <div className="footerListPack">
                   <span className="footer-heading">Subscribe.</span>
                   <div className="footer-list">

@@ -34,13 +34,13 @@ import "react-multi-carousel/lib/styles.css";
 import $ from "jquery";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/router";
 import { useEffect, useState, useRef, SetStateAction } from "react";
 import { curated } from "../store/services/playlist";
 import LinkSearch from "../components/Search/LinkSearch";
 import Plans from "../components/Pricing/Plans";
 import Solutions from "../components/Solutions/Solutions";
+
 import LogIn from "../components/Artists/login";
 const images = [
   slick001,
@@ -56,7 +56,7 @@ const images = [
   slick011,
   slick012,
   slick013,
-  slick014
+  slick014,
 ];
 
 function toggleClass(e: {
@@ -91,7 +91,9 @@ function toggleClass(e: {
 const Home: NextPage = () => {
   const router = useRouter();
   const { playlists } = useSelector((state: RootState) => state.playList);
-  const { isPortal, isSyncHit, store } = useSelector((state: RootState) => state.stores);
+  const { isPortal, isSyncHit, store } = useSelector(
+    (state: RootState) => state.stores
+  );
   const dispatch = useDispatch<AppDispatch>();
 
   let genresArray = [
@@ -99,12 +101,12 @@ const Home: NextPage = () => {
     { id: 3, value: "Electronic" },
     { id: 4, value: "Hip Hop" },
     { id: 5, value: "Pop" },
-    { id: 6, value: "Rock" }
+    { id: 6, value: "Rock" },
   ];
   let vocalsArray = [
     { id: 1, value: "Female" },
     { id: 2, value: "Male" },
-    { id: 3, value: "No Vocals" }
+    { id: 3, value: "No Vocals" },
   ];
 
   const [step1, setStep1] = useState("");
@@ -166,21 +168,37 @@ const Home: NextPage = () => {
     responsive: [
       {
         breakpoint: 1200,
-        settings: { slidesToShow: 4, slidesToScroll: 1, centerMode: false, centerPadding: "0px" }
+        settings: {
+          slidesToShow: 4,
+          slidesToScroll: 1,
+          centerMode: false,
+          centerPadding: "0px",
+        },
       },
       {
         breakpoint: 768,
-        settings: { slidesToShow: 2, slidesToScroll: 2, centerMode: false, centerPadding: "0px" }
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          centerMode: false,
+          centerPadding: "0px",
+        },
       },
       {
         breakpoint: 550,
         settings: {
-          slidesToShow: 1, slidesToScroll: 1, centerMode: false, centerPadding: "0px", arrows: true, nextArrow: <NextArrow />,
-          prevArrow: <PrevArrow />
-        }
-      }
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          centerMode: false,
+          centerPadding: "0px",
+          arrows: true,
+          nextArrow: <NextArrow />,
+          prevArrow: <PrevArrow />,
+        },
+      },
     ],
-    beforeChange: (current: any, next: SetStateAction<number>) => setImageIndex(next)
+    beforeChange: (current: any, next: SetStateAction<number>) =>
+      setImageIndex(next),
   };
 
   var settings = {
@@ -194,8 +212,8 @@ const Home: NextPage = () => {
     responsive: [
       { breakpoint: 550, settings: { slidesToShow: 1 } },
       { breakpoint: 768, settings: { slidesToShow: 2 } },
-      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } }
-    ]
+      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } },
+    ],
   };
   var settings3 = {
     speed: 500,
@@ -208,8 +226,8 @@ const Home: NextPage = () => {
       { breakpoint: 476, settings: { slidesToShow: 2 } },
       { breakpoint: 550, settings: { slidesToShow: 2 } },
       { breakpoint: 768, settings: { slidesToShow: 2 } },
-      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } }
-    ]
+      { breakpoint: 1200, settings: { slidesToShow: 3, slidesToScroll: 2 } },
+    ],
   };
 
   const handleSearchCatalog = async () => {
@@ -254,7 +272,7 @@ const Home: NextPage = () => {
   };
 
   if (isPortal) {
-    return <LogIn />
+    return <LogIn />;
   }
 
   return (
@@ -285,20 +303,27 @@ const Home: NextPage = () => {
         />
       </Head>
 
-      <section className={`heroSection ${isSyncHit && 'syncHits'}`}>
+      <section className={`heroSection ${isSyncHit && "syncHits"}`}>
         <div className="heroContent">
           <div className="fixed-container">
-            <h1>{isSyncHit ? 'High-Quality Music and Sound Effects for Creators' : 'Your Story. Their Sound. A Perfect Match.'} </h1>
+            <h1>
+              {isSyncHit
+                ? "High-Quality Music and Sound Effects for Creators"
+                : "Your Story. Their Sound. A Perfect Match."}{" "}
+            </h1>
             <p>
-              {isSyncHit ?
-                "Every creator deserves a sound that fits their vision. SyncHits delivers a curated collection of music and sound effects designed to elevate your content—whether you’re making videos, podcasts, ads, or social media. Enjoy fast, focused music licensing made for creators like you."
-                :
-                "Every creator deserves a soundtrack that amplifies their vision. At Audiosocket, we connect creators with world-class artists and bands to deliver powerful music that leaves a lasting impression. Your musical journey awaits."
-
-              }
+              {isSyncHit
+                ? "Every creator deserves a sound that fits their vision. SyncHits delivers a curated collection of music and sound effects designed to elevate your content—whether you’re making videos, podcasts, ads, or social media. Enjoy fast, focused music licensing made for creators like you."
+                : "Every creator deserves a soundtrack that amplifies their vision. At Audiosocket, we connect creators with world-class artists and bands to deliver powerful music that leaves a lasting impression. Your musical journey awaits."}
             </p>
             <div>
-              <LinkSearch placeholder={(isSyncHit ? "Enter a keyword to seach..." : "Enter a keyword, YouTube link, or Spotify song link…")} />
+              <LinkSearch
+                placeholder={
+                  isSyncHit
+                    ? "Enter a keyword to seach..."
+                    : "Enter a keyword, YouTube link, or Spotify song link…"
+                }
+              />
             </div>
           </div>
         </div>
@@ -320,17 +345,17 @@ const Home: NextPage = () => {
             <div className="moodContent">
               <div className="moodText">
                 <h2>Curated Playlists</h2>4
-                {
-                  isSyncHit ?
-                    <p>
-                      Explore our most popular playlists to find ready-to-use tracks for every mood, moment, and media type.
-                    </p>
-                    :
-                    <p>
-                      Browse our most popular playlists to discover exclusive tracks for any vibe.
-                    </p>
-                }
-
+                {isSyncHit ? (
+                  <p>
+                    Explore our most popular playlists to find ready-to-use
+                    tracks for every mood, moment, and media type.
+                  </p>
+                ) : (
+                  <p>
+                    Browse our most popular playlists to discover exclusive
+                    tracks for any vibe.
+                  </p>
+                )}
               </div>
               <div className="moodFilters hideOntablet">
                 {/* <Link legacyBehavior href="/playlist/creatorKits">
@@ -367,7 +392,7 @@ const Home: NextPage = () => {
                             `/playlists/list/${event.target.value}`,
                             undefined,
                             {
-                              shallow: true
+                              shallow: true,
                             }
                           );
                         }
@@ -437,7 +462,7 @@ const Home: NextPage = () => {
               ref={carouselRef}
               onPrevStart={onPrevStart}
               onNextStart={onNextStart}
-            // disableArrowsOnEnd={false}
+              // disableArrowsOnEnd={false}
             >
               {filter(playlists, (playlist) => {
                 return playlist.showOnHomePage;
@@ -483,19 +508,30 @@ const Home: NextPage = () => {
           <div className="row">
             <div className="col-md-12 col-lg-6 col-one">
               <div className="textContent">
-                <h1> {isSyncHit ? 'On-Trend Sounds, Zero Hassle.' : 'Viral sounds, at the ready.'}</h1>
+                <h1>
+                  {" "}
+                  {isSyncHit
+                    ? "On-Trend Sounds, Zero Hassle."
+                    : "Viral sounds, at the ready."}
+                </h1>
                 <span></span>
-                {isSyncHit ? <p>
-                  Our artists have millions of streams across TikTok, Spotify, and YouTube.
-                  The SyncHits catalog is packed with catchy hooks, emotional builds, and viral energy—no generic stock music here.
-                  Everything is cleared, curated, and creator-ready.
-                </p> :
+                {isSyncHit ? (
                   <p>
-                    Our artists boast millions of streams across TikTok, Spotify, and YouTube, capturing the pulse of today&#39;s trends.
-                    This isn&#39;t stock music—our catalog is an emotive mix of expertly-curated songs that span
-                    250 genres designed to elevate your creative vision.
+                    Our artists have millions of streams across TikTok, Spotify,
+                    and YouTube. The SyncHits catalog is packed with catchy
+                    hooks, emotional builds, and viral energy—no generic stock
+                    music here. Everything is cleared, curated, and
+                    creator-ready.
                   </p>
-                }
+                ) : (
+                  <p>
+                    Our artists boast millions of streams across TikTok,
+                    Spotify, and YouTube, capturing the pulse of today&#39;s
+                    trends. This isn&#39;t stock music—our catalog is an emotive
+                    mix of expertly-curated songs that span 250 genres designed
+                    to elevate your creative vision.
+                  </p>
+                )}
 
                 <Link
                   href="/playlist/all/64e644b7bc4be85e8b483f8f"
@@ -528,22 +564,28 @@ const Home: NextPage = () => {
             <div className="col-lg-6 p-0">
               <div className="textContent">
                 {/* <Image src={fire} alt="fire" className="imgFire" /> */}
-                <h1> {isSyncHit ? 'Creators First. Always.' : 'Artists are the heartbeat of Audiosocket.'}</h1>
+                <h1>
+                  {" "}
+                  {isSyncHit
+                    ? "Creators First. Always."
+                    : "Artists are the heartbeat of Audiosocket."}
+                </h1>
                 <span className="blueBar"></span>
-                {isSyncHit ? <p>
-                  SyncHits was made for today’s creators—YouTubers, podcasters, streamers, and storytellers who need music that connects.
-                  Your content deserves more than background noise. It deserves sound that enhances, elevates, and inspires.
-                </p> :
+                {isSyncHit ? (
+                  <p>
+                    SyncHits was made for today’s creators—YouTubers,
+                    podcasters, streamers, and storytellers who need music that
+                    connects. Your content deserves more than background noise.
+                    It deserves sound that enhances, elevates, and inspires.
+                  </p>
+                ) : (
                   <p>
                     Every strum, beat, rhyme, and melody is our lifeblood,
-                    igniting creativity and connection. Join us in celebrating and
-                    supporting the diverse voices behind the sounds.
+                    igniting creativity and connection. Join us in celebrating
+                    and supporting the diverse voices behind the sounds.
                   </p>
-                }
-                <Link
-                  href='/search'
-                  className="btn"
-                >
+                )}
+                <Link href="/search" className="btn">
                   Start Your Search
                 </Link>
               </div>
@@ -551,7 +593,7 @@ const Home: NextPage = () => {
           </div>
         </div>
       </section>
-      {!store?.internal &&
+      {!store?.internal && (
         <>
           <section className="howToUse">
             <div className="fixed-container">
@@ -646,7 +688,10 @@ const Home: NextPage = () => {
                         <div className="videoContainer" onClick={togglePlay}>
                           <span></span>
                           <video poster="./searchFilters.png" controls>
-                            <source src="./searchFilters.mp4" type="video/mp4" />
+                            <source
+                              src="./searchFilters.mp4"
+                              type="video/mp4"
+                            />
                           </video>
                         </div>
                         <div
@@ -661,9 +706,9 @@ const Home: NextPage = () => {
                       <div className="outOfScenario">
                         <h5>Try out this scenario.</h5>
                         <p>
-                          You’re looking for an electronic track with male vocals
-                          for your video. Something that fans of David Guetta would
-                          love.
+                          You’re looking for an electronic track with male
+                          vocals for your video. Something that fans of David
+                          Guetta would love.
                         </p>
                       </div>
                       <div className="stepsWrapper">
@@ -788,7 +833,10 @@ const Home: NextPage = () => {
                           </p>
                         </div>
                         <div className="stepContent">
-                          <div className="roundedForm" style={{ minWidth: 300 }}>
+                          <div
+                            className="roundedForm"
+                            style={{ minWidth: 300 }}
+                          >
                             <LinkSearch
                               placeholder="David Guetta"
                               filtersAndKeyswords={true}
@@ -882,7 +930,8 @@ const Home: NextPage = () => {
                       {/* &amp; Creator Kits. */}
                       <h3>Curated Playlists </h3>
                       <p>
-                        Find inspiration using our professionally curated playlists.
+                        Find inspiration using our professionally curated
+                        playlists.
                       </p>
                     </div>
                   </div>
@@ -901,9 +950,9 @@ const Home: NextPage = () => {
                       <div className="outOfScenario">
                         <h5>Curated Playlists</h5>
                         <p>
-                          Use our curated playlists to find the perfect track for
-                          your project. Playlists are created by genre/mood or by
-                          the type of project you’re working on.
+                          Use our curated playlists to find the perfect track
+                          for your project. Playlists are created by genre/mood
+                          or by the type of project you’re working on.
                         </p>
                         <div
                           className="catalogBtn-block text-center mt-5"
@@ -1050,9 +1099,10 @@ const Home: NextPage = () => {
                       <div className="outOfScenario">
                         <h5>Upload a reference track</h5>
                         <p>
-                          If you have a track that sounds about right but isn&#39;t
-                          available for your needs, we can find similar songs for
-                          you to license based on your reference track.
+                          If you have a track that sounds about right but
+                          isn&#39;t available for your needs, we can find
+                          similar songs for you to license based on your
+                          reference track.
                         </p>
                         {/* <div
                       className="text-center"
@@ -1067,7 +1117,10 @@ const Home: NextPage = () => {
                 </div>
 
                 <div className="tabs">
-                  <div className="tab rounded-bottom-left" onClick={toggleClass}>
+                  <div
+                    className="tab rounded-bottom-left"
+                    onClick={toggleClass}
+                  >
                     <div className="tabImg">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -1193,14 +1246,20 @@ const Home: NextPage = () => {
                       <div className="outOfScenario">
                         <h5>Link a reference track</h5>
                         <p>
-                          Found a track you love but don&apos;t have a license to
-                          use it? Paste the YouTube URL or Spotify Song Link into
-                          the Search Bar to find songs that are similar.
+                          Found a track you love but don&apos;t have a license
+                          to use it? Paste the YouTube URL or Spotify Song Link
+                          into the Search Bar to find songs that are similar.
                         </p>
                         <a href="" className="tryOut">
                           Try it Out
                         </a>
-                        <LinkSearch placeholder={(isSyncHit ? "Enter a keyword to seach..." : "Enter a keyword, YouTube link, or Spotify song link…")} />
+                        <LinkSearch
+                          placeholder={
+                            isSyncHit
+                              ? "Enter a keyword to seach..."
+                              : "Enter a keyword, YouTube link, or Spotify song link…"
+                          }
+                        />
                       </div>
                     </div>
                   </div>
@@ -1229,7 +1288,9 @@ const Home: NextPage = () => {
               <Slider {...settings2}>
                 {images.map((img: StaticImageData, idx) => (
                   <div
-                    className={idx === imageIndex ? "slide activeSlide" : "slide"}
+                    className={
+                      idx === imageIndex ? "slide activeSlide" : "slide"
+                    }
                     key={idx}
                   >
                     <div className="slickSlides">
@@ -1241,9 +1302,7 @@ const Home: NextPage = () => {
             </div>
           </section>
         </>
-      }
-
-
+      )}
     </>
   );
 };

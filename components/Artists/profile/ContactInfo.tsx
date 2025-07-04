@@ -3,53 +3,107 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   getCountries,
   getStateByCountryCode,
-  regex
+  regex,
 } from "../../../utils/helpers";
 import { updateArtistProfile } from "../../../store/services/auth";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { RootState } from "../../../store";
+import { AppDispatch, RootState } from "../../../store";
+import {
+  existingProfile,
+  updateProfile,
+} from "../../../store/services/profile";
+import { toast } from "react-toastify";
 
 const ContactInfo = ({ activeTab }) => {
   const [selectedCountryCode, setSelectedCountryCode] = useState("");
 
-  const { user, loading, collaborator } = useSelector((state: RootState) => {
-    return state.auth;
-  });
-  const dispatch = useDispatch();
+  // const { user, loading, collaborator } = useSelector((state: RootState) => {
+  //   return state.auth;
+  // });
+  const dispatch = useDispatch<AppDispatch>();
+
   const router = useRouter();
+
+  const { query } = useRouter();
+  const profile_id = query.id;
+  console.log("getting id in contact info", profile_id);
+
   const [form] = Form.useForm();
 
   useEffect(() => {
-    if (user) {
+    if (profile_id) {
+      //@ts-ignore
+      dispatch(existingProfile(profile_id));
+    }
+  }, [profile_id]);
+
+  const currentProfileData = useSelector((state: RootState) => {
+    return state.profile.current;
+  });
+  //  for prefilled data
+  useEffect(() => {
+    if (profile_id) {
       form.setFieldsValue({
-        name: user.firstName + " " + user.lastName,
-        email: user.email,
-        address: user.address,
-        country: user.country,
-        state: user.state,
-        postal: user.postal,
-        phone: user.phone,
-        city: user.city
+        // name: currentProfileData?.firstName + " " + currentProfileData?.lastName,
+        email: currentProfileData?.email,
+        address: currentProfileData?.address,
+        countryContact: currentProfileData?.countryContact,
+        state: currentProfileData?.state,
+        postalCode: currentProfileData?.postalCode,
+        phone: currentProfileData?.phone,
+        city: currentProfileData?.city,
       });
-      if (user.country) {
-        const found = countries.find((c) => c.value === user.country);
+      if (currentProfileData?.countryContact) {
+        const found = countries.find(
+          (c) => c.value === currentProfileData.countryContact
+        );
         setSelectedCountryCode(found?.code as string);
       }
     }
-  }, [user, activeTab]);
+  }, [currentProfileData, activeTab]);
+
+  // getting profile response id
+  const current_id = useSelector((state: RootState) => {
+    return state.profile.current?._id;
+  });
+  console.log("current id in contact", current_id);
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
-      const input = {
-        user: values,
-        artistStep: 2,
-      };
-      //@ts-ignore
-      dispatch(updateArtistProfile(input)).then();
+      const { artistName, ...updateData } = values; //Remove artistName
+
+      const id = profile_id || current_id;
+      if (!id) {
+        toast.error("Profile ID is missing!");
+        return;
+      }
+
+      dispatch(updateProfile({ id, data: updateData }))
+        .unwrap()
+        .then(() => {
+          toast.success("Profile updated successfully");
+          router.push("/artists/partner");
+        })
+        .catch((err: any) => {
+          toast.error("Profile update failed");
+          console.error("Update error:", err);
+        });
     });
   };
+
+  // const handleOnFinish = () => {
+  //   form.validateFields().then((values) => {
+  //     const input = {
+  //       ...values,
+  //     };
+  //     //@ts-ignore
+  //     // dispatch(updateArtistProfile(input));
+  //     dispatch(updateProfile({ id: current_id, data: input }));
+  //     dispatch(setActiveTab(ProfileTabs.Contact)); // 👈 go to Social Info tab
+  //   });
+  // };
 
   const countries = useMemo(() => getCountries(), []);
   const states = useMemo(
@@ -61,14 +115,14 @@ const ContactInfo = ({ activeTab }) => {
     const found = countries.find((c) => c.value === country);
     form.setFieldValue("state", "");
     form.setFieldValue("city", "");
-    form.setFieldValue("postal", "");
+    form.setFieldValue("postalCode", "");
     form.setFieldValue("phone", "");
     setSelectedCountryCode(found?.code as string);
   };
 
   const handleStateSelect = (state) => {
     form.setFieldValue("city", "");
-    form.setFieldValue("postal", "");
+    form.setFieldValue("postalCode", "");
   };
 
   return (
@@ -77,7 +131,7 @@ const ContactInfo = ({ activeTab }) => {
       name="artist-contact-form"
       layout="vertical"
       className="profile-form-vertical"
-      disabled={collaborator ? !collaborator?.invite?.canModify : false}
+      // disabled={collaborator ? !collaborator?.invite?.canModify : false}
     >
       <Row gutter={12}>
         <Col xs={24} sm={12}>
@@ -86,8 +140,8 @@ const ContactInfo = ({ activeTab }) => {
             rules={[
               {
                 required: true,
-                message: "Address is required"
-              }
+                message: "Address is required",
+              },
             ]}
             label={`Address`}
             hasFeedback
@@ -95,15 +149,37 @@ const ContactInfo = ({ activeTab }) => {
             <Input placeholder={`Address`} />
           </Form.Item>
         </Col>
+
         <Col xs={24} sm={12}>
           <Form.Item
-            name="country"
+            label="Email"
+            name="email"
+            rules={[
+              {
+                required: true,
+                message: "Email is required",
+              },
+              {
+                type: "email",
+                message: "The input is not a valid email!",
+              },
+            ]}
+            hasFeedback
+          >
+            <Input placeholder="Email" />
+          </Form.Item>
+        </Col>
+      </Row>
+      <Row gutter={12}>
+        <Col xs={24} sm={12}>
+          <Form.Item
+            name="countryContact"
             label="Country"
             rules={[
               {
                 required: true,
-                message: "Country is required"
-              }
+                message: "Country is required",
+              },
             ]}
             hasFeedback
           >
@@ -112,6 +188,12 @@ const ContactInfo = ({ activeTab }) => {
               onSelect={(v) => handleCountrySelect(v)}
               options={countries}
             />
+          </Form.Item>
+        </Col>
+
+        <Col xs={24} sm={12}>
+          <Form.Item name="city" label="City">
+            <Input placeholder={`City`} />
           </Form.Item>
         </Col>
       </Row>
@@ -123,8 +205,8 @@ const ContactInfo = ({ activeTab }) => {
             rules={[
               {
                 required: true,
-                message: "State is required"
-              }
+                message: "State is required",
+              },
             ]}
             hasFeedback
           >
@@ -135,21 +217,15 @@ const ContactInfo = ({ activeTab }) => {
             />
           </Form.Item>
         </Col>
-        <Col xs={24} sm={12}>
-          <Form.Item name="city" label="City">
-            <Input placeholder={`City`} />
-          </Form.Item>
-        </Col>
-      </Row>
-      <Row gutter={12}>
+
         <Col xs={24} sm={12}>
           <Form.Item
-            name="postal"
+            name="postalCode"
             rules={[
               {
                 required: true,
-                message: "Postal code is required"
-              }
+                message: "Postal code is required",
+              },
             ]}
             label={`Postal code`}
             hasFeedback
@@ -163,8 +239,8 @@ const ContactInfo = ({ activeTab }) => {
             rules={[
               {
                 required: true,
-                message: "Phone number is required"
-              }
+                message: "Phone number is required",
+              },
             ]}
             label={`Phone`}
             hasFeedback
@@ -177,9 +253,9 @@ const ContactInfo = ({ activeTab }) => {
         <Button
           type="primary"
           onClick={handleOnFinish}
-          disabled={
-            loading || (collaborator ? !collaborator?.invite?.canModify : false)
-          }
+          // disabled={
+          //   loading || (collaborator ? !collaborator?.invite?.canModify : false)
+          // }
         >
           Save
         </Button>
