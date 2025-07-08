@@ -62,8 +62,8 @@ const AddToCart = ({ track }: { track: ITrack }) => {
       );
       return true;
     }
-    // && !(user.stripeSubscriptionStatus === 'active')
-    if (store?.primary && user && user.canDownload) {
+    // store?.primary && && !(user.stripeSubscriptionStatus === 'active')
+    if (user && user.canDownload) {
       dispatch(setCurrentTrack(track));
       dispatch(setDrawerStatus(true));
       return true;
