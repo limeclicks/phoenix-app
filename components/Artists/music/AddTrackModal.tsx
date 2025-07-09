@@ -26,14 +26,14 @@ import UploadImage from "../../General/UploadImage";
 import * as mm from "music-metadata-browser";
 import { fetchAlbumTrack } from "../../../store/services/track";
 import { setLoadStatus } from "../../../store/tracksSlice";
-import { getProfile } from "../../../store/services/profile";
+// import { getProfile } from "../../../store/services/profile";
 
 const AddTrackModal = ({ albumId, showUploader = true }) => {
   const [defaultTrack, setDefaultTrack] = useState<Array<UploadFile>>();
   const [uploadingInProgress, setUploadingInProgress] = useState(false);
   const [publishers, setPublishers] = useState([]);
   const [collaborators, setCollaborators] = useState([]);
-  const [selectedProfiles, setSelectedProfiles] = useState([]);
+  // const [selectedProfiles, setSelectedProfiles] = useState([]);
   const { user } = useSelector((state: RootState) => state.auth);
   const { cover, updateId, showAddTrackModal, loading, track, trackList } =
     useSelector((state: RootState) => state.artist);
@@ -164,25 +164,25 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
     [user?.collaborators]
   );
 
-  const profile = useSelector((state: RootState) => state.profile);
+  // const profile = useSelector((state: RootState) => state.profile);
 
-  useEffect(() => {
-    dispatch(getProfile());
-  }, [dispatch]);
+  // useEffect(() => {
+  //   dispatch(getProfile());
+  // }, [dispatch]);
 
-  // Handler for profile change
-  const handleProfileChange = (value) => {
-    setSelectedProfiles(value); // Store the selected profile ids
-    console.log("Selected profiles: ", value); // You can use this value to do something else
-  };
+  // // Handler for profile change
+  // const handleProfileChange = (value) => {
+  //   setSelectedProfiles(value); // Store the selected profile ids
+  //   console.log("Selected profiles: ", value); // You can use this value to do something else
+  // };
 
-  // Function to map profiles into Select options
-  const generateProfileOptions = (profiles: any[]) => {
-    return profiles?.map((profileItem) => ({
-      label: profileItem.artistName, // Label as artist name
-      value: profileItem._id, // Value as profile ID
-    }));
-  };
+  // // Function to map profiles into Select options
+  // const generateProfileOptions = (profiles: any[]) => {
+  //   return profiles?.map((profileItem) => ({
+  //     label: profileItem.artistName, // Label as artist name
+  //     value: profileItem._id, // Value as profile ID
+  //   }));
+  // };
 
   const publisherOptions = useMemo(
     () =>
@@ -364,7 +364,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
         </Form.Item>
 
         {/* Profile Selection */}
-        <Form.Item
+        {/* <Form.Item
           name="Profiles"
           label="Select Profile's "
           rules={[
@@ -379,7 +379,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
             options={generateProfileOptions(profile.profiles)} // Generate the options dynamically
             onChange={handleProfileChange} // If you want to handle the profile change
           />
-        </Form.Item>
+        </Form.Item> */}
 
         {/* Dynamically Generated Collaborator Percentage Inputs */}
         {collaborators.map((id) => (

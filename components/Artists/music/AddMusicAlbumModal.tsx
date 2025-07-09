@@ -8,10 +8,11 @@ import {
   UploadFile,
   Radio,
   Popover,
+  Select,
 } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { setShowAddMusicModal, setUpdateId } from "../../../store/artistSlice";
-import { RootState } from "../../../store";
+import { AppDispatch, RootState } from "../../../store";
 import UploadImage from "../../General/UploadImage";
 import {
   addMusicAlbum,
@@ -21,14 +22,18 @@ import {
 import { uniqueId } from "lodash";
 import dayjs from "dayjs";
 import { FaInfoCircle } from "react-icons/fa";
+import { getProfile } from "../../../store/services/profile";
 
 const AddMusicAlbumModal = () => {
   const [defaultArtwork, setDefaultArtwork] = useState<Array<UploadFile>>();
   const [activePopover, setActivePopover] = useState<string | null>(null);
+  const [selectedProfiles, setSelectedProfiles] = useState([]);
   const { user } = useSelector((state: RootState) => state.auth);
   const { cover, updateId, showAddMusicModal, loading, resetFormTrigger } =
     useSelector((state: RootState) => state.artist);
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
+
   const [form] = Form.useForm();
 
   // Clear active popover when modal is hidden.
@@ -129,6 +134,26 @@ const AddMusicAlbumModal = () => {
   const [radioSelections, setRadioSelections] = useState<{
     [key: string]: string;
   }>({});
+
+  const profile = useSelector((state: RootState) => state.profile);
+
+  useEffect(() => {
+    dispatch(getProfile());
+  }, [dispatch]);
+
+  // Handler for profile change
+  const handleProfileChange = (value) => {
+    setSelectedProfiles(value); // Store the selected profile ids
+    console.log("Selected profiles: ", value); // You can use this value to do something else
+  };
+
+  // Function to map profiles into Select options
+  const generateProfileOptions = (profiles: any[]) => {
+    return profiles?.map((profileItem) => ({
+      label: profileItem.artistName, // Label as artist name
+      value: profileItem._id, // Value as profile ID
+    }));
+  };
 
   const renderQuestion = (
     fieldName: string,
@@ -280,6 +305,24 @@ const AddMusicAlbumModal = () => {
           hasFeedback
         >
           <Input placeholder="Album Name" />
+        </Form.Item>
+
+        {/* Profile Selection */}
+        <Form.Item
+          name="Profiles"
+          label="Select Profile's "
+          rules={[
+            {
+              required: true,
+              message: "Please select at least one profile!",
+            },
+          ]}
+        >
+          <Select
+            mode="multiple"
+            options={generateProfileOptions(profile.profiles)} // Generate the options dynamically
+            onChange={handleProfileChange} // If you want to handle the profile change
+          />
         </Form.Item>
 
         <Form.Item
