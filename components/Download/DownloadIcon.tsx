@@ -31,8 +31,8 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
       );
       return true;
     }
-
-    if (store?.primary && user && user.canDownload && !(user.stripeSubscriptionStatus === 'active')) {
+    // store?.primary && !(user.stripeSubscriptionStatus === 'active')
+    if (user && !user.canDownload) {
       dispatch(setCurrentTrack(track));
       dispatch(setDrawerStatus(true));
       return true;
