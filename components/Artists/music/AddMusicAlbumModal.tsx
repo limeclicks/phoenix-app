@@ -228,10 +228,10 @@ const AddMusicAlbumModal = () => {
                 style={
                   radioSelections[fieldName] === "yes"
                     ? {
-                        backgroundColor: "red",
-                        color: "white",
-                        borderColor: "red",
-                      }
+                      backgroundColor: "red",
+                      color: "white",
+                      borderColor: "red",
+                    }
                     : {}
                 }
               >
@@ -242,10 +242,10 @@ const AddMusicAlbumModal = () => {
                 style={
                   radioSelections[fieldName] === "no"
                     ? {
-                        backgroundColor: "#c1d72d",
-                        color: "black",
-                        borderColor: "#c1d72d",
-                      }
+                      backgroundColor: "#c1d72d",
+                      color: "black",
+                      borderColor: "#c1d72d",
+                    }
                     : {}
                 }
               >
@@ -309,8 +309,8 @@ const AddMusicAlbumModal = () => {
 
         {/* Profile Selection */}
         <Form.Item
-          name="Profiles"
-          label="Select Profile's "
+          name="profileId"
+          label="Select Profile's"
           rules={[
             {
               required: true,
@@ -319,7 +319,6 @@ const AddMusicAlbumModal = () => {
           ]}
         >
           <Select
-            mode="multiple"
             options={generateProfileOptions(profile.profiles)} // Generate the options dynamically
             onChange={handleProfileChange} // If you want to handle the profile change
           />
@@ -337,7 +336,8 @@ const AddMusicAlbumModal = () => {
         <Form.Item
           label="Artwork"
           name="cover"
-          help="You can add the album artwork later. Minimum required size for artwork is 350px x 350px and required shape is square."
+          rules={[{ required: true, message: "Cover is required" }]}
+          help="You can add the album artwork later. Minimum required size for artwork is 3000px x 3000px and required shape is square."
           hasFeedback
         >
           <UploadImage
