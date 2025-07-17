@@ -48,9 +48,9 @@ const initialState = {
 } as IDownloads
 
 const downloadSlice = createSlice({
-	name: 'download',
-	initialState,
-	reducers: {
+  name: 'download',
+  initialState,
+  reducers: {
     setLoadingStatus(state, action: PayloadAction<boolean>) {
       state.loading = action.payload
     },
@@ -64,7 +64,7 @@ const downloadSlice = createSlice({
       state.fileType = action.payload
     },
     cleanStatus(state) {
-      state.popup =  false
+      state.popup = false
       state.fileType = ''
       state.downloadable = ''
       state.loading = false
@@ -75,7 +75,10 @@ const downloadSlice = createSlice({
     },
     setLicenseTrackPopUp(state, action: PayloadAction<boolean>) {
       state.licenseTrackPopUp = action.payload
-    }, 
+    },
+    setCurrentPage(state, action: PayloadAction<number>) {
+      state.currentPage = action.payload
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(fetchAllDownloads.fulfilled, (state, action: PayloadAction<any>) => {
@@ -92,12 +95,12 @@ const downloadSlice = createSlice({
       state.loading = false
     });
     builder.addCase(removeDownload.fulfilled, (state, action: PayloadAction<any>) => {
-      const index = findIndex( state.downloads, (download) => { return download._id === action.payload._id } )
+      const index = findIndex(state.downloads, (download) => { return download._id === action.payload._id })
       state.downloads.splice(index, 1)
     });
-    builder.addCase(bulkDownload.fulfilled, (state, action: PayloadAction<any>) => {});
+    builder.addCase(bulkDownload.fulfilled, (state, action: PayloadAction<any>) => { });
   },
 })
 
-export const { setLoadingStatus, setPopupStatus, setTrack, setFileType, cleanStatus, setLicenseTrack, setLicenseTrackPopUp } = downloadSlice.actions
+export const { setLoadingStatus, setPopupStatus, setTrack, setFileType, cleanStatus, setLicenseTrack, setLicenseTrackPopUp, setCurrentPage } = downloadSlice.actions
 export default downloadSlice.reducer

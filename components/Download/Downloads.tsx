@@ -10,7 +10,7 @@ import {
 import { FaTrashAlt } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import { setLoadingStatus } from "../../store/downloadSlice";
+import { setCurrentPage, setLoadingStatus } from "../../store/downloadSlice";
 import { InfinitySpin } from "react-loader-spinner";
 import { cloneDeep, find } from "lodash";
 import moment from "moment";
@@ -22,7 +22,7 @@ import {
 } from "../../store/downloadSlice";
 import LicenseTrack from "./LicenseTrack";
 
-const Downloads = ({}) => {
+const Downloads = ({ }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => state.auth);
   const licenses = useSelector((state: RootState) => state.licenses);
@@ -53,6 +53,7 @@ const Downloads = ({}) => {
   const handlePageClick = (event: { selected: number }) => {
     if (!loading) {
       dispatch(setLoadingStatus(true));
+      dispatch(setCurrentPage(event.selected + 1));
       dispatch(
         fetchAllDownloads({
           page: event.selected + 1,
@@ -82,7 +83,6 @@ const Downloads = ({}) => {
   return (
     <>
       <h2>Downloads</h2>
-
       {loading && (
         <Row gutter={12}>
           <Col lg={6} md={8} sm={12} xs={24}>
@@ -201,6 +201,7 @@ const Downloads = ({}) => {
                 onPageChange={handlePageClick}
                 containerClassName={"pagination"}
                 activeClassName={"active"}
+                forcePage={currentPage - 1}
               />
             )}
           </div>
