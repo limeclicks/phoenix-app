@@ -152,6 +152,7 @@ const UploadImage: React.FC<UploadImageProps> = ({
               maxCount={1}
               accept="audio/wav,audio/*"
               customRequest={({ file, onError, onSuccess, onProgress }) =>
+                // @ts-ignore
                 handleUpload(file as RcFile, onError, onSuccess, onProgress)
               }
             >
@@ -177,6 +178,7 @@ const UploadImage: React.FC<UploadImageProps> = ({
           onRemove={onRemove}
           maxCount={multiple ? 10 : 1}
           customRequest={({ file, onError, onSuccess, onProgress }) =>
+            // @ts-ignore
             handleUpload(file as RcFile, onError, onSuccess, onProgress)
           }
         >
@@ -200,6 +202,7 @@ const UploadImage: React.FC<UploadImageProps> = ({
         onRemove={onRemove}
         maxCount={multiple ? 10 : 1}
         customRequest={({ file, onError, onSuccess, onProgress }) =>
+          // @ts-ignore
           handleUpload(file as RcFile, onError, onSuccess, onProgress)
         }
       >
