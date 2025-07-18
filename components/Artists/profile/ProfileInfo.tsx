@@ -350,6 +350,7 @@ const ProfileInfo = ({ activeTab }) => {
             <Form.Item
               label="Profile Image"
               name={"profileImage"}
+              extra="Minimum required size: 3000px × 3000px, square format."
               className="mt-4"
               rules={[
                 {
@@ -364,6 +365,8 @@ const ProfileInfo = ({ activeTab }) => {
                 handleUpload={uploadProfile}
                 initialValue={defaultProfileImage}
                 onRemove={removeAvatar}
+                minWidth={3000}
+                minHeight={3000}
               />
             </Form.Item>
           </Col>
@@ -371,6 +374,7 @@ const ProfileInfo = ({ activeTab }) => {
             <Form.Item
               label="Banner Image"
               name={"bannerImage"}
+              extra="Minimum required size: 1440px × 448px."
               className="mt-4"
               rules={[
                 {
