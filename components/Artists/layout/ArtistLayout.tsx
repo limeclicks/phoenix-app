@@ -56,8 +56,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
   };
 
   useEffect(() => {
-
-    if (user && (user.status !== "accepted")) {
+    if (user && user.status !== "accepted") {
       dispatch(
         setNotification({
           message: "Please accept agreement!",
@@ -71,7 +70,8 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
 
     if (
       user?.status === "accepted" &&
-      (router.route === "/artists/partner" || router.route === "/artists/music") &&
+      (router.route === "/artists/partner" ||
+        router.route === "/artists/music") &&
       !profiler.loading &&
       profiler.profiles.length === 0
     ) {
@@ -85,7 +85,6 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
       router.push("/artists/profiles");
       return;
     }
-
   }, [user, profiler.loading]);
 
   const items = [
