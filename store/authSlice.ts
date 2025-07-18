@@ -121,6 +121,7 @@ interface IUser {
   publisherIPI?: string;
   appSumoSubStatus?: boolean;
   appSumoSubTier?: number;
+  vendorId?: string;
 }
 
 interface IAuth {
