@@ -9,18 +9,19 @@ import { Row, Col, Radio } from "antd";
 import Link from "next/link";
 import Image from "next/image";
 import logo from "../../images/staticThumb.png";
+import ArtistProfileUploader from "./ArtistProfileUploader";
 
 const EditProfile = () => {
   const router = useRouter();
 
-  const handleRouteChange = (key: string) => {
-    const selectedItemPath = ProfileItems.find(
-      (item) => item.key === key
-    )?.path;
-    if (selectedItemPath) {
-      router.push(`/artists/${selectedItemPath}`);
-    }
-  };
+  // const handleRouteChange = (key: string) => {
+  //   const selectedItemPath = ProfileItems.find(
+  //     (item) => item.key === key
+  //   )?.path;
+  //   if (selectedItemPath) {
+  //     router.push(`/artists/${selectedItemPath}`);
+  //   }
+  // };
 
   const dispatch = useDispatch<AppDispatch>();
   const profile = useSelector((state: RootState) => state.profile);
@@ -36,32 +37,49 @@ const EditProfile = () => {
 
   return (
     <>
-      <section style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
-        {ProfileItems.map((item) => {
-          return (
-            <div
-              key={item.key}
-              onClick={() => handleRouteChange(item.key)}
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "5px",
-                height: "100px",
-                width: "100px",
-                borderRadius: "50px",
-                border: "1px solid black",
-                borderStyle: "dashed",
-                boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
-                cursor: "pointer",
-              }}
-            >
-              {item.icon}
-              {item.label}
-            </div>
-          );
-        })}
+      <section
+        style={{
+          display: "flex",
+          gap: "10px",
+          marginTop: "20px",
+          // margin: "0px auto",
+          backgroundColor: "re",
+          justifyContent: "end",
+        }}
+      >
+        <Link
+          href={"/artists/profile"}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "5px",
+            height: "50px",
+            width: "150px",
+            borderRadius: "5px",
+            border: "1px solid black",
+            borderStyle: "dashed",
+            boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
+            cursor: "pointer",
+            fontSize: "18px",
+            background: "#c1d72e",
+            color: "#1a1c1d",
+          }}
+        >
+          <span>
+            <UserAddOutlined />
+          </span>
+          <span
+          // style={{
+          //   fontSize: "18px",
+          // }}
+          >
+            Add Profile
+          </span>
+        </Link>
       </section>
+
+      {profile.profiles.length === 0 && <ArtistProfileUploader />}
 
       <section className="pb-5 ">
         {/* <div className="generalContainer">
@@ -72,7 +90,7 @@ const EditProfile = () => {
               <Col xs={12} sm={8} lg={4} key={playlist._id}>
                 <Link
                   href={`/artists/profile/${playlist._id}`}
-                // className="tileOverlay"
+                  // className="tileOverlay"
                 >
                   <div
                     // className="moodSlide"
@@ -150,10 +168,4 @@ const ProfileItems = [
     path: "profile",
     icon: <UserAddOutlined />,
   },
-  // {
-  //   key: "2",
-  //   label: "Edit",
-  //   path: "profile/1222",
-  //   icon: <EditOutlined />,
-  // },
 ];
