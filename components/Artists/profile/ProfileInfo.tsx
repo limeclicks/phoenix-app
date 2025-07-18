@@ -251,11 +251,13 @@ const ProfileInfo = ({ activeTab }) => {
   const removeAvatar = () => {
     setDefaultProfileImage([]);
     setFieldValue("profileImage", "");
+    return true;
   };
 
   const removeBanner = () => {
     setDefaultBannerImage([]);
     setFieldValue("bannerImage", "");
+    return true;
   };
 
   return (
@@ -283,7 +285,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <Input
                 placeholder="Artist Name"
-                // disabled
+              // disabled
               />
             </Form.Item>
           </Col>
@@ -337,7 +339,7 @@ const ProfileInfo = ({ activeTab }) => {
                 allowClear
                 style={{ width: "100%" }}
                 placeholder="Please select"
-                onChange={() => {}}
+                onChange={() => { }}
                 options={options}
               />
             </Form.Item>
@@ -380,8 +382,8 @@ const ProfileInfo = ({ activeTab }) => {
               <UploadImage
                 form={form}
                 name={"bannerImage"}
-                minWidth="1440px"
-                minHeight="448px"
+                minWidth={1440}
+                minHeight={448}
                 handleUpload={uploadBanner}
                 initialValue={defaultBannerImage}
                 onRemove={removeBanner}
