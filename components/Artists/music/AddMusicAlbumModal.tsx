@@ -346,6 +346,8 @@ const AddMusicAlbumModal = () => {
             handleUpload={uploadArtwork}
             initialValue={defaultArtwork}
             description=""
+            minWidth={3000}
+            minHeight={3000}
           />
         </Form.Item>
 

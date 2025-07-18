@@ -67,12 +67,12 @@ const EditProfile = () => {
         {/* <div className="generalContainer">
         <div className="fixed-container"> */}
         <Row gutter={[24, 24]} style={{ margin: "0px auto", paddingTop: 20 }}>
-          {profile.profiles.map((playlist) => {
+          {profile?.profiles?.map((playlist) => {
             return (
               <Col xs={12} sm={8} lg={4} key={playlist._id}>
                 <Link
                   href={`/artists/profile/${playlist._id}`}
-                  // className="tileOverlay"
+                // className="tileOverlay"
                 >
                   <div
                     // className="moodSlide"

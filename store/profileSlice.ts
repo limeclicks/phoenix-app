@@ -22,7 +22,6 @@ export interface Profile {
   genre: string[];
   bio: string;
   keyFacts: string;
-
   tiktokLink: string;
   twitterLink: string;
   facebookLink: string;
@@ -53,7 +52,7 @@ interface ProfileState {
 const initialState: ProfileState = {
   profiles: [],
   pagination: { page: 1, limit: 40, total: 0 },
-  loading: false,
+  loading: true,
   items: [],
   error: null,
   current: null,
@@ -85,16 +84,6 @@ const profileSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      // get profile
-      // .addCase(
-      //   getProfile.fulfilled,
-      //   (state, action: PayloadAction<Profile[]>) => {
-      //     state.profiles = action.payload;
-      //     state.loading = false;
-      //     state.error = null;
-      //   }
-      // )
-
       .addCase(
         getProfile.fulfilled,
         (

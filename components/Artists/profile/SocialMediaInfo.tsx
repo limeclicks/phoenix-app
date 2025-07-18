@@ -12,6 +12,7 @@ import {
 import { ProfileTabs, setActiveTab } from "../../../store/artistSlice";
 import { useRouter } from "next/router";
 import { toast } from "react-toastify";
+import { isEmpty } from "lodash";
 
 const SocialMediaInfo = ({ activeTab }) => {
   const { query } = useRouter();
@@ -73,6 +74,11 @@ const SocialMediaInfo = ({ activeTab }) => {
         return;
       }
 
+      if (isEmpty(updateData)) {
+        dispatch(setActiveTab(ProfileTabs.Contact));
+        return true;
+      }
+
       dispatch(updateProfile({ id, data: updateData }))
         .unwrap()
         .then(() => {
@@ -91,7 +97,7 @@ const SocialMediaInfo = ({ activeTab }) => {
       name="artist-profile"
       layout="vertical"
       className="profile-form-vertical"
-      // disabled={collaborator ? !collaborator?.invite?.canModify : false}
+    // disabled={collaborator ? !collaborator?.invite?.canModify : false}
     >
       <Row gutter={[12, 12]}>
         <Col xs={24} sm={12}>
@@ -194,9 +200,9 @@ const SocialMediaInfo = ({ activeTab }) => {
         <Button
           type="primary"
           onClick={handleOnFinish}
-          // disabled={
-          //   loading || collaborator ? !collaborator?.invite?.canModify : false
-          // }
+        // disabled={
+        //   loading || collaborator ? !collaborator?.invite?.canModify : false
+        // }
         >
           Save
         </Button>

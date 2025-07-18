@@ -1,5 +1,5 @@
 import { InboxOutlined, PlusOutlined } from "@ant-design/icons";
-import { Modal, UploadFile, Upload, Input, Space, Spin, Button } from "antd";
+import { Modal, UploadFile, Upload, Input, Space, Button } from "antd";
 import type { UploadProps } from "antd";
 import { RcFile } from "antd/es/upload/interface";
 import React, { useEffect, useState } from "react";
@@ -15,85 +15,120 @@ const getBase64 = (file: RcFile): Promise<string> =>
     reader.onerror = (error) => reject(error);
   });
 
-const UploadImage = ({
+interface UploadImageProps {
+  multiple?: boolean;
+  handleUpload: (
+    file: RcFile,
+    onError: (error: Error) => void,
+    onSuccess: (response: any, file: RcFile) => void,
+    onProgress?: (event: { percent: number }) => void
+  ) => void;
+  form: any;
+  name: string;
+  minWidth?: number;    // now a number
+  minHeight?: number;   // now a number
+  initialValue?: UploadFile[];
+  dropbox?: boolean;
+  description?: string;
+  uploaderType?: "image" | "audio";
+  onRemove?: (file: UploadFile) => boolean | Promise<boolean>;
+}
+
+const UploadImage: React.FC<UploadImageProps> = ({
   multiple = false,
   handleUpload,
   form,
   name,
-  minWidth = "353px",
-  minHeight = "353px",
-  initialValue,
+  minWidth = 3000,
+  minHeight = 3000,
+  initialValue = [],
   dropbox = false,
-  description = '',
-  uploaderType = 'image',
-  onRemove = () => {},
+  description = "",
+  uploaderType = "image",
+  onRemove = () => true,
 }) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
   const [previewTitle, setPreviewTitle] = useState("");
-  const [fileList, setFileList] = useState<UploadFile[]>([]);
-
-  const handleCancel = () => setPreviewOpen(false);
+  const [fileList, setFileList] = useState<UploadFile[]>(initialValue);
 
   useEffect(() => {
-    if (initialValue?.length > 0 && fileList.length === 0) {
-      setFileList(initialValue)
+    if (initialValue.length > 0 && fileList.length === 0) {
+      setFileList(initialValue);
     }
-  }, [initialValue]);
+  }, [initialValue, fileList.length]);
+
+  const handleCancel = () => setPreviewOpen(false);
 
   const handlePreview = async (file: UploadFile) => {
     if (!file.url && !file.preview) {
       file.preview = await getBase64(file.originFileObj as RcFile);
     }
-
     setPreviewImage(file.url || (file.preview as string));
+    setPreviewTitle(file.name || file.url!.split("/").pop()!);
     setPreviewOpen(true);
-    setPreviewTitle(
-      file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1)
-    );
   };
 
-  const handleChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
-    setFileList(newFileList);
+  const handleChange: UploadProps["onChange"] = ({ fileList: newList }) => {
+    setFileList(newList);
   };
 
-  const beforeUpload = (file: RcFile) => {
+  const beforeUpload = (file: RcFile): Promise<RcFile> => {
+    // Clear any existing errors:
     form.setFields([{ name, errors: [] }]);
-    const isImage = file.type.includes("image/");
-    if (!isImage) {
-      form.setFields([{ name, errors: ["Invalid File!"] }]);
-    }
-    const isLt2M = file.size / 1024 / 1024 < 2;
-    if (!isLt2M) {
-      form.setFields([{ name, errors: ["Image must be smaller than 2Mb"] }]);
+
+    // 1) Must be an image
+    if (!file.type.startsWith("image/")) {
+      form.setFields([{ name, errors: ["Only image files are allowed"] }]);
+      return Promise.reject();
     }
 
-    // check for dimensions
-    var reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = (e) => {
-      const image = new Image();
-      //@ts-ignore
-      image.src = e.target.result;
+    // 2) Up to 10 MB
+    const isLt10M = file.size / 1024 / 1024 < 10;
+    if (!isLt10M) {
+      form.setFields([{ name, errors: ["Image must be smaller than 10 MB"] }]);
+      return Promise.reject();
+    }
 
-      image.onload = function () {
-        //@ts-ignore
-        const height = this.height;
-        //@ts-ignore
-        const width = this.width;
+    // 3) Must be square AND at least minWidth × minHeight
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
 
-        if (width >= minWidth && height >= minHeight) {
-          form.setFields([
-            {
+      reader.onload = () => {
+        const img = new Image();
+        img.src = reader.result as string;
+
+        img.onload = () => {
+          const { width, height } = img;
+
+          if (width !== height) {
+            form.setFields([{ name, errors: ["Image must be square"] }]);
+            return reject();
+          }
+          if (width < minWidth || height < minHeight) {
+            form.setFields([{
               name,
-              errors: ["Image size should be greater than 353px x 353px"],
-            },
-          ]);
-        }
-      };
-    };
+              errors: [`Image must be at least ${minWidth}px × ${minHeight}px`],
+            }]);
+            return reject();
+          }
 
-    return isImage && isLt2M;
+          // ✅ all checks passed
+          resolve(file);
+        };
+
+        img.onerror = () => {
+          form.setFields([{ name, errors: ["Unable to read image dimensions"] }]);
+          reject();
+        };
+      };
+
+      reader.onerror = () => {
+        form.setFields([{ name, errors: ["Unable to read file"] }]);
+        reject();
+      };
+    });
   };
 
   const uploadButton = (
@@ -103,80 +138,84 @@ const UploadImage = ({
     </div>
   );
 
+  // Audio‐only variant
   if (uploaderType === "audio") {
     return (
-      <Space className="single-audio-file" direction="vertical" style={{ width: '100%' }} >
+      <Space direction="vertical" style={{ width: "100%" }}>
         <Input
           placeholder="Upload Audio File"
-          value={fileList?.[0]?.name || ''}
+          value={fileList[0]?.name || ""}
           readOnly
-          style={{ width: '100%' }}
           addonAfter={
             <Upload
               onChange={handleChange}
               maxCount={1}
-              accept="audio/wav, audio/wave, audio/x-wav, audio/vnd.wave"
+              accept="audio/wav,audio/*"
               customRequest={({ file, onError, onSuccess, onProgress }) =>
-                handleUpload(file, onError, onSuccess, onProgress)
+                handleUpload(file as RcFile, onError, onSuccess, onProgress)
               }
             >
-              <Button style={{ paddingLeft: 0, paddingRight: 0 }} type="text">
-                  Select Music
-              </Button>
+              <Button type="text">Select Music</Button>
             </Upload>
           }
         />
-    </Space>
-    )
+      </Space>
+    );
   }
 
+  // Image variant
   return (
-    <ConditionallyRender condition={!dropbox} fallback={
-      <Dragger 
-        fileList={fileList}
-        beforeUpload={beforeUpload}
-        onPreview={handlePreview}
-        onChange={handleChange}
-        onRemove={onRemove}
-        maxCount={!multiple ? 1 : 10}
-        customRequest={({ file, onError, onSuccess, onProgress }) =>
-          handleUpload(file, onError, onSuccess, onProgress)
-        }
-      >
-        <p className="ant-upload-drag-icon">
-          <InboxOutlined />
-        </p>
-        <p className="ant-upload-text">Click or drag file to this area to upload</p>
-        <p className="ant-upload-hint">
-          {description}
-        </p>
-      </Dragger>
-    }>
+    <ConditionallyRender
+      condition={!dropbox}
+      fallback={
+        <Dragger
+          accept="image/*"
+          fileList={fileList}
+          beforeUpload={beforeUpload}
+          onPreview={handlePreview}
+          onChange={handleChange}
+          onRemove={onRemove}
+          maxCount={multiple ? 10 : 1}
+          customRequest={({ file, onError, onSuccess, onProgress }) =>
+            handleUpload(file as RcFile, onError, onSuccess, onProgress)
+          }
+        >
+          <p className="ant-upload-drag-icon">
+            <InboxOutlined />
+          </p>
+          <p className="ant-upload-text">
+            Click or drag image to this area to upload
+          </p>
+          <p className="ant-upload-hint">{description}</p>
+        </Dragger>
+      }
+    >
       <Upload
+        accept="image/*"
         listType="picture-card"
         fileList={fileList}
         beforeUpload={beforeUpload}
         onPreview={handlePreview}
         onChange={handleChange}
-        maxCount={!multiple ? 1 : 10}
-        customRequest={({ file, onError, onSuccess, onProgress }) =>
-          handleUpload(file, onError, onSuccess, onProgress)
-        }
         onRemove={onRemove}
+        maxCount={multiple ? 10 : 1}
+        customRequest={({ file, onError, onSuccess, onProgress }) =>
+          handleUpload(file as RcFile, onError, onSuccess, onProgress)
+        }
       >
-        { !multiple && fileList.length === 1 ? null : uploadButton}
+        {(!multiple && fileList.length === 1) ? null : uploadButton}
       </Upload>
-         <Modal open={previewOpen} title={previewTitle} footer={null} onCancel={handleCancel}>
-        <img alt="example" style={{ width: '100%' }} src={previewImage} />
+
+      <Modal
+        open={previewOpen}
+        title={previewTitle}
+        footer={null}
+        onCancel={handleCancel}
+      >
+        <img alt="preview" style={{ width: "100%" }} src={previewImage} />
       </Modal>
     </ConditionallyRender>
   );
-};
-
-UploadImage.defaultProps = {
-  minWidth: "353px",
-  minHeight: "353px",
-  multiple: false,
 };
 
 export default UploadImage;

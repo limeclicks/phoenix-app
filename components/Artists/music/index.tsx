@@ -1,20 +1,47 @@
 import { Button, Divider } from 'antd';
-import React from 'react';
+import React, { useEffect } from 'react';
 import AlertBox from '../../General/AlertBox';
 import PartnerStyles from '../../../styles/Parner.module.scss';
-
 import { useDispatch } from 'react-redux';
-
 import { setShowAddMusicModal } from '../../../store/artistSlice';
 import MusicTable from './MusicTable';
 import AddMusicAlbumModal from './AddMusicAlbumModal';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
+import { isEmpty } from 'lodash';
+import { setNotification } from '../../../store/notificationSlice';
+import { useRouter } from 'next/router';
 
 
 const Music = () => {
   const dispatch = useDispatch();
-  const { collaborator } = useSelector((state: RootState) => state.auth);
+  const router = useRouter();
+  const { user, collaborator, loading } = useSelector((state: RootState) => state.auth);
+
+  useEffect(() => {
+    if (user && user.collaborators) {
+
+      const hasProWriter = user.collaborators.some((collaborator: any) => {
+        return (
+          collaborator.collaborator.type === "writer" &&
+          collaborator.collaborator.pro &&
+          collaborator.collaborator.pro.trim() !== ""
+        );
+      });
+
+      if (!hasProWriter && isEmpty(user?.writerPRO)) {
+        router.push("/artists/partner");
+        dispatch(
+          setNotification({
+            message: "One Writer with PRO Required!",
+            description: "Please add one writer with PRO details.",
+            type: "error",
+          })
+        );
+      }
+
+    }
+  }, [user]);
 
   const openMusicAlbumModal = () => {
     dispatch(setShowAddMusicModal(true));
