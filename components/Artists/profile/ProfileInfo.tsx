@@ -28,6 +28,8 @@ const ProfileInfo = ({ activeTab }) => {
   const { query } = useRouter();
   const profile_id = query.id;
 
+  const router = useRouter();
+
   console.log("getting id in profile info", profile_id);
   const dispatch = useDispatch<AppDispatch>();
   const [form] = Form.useForm();
@@ -75,7 +77,8 @@ const ProfileInfo = ({ activeTab }) => {
     return state.profile.current;
   });
 
-  console.log("current profile data", currentProfileData);
+  console.log("current profile data", currentProfileData); //showing created data with id
+  console.log("current profile created id", currentProfileData?._id); //showing created data with id
 
   useEffect(() => {
     if (profile_id) {
@@ -233,19 +236,62 @@ const ProfileInfo = ({ activeTab }) => {
     onSuccess("200");
   };
 
-  const handleOnFinish = () => {
-    form.validateFields().then((values) => {
-      console.log("testing all values", values);
+  // const handleOnFinish = () => {
+  //   form.validateFields().then((values) => {
+  //     console.log("testing all values", values);
+  //     if (!profile_id) {
+  //       dispatch(create(values));
+  //       dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
+  //     } else {
+  //       // dispatch(updateArtistProfile);
+  //       const { artistName, ...updateData } = values; // <-- Remove artistName
+  //       dispatch(updateProfile({ id: profile_id, data: updateData }));
+  //       dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
+  //     }
+  //   });
+  // };
+
+  const handleOnFinish = async () => {
+    try {
+      const values = await form.validateFields();
+
       if (!profile_id) {
-        dispatch(create(values));
-        dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
+        // 1) create and wait for the result
+        const result = await dispatch(create(values)).unwrap();
+        const newId = result._id; // or result.id, depending on your API shape
+
+        // 2) replace the URL to include the new ID and jump to “Social” tab
+        router.replace(
+          {
+            pathname: `/artists/profile/[id]`,
+            // query: { id: newId, tab: ProfileTabs.Social },
+          },
+          undefined,
+          { shallow: true }
+        );
       } else {
-        // dispatch(updateArtistProfile);
-        const { artistName, ...updateData } = values; // <-- Remove artistName
-        dispatch(updateProfile({ id: profile_id, data: updateData }));
-        dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
+        // update flow
+        const { artistName, ...updateData } = values;
+        await dispatch(
+          updateProfile({ id: profile_id, data: updateData })
+        ).unwrap();
+
+        // keep the same URL but change tab
+        router.replace(
+          {
+            pathname: `/artists/profile/[id]`,
+            query: { id: profile_id, tab: ProfileTabs.Social },
+          },
+          undefined,
+          { shallow: true }
+        );
       }
-    });
+
+      // finally, set your Redux tab state
+      dispatch(setActiveTab(ProfileTabs.Social));
+    } catch (err) {
+      console.error("validation or API error", err);
+    }
   };
 
   const removeAvatar = () => {
@@ -285,7 +331,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <Input
                 placeholder="Artist Name"
-              // disabled
+                // disabled
               />
             </Form.Item>
           </Col>
@@ -339,7 +385,7 @@ const ProfileInfo = ({ activeTab }) => {
                 allowClear
                 style={{ width: "100%" }}
                 placeholder="Please select"
-                onChange={() => { }}
+                onChange={() => {}}
                 options={options}
               />
             </Form.Item>

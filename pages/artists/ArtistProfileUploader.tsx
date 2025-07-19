@@ -1,8 +1,6 @@
 import { UserAddOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import React from "react";
-import { RootState } from "../../store";
-import { useSelector } from "react-redux";
 
 const ArtistProfileUploader = () => {
   return (

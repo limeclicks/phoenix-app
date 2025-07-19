@@ -8,10 +8,10 @@ import { AppDispatch, RootState } from "../../store";
 import { Row, Col, Radio } from "antd";
 import Link from "next/link";
 import Image from "next/image";
-import logo from "../../images/staticThumb.png";
 import ArtistProfileUploader from "./ArtistProfileUploader";
 
 const EditProfile = () => {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const router = useRouter();
 
   // const handleRouteChange = (key: string) => {
@@ -81,33 +81,25 @@ const EditProfile = () => {
 
       {profile.profiles.length === 0 && <ArtistProfileUploader />}
 
-      <section className="pb-5 ">
-        {/* <div className="generalContainer">
-        <div className="fixed-container"> */}
-        <Row gutter={[24, 24]} style={{ margin: "0px auto", paddingTop: 20 }}>
+      <section className="pb-5">
+        <Row gutter={[24, 24]} style={{ margin: "0 auto", paddingTop: 20 }}>
           {profile?.profiles?.map((playlist) => {
+            const isHover = hoveredId === playlist._id;
             return (
               <Col xs={12} sm={8} lg={4} key={playlist._id}>
-                <Link
-                  href={`/artists/profile/${playlist._id}`}
-                  // className="tileOverlay"
-                >
+                <Link href={`/artists/profile/${playlist._id}`}>
                   <div
-                    // className="moodSlide"
+                    onMouseEnter={() => setHoveredId(playlist._id)}
+                    onMouseLeave={() => setHoveredId(null)}
                     style={{
                       display: "flex",
                       justifyContent: "center",
                       alignItems: "center",
-                      alignContent: "center",
                       flexDirection: "column",
                       gap: "10px",
-                      // height: "100px",
-                      // width: "100px",
-                      // borderRadius: "50px",
-                      // border: "1px solid black",
-                      // borderStyle: "dashed",
-                      // boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
-                      // cursor: "pointer",
+                      // backgroundColor: "green",
+                      width: "150px",
+                      position: "relative", // <-- allow absolute child
                     }}
                   >
                     {playlist.profileImage && (
@@ -118,11 +110,9 @@ const EditProfile = () => {
                         height={80}
                         style={{
                           objectFit: "cover",
-                          // borderRadius: 10,
                           display: "flex",
                           justifyContent: "center",
                           alignItems: "center",
-                          alignContent: "center",
                           gap: "5px",
                           height: "120px",
                           width: "120px",
@@ -131,17 +121,46 @@ const EditProfile = () => {
                           borderStyle: "dashed",
                           boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
                           cursor: "pointer",
+                          backgroundColor: "yellow",
                         }}
                       />
                     )}
+                    {/* edit icon, absolutely centered over image */}
                     <span
-                      className=""
+                      style={{
+                        position: "absolute",
+                        top: "50%",
+                        left: "50%",
+                        transform: "translate(-50%, -50%)",
+                        // display: isHover ? "flex" : "none",
+                        display: "flex", // always there
+                        opacity: isHover ? 0.8 : 0, // fade in/out
+                        transition: "opacity 0.5s ease", // smooth over 2s
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: "24px",
+                        background: "rgba(0,0,0,0.5)",
+                        borderRadius: "50%",
+                        width: "36px",
+                        height: "36px",
+                        cursor: "pointer",
+                        color: "#c1d72e",
+                        // backgroundColor: "red",
+                      }}
+                    >
+                      <EditOutlined />
+                    </span>
+                    <span
                       style={{
                         fontSize: "18px",
                         fontWeight: "bold",
                         letterSpacing: "-0.45px",
                         lineHeight: "1.28",
                         marginBottom: "10px",
+
+                        whiteSpace: "normal", // allow wrapping
+                        overflowWrap: "break-word", // break long words
+                        wordBreak: "break-word", // ensure wrapping if necessary
                       }}
                     >
                       {playlist.artistName}
@@ -152,8 +171,6 @@ const EditProfile = () => {
             );
           })}
         </Row>
-        {/* </div>
-      </div> */}
       </section>
     </>
   );
@@ -161,11 +178,11 @@ const EditProfile = () => {
 
 export default EditProfile;
 
-const ProfileItems = [
-  {
-    key: "1",
-    label: "New",
-    path: "profile",
-    icon: <UserAddOutlined />,
-  },
-];
+// const ProfileItems = [
+//   {
+//     key: "1",
+//     label: "New",
+//     path: "profile",
+//     icon: <UserAddOutlined />,
+//   },
+// ];
