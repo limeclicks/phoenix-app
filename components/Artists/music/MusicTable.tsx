@@ -11,6 +11,7 @@ import dayjs from 'dayjs';
 import { useRouter } from 'next/router';
 
 interface DataType {
+  profileId: string;
   name: string;
   permissions: string;
   pro: number;
@@ -22,11 +23,12 @@ interface DataType {
 const MusicTable: React.FC = () => {
   const router = useRouter();
   const { user, collaborator } = useSelector((state: RootState) => state.auth);
+  const { profiles } = useSelector((state: RootState) => state.profile);
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
 
   useEffect(() => {
-    if(user?.musicAlbums) {
+    if (user?.musicAlbums) {
       setData(user?.musicAlbums)
     }
   }, [user?.musicAlbums])
@@ -41,6 +43,14 @@ const MusicTable: React.FC = () => {
       title: 'Name',
       dataIndex: 'name',
       key: 'name',
+    },
+    {
+      title: 'Artist',
+      key: 'artist',
+      render: (_, record) => {
+        const prof = profiles.find(p => p._id === record.profileId);
+        return prof?.artistName ?? '—';
+      },
     },
     {
       title: 'Release Date',
@@ -80,10 +90,10 @@ const MusicTable: React.FC = () => {
   const cancel = () => {
 
   }
-  
+
   return (
     <>
-      <Table columns={columns} dataSource={data} scroll={{ x: true }}/>
+      <Table columns={columns} dataSource={data} scroll={{ x: true }} />
     </>
   )
 };

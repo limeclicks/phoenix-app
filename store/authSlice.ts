@@ -37,6 +37,7 @@ export interface IMusicAlbum {
   name: string;
   releaseDate: string;
   cover: string;
+  profileId: string;
 }
 
 export interface ICollaborator extends IUser {
