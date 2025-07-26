@@ -310,11 +310,11 @@ const AddMusicAlbumModal = () => {
         {/* Profile Selection */}
         <Form.Item
           name="profileId"
-          label="Select Profile's"
+          label="Select Artist"
           rules={[
             {
               required: true,
-              message: "Please select at least one profile!",
+              message: "Please select artist!",
             },
           ]}
         >
@@ -348,6 +348,7 @@ const AddMusicAlbumModal = () => {
             description=""
             minWidth={3000}
             minHeight={3000}
+            requireSquare={true}
           />
         </Form.Item>
 
@@ -358,19 +359,19 @@ const AddMusicAlbumModal = () => {
           "usedAI",
           "AI Usage Info",
           "If you used or were inspired by AI in creating this track, please let us know. Audiosocket will only consider music where you are the right-holder of the entire copyright.",
-          "Did you use AI to create or be inspired by for this track?"
+          "Did you use AI to create or be inspired by for any tracks on this album?"
         )}
         {renderQuestion(
           "isCover",
           "Cover Song Info",
           "A cover of a copyrighted (non-Public Domain) song may require specific permissions.",
-          "Is this track a Cover of a Copyrighted Song (non-Public Domain)?"
+          "Are any tracks on this album a Cover of a Copyrighted Song (not Public Domain)?"
         )}
         {renderQuestion(
           "usedSamples",
           "Uncleared Samples Info",
           "If you used any uncleared samples, Audiosocket cannot accept your album. Please confirm below.",
-          "Did you use uncleared Samples in this Song?"
+          "Did you use uncleared Samples in any tracks on this album?"
         )}
       </Form>
     </Modal>

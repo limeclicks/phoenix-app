@@ -236,21 +236,6 @@ const ProfileInfo = ({ activeTab }) => {
     onSuccess("200");
   };
 
-  // const handleOnFinish = () => {
-  //   form.validateFields().then((values) => {
-  //     console.log("testing all values", values);
-  //     if (!profile_id) {
-  //       dispatch(create(values));
-  //       dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
-  //     } else {
-  //       // dispatch(updateArtistProfile);
-  //       const { artistName, ...updateData } = values; // <-- Remove artistName
-  //       dispatch(updateProfile({ id: profile_id, data: updateData }));
-  //       dispatch(setActiveTab(ProfileTabs.Social)); // 👈 go to Social Info tab
-  //     }
-  //   });
-  // };
-
   const handleOnFinish = async () => {
     try {
       const values = await form.validateFields();
@@ -263,7 +248,7 @@ const ProfileInfo = ({ activeTab }) => {
         // 2) replace the URL to include the new ID and jump to “Social” tab
         router.replace(
           {
-            pathname: `/artists/profile/[id]`,
+            pathname: `/artists/profile/${newId}`,
             // query: { id: newId, tab: ProfileTabs.Social },
           },
           undefined,
@@ -331,7 +316,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <Input
                 placeholder="Artist Name"
-                // disabled
+              // disabled
               />
             </Form.Item>
           </Col>
@@ -385,7 +370,7 @@ const ProfileInfo = ({ activeTab }) => {
                 allowClear
                 style={{ width: "100%" }}
                 placeholder="Please select"
-                onChange={() => {}}
+                onChange={() => { }}
                 options={options}
               />
             </Form.Item>
@@ -413,6 +398,7 @@ const ProfileInfo = ({ activeTab }) => {
                 onRemove={removeAvatar}
                 minWidth={3000}
                 minHeight={3000}
+                requireSquare={true}
               />
             </Form.Item>
           </Col>

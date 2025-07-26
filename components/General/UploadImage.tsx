@@ -25,13 +25,15 @@ interface UploadImageProps {
   ) => void;
   form: any;
   name: string;
-  minWidth?: number;    // now a number
-  minHeight?: number;   // now a number
+  minWidth?: number;
+  minHeight?: number;
   initialValue?: UploadFile[];
   dropbox?: boolean;
   description?: string;
   uploaderType?: "image" | "audio";
   onRemove?: (file: UploadFile) => boolean | Promise<boolean>;
+  /** If true, enforce that images be square; defaults to false */
+  requireSquare?: boolean;
 }
 
 const UploadImage: React.FC<UploadImageProps> = ({
@@ -46,6 +48,7 @@ const UploadImage: React.FC<UploadImageProps> = ({
   description = "",
   uploaderType = "image",
   onRemove = () => true,
+  requireSquare = false,
 }) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
@@ -90,7 +93,7 @@ const UploadImage: React.FC<UploadImageProps> = ({
       return Promise.reject();
     }
 
-    // 3) Must be square AND at least minWidth × minHeight
+    // 3) Read dimensions
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.readAsDataURL(file);
@@ -102,10 +105,12 @@ const UploadImage: React.FC<UploadImageProps> = ({
         img.onload = () => {
           const { width, height } = img;
 
-          if (width !== height) {
+          // Only enforce squareness if required
+          if (requireSquare && width !== height) {
             form.setFields([{ name, errors: ["Image must be square"] }]);
             return reject();
           }
+
           if (width < minWidth || height < minHeight) {
             form.setFields([{
               name,

@@ -37,7 +37,7 @@ const Partner = () => {
           <h3>Partners in crime</h3>
           <p>
             Who&apos;s a collaborator? Anyone who&apos;s associated with this
-            artist. Your fellow band members, a record label rep, or even your
+            your artist(s). Your fellow band members, co-writers, a record label rep, or even your
             manager. Collaborators with an IPI number and PRO can be attached to
             track uploads as writers.
           </p>

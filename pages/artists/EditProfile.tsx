@@ -55,7 +55,7 @@ const EditProfile = () => {
             alignItems: "center",
             gap: "5px",
             height: "50px",
-            width: "150px",
+            width: "200px",
             borderRadius: "5px",
             border: "1px solid black",
             borderStyle: "dashed",
@@ -74,7 +74,7 @@ const EditProfile = () => {
           //   fontSize: "18px",
           // }}
           >
-            Add Profile
+            Add Artist Profile
           </span>
         </Link>
       </section>

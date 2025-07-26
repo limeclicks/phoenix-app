@@ -49,7 +49,7 @@ const ArtistProfileUploader = () => {
           <span>
             <UserAddOutlined />
           </span>
-          <span>Add Profile</span>
+          <span>Add Artist Profile</span>
         </button>
       </Link>
     </div>
