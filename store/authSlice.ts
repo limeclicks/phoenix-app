@@ -13,7 +13,19 @@ import {
   updateArtistProfile,
 } from "./services/auth";
 import { ITrack } from "./tracksSlice";
-import { addCollaborator, getAllAlbum, getCollaborators, getPublishers, updateAgreementStatus, updateCollaborator, getArtistsList, becomeArtist, updateArtistInvite, switchArtist, addPublisher } from "./services/artist";
+import {
+  addCollaborator,
+  getAllAlbum,
+  getCollaborators,
+  getPublishers,
+  updateAgreementStatus,
+  updateCollaborator,
+  getArtistsList,
+  becomeArtist,
+  updateArtistInvite,
+  switchArtist,
+  addPublisher,
+} from "./services/artist";
 
 interface IStore {
   _id: string;
@@ -43,7 +55,7 @@ export interface IMusicAlbum {
 export interface ICollaborator extends IUser {
   invite?: {
     canModify: boolean;
-  }
+  };
 }
 
 interface IUser {
@@ -74,7 +86,7 @@ interface IUser {
   marketingEmail: boolean;
   youtubeClearedContent: boolean;
   planId: string;
-  cancelSubDate?: string
+  cancelSubDate?: string;
   artistStep?: number;
   agreementStatus?: string;
   avatar?: string;
@@ -106,7 +118,7 @@ interface IUser {
     iban?: string;
     swift?: string;
     wisetag?: string;
-  }
+  };
   collaborators?: [];
   publishers: [];
   musicAlbums: IMusicAlbum[];
@@ -139,9 +151,9 @@ interface IAuth {
   currentStep: number;
   profileRedirect: number;
   collaborator?: ICollaborator;
-  artistList?: Array<any>,
-  selfWriteModal: boolean,
-  selfPublisherModal: boolean
+  artistList?: Array<any>;
+  selfWriteModal: boolean;
+  selfPublisherModal: boolean;
 }
 
 const initialState = {
@@ -156,7 +168,7 @@ const initialState = {
   currentStep: 0,
   profileRedirect: 0,
   selfWriteModal: false,
-  selfPublisherModal: false
+  selfPublisherModal: false,
 } as IAuth;
 
 const authSlice = createSlice({
@@ -197,7 +209,7 @@ const authSlice = createSlice({
     },
     updateSelfPublisherModal(state, action) {
       state.selfPublisherModal = action.payload;
-    }
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(signUp.fulfilled, (state, action: PayloadAction<any>) => {
@@ -213,16 +225,19 @@ const authSlice = createSlice({
     });
 
     builder.addCase(signUp.rejected, (state, action: PayloadAction<any>) => {
-      state.error = 'Email already taken!';
+      state.error = "Email already taken!";
       state.loading = false;
     });
 
-    builder.addCase(registerArtist.fulfilled, (state, action: PayloadAction<any>) => {
-      if (action.payload.message) {
-        state.error = action.payload.message;
+    builder.addCase(
+      registerArtist.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        if (action.payload.message) {
+          state.error = action.payload.message;
+        }
+        state.loading = false;
       }
-      state.loading = false;
-    });
+    );
 
     builder.addCase(signIn.fulfilled, (state, action: PayloadAction<any>) => {
       state.token = action.payload.token;
@@ -250,7 +265,7 @@ const authSlice = createSlice({
 
     builder.addCase(reset.fulfilled, (state, action: PayloadAction<any>) => {
       const { type } = action.payload;
-      if (type === 'artist') {
+      if (type === "artist") {
         state.token = action.payload.token;
         state.user = action.payload.user;
       }
@@ -272,7 +287,7 @@ const authSlice = createSlice({
             state.user = action.payload.user;
             state.faliure = false;
             if (action.payload?.collaborator) {
-              state.collaborator = action.payload.collaborator
+              state.collaborator = action.payload.collaborator;
             }
           } else {
             state.user = action.payload;
@@ -392,7 +407,7 @@ const authSlice = createSlice({
         if (action.payload) {
           state.token = action.payload.token;
           state.user = action.payload.user;
-          state.collaborator = action.payload.collaborator
+          state.collaborator = action.payload.collaborator;
           state.error = "";
           state.status = "";
           state.loading = false;
@@ -404,7 +419,7 @@ const authSlice = createSlice({
       (state, action: PayloadAction<any>) => {
         state.loading = false;
         if (action.payload) {
-          state.artistList = action.payload.artist
+          state.artistList = action.payload.artist;
         }
       }
     );
@@ -414,12 +429,12 @@ const authSlice = createSlice({
         state.loading = false;
         if (action.payload) {
           const artistList = state.artistList;
-          const updatedList = artistList?.map((list => {
+          const updatedList = artistList?.map((list) => {
             if (list.invite._id === action.payload._id) {
               list.invite = action.payload;
             }
             return list;
-          }));
+          });
 
           state.artistList = updatedList;
         }
@@ -443,40 +458,50 @@ const authSlice = createSlice({
         state.user = action.payload;
       }
     );
-    builder.addCase(switchArtist.pending, (state, action: PayloadAction<any>) => {
-      state.loading = true;
-    });
-    builder.addCase(switchArtist.rejected, (state, action: PayloadAction<any>) => {
-      state.loading = false;
-    });
-    builder.addCase(switchArtist.fulfilled, (state, action: PayloadAction<any>) => {
-      state.token = action.payload.token;
-      state.user = action.payload.user;
-      state.error = "";
-      state.status = "";
-      state.loading = false;
-    });
-  }
+    builder.addCase(
+      switchArtist.pending,
+      (state, action: PayloadAction<any>) => {
+        state.loading = true;
+      }
+    );
+    builder.addCase(
+      switchArtist.rejected,
+      (state, action: PayloadAction<any>) => {
+        state.loading = false;
+      }
+    );
+    builder.addCase(
+      switchArtist.fulfilled,
+      (state, action: PayloadAction<any>) => {
+        state.token = action.payload.token;
+        state.user = action.payload.user;
+        state.error = "";
+        state.status = "";
+        state.loading = false;
+      }
+    );
+  },
 });
 
 const updateCollaboratorState = (state, payload) => {
-
-  if (payload.role === 'publisher') {
+  if (payload.role === "publisher") {
     let publishers = state.user.publishers ? state.user.publishers : [];
     const publisher = {
       _id: payload._id,
       firstName: payload.firstName,
-      lastName: payload.lastName
+      lastName: payload.lastName,
     };
 
     publishers.unshift(publisher);
 
     state.user = {
       ...state.user,
-      publishers: publishers
-    }
-  } else if (payload.role === 'collaborator') {
-    let collaborators = state.user.collaborators ? state.user.collaborators : [];
+      publishers: publishers,
+    };
+  } else if (payload.role === "collaborator") {
+    let collaborators = state.user.collaborators
+      ? state.user.collaborators
+      : [];
 
     const collaborator = {
       _id: payload._id,
@@ -484,23 +509,23 @@ const updateCollaboratorState = (state, payload) => {
       lastName: payload.lastName,
       canModify: payload.canModify,
       pro: payload.pro,
-      cpi: payload.cpi
-    }
+      cpi: payload.cpi,
+    };
     const invite = {
-      status: 'pending'
-    }
+      status: "pending",
+    };
 
     collaborators.unshift({
       collaborator,
-      invite
-    })
+      invite,
+    });
 
     state.user = {
       ...state.user,
-      collaborators: collaborators
-    }
+      collaborators: collaborators,
+    };
   }
-}
+};
 
 export const {
   setStatus,
@@ -512,6 +537,6 @@ export const {
   updateArtistStep,
   updateSelfWriteModal,
   updateSelfPublisherModal,
-  updateArtist
+  updateArtist,
 } = authSlice.actions;
 export default authSlice.reducer;

@@ -16,7 +16,7 @@ import {
 } from "../../../store/services/profile";
 import { toast } from "react-toastify";
 
-const ContactInfo = ({ activeTab }) => {
+const ContactInfo = () => {
   const [selectedCountryCode, setSelectedCountryCode] = useState("");
 
   // const { user, loading, collaborator } = useSelector((state: RootState) => {
@@ -32,6 +32,9 @@ const ContactInfo = ({ activeTab }) => {
 
   const [form] = Form.useForm();
 
+  const { user } = useSelector((state: RootState) => state.auth);
+  console.log("user is in contact", user);
+
   useEffect(() => {
     if (profile_id) {
       //@ts-ignore
@@ -42,6 +45,7 @@ const ContactInfo = ({ activeTab }) => {
   const currentProfileData = useSelector((state: RootState) => {
     return state.profile.current;
   });
+
   //  for prefilled data
   useEffect(() => {
     if (profile_id) {
@@ -62,7 +66,7 @@ const ContactInfo = ({ activeTab }) => {
         setSelectedCountryCode(found?.code as string);
       }
     }
-  }, [currentProfileData, activeTab]);
+  }, [currentProfileData]);
 
   // getting profile response id
   const current_id = useSelector((state: RootState) => {
@@ -75,16 +79,16 @@ const ContactInfo = ({ activeTab }) => {
       const { artistName, ...updateData } = values; //Remove artistName
 
       const id = profile_id || current_id;
-      if (!id) {
-        toast.error("Profile ID is missing!");
-        return;
-      }
+      // if (!id) {
+      //   toast.error("Profile ID is missing!");
+      //   return;
+      // }
 
       dispatch(updateProfile({ id, data: updateData }))
         .unwrap()
         .then(() => {
           toast.success("Profile updated successfully");
-          router.push("/artists/partner");
+          router.push("/artists/profile");
         })
         .catch((err: any) => {
           toast.error("Profile update failed");
@@ -92,6 +96,22 @@ const ContactInfo = ({ activeTab }) => {
         });
     });
   };
+
+  //   form.validateFields().then((values) => {
+  //     dispatch(updateArtist(values))
+  //       .unwrap()
+  //       .then((updatedUser) => {
+  //         // updatedUser is the same as state.artist.user
+  //         toast.success("Profile updated successfully");
+  //         console.log("🎉 state now has:", updatedUser);
+  //         router.push("/artists/profile");
+  //       })
+  //       .catch((err) => {
+  //         toast.error("Profile update failed");
+  //         console.error("Update error:", err);
+  //       });
+  //   });
+  // };
 
   // const handleOnFinish = () => {
   //   form.validateFields().then((values) => {

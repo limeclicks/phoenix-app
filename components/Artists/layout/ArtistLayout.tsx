@@ -47,12 +47,13 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
 
   const redirects = {
     0: "/artists/agreement",
-    1: "/artists/profiles",
-    2: "/artists/partner",
-    3: "/artists/music",
-    4: "/artists/payment",
-    5: "/artists/security",
-    6: "/artists/faqs",
+    1: "/artists/contact",
+    2: "/artists/profiles",
+    3: "/artists/partner",
+    4: "/artists/music",
+    5: "/artists/payment",
+    6: "/artists/security",
+    7: "/artists/faqs",
   };
 
   useEffect(() => {
@@ -89,7 +90,8 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
 
   const items = [
     { label: "Agreement", path: "/artists/agreement" },
-    { label: "Profile", path: "/artists/profiles" },
+    { label: "Contact Info", path: "/artists/contact" },
+    { label: "Artist", path: "/artists/profiles" },
     { label: "Writers & Publishers", path: "/artists/partner" },
     { label: "Music", path: "/artists/music" },
     { label: "Payment Info", path: "/artists/payment" },
@@ -113,18 +115,20 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     switch (page) {
       case "agreement":
         return ["0"];
-      case "profile":
+      case "contact":
         return ["1"];
-      case "partner":
+      case "profile":
         return ["2"];
-      case "music":
+      case "partner":
         return ["3"];
-      case "payment":
+      case "music":
         return ["4"];
-      case "security":
+      case "payment":
         return ["5"];
-      case "faqs":
+      case "security":
         return ["6"];
+      case "faqs":
+        return ["7"];
     }
   }, []);
 

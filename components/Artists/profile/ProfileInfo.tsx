@@ -16,7 +16,7 @@ import { fetchMappings } from "../../../store/services/mappings";
 import { unique } from "next/dist/build/utils";
 import { uniqueId } from "lodash";
 import { ProfileTabs, setActiveTab } from "../../../store/artistSlice";
-import { getCountries } from "../../../utils/helpers";
+import { getCountries, regex } from "../../../utils/helpers";
 import { useRouter } from "next/router";
 import { create } from "../../../store/services/profile";
 import { Profile } from "../../../store/profileSlice";
@@ -96,6 +96,13 @@ const ProfileInfo = ({ activeTab }) => {
         genre: currentProfileData?.genre,
         // customArtistID: user?.customArtistID,
         artistName: currentProfileData?.artistName,
+
+        //  prefilled social links
+        tiktokLink: currentProfileData?.tiktokLink,
+        facebookLink: currentProfileData?.facebookLink,
+        instagramLink: currentProfileData?.instagramLink,
+        twitterLink: currentProfileData?.twitterLink,
+        webLink: currentProfileData?.websiteLink,
       });
 
       if (currentProfileData?.profileImage) {
@@ -316,7 +323,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <Input
                 placeholder="Artist Name"
-              // disabled
+                // disabled
               />
             </Form.Item>
           </Col>
@@ -370,7 +377,7 @@ const ProfileInfo = ({ activeTab }) => {
                 allowClear
                 style={{ width: "100%" }}
                 placeholder="Please select"
-                onChange={() => { }}
+                onChange={() => {}}
                 options={options}
               />
             </Form.Item>
@@ -481,6 +488,106 @@ const ProfileInfo = ({ activeTab }) => {
             </Col>
           </Row>
         )}
+
+        <Row gutter={[12, 12]}>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="tiktokLink"
+              rules={
+                [
+                  // {
+                  //   pattern: regex.linkValidationRegex,
+                  //   message: "Link is not valid",
+                  // },
+                  // {
+                  //   pattern: regex.tiktok,
+                  //   message: "Not a valid tiktok link",
+                  // },
+                ]
+              }
+              label={`Tiktok Link`}
+              hasFeedback
+            >
+              <Input placeholder={`Tiktok Link`} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="twitterLink"
+              // rules={[
+              //   {
+              //     pattern: regex.linkValidationRegex,
+              //     message: "Link is not valid",
+              //   },
+              //   {
+              //     pattern: regex.twitter,
+              //     message: "Not a valid twitter link",
+              //   },
+              // ]}
+              label={`Twitter Link`}
+              hasFeedback
+            >
+              <Input placeholder={`Twitter Link`} />
+            </Form.Item>
+          </Col>
+        </Row>
+        <Row gutter={[12, 12]}>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="facebookLink"
+              rules={[
+                {
+                  pattern: regex.linkValidationRegex,
+                  message: "Facebook Link is not valid",
+                },
+                {
+                  pattern: regex.facebook,
+                  message: "Not a valid facebook link",
+                },
+              ]}
+              label={`Facebook Link`}
+              hasFeedback
+            >
+              <Input placeholder={`Facebook Link`} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="instagramLink"
+              rules={[
+                {
+                  pattern: regex.linkValidationRegex,
+                  message: "Instagram Link is not valid",
+                },
+                {
+                  pattern: regex.instagram,
+                  message: "Not a valid instagram link",
+                },
+              ]}
+              label={`Instagram Link`}
+              hasFeedback
+            >
+              <Input placeholder={`Instagram Link`} />
+            </Form.Item>
+          </Col>
+        </Row>
+        <Row gutter={[12, 12]}>
+          <Col xs={24} sm={12}>
+            <Form.Item
+              name="websiteLink"
+              rules={[
+                {
+                  pattern: regex.linkValidationRegex,
+                  message: "Website Link is not valid",
+                },
+              ]}
+              label={`Website Link`}
+              hasFeedback
+            >
+              <Input placeholder={`Website Link`} />
+            </Form.Item>
+          </Col>
+        </Row>
 
         <Form.Item>
           <Button

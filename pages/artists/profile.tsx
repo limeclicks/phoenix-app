@@ -62,16 +62,16 @@ const Profile = () => {
       label: "Profile Info",
       children: <ProfileInfo activeTab={activeTab} />,
     },
-    {
-      key: ProfileTabs.Social,
-      label: "Social Info",
-      children: <SocialMediaInfo activeTab={activeTab} />,
-    },
-    {
-      key: ProfileTabs.Contact,
-      label: "Contact Info",
-      children: <ContactInfo activeTab={activeTab} />,
-    },
+    // {
+    //   key: ProfileTabs.Social,
+    //   label: "Social Info",
+    //   children: <SocialMediaInfo activeTab={activeTab} />,
+    // },
+    // {
+    //   key: ProfileTabs.Contact,
+    //   label: "Contact Info",
+    //   children: <ContactInfo activeTab={activeTab} />,
+    // },
     // {
     //   key: ProfileTabs.Security,
     //   label: "Security",
