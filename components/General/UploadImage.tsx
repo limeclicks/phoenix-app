@@ -136,6 +136,18 @@ const UploadImage: React.FC<UploadImageProps> = ({
     });
   };
 
+  const audioBeforeUpload = (file: RcFile) => {
+    form.setFields([{ name, errors: [] }]);
+    const isWav = file.type === "audio/wav" || file.name.toLowerCase().endsWith(".wav");
+
+    if (!isWav) {
+      form.setFields([{ name, errors: ["Invalid file type! Only WAV files are allowed."] }]);
+      return Upload.LIST_IGNORE;
+    }
+
+    return true;
+  };
+
   const uploadButton = (
     <div>
       <PlusOutlined />
@@ -153,6 +165,7 @@ const UploadImage: React.FC<UploadImageProps> = ({
           readOnly
           addonAfter={
             <Upload
+              beforeUpload={audioBeforeUpload}
               onChange={handleChange}
               maxCount={1}
               accept="audio/wav,audio/*"
@@ -162,10 +175,10 @@ const UploadImage: React.FC<UploadImageProps> = ({
               }
             >
               <Button type="text">Select Music</Button>
-            </Upload>
+            </Upload >
           }
         />
-      </Space>
+      </Space >
     );
   }
 
@@ -212,7 +225,7 @@ const UploadImage: React.FC<UploadImageProps> = ({
         }
       >
         {(!multiple && fileList.length === 1) ? null : uploadButton}
-      </Upload>
+      </Upload >
 
       <Modal
         open={previewOpen}
@@ -222,7 +235,7 @@ const UploadImage: React.FC<UploadImageProps> = ({
       >
         <img alt="preview" style={{ width: "100%" }} src={previewImage} />
       </Modal>
-    </ConditionallyRender>
+    </ConditionallyRender >
   );
 };
 

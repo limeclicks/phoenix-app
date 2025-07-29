@@ -67,10 +67,11 @@ export const fetchProfile = createAsyncThunk(
   async (auth, thunkAPI) => {
     let response = { data: null };
     try {
-      response = await baseAxios.get("/users/profile");
-      console.log("profile fetch response:::::::::", response);
-    } catch (error) {}
-    return response.data;
+      response = await baseAxios.get('/users/profile')
+    } catch (error) {
+
+    }
+    return response.data
   }
 );
 
