@@ -6,11 +6,17 @@ import { ISearch } from "../searchSlice";
 import { SaveTrackPayload, updateTrackPayload } from "../tracksSlice";
 import { uploader } from "./uploader";
 
+interface TrackQuery {
+  similar?: string[];
+  collections?: string[];
+  [key: string]: any;
+}
+
 export const fetchTracks = createAsyncThunk(
   'tracks/fetchTracks',
   async (search: ISearch, thunkAPI) => {
     let query = "";
-    let reconstructQuery = {};
+    let reconstructQuery: TrackQuery = {};
 
     if (search.query.length > 0) {
       let queryObj = cloneDeep(search.query);
@@ -44,9 +50,16 @@ export const fetchTracks = createAsyncThunk(
     let isSFX = window.location.pathname === "/sfx" ? "true" : "false";
     query = query + `&isSFX=${isSFX}`;
 
+    // detect if we have a "similar" search
+    const hasSimilar =
+      Array.isArray(reconstructQuery.similar) &&
+      reconstructQuery.similar.length > 0;
+
+    // choose limit: 250 for similar, otherwise your normal search.limit
+    const limit = hasSimilar ? 250 : search.limit;
+
     let response = await baseAxios.get(
-      `/v1/tracks/?page=${search.page}&limit=${search.limit
-      }&sort=${JSON.stringify(search.sort)}${query}`
+      `/v1/tracks/?page=${search.page}&limit=${limit}&sort=${JSON.stringify(search.sort)}${query}`
     );
     if (response.data.order.length > 0) {
       const reOrderTracks = response.data.order.map((id) => {
@@ -56,7 +69,6 @@ export const fetchTracks = createAsyncThunk(
       });
       response.data.tracks = compact(reOrderTracks);
     }
-
     return response.data;
   }
 );

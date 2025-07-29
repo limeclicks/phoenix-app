@@ -41,6 +41,7 @@ const Search: NextPage = () => {
     tracksRecords,
   } = useSelector((state: RootState) => state.tracks);
   const search = useSelector((state: RootState) => state.search);
+  const hasSimilarFilter = search.query.some(f => f.type === "similar");
   const { user } = useSelector((state: RootState) => state.auth);
 
   // 1) On mount: parse URL query & load first page
@@ -216,7 +217,7 @@ const Search: NextPage = () => {
             {!loading && tracks.length === 0 && <h2>No Tracks Found</h2>}
           </div>
 
-          {totalRecords > 0 && (
+          {(totalRecords > 0) && !hasSimilarFilter && (
             <Row>
               <Col md={4} className="d-flex pageColumn justify-content-end">
                 <PerPage />
