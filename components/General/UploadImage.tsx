@@ -26,7 +26,7 @@ const UploadImage = ({
   dropbox = false,
   description = '',
   uploaderType = 'image',
-  onRemove = () => {},
+  onRemove = () => { },
 }) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
@@ -96,6 +96,18 @@ const UploadImage = ({
     return isImage && isLt2M;
   };
 
+  const audioBeforeUpload = (file: RcFile) => {
+    form.setFields([{ name, errors: [] }]);
+    const isWav = file.type === "audio/wav" || file.name.toLowerCase().endsWith(".wav");
+
+    if (!isWav) {
+      form.setFields([{ name, errors: ["Invalid file type! Only WAV files are allowed."] }]);
+      return Upload.LIST_IGNORE;
+    }
+
+    return true;
+  };
+
   const uploadButton = (
     <div>
       <PlusOutlined />
@@ -113,6 +125,7 @@ const UploadImage = ({
           style={{ width: '100%' }}
           addonAfter={
             <Upload
+              beforeUpload={audioBeforeUpload}
               onChange={handleChange}
               maxCount={1}
               accept="audio/wav, audio/wave, audio/x-wav, audio/vnd.wave"
@@ -121,18 +134,18 @@ const UploadImage = ({
               }
             >
               <Button style={{ paddingLeft: 0, paddingRight: 0 }} type="text">
-                  Select Music
+                Select Music
               </Button>
             </Upload>
           }
         />
-    </Space>
+      </Space>
     )
   }
 
   return (
     <ConditionallyRender condition={!dropbox} fallback={
-      <Dragger 
+      <Dragger
         fileList={fileList}
         beforeUpload={beforeUpload}
         onPreview={handlePreview}
@@ -164,9 +177,9 @@ const UploadImage = ({
         }
         onRemove={onRemove}
       >
-        { !multiple && fileList.length === 1 ? null : uploadButton}
+        {!multiple && fileList.length === 1 ? null : uploadButton}
       </Upload>
-         <Modal open={previewOpen} title={previewTitle} footer={null} onCancel={handleCancel}>
+      <Modal open={previewOpen} title={previewTitle} footer={null} onCancel={handleCancel}>
         <img alt="example" style={{ width: '100%' }} src={previewImage} />
       </Modal>
     </ConditionallyRender>
