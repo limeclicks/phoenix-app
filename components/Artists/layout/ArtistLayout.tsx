@@ -111,26 +111,40 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     router.push(selecteItemPath as string);
   };
 
+  // const selectedKeys = useMemo(() => {
+  //   switch (page) {
+  //     case "agreement":
+  //       return ["0"];
+  //     case "contact":
+  //       return ["1"];
+  //     case "profile":
+  //       return ["2"];
+  //     case "partner":
+  //       return ["3"];
+  //     case "music":
+  //       return ["4"];
+  //     case "payment":
+  //       return ["5"];
+  //     case "security":
+  //       return ["6"];
+  //     case "faqs":
+  //       return ["7"];
+  //   }
+  // }, []);
   const selectedKeys = useMemo(() => {
-    switch (page) {
-      case "agreement":
-        return ["0"];
-      case "contact":
-        return ["1"];
-      case "profile":
-        return ["2"];
-      case "partner":
-        return ["3"];
-      case "music":
-        return ["4"];
-      case "payment":
-        return ["5"];
-      case "security":
-        return ["6"];
-      case "faqs":
-        return ["7"];
-    }
-  }, []);
+    const pathname = router.pathname;
+
+    if (pathname.includes("/artists/agreement")) return ["0"];
+    if (pathname.includes("/artists/contact")) return ["1"];
+    if (pathname.includes("/artists/profiles")) return ["2"];
+    if (pathname.includes("/artists/partner")) return ["3"];
+    if (pathname.includes("/artists/music")) return ["4"];
+    if (pathname.includes("/artists/payment")) return ["5"];
+    if (pathname.includes("/artists/security")) return ["6"];
+    if (pathname.includes("/artists/faqs")) return ["7"];
+
+    return [];
+  }, [router.pathname]);
 
   const handleSwitchArtist = () => {
     // @ts-ignore

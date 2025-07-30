@@ -247,6 +247,8 @@ const ProfileInfo = ({ activeTab }) => {
     try {
       const values = await form.validateFields();
 
+      console.log("all fields", values);
+
       if (!profile_id) {
         // 1) create and wait for the result
         const result = await dispatch(create(values)).unwrap();

@@ -10,11 +10,10 @@ import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/router";
 import { AppDispatch, RootState } from "../../../store";
-import {
-  existingProfile,
-  updateProfile,
-} from "../../../store/services/profile";
+import { existingProfile } from "../../../store/services/profile";
 import { toast } from "react-toastify";
+import { updateArtist } from "../../../store/authSlice";
+import { updateProfile } from "../../../store/services/auth";
 
 const ContactInfo = () => {
   const [selectedCountryCode, setSelectedCountryCode] = useState("");
@@ -31,9 +30,6 @@ const ContactInfo = () => {
   console.log("getting id in contact info", profile_id);
 
   const [form] = Form.useForm();
-
-  const { user } = useSelector((state: RootState) => state.auth);
-  console.log("user is in contact", user);
 
   useEffect(() => {
     if (profile_id) {
@@ -76,17 +72,11 @@ const ContactInfo = () => {
 
   const handleOnFinish = () => {
     form.validateFields().then((values) => {
-      const { artistName, ...updateData } = values; //Remove artistName
+      const { artistName, ...updateData } = values;
 
-      const id = profile_id || current_id;
-      // if (!id) {
-      //   toast.error("Profile ID is missing!");
-      //   return;
-      // }
-
-      dispatch(updateProfile({ id, data: updateData }))
+      dispatch(updateProfile(updateData))
         .unwrap()
-        .then(() => {
+        .then((updatedUser) => {
           toast.success("Profile updated successfully");
           router.push("/artists/profile");
         })
@@ -96,6 +86,8 @@ const ContactInfo = () => {
         });
     });
   };
+  // const test = useSelector((state: RootState) => state.auth.user?.state);
+  // console.log("user is in contact", test);
 
   //   form.validateFields().then((values) => {
   //     dispatch(updateArtist(values))

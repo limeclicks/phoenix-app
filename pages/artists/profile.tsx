@@ -85,14 +85,15 @@ const Profile = () => {
 
   return (
     <ArtistLayout step={1} page="profile">
-      <div>
-        <Tabs
+      <div style={{ backgroundColor: "re", marginTop: "20px" }}>
+        {/* <Tabs
           defaultActiveKey={ProfileTabs.Profile}
           items={items}
           onChange={onChange}
           size="large"
           activeKey={activeTab}
-        />
+        /> */}
+        <ProfileInfo activeTab={activeTab} />
       </div>
     </ArtistLayout>
   );
