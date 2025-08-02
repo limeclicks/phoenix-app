@@ -3,20 +3,6 @@ import baseAxios from "./baseAxios";
 import { Profile } from "../profileSlice";
 import { uploader } from "./uploader";
 
-//  get profile
-// export const getProfile = createAsyncThunk<Profile[]>(
-//   "profile/get",
-//   async (_, thunkAPI) => {
-//     try {
-//       const response = await baseAxios.get(`/profiles`);
-//       console.log("testing data", response.data);
-//       return response.data; // assuming this returns a single profile
-//     } catch (error: any) {
-//       return thunkAPI.rejectWithValue(error.response?.data || error.message);
-//     }
-//   }
-// );
-
 export const getProfile = createAsyncThunk<
   {
     data: Profile[];

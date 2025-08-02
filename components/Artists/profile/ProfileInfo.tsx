@@ -21,6 +21,8 @@ import { useRouter } from "next/router";
 import { create } from "../../../store/services/profile";
 import { Profile } from "../../../store/profileSlice";
 import { updateArtistProfile } from "../../../store/services/auth";
+import { setNotification } from "../../../store/notificationSlice";
+import { updateArtist } from "../../../store/authSlice";
 
 const { TextArea } = Input;
 
@@ -83,21 +85,14 @@ const ProfileInfo = ({ activeTab }) => {
   useEffect(() => {
     if (profile_id) {
       form.setFieldsValue({
-        // name: currentProfileData.firstName + " " + currentProfileData.lastName,
-        // email: currentProfileData?.email,
-
-        // pro: user.pro,
-        // cpi: user.cpi,
         profileImage: currentProfileData?.profileImage,
         bannerImage: currentProfileData?.bannerImage,
         bio: currentProfileData?.bio,
         keyFacts: currentProfileData?.keyFacts,
         soundsLike: currentProfileData?.soundsLike,
         genre: currentProfileData?.genre,
-        // customArtistID: user?.customArtistID,
         artistName: currentProfileData?.artistName,
 
-        //  prefilled social links
         tiktokLink: currentProfileData?.tiktokLink,
         facebookLink: currentProfileData?.facebookLink,
         instagramLink: currentProfileData?.instagramLink,
@@ -142,18 +137,6 @@ const ProfileInfo = ({ activeTab }) => {
       }
     }
   }, [currentProfileData, activeTab]);
-
-  // useEffect(() => {
-  //   if (avatar) {
-  //     setFieldValue("avatar", avatar);
-  //   }
-  //   if (banner) {
-  //     setFieldValue("banner", banner);
-  //   }
-  //   if (additionalImages && additionalImages?.length > 0) {
-  //     setFieldValue("additionalImages", additionalImages);
-  //   }
-  // }, [avatar, banner, additionalImages]);
 
   const genres = useMemo(
     () => mappings.filter((mapping) => mapping.type === "genres"),
@@ -250,40 +233,63 @@ const ProfileInfo = ({ activeTab }) => {
       console.log("all fields", values);
 
       if (!profile_id) {
-        // 1) create and wait for the result
+        // create flow
         const result = await dispatch(create(values)).unwrap();
-        const newId = result._id; // or result.id, depending on your API shape
-
-        // 2) replace the URL to include the new ID and jump to “Social” tab
-        router.replace(
-          {
-            pathname: `/artists/profile/${newId}`,
-            // query: { id: newId, tab: ProfileTabs.Social },
-          },
-          undefined,
-          { shallow: true }
-        );
       } else {
         // update flow
         const { artistName, ...updateData } = values;
         await dispatch(
           updateProfile({ id: profile_id, data: updateData })
         ).unwrap();
-
-        // keep the same URL but change tab
-        router.replace(
-          {
-            pathname: `/artists/profile/[id]`,
-            query: { id: profile_id, tab: ProfileTabs.Social },
-          },
-          undefined,
-          { shallow: true }
+      }
+      if (user?.profileCount === 0) {
+        // Need to update user profile count to one here.
+        dispatch(
+          updateArtist({
+            ...user!,
+            profileCount: (user?.profileCount ?? 0) + 1,
+          })
+        );
+        dispatch(
+          setNotification({
+            message: "Successfully Profile Saved!",
+            description: "Please add writer(s) information.",
+            type: "success",
+          })
+        );
+        router.push("/artists/music");
+      } else {
+        dispatch(
+          setNotification({
+            message: "Successfully Profile Saved!",
+            description: "Successfully profile data is saved.",
+            type: "success",
+          })
+        );
+        router.push("/artists/profiles");
+      }
+    } catch (err: any) {
+      if (err.message === 'Request failed with status code 409') {
+        form.setFields([
+          { name: 'artistName', errors: ['Artist Name already taken!'] }
+        ]);
+        dispatch(
+          setNotification({
+            message: "Artist Name already taken!",
+            description: "Please use different artist name, this artist name already exists.",
+            type: "error",
+          })
+        );
+      } else {
+        dispatch(
+          setNotification({
+            message: "Please contact support!",
+            description: "Currently we can not save artist data, kinldy contact support.",
+            type: "error",
+          })
         );
       }
-
-      // finally, set your Redux tab state
-      dispatch(setActiveTab(ProfileTabs.Social));
-    } catch (err) {
+      debugger
       console.error("validation or API error", err);
     }
   };
@@ -325,7 +331,7 @@ const ProfileInfo = ({ activeTab }) => {
             >
               <Input
                 placeholder="Artist Name"
-                // disabled
+              // disabled
               />
             </Form.Item>
           </Col>
@@ -379,7 +385,7 @@ const ProfileInfo = ({ activeTab }) => {
                 allowClear
                 style={{ width: "100%" }}
                 placeholder="Please select"
-                onChange={() => {}}
+                onChange={() => { }}
                 options={options}
               />
             </Form.Item>
