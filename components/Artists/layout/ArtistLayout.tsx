@@ -12,6 +12,7 @@ import { AiOutlineUserSwitch } from "react-icons/ai";
 import { switchArtist } from "../../../store/services/artist";
 import { setNotification } from "../../../store/notificationSlice";
 import { getProfile } from "../../../store/services/profile";
+import { isEmpty } from "lodash";
 
 const { Content, Sider } = Layout;
 const { Option } = Select;
@@ -69,13 +70,19 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
       return;
     }
 
-    if (
-      user?.status === "accepted" &&
-      (router.route === "/artists/partner" ||
-        router.route === "/artists/music") &&
-      !profiler.loading &&
-      profiler.profiles.length === 0
-    ) {
+    if (user && isEmpty(user.address)) {
+      dispatch(
+        setNotification({
+          message: "Please add contact info!",
+          description: "Please provide contact info before continuing.",
+          type: "error",
+        })
+      );
+      router.push("/artists/contact");
+      return;
+    }
+
+    if (user && user.profileCount === 0) {
       dispatch(
         setNotification({
           message: "Please create profile!",
@@ -83,7 +90,7 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
           type: "error",
         })
       );
-      router.push("/artists/profiles");
+      router.push("/artists/profile");
       return;
     }
   }, [user, profiler.loading]);
@@ -111,26 +118,6 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     router.push(selecteItemPath as string);
   };
 
-  // const selectedKeys = useMemo(() => {
-  //   switch (page) {
-  //     case "agreement":
-  //       return ["0"];
-  //     case "contact":
-  //       return ["1"];
-  //     case "profile":
-  //       return ["2"];
-  //     case "partner":
-  //       return ["3"];
-  //     case "music":
-  //       return ["4"];
-  //     case "payment":
-  //       return ["5"];
-  //     case "security":
-  //       return ["6"];
-  //     case "faqs":
-  //       return ["7"];
-  //   }
-  // }, []);
   const selectedKeys = useMemo(() => {
     const pathname = router.pathname;
 

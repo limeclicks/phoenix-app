@@ -51,8 +51,13 @@ const ContactInfo: React.FC = () => {
     dispatch(updateProfile(values))
       .unwrap()
       .then(() => {
-        toast.success('Profile updated successfully');
-        router.push('/artists/profile');
+        if (user?.profileCount === 0) {
+          toast.success('Profile updated successfully');
+          router.push('/artists/profile');
+        } else {
+          toast.success('Profile updated successfully');
+          router.push('/artists/profiles');
+        }
       })
       .catch(err => {
         toast.error('Profile update failed');
