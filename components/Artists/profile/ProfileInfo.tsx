@@ -230,14 +230,17 @@ const ProfileInfo = ({ activeTab }) => {
     try {
       const values = await form.validateFields();
 
-      console.log("all fields", values);
+      const payload = Object.fromEntries(
+        Object.entries(values)
+          .filter(([_, v]) => v !== "" && v != null)
+      );
 
       if (!profile_id) {
         // create flow
-        const result = await dispatch(create(values)).unwrap();
+        const result = await dispatch(create(payload)).unwrap();
       } else {
         // update flow
-        const { artistName, ...updateData } = values;
+        const { artistName, ...updateData } = payload;
         await dispatch(
           updateProfile({ id: profile_id, data: updateData })
         ).unwrap();
@@ -289,7 +292,6 @@ const ProfileInfo = ({ activeTab }) => {
           })
         );
       }
-      debugger
       console.error("validation or API error", err);
     }
   };
