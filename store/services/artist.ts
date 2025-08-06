@@ -11,10 +11,10 @@ export const updateAgreementStatus = createAsyncThunk(
     const response = await baseAxios.patch('/users/artist/agreement', {
       status: artist.status
     });
-    if(response) {
+    if (response) {
       onSuccess()
     }
-  return response.data;
+    return response.data;
   }
 )
 
@@ -32,7 +32,7 @@ export const addCollaborator = createAsyncThunk(
       thunkAPI.dispatch(getPublishers());
       thunkAPI.dispatch(getCollaborators());
       return response.data;
-    } catch(error: any) {
+    } catch (error: any) {
       return thunkAPI.rejectWithValue(error.response.data);
     }
   }
@@ -54,7 +54,7 @@ export const addPublisher = createAsyncThunk(
       const response = await baseAxios.post('/users/add/publisher', input?.body);
       thunkAPI.dispatch(fireResetForm());
       return response.data;
-    } catch(error: any) {
+    } catch (error: any) {
       return thunkAPI.rejectWithValue(error.response.data);
     }
   }
@@ -159,13 +159,13 @@ export const saveTrackAsync = createAsyncThunk(
     }
     // @ts-ignore
     const response = await baseAxios.post(`/users/tracks`, data);
-    if(body.onSuccess) {
+    if (body.onSuccess) {
       body.onSuccess(response.data);
     }
     const payload = {
       ...response.data
     }
-    if(response.data?.wavFile) {
+    if (response.data?.wavFile) {
       payload.track = response.data.wavFile;
     }
     return payload;
@@ -245,7 +245,7 @@ export const becomeArtist = createAsyncThunk(
       localStoreSave('audioSocketToken', response.data.token)
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
     }
-    if(input.onSuccess) {
+    if (input.onSuccess) {
       input.onSuccess();
     }
     return response.data
@@ -256,7 +256,7 @@ export const updateArtistInvite = createAsyncThunk(
   'artist/updateArtistInvite',
   async (input: any, thunkAPI) => {
     const response = await baseAxios.patch(`/users/invite/${input._id}`, input);
-    if(input.onSuccess) {
+    if (input.onSuccess) {
       input.onSuccess(input.agreementStatus);
     }
     return response.data;
@@ -272,7 +272,7 @@ export const switchArtist = createAsyncThunk(
       baseAxios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
     }
 
-    if(response.data?.user.role === 'collaborator') {
+    if (response.data?.user.role === 'collaborator') {
       input.onSuccess('/collaborator/artists');
     }
     return response;
@@ -298,3 +298,8 @@ export const fetchTipaltiIframeUrl = createAsyncThunk(
     }
   }
 );
+
+export const fetchSignedAgreement = async () => {
+  const response = await baseAxios.get('/users/artist/agreement/path');
+  return response.data;
+}
