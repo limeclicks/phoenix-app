@@ -1,43 +1,29 @@
 import React, { useEffect, useState } from "react";
-import { Avatar, List, Button, Modal, Col, Row, Tag } from "antd";
-import { useDispatch } from "react-redux";
+import { Avatar, List, Button, Tag } from "antd";
+import { useDispatch, useSelector } from "react-redux";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { RootState } from "../../store";
+import { setLoadingStatus } from "../../store/authSlice";
+import { fetchProfile } from "../../store/services/auth";
 import {
   becomeArtist,
   getArtistsList,
-  updateArtistInvite
+  sendArtistInvite, // using the fixed function above
 } from "../../store/services/artist";
-import { useSelector } from "react-redux";
-import { RootState } from "../../store";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import { setLoadingStatus } from "../../store/authSlice";
-import { fetchProfile } from "../../store/services/auth";
-import ConditionallyRender from "../../components/General/ConditionallyRender";
-import { CheckCircleOutlined, CloseCircleOutlined } from "@ant-design/icons";
-
-interface DataType {
-  gender: string;
-  name: {
-    title: string;
-    first: string;
-    last: string;
-  };
-  email: string;
-  picture: {
-    large: string;
-    medium: string;
-    thumbnail: string;
-  };
-  nat: string;
-}
 
 const ArtistList: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [currentSelection, setCurrentSelection] = useState<any>(null);
+
+  // invite send loader per-row (stores invitationId being sent)
+  const [sendingInviteId, setSendingInviteId] = useState<string | null>(null);
+
+  // local override map: invitationId -> "sent"
+  const [localInviteStatus, setLocalInviteStatus] = useState<Record<string, "sent">>({});
+
   const dispatch = useDispatch();
-  const { artistList, user, loading } = useSelector(
-    (state: RootState) => state.auth
-  );
+  const { artistList, loading } = useSelector((state: RootState) => state.auth);
   const router = useRouter();
 
   useEffect(() => {
@@ -46,33 +32,32 @@ const ArtistList: React.FC = () => {
     dispatch(fetchProfile());
     // @ts-ignore
     dispatch(getArtistsList());
-  }, []);
+  }, [dispatch]);
 
-  const onSelectArtist = (event, id) => {
-    if (event) {
-      event.preventDefault();
-    }
-    const input = {
-      onSuccess: handleSuccess,
-      artistId: id
-    };
+  const onSelectArtist = (event: any, id: string) => {
+    if (event) event.preventDefault();
+    const input = { onSuccess: handleSuccess, artistId: id };
     // @ts-ignore
     dispatch(becomeArtist(input));
   };
 
   const handleSuccess = () => {
     window.location.href = "/artists";
-    // router.push("/artists", undefined, { shallow: true });
   };
 
-  const handleInviteStatus = (status) => {
-    dispatch(
+  const handleInviteStatus = async (invitationId: string) => {
+    try {
+      setSendingInviteId(invitationId);
+      // If this is a thunk, you can: await dispatch(sendArtistInvite(invitationId)).unwrap();
+      await sendArtistInvite(invitationId);
+      // Mark as sent locally (so UI updates immediately)
+      setLocalInviteStatus((prev) => ({ ...prev, [invitationId]: "sent" }));
+      // Optionally refresh from server:
       // @ts-ignore
-      updateArtistInvite({
-        ...status,
-        onSuccess: (agreementStatus) => handleInviteSuccess(agreementStatus)
-      })
-    );
+      dispatch(getArtistsList());
+    } finally {
+      setSendingInviteId(null);
+    }
   };
 
   const handleInviteSuccess = (agreementStatus: string) => {
@@ -82,19 +67,13 @@ const ArtistList: React.FC = () => {
     }
   };
 
-  const handleModal = (item) => {
+  const handleModal = (item: any) => {
     setCurrentSelection(item);
     setOpen(true);
   };
 
   return (
-    <div
-      id="scrollableDiv"
-      style={{
-        padding: "30px 100px 30px 100px",
-        margin: "auto"
-      }}
-    >
+    <div id="scrollableDiv" style={{ padding: "30px 100px", margin: "auto" }}>
       <h1>Select Artists</h1>
       <List
         style={{
@@ -102,143 +81,93 @@ const ArtistList: React.FC = () => {
           overflow: "auto",
           margin: "auto",
           padding: "0 16px",
-          border: "1px solid rgba(140, 140, 140, 0.35)"
+          border: "1px solid rgba(140, 140, 140, 0.35)",
         }}
         dataSource={artistList}
-        renderItem={(item) => (
-          <List.Item key={item._id} style={{ display: "flex" }}>
-            <List.Item.Meta
-              avatar={<Avatar />}
-              title={
-                item?.invite?.status == "accepted" ? (
-                  <Link
-                    href="#"
-                    type="text"
-                    onClick={(event) => {
-                      item?.invite?.shouldAgree &&
-                      item?.invite?.agreementStatus == "pending"
-                        ? handleModal(item)
-                        : onSelectArtist(event, item._id);
-                    }}
+        renderItem={(item: any) => {
+          const inviteId = item?.invite?._id as string | undefined;
+          // Use local override if present
+          const effectiveStatus =
+            (inviteId && localInviteStatus[inviteId]) || item?.invite?.status;
+
+          const isSending = inviteId && sendingInviteId === inviteId;
+
+          return (
+            <List.Item key={item._id} style={{ display: "flex" }}>
+              <List.Item.Meta
+                avatar={<Avatar />}
+                title={
+                  item?.invite?.status === "accepted" ? (
+                    <Link
+                      href="#"
+                      onClick={(event) => {
+                        item?.invite?.shouldAgree &&
+                          item?.invite?.agreementStatus === "pending"
+                          ? handleModal(item)
+                          : onSelectArtist(event, item._id);
+                      }}
+                    >
+                      {`${item.firstName} ${item.lastName}`}
+                    </Link>
+                  ) : (
+                    `${item.firstName} ${item.lastName}`
+                  )
+                }
+                description={
+                  <>
+                    {item.email}{" "}
+                    {effectiveStatus && (
+                      <Tag
+                        color={
+                          effectiveStatus === "accepted"
+                            ? "green"
+                            : effectiveStatus === "sent"
+                              ? "blue"
+                              : "default"
+                        }
+                        style={{ marginLeft: 8 }}
+                      >
+                        {effectiveStatus.toUpperCase()}
+                      </Tag>
+                    )}
+                  </>
+                }
+              />
+              {effectiveStatus === "pending" ? (
+                <div className="invite-artist">
+                  <Button
+                    type="primary"
+                    size="large"
+                    className="primary"
+                    onClick={() => inviteId && handleInviteStatus(inviteId)}
+                    loading={!!isSending}
+                    disabled={!!isSending}
                   >
-                    {`${item.firstName} ${item.lastName}`}
-                  </Link>
-                ) : (
-                  `${item.firstName} ${item.lastName}`
-                )
-              }
-              description={item.email}
-            />{" "}
-            {item?.invite?.status == "pending" ? (
-              <div className="invite-artist">
-                <Button
-                  type="primary"
-                  className="ant-btn-error me-4"
-                  onClick={() =>
-                    handleInviteStatus({
-                      _id: item?.invite?._id,
-                      status: "rejected"
-                    })
-                  }
-                  loading={loading}
-                  disabled={loading}
-                >
-                  Reject
+                    {isSending ? "Sending..." : "Send Agreement"}
+                  </Button>
+                </div>
+              ) : effectiveStatus === "sent" ? (
+                <Button size="large" disabled>
+                  Sent
                 </Button>
+              ) : (
                 <Button
+                  size="large"
                   type="primary"
-                  onClick={() =>
-                    handleInviteStatus({
-                      _id: item?.invite?._id,
-                      status: "accepted"
-                    })
-                  }
-                  loading={loading}
-                  disabled={loading}
-                >
-                  Accept
-                </Button>
-              </div>
-            ) : (
-              <Button
-                size="large"
-                type="primary"
-                onClick={(event) => {
-                  item?.invite?.shouldAgree &&
-                  item?.invite?.agreementStatus == "pending"
-                    ? handleModal(item)
-                    : onSelectArtist(event, item._id);
-                }}
-              >
-                VIEW ARTIST
-              </Button>
-            )}
-          </List.Item>
-        )}
-      />
-      <Modal
-        title="Collaborator Agreement"
-        centered
-        open={open}
-        onCancel={() => setOpen(false)}
-        bodyStyle={{ maxHeight: 500, overflow: "scroll" }}
-        footer={
-          <div className="mt-5 mb-5">
-            <Row justify={"center"}>
-              <Col>
-                <Button
-                  onClick={() =>
-                    handleInviteStatus({
-                      _id: currentSelection?.invite?._id,
-                      agreementStatus: "declined",
-                      artistId: currentSelection._id
-                    })
-                  }
-                  type="primary"
-                  style={{
-                    backgroundColor: "transparent",
-                    borderWidth: 1,
-                    borderColor: "black",
-                    color: "black"
+                  onClick={(event) => {
+                    item?.invite?.shouldAgree &&
+                      item?.invite?.status === "pending"
+                      ? handleModal(item)
+                      : onSelectArtist(event, item._id);
                   }}
-                  loading={loading}
                 >
-                  Decline
+                  VIEW ARTIST
                 </Button>
-              </Col>
-              <Col>
-                <Button
-                  style={{ marginLeft: 20 }}
-                  type="primary"
-                  onClick={() =>
-                    handleInviteStatus({
-                      _id: currentSelection?.invite?._id,
-                      agreementStatus: "accepted",
-                      artistId: currentSelection._id
-                    })
-                  }
-                  loading={loading}
-                >
-                  Accept
-                </Button>
-              </Col>
-            </Row>
-          </div>
-        }
-        width={1000}
-      >
-        <ConditionallyRender
-          condition={!!currentSelection && !!currentSelection?.agreement}
-        >
-          <div
-            id="agreement-content"
-            dangerouslySetInnerHTML={{
-              __html: currentSelection?.agreement as string
-            }}
-            className="mt-5 px-5"
-          ></div>
-        </ConditionallyRender>
-      </Modal>
+              )}
+            </List.Item>
+          );
+        }}
+      />
     </div>
   );
 };

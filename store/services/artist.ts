@@ -303,3 +303,10 @@ export const fetchSignedAgreement = async () => {
   const response = await baseAxios.get('/users/artist/agreement/path');
   return response.data;
 }
+
+export const sendArtistInvite = async (invitationId: string) => {
+  const response = await baseAxios.get(
+    `/users/collaborator/send/agreement?invitationId=${encodeURIComponent(invitationId)}`
+  );
+  return response.data;
+};
