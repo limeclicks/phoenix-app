@@ -1,65 +1,146 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Button, Modal, notification } from 'antd';
+import { Button, Modal, notification, Form, Select, Input } from 'antd';
 import { RootState, AppDispatch } from '../../store';
 import { exportPartner } from '../../store/services/playlist';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 
 const AUTHORIZED_EMAILS = [
   'matt@flowplay.com',
+  'muaaz+acid2@audiosocket.com'
   // Add more authorized emails here as needed
 ];
 
-const ExportPartner = () => {
+const STATIONS = [
+  'electronic',
+  'pop',
+  'rock',
+  'jazz',
+  'country',
+  'xmas',
+  'halloween',
+  '80s',
+  'disco',
+  'soul',
+  'hiphop',
+  'rb',
+  'reggae',
+  'summer',
+  'world',
+  'blues',
+];
+
+const ExportPartner: React.FC = () => {
   const { current } = useSelector((state: RootState) => state.playList);
   const { user } = useSelector((state: RootState) => state.auth);
-  const [isExporting, setIsExporting] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
 
-  const isAuthorized = user?.email && AUTHORIZED_EMAILS.includes(user.email);
+  const [open, setOpen] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const [form] = Form.useForm();
 
-  const handleExport = async () => {
-    Modal.confirm({
-      title: 'Confirm Export',
-      content: 'Once confirmed, this playlist will be updated on partner end.',
-      onOk: async () => {
-        setIsExporting(true);
-        try {
-          await dispatch(exportPartner({ id: current._id })).unwrap();
-          notification.success({
-            message: 'Publish Enqueued',
-            description: 'Your playlist has been queued for publishing and will be updated shortly.',
-            duration: 4.5
-          });
-        } catch (error) {
-          console.error('Error exporting playlist:', error);
-          notification.error({
-            message: 'Error Exporting',
-            description: 'An error occurred while exporting the playlist.',
-            duration: 4.5
-          });
-        } finally {
-          setIsExporting(false);
-        }
-      }
-    });
+  const isAuthorized = useMemo(
+    () => Boolean(user?.email && AUTHORIZED_EMAILS.includes(user.email)),
+    [user?.email]
+  );
+
+  if (!isAuthorized) return null;
+
+  const handleOpen = () => setOpen(true);
+  const handleCancel = () => {
+    setOpen(false);
+    form.resetFields();
   };
 
-  if (!isAuthorized) {
-    return null;
-  }
+  const handleOk = async () => {
+    try {
+      const values = await form.validateFields(); // throws if invalid
+      const { station, destination } = values;
+
+      setIsExporting(true);
+      await dispatch(
+        exportPartner({
+          id: current._id,
+          station,
+          destination,
+        })
+      ).unwrap();
+
+      notification.success({
+        message: 'Publish Enqueued',
+        description:
+          'Your playlist has been queued for publishing and will be updated shortly.',
+        duration: 4.5,
+      });
+      setOpen(false);
+      form.resetFields();
+    } catch (err) {
+      if (err && typeof err === 'object') {
+        // validation error already highlighted by antd
+      } else {
+        notification.error({
+          message: 'Error Exporting',
+          description: 'An error occurred while exporting the playlist.',
+          duration: 4.5,
+        });
+      }
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   return (
     <>
       <Button
-        className='btn btn-primary btn-theme-color'
-        size='large'
+        className="btn btn-primary btn-theme-color"
+        size="large"
         style={{ borderRadius: '20px', padding: '20px' }}
-        onClick={handleExport}
+        onClick={handleOpen}
         loading={isExporting}
       >
         <FaExternalLinkAlt /> Publish To Partner
       </Button>
+
+      <Modal
+        title="Publish To Partner"
+        open={open}
+        onOk={handleOk}
+        onCancel={handleCancel}
+        okText="Confirm Publish"
+        confirmLoading={isExporting}
+        destroyOnClose
+      >
+        <p style={{ marginBottom: 16 }}>
+          Once confirmed, this playlist will be updated on the partner end.
+        </p>
+
+        <Form
+          form={form}
+          layout="vertical"
+          name="exportPartnerForm"
+          initialValues={{ station: undefined, destination: '' }}
+        >
+          <Form.Item
+            label="Station"
+            name="station"
+            rules={[{ required: true, message: 'Please select a station' }]}
+          >
+            <Select
+              placeholder="Select a station"
+              options={STATIONS.map((s) => ({ label: s, value: s }))}
+              showSearch
+              optionFilterProp="label"
+            />
+          </Form.Item>
+
+          <Form.Item
+            label="Destination"
+            name="destination"
+          >
+            <Input placeholder="e.g., Rome, London, New York.," />
+          </Form.Item>
+        </Form>
+      </Modal>
     </>
   );
 };
