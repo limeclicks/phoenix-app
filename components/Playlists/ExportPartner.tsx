@@ -7,7 +7,8 @@ import { FaExternalLinkAlt } from 'react-icons/fa';
 
 const AUTHORIZED_EMAILS = [
   'matt@flowplay.com',
-  'muaaz+acid2@audiosocket.com'
+  'muaaz+acid2@audiosocket.com',
+  'tomi@gmail.com'
   // Add more authorized emails here as needed
 ];
 
