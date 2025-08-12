@@ -104,11 +104,26 @@ const ExportPartner: React.FC = () => {
       <Modal
         title="Publish To Partner"
         open={open}
-        onOk={handleOk}
         onCancel={handleCancel}
-        okText="Confirm Publish"
         confirmLoading={isExporting}
         destroyOnClose
+        maskClosable={false}
+        footer={[
+          <Button
+            key="confirm"
+            type="primary"
+            onClick={handleOk}
+            loading={isExporting}
+            style={{
+              backgroundColor: '#d4e157',
+              border: 'none',
+              borderRadius: '20px',
+              padding: '0 20px',
+            }}
+          >
+            Confirm Publish
+          </Button>,
+        ]}
       >
         <p style={{ marginBottom: 16 }}>
           Once confirmed, this playlist will be updated on the partner end.
