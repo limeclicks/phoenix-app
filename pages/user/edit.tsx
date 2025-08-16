@@ -1,7 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import { useSelector } from "react-redux";
-import { RootState } from "../../store";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../store";
 import ProfileForm from "../../components/profile/ProfileForm";
 import Security from "../../components/profile/Security";
 import Settings from "../../components/profile/Settings";
@@ -9,8 +9,11 @@ import Subscription from "../../components/profile/Subscription";
 import AppSumoSubsInfo from "../../components/profile/AppSumoSubsInfo";
 import Channels from "../../components/profile/Channels";
 import OtherChannels from "../../components/profile/OtherChannels";
+import { Button } from "antd";
+import { setDrawerStatus } from "../../store/checkoutSlice";
 
 const Edit: NextPage = () => {
+  const dispatch = useDispatch<AppDispatch>();
   const { store } = useSelector((state: RootState) => state.stores);
   const { user } = useSelector((state: RootState) => state.auth);
 
@@ -34,7 +37,17 @@ const Edit: NextPage = () => {
           </div>
           <div className="boxWithShadow">
             <div className="boxHeading">WhiteList Youtube Channels</div>
-            <Channels />
+            {
+              user?.youtubeWhiteListing ?
+                <Channels /> : <div style={{ textAlign: 'center' }} >
+                  <Button
+                    className="btn btnMainLarge"
+                    onClick={() => dispatch(setDrawerStatus(true))}
+                  >
+                    Purchase Subscription
+                  </Button>
+                </div>
+            }
           </div>
           <div className="boxWithShadow">
             <div className="boxHeading">WhiteList Others</div>
@@ -60,7 +73,7 @@ const Edit: NextPage = () => {
             <Security />
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };

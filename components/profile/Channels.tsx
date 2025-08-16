@@ -1,4 +1,4 @@
-import React, { FC, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Form, Row, Col, Input, Button, Modal, Skeleton, message } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
@@ -9,73 +9,128 @@ const Channels = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => state.auth);
   const channels = useSelector((state: RootState) => state.channels.channels);
+
   const [apiLoading, setApiLoading] = useState(false);
   const [formLoading, setFormLoading] = useState(false);
   const [form] = Form.useForm();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [originalValues, setOriginalValues] = useState<any>({});
 
-  const showModal = () => {
-    setIsModalOpen(true);
+  // Normalize to a UC… channel id if a URL is pasted
+  const extractChannelId = (raw?: string) => {
+    if (!raw) return undefined;
+    const s = String(raw).trim();
+    const urlMatch = s.match(
+      /(?:https?:\/\/)?(?:www\.)?youtube\.com\/channel\/(UC[a-zA-Z0-9_-]{22})/i
+    );
+    if (urlMatch) return urlMatch[1];
+    const idMatch = s.match(/^(UC[a-zA-Z0-9_-]{22})$/);
+    return idMatch ? idMatch[1] : undefined;
   };
 
-  const handleCancel = () => {
-    setIsModalOpen(false);
-  };
+  // Initial fetch
+  useEffect(() => {
+    setApiLoading(true);
+    dispatch(getChannels())
+      .unwrap()
+      .finally(() => setApiLoading(false));
+  }, [dispatch]);
+
+  // Keep form in sync with store (guarded to avoid loops)
+  useEffect(() => {
+    if (!channels) return;
+
+    // Build normalized values for first 3 slots
+    const normalized: Record<string, string | undefined> = {
+      channelId1: extractChannelId(channels?.[0]?.channel),
+      channelId2: extractChannelId(channels?.[1]?.channel),
+      channelId3: extractChannelId(channels?.[2]?.channel),
+    };
+
+    // Compare with current form state and only set when different
+    const current = form.getFieldsValue(["channelId1", "channelId2", "channelId3"]);
+
+    // Helper to strip empty/undefined so we don't toggle endlessly on empties
+    const clean = (obj: Record<string, any>) =>
+      Object.fromEntries(
+        Object.entries(obj).filter(
+          ([, v]) => v !== undefined && v !== null && String(v).trim() !== ""
+        )
+      );
+
+    const changed =
+      JSON.stringify(clean(current)) !== JSON.stringify(clean(normalized));
+
+    if (changed && !formLoading) {
+      form.setFieldsValue(normalized);
+    }
+
+    // If the store has zero channels, clear the form (once)
+    if (!formLoading && channels.length === 0) {
+      form.resetFields(["channelId1", "channelId2", "channelId3"]);
+    }
+  }, [channels, form, formLoading]);
+
+  const showModal = () => setIsModalOpen(true);
+  const handleCancel = () => setIsModalOpen(false);
 
   const onFinish = async (values: any) => {
     setFormLoading(true);
     try {
-      const channelIds = [values.channelId1, values.channelId2, values.channelId3].filter(Boolean);
+      // Normalize submitted values
+      const submittedIds = [
+        extractChannelId(values.channelId1),
+        extractChannelId(values.channelId2),
+        extractChannelId(values.channelId3),
+      ].filter(Boolean) as string[];
+
       const operations: Promise<any>[] = [];
 
-      // Create a map of existing channels by their channel ID for easy lookup
-      const existingChannelsMap = new Map();
-      channels.forEach((channel, index) => {
-        existingChannelsMap.set(index, channel);
-      });
+      // Existing channels by index (normalized)
+      const existingByIndex: Array<{ _id: string; channel: string } | undefined> =
+        [channels?.[0], channels?.[1], channels?.[2]];
 
-      // Handle create and update operations for form channels
-      for (let i = 0; i < channelIds.length; i++) {
-        const channelId = channelIds[i];
-        const existingChannel = existingChannelsMap.get(i);
+      // Create / Update
+      for (let i = 0; i < 3; i++) {
+        const newId = submittedIds[i]; // may be undefined for empty trailing slots
+        const existing = existingByIndex[i];
 
-        if (!existingChannel) {
-          // Create new channel - no existing channel at this position
-          operations.push(dispatch(createChannel(channelId)).unwrap());
-        } else if (existingChannel.channel !== channelId) {
-          // Update existing channel - channel ID changed
-          operations.push(dispatch(updateChannel({ id: existingChannel._id, channel: channelId })).unwrap());
-        }
-        // If channel exists and ID is the same, no operation needed
-      }
+        const existingIdNorm = extractChannelId(existing?.channel);
 
-      // Handle delete operations for removed channels
-      for (let i = channelIds.length; i < channels.length; i++) {
-        const channelToRemove = channels[i];
-        if (channelToRemove) {
-          operations.push(dispatch(removeChannel(channelToRemove._id)).unwrap());
+        if (!existing && newId) {
+          // create new at this "slot"
+          operations.push(dispatch(createChannel(newId)).unwrap());
+        } else if (existing && newId && existingIdNorm !== newId) {
+          // update changed id
+          operations.push(
+            dispatch(updateChannel({ id: (existing as any)._id, channel: newId })).unwrap()
+          );
+        } else if (existing && !newId) {
+          // this slot was cleared -> remove existing
+          operations.push(dispatch(removeChannel((existing as any)._id)).unwrap());
         }
       }
 
-      // Execute all operations in parallel
-      if (operations.length > 0) {
+      // If there are more than 3 saved channels for some reason, remove extras
+      if (channels.length > 3) {
+        for (let i = 3; i < channels.length; i++) {
+          const extra = channels[i];
+          if (extra?._id) {
+            operations.push(dispatch(removeChannel(extra._id)).unwrap());
+          }
+        }
+      }
+
+      if (operations.length) {
         await Promise.all(operations);
       }
 
       message.success("Channels updated successfully!");
 
-      // Update the original values to match current form state
-      const newOriginalValues: any = {};
-      channelIds.forEach((channelId, index) => {
-        if (channelId) {
-          newOriginalValues[`channelId${index + 1}`] = channelId;
-        }
-      });
-      setOriginalValues(newOriginalValues);
+      // Optionally refresh list from server to ensure UI reflects canonical state
+      await dispatch(getChannels()).unwrap();
     } catch (error) {
-      message.error("Failed to update channels. Please try again.");
       console.error("Channel update error:", error);
+      message.error("Failed to update channels. Please try again.");
     } finally {
       setFormLoading(false);
     }
@@ -85,56 +140,11 @@ const Channels = () => {
     console.log("Failed:", errorInfo);
   };
 
-  useEffect(() => {
-    setApiLoading(true);
-    dispatch(getChannels())
-      .unwrap()
-      .finally(() => setApiLoading(false));
-  }, [dispatch]);
-
-  // Update form when channels are loaded
-  useEffect(() => {
-    if (channels && channels.length > 0) {
-      const formValues: any = {};
-      channels.forEach((channel, index) => {
-        if (index < 3) {
-          formValues[`channelId${index + 1}`] = channel.channel;
-        }
-      });
-
-      // Only update form if the channels data is different from current form values
-      // AND if we're not in the middle of a form submission
-      const currentFormValues = form.getFieldsValue();
-      const hasChanges = Object.keys(formValues).some(key =>
-        formValues[key] !== currentFormValues[key]
-      );
-
-      // Check if the current form values match what we expect after a successful submission
-      const expectedFormValues = { ...originalValues };
-      const formMatchesExpected = Object.keys(expectedFormValues).every(key =>
-        currentFormValues[key] === expectedFormValues[key]
-      );
-
-      // Only update if there are actual changes AND the form doesn't match our expected state
-      // This prevents overwriting the form when channels have been intentionally removed
-      if (hasChanges && !formMatchesExpected && !formLoading) {
-        setOriginalValues(formValues);
-        form.setFieldsValue(formValues);
-      }
-    } else if (channels && channels.length === 0) {
-      // If no channels exist, clear the form only if we're not loading
-      if (!formLoading) {
-        form.resetFields();
-        setOriginalValues({});
-      }
-    }
-  }, [channels, form, originalValues, formLoading]);
-
   return (
     <div className="security-form-area">
       {apiLoading ? (
         <Skeleton active paragraph={{ rows: 3 }} />
-      ) :
+      ) : (
         <Form
           form={form}
           name="YouTubeChannels"
@@ -142,7 +152,7 @@ const Channels = () => {
           layout="vertical"
           onFinish={onFinish}
           onFinishFailed={onFinishFailed}
-          style={{ width: "100%", maxWidth: '600px' }}
+          style={{ width: "100%", maxWidth: "600px" }}
         >
           <Row gutter={12} className="mb-3">
             <Col span={24}>
@@ -151,19 +161,17 @@ const Channels = () => {
                 <InfoCircleOutlined
                   className="info"
                   onClick={showModal}
-                  style={{ marginLeft: '8px', cursor: 'pointer' }}
+                  style={{ marginLeft: "8px", cursor: "pointer" }}
                 />
               </h4>
               <Form.Item
                 name="channelId1"
                 rules={[
-                  {
-                    required: true,
-                    message: "Please input the first YouTube Channel ID!",
-                  },
+                  { required: true, message: "Please input the first YouTube Channel ID!" },
                   {
                     pattern: /^UC[a-zA-Z0-9_-]{22}$/,
-                    message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
+                    message:
+                      "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
                   },
                 ]}
                 hasFeedback
@@ -172,7 +180,7 @@ const Channels = () => {
               </Form.Item>
             </Col>
 
-            {user?.planType === 'commercial' ?
+            {user?.planType === "personal" ? (
               <>
                 <Col span={24}>
                   <h4 className="profileInput">
@@ -180,18 +188,17 @@ const Channels = () => {
                     <InfoCircleOutlined
                       className="info"
                       onClick={showModal}
-                      style={{ marginLeft: '8px', cursor: 'pointer' }}
+                      style={{ marginLeft: "8px", cursor: "pointer" }}
                     />
                   </h4>
                   <Form.Item
                     name="channelId2"
                     rules={[
-                      {
-                        required: false,
-                      },
+                      { required: false },
                       {
                         pattern: /^UC[a-zA-Z0-9_-]{22}$/,
-                        message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
+                        message:
+                          "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
                       },
                     ]}
                     hasFeedback
@@ -206,18 +213,17 @@ const Channels = () => {
                     <InfoCircleOutlined
                       className="info"
                       onClick={showModal}
-                      style={{ marginLeft: '8px', cursor: 'pointer' }}
+                      style={{ marginLeft: "8px", cursor: "pointer" }}
                     />
                   </h4>
                   <Form.Item
                     name="channelId3"
                     rules={[
-                      {
-                        required: false,
-                      },
+                      { required: false },
                       {
                         pattern: /^UC[a-zA-Z0-9_-]{22}$/,
-                        message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
+                        message:
+                          "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
                       },
                     ]}
                     hasFeedback
@@ -226,7 +232,7 @@ const Channels = () => {
                   </Form.Item>
                 </Col>
               </>
-              : <></>}
+            ) : null}
 
             <Col span={24}>
               <Form.Item>
@@ -243,7 +249,8 @@ const Channels = () => {
             </Col>
           </Row>
         </Form>
-      }
+      )}
+
       <Modal
         title="How to Find Your YouTube Channel ID"
         open={isModalOpen}
@@ -251,123 +258,144 @@ const Channels = () => {
         footer={[
           <Button key="close" onClick={handleCancel}>
             Close
-          </Button>
+          </Button>,
         ]}
         width={800}
         centered
+        maskClosable={false}
       >
         <div className="mb-4">
-          <p style={{ fontSize: '16px', marginBottom: '16px' }}>Follow these steps to find your YouTube channel ID:</p>
-          <ol style={{
-            listStyle: 'none',
-            padding: 0,
-            counterReset: 'step-counter'
-          }}>
-            <li style={{
-              position: 'relative',
-              paddingLeft: '35px',
-              marginBottom: '12px',
-              counterIncrement: 'step-counter'
-            }}>
-              <span style={{
-                position: 'absolute',
-                left: 0,
-                top: 0,
-                width: '24px',
-                height: '24px',
-                backgroundColor: '#c1d72e',
-                color: 'white',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '14px',
-                fontWeight: 'bold'
-              }}>
+          <p style={{ fontSize: "16px", marginBottom: "16px" }}>
+            Follow these steps to find your YouTube channel ID:
+          </p>
+          <ol
+            style={{
+              listStyle: "none",
+              padding: 0,
+              counterReset: "step-counter",
+            }}
+          >
+            <li
+              style={{
+                position: "relative",
+                paddingLeft: "35px",
+                marginBottom: "12px",
+                counterIncrement: "step-counter",
+              }}
+            >
+              <span
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  width: "24px",
+                  height: "24px",
+                  backgroundColor: "#c1d72e",
+                  color: "white",
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "14px",
+                  fontWeight: "bold",
+                }}
+              >
                 {String.fromCharCode(65 + 0)}
               </span>
               Go to your YouTube channel
             </li>
-            <li style={{
-              position: 'relative',
-              paddingLeft: '35px',
-              marginBottom: '12px',
-              counterIncrement: 'step-counter'
-            }}>
-              <span style={{
-                position: 'absolute',
-                left: 0,
-                top: 0,
-                width: '24px',
-                height: '24px',
-                backgroundColor: '#c1d72e',
-                color: 'white',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '14px',
-                fontWeight: 'bold'
-              }}>
+            <li
+              style={{
+                position: "relative",
+                paddingLeft: "35px",
+                marginBottom: "12px",
+                counterIncrement: "step-counter",
+              }}
+            >
+              <span
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  width: "24px",
+                  height: "24px",
+                  backgroundColor: "#c1d72e",
+                  color: "white",
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "14px",
+                  fontWeight: "bold",
+                }}
+              >
                 {String.fromCharCode(65 + 1)}
               </span>
               Click more options
             </li>
-            <li style={{
-              position: 'relative',
-              paddingLeft: '35px',
-              marginBottom: '12px',
-              counterIncrement: 'step-counter'
-            }}>
-              <span style={{
-                position: 'absolute',
-                left: 0,
-                top: 0,
-                width: '24px',
-                height: '24px',
-                backgroundColor: '#c1d72e',
-                color: 'white',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '14px',
-                fontWeight: 'bold'
-              }}>
+            <li
+              style={{
+                position: "relative",
+                paddingLeft: "35px",
+                marginBottom: "12px",
+                counterIncrement: "step-counter",
+              }}
+            >
+              <span
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  width: "24px",
+                  height: "24px",
+                  backgroundColor: "#c1d72e",
+                  color: "white",
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "14px",
+                  fontWeight: "bold",
+                }}
+              >
                 {String.fromCharCode(65 + 2)}
               </span>
               Locate Share Channel Option
             </li>
-            <li style={{
-              position: 'relative',
-              paddingLeft: '35px',
-              marginBottom: '12px',
-              counterIncrement: 'step-counter'
-            }}>
-              <span style={{
-                position: 'absolute',
-                left: 0,
-                top: 0,
-                width: '24px',
-                height: '24px',
-                backgroundColor: '#c1d72e',
-                color: 'white',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '14px',
-                fontWeight: 'bold'
-              }}>
+            <li
+              style={{
+                position: "relative",
+                paddingLeft: "35px",
+                marginBottom: "12px",
+                counterIncrement: "step-counter",
+              }}
+            >
+              <span
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  width: "24px",
+                  height: "24px",
+                  backgroundColor: "#c1d72e",
+                  color: "white",
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "14px",
+                  fontWeight: "bold",
+                }}
+              >
                 {String.fromCharCode(65 + 3)}
               </span>
               Copy the Channel ID
             </li>
           </ol>
         </div>
-        <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden' }}>
+        <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden" }}>
           <iframe
-            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
             src="https://www.youtube.com/embed/TkrIdtEGTnU"
             title="YouTube video"
             allowFullScreen
