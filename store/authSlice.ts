@@ -136,6 +136,7 @@ interface IUser {
   appSumoSubTier?: number;
   vendorId?: string;
   profileCount?: number;
+  planType?: string;
 }
 
 interface IAuth {

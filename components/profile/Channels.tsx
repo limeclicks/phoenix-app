@@ -172,57 +172,61 @@ const Channels = () => {
               </Form.Item>
             </Col>
 
-            <Col span={24}>
-              <h4 className="profileInput">
-                YouTube Channel ID 2 (Optional)
-                <InfoCircleOutlined
-                  className="info"
-                  onClick={showModal}
-                  style={{ marginLeft: '8px', cursor: 'pointer' }}
-                />
-              </h4>
-              <Form.Item
-                name="channelId2"
-                rules={[
-                  {
-                    required: false,
-                  },
-                  {
-                    pattern: /^UC[a-zA-Z0-9_-]{22}$/,
-                    message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
-                  },
-                ]}
-                hasFeedback
-              >
-                <Input placeholder="Enter YouTube Channel ID (optional)" />
-              </Form.Item>
-            </Col>
+            {user?.planType === 'commercial' ?
+              <>
+                <Col span={24}>
+                  <h4 className="profileInput">
+                    YouTube Channel ID 2 (Optional)
+                    <InfoCircleOutlined
+                      className="info"
+                      onClick={showModal}
+                      style={{ marginLeft: '8px', cursor: 'pointer' }}
+                    />
+                  </h4>
+                  <Form.Item
+                    name="channelId2"
+                    rules={[
+                      {
+                        required: false,
+                      },
+                      {
+                        pattern: /^UC[a-zA-Z0-9_-]{22}$/,
+                        message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
+                      },
+                    ]}
+                    hasFeedback
+                  >
+                    <Input placeholder="Enter YouTube Channel ID (optional)" />
+                  </Form.Item>
+                </Col>
 
-            <Col span={24}>
-              <h4 className="profileInput">
-                YouTube Channel ID 3 (Optional)
-                <InfoCircleOutlined
-                  className="info"
-                  onClick={showModal}
-                  style={{ marginLeft: '8px', cursor: 'pointer' }}
-                />
-              </h4>
-              <Form.Item
-                name="channelId3"
-                rules={[
-                  {
-                    required: false,
-                  },
-                  {
-                    pattern: /^UC[a-zA-Z0-9_-]{22}$/,
-                    message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
-                  },
-                ]}
-                hasFeedback
-              >
-                <Input placeholder="Enter YouTube Channel ID (optional)" />
-              </Form.Item>
-            </Col>
+                <Col span={24}>
+                  <h4 className="profileInput">
+                    YouTube Channel ID 3 (Optional)
+                    <InfoCircleOutlined
+                      className="info"
+                      onClick={showModal}
+                      style={{ marginLeft: '8px', cursor: 'pointer' }}
+                    />
+                  </h4>
+                  <Form.Item
+                    name="channelId3"
+                    rules={[
+                      {
+                        required: false,
+                      },
+                      {
+                        pattern: /^UC[a-zA-Z0-9_-]{22}$/,
+                        message: "Please enter a valid YouTube channel ID (starts with UC followed by 22 characters). For more information, click the info icon.",
+                      },
+                    ]}
+                    hasFeedback
+                  >
+                    <Input placeholder="Enter YouTube Channel ID (optional)" />
+                  </Form.Item>
+                </Col>
+              </>
+              : <></>}
 
             <Col span={24}>
               <Form.Item>
