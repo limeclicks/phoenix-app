@@ -95,7 +95,7 @@ export const copyOver = createAsyncThunk(
 export const exportPartner = createAsyncThunk(
   'playList/export',
   async (payload: any, thunkAPI) => {
-    const response = await baseAxios.get(`/playlists/v1/published/${payload.id}`)
+    const response = await baseAxios.get(`/playlists/v1/published/${payload.id}?station=${payload.station}&destination=${payload.destination}`)
     return response.data
   }
 )
