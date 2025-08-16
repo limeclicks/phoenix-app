@@ -29,16 +29,16 @@ const ThankYou: NextPage = () => {
       >
         <h1>Welcome to Audiosocket!</h1>
         <p>
-          We're honored to have you on-board and cannot wait to showcase your
+          We&#39;re honored to have you on-board and cannot wait to showcase your
           music to our clients and partners!
         </p>
         <p>
           You will soon receive an email with next steps and instructions to
-          sign up into our Artist Agreement. Within, you'll have the
+          sign up into our Artist Agreement. Within, you&#39;ll have the
           opportunity to enter your details and, of course, upload your songs.
         </p>
         <p>
-          If you don't receive this email or if you have any questions at all,
+          If you don&#39;t receive this email or if you have any questions at all,
           our A&amp;R team is here to help. You can reach us at{" "}
           <a href="mailto:artists@audiosocket.com">
             artists@audiosocket.com
@@ -46,7 +46,7 @@ const ThankYou: NextPage = () => {
           .
         </p>
         <p>
-          Thank you for being part of the Audiosocket Community! We're excited
+          Thank you for being part of the Audiosocket Community! We&#39;re excited
           for this journey together.
         </p>
         <p>- The Audiosocket Team</p>
