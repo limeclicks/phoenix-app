@@ -33,6 +33,7 @@ const AddMusicAlbumModal = () => {
     useSelector((state: RootState) => state.artist);
   // const dispatch = useDispatch();
   const dispatch = useDispatch<AppDispatch>();
+  const isEditing = !!updateId;
 
   const [form] = Form.useForm();
 
@@ -53,12 +54,19 @@ const AddMusicAlbumModal = () => {
     if (updateId) {
       const musicAlbums = user?.musicAlbums || [];
       if (musicAlbums.length <= 0) return;
+
       const currentAlbum = musicAlbums.find((c: any) => c._id === updateId);
+
+      // Try common shapes: profileId, pin, or profile._id
+      const currentProfileId = currentAlbum?.profileId
+
       form.setFieldsValue({
         name: currentAlbum?.name,
-        releaseDate: dayjs(currentAlbum?.releaseDate),
+        releaseDate: currentAlbum?.releaseDate ? dayjs(currentAlbum.releaseDate) : undefined,
         cover: currentAlbum?.cover,
+        profileId: currentProfileId, // <- preselect profile
       });
+
       if (currentAlbum?.cover) {
         setDefaultArtwork([
           {
@@ -312,15 +320,13 @@ const AddMusicAlbumModal = () => {
           name="profileId"
           label="Select Artist"
           rules={[
-            {
-              required: true,
-              message: "Please select artist!",
-            },
+            { required: true, message: "Please select artist!" },
           ]}
         >
           <Select
-            options={generateProfileOptions(profile.profiles)} // Generate the options dynamically
-            onChange={handleProfileChange} // If you want to handle the profile change
+            disabled={isEditing}
+            options={generateProfileOptions(profile.profiles)}
+            onChange={handleProfileChange}
           />
         </Form.Item>
 
