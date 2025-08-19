@@ -74,16 +74,16 @@ const AuthControl = ({ handleNavClose }) => {
                 >
                   <Link
                     href={
-                      user?.role == "artist"
-                        ? "/artists/profiles"
+                      user?.role
+                        ? (user?.role === "artist" ? "/artists/profiles" : "/collaborator/artists")
                         : "/user/edit"
                     }
                     onClick={handleNavClose}
                   >
-                    <span>Profile</span>
+                    <span>{user?.role === "collaborator" ? "Manage Artist's" : "Profile"} </span>
                   </Link>
                 </NavDropdown.Item>
-                {user?.role !== "artist" && (
+                {!["artist", "collaborator"].includes(user?.role) && (
                   <>
                     <NavDropdown.Item
                       className={
@@ -158,9 +158,8 @@ const AuthControl = ({ handleNavClose }) => {
                 <Nav.Item>
                   <Link
                     href="/cart"
-                    className={`cartItem${
-                      router.pathname.toLowerCase() === "/cart" ? " active" : ""
-                    }`}
+                    className={`cartItem${router.pathname.toLowerCase() === "/cart" ? " active" : ""
+                      }`}
                     onClick={handleNavClose}
                   >
                     <svg
