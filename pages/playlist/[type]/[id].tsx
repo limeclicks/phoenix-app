@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
@@ -8,7 +8,7 @@ import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { cloneDeep, sum } from "lodash";
 import playlist from "../../../styles/playlist.module.scss";
 import { Row, Col, Breadcrumb } from "react-bootstrap";
-import { Button } from "antd";
+import { Button, Modal } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
 import {
@@ -17,11 +17,11 @@ import {
   updateCurrent,
   setCanEdit,
 } from "../../../store/playListSlice";
-import { show, update } from "../../../store/services/playlist";
+import { show, update, removeTrackFromPlaylist } from "../../../store/services/playlist";
 import EditPlaylistDraw from "../../../components/Playlists/EditPlaylistDraw";
 import RemovePlaylist from "../../../components/Playlists/RemovePlaylist";
 import SharePlaylist from "../../../components/Playlists/SharePlaylist";
-import { FaEdit, FaSearch } from "react-icons/fa";
+import { FaEdit, FaSearch, FaTrash } from "react-icons/fa";
 import { ITrack } from "../../../store/tracksSlice";
 import DownloadPlaylist from "../../../components/Playlists/DownloadPlaylist";
 import logo from "../../../images/logoAudiosocket.svg";
@@ -74,19 +74,50 @@ const Details: NextPage = () => {
     dispatch(setEditDrawerStatus(true));
   };
 
-  const handleOnDragEnd = (result) => {
-    if (result.destination) {
-      const tempCurrent = cloneDeep(current);
-      const swapItem = tempCurrent.trackItems.splice(result.source.index, 1)[0];
-      tempCurrent.trackItems.splice(result.destination.index, 0, swapItem);
-      dispatch(updateCurrent(tempCurrent));
-      const updateItems = tempCurrent.trackItems.map((track, index) => ({
-        item: track.id,
-        order: index + 1,
-      }));
-      dispatch(update({ id: tempCurrent._id, trackItems: updateItems }));
-    }
+  const confirmDeleteTrack = (trackId: string, trackTitle: string) => {
+    Modal.confirm({
+      title: 'Remove Track',
+      content: `Are you sure you want to remove "${trackTitle}" from this playlist?`,
+      okText: 'Yes, Remove',
+      cancelText: 'Cancel',
+      okType: 'danger',
+      onOk: () => {
+        dispatch(removeTrackFromPlaylist({
+          playlistId: current._id,
+          trackId: trackId
+        }));
+      },
+    });
   };
+
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleOnDragStart = useCallback(() => {
+    setIsDragging(true);
+  }, []);
+
+  const handleOnDragEnd = useCallback((result) => {
+    setIsDragging(false);
+
+    if (!result.destination || result.destination.index === result.source.index) {
+      return;
+    }
+
+    const newTracks = Array.from(current.trackItems);
+    const [reorderedItem] = newTracks.splice(result.source.index, 1);
+    newTracks.splice(result.destination.index, 0, reorderedItem);
+
+    // Update local state immediately for responsive UI
+    const updatedPlaylist = { ...current, trackItems: newTracks };
+    dispatch(updateCurrent(updatedPlaylist));
+
+    // Update server with new order
+    const updateItems = newTracks.map((track: any, index) => ({
+      item: track.id,
+      order: index + 1,
+    }));
+    dispatch(update({ id: current._id, trackItems: updateItems }));
+  }, [current, dispatch]);
 
   const formatTime = (totalSeconds: number): string => {
     const hours = Math.floor(totalSeconds / 3600);
@@ -119,6 +150,33 @@ const Details: NextPage = () => {
             <meta name="viewport" content="initial-scale=1.0, width=device-width" />
             <link rel="icon" href="/favicon.ico" />
           </Head>
+
+          <style jsx>{`
+            @keyframes pulse {
+              0%, 100% { opacity: 1; }
+              50% { opacity: 0.5; }
+            }
+
+            .drag-placeholder {
+              border: 2px dashed rgba(0, 123, 255, 0.3);
+              background-color: rgba(0, 123, 255, 0.05);
+              border-radius: 12px;
+              margin-bottom: 8px;
+              transition: all 0.2s ease;
+            }
+
+            .draggable-item {
+              transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .draggable-item:hover:not([data-is-dragging="true"]) {
+              transform: translateY(-1px);
+            }
+
+            .smooth-drag {
+              will-change: transform;
+            }
+          `}</style>
 
           <div className={playlist.myPlaylistShow}>
             <section
@@ -250,34 +308,139 @@ const Details: NextPage = () => {
                 </Row>
 
                 {canEdit ? (
-                  <DragDropContext onDragEnd={handleOnDragEnd}>
+                  <DragDropContext onDragStart={handleOnDragStart} onDragEnd={handleOnDragEnd}>
                     <Droppable droppableId="tracks">
-                      {(provided) => (
+                      {(provided, snapshot) => (
                         <ul
                           {...provided.droppableProps}
                           ref={provided.innerRef}
                           className="p-0"
+                          style={{
+                            backgroundColor: snapshot.isDraggingOver ? 'rgba(0, 123, 255, 0.08)' : 'transparent',
+                            transition: 'all 0.15s cubic-bezier(0.4, 0, 0.2, 1)',
+                            borderRadius: '12px',
+                            minHeight: '100px',
+                            border: snapshot.isDraggingOver ? '2px dashed rgba(0, 123, 255, 0.3)' : '2px dashed transparent',
+                            padding: snapshot.isDraggingOver ? '8px' : '0px'
+                          }}
                         >
                           {current.trackItems.map(
-                            (track: ITrack, index: number) => (
+                            (track: any, index: number) => (
                               <Draggable
                                 key={track._id}
                                 draggableId={track._id}
                                 index={index}
                               >
-                                {(provided) => (
+                                {(provided, snapshot) => {
+                                  const draggableStyle = {
+                                    ...provided.draggableProps.style,
+                                    transform: snapshot.isDragging
+                                      ? `${provided.draggableProps.style?.transform || ''} rotate(2deg) scale(1.05)`
+                                      : provided.draggableProps.style?.transform || 'none'
+                                  };
+
+                                  return (
                                   <li
                                     ref={provided.innerRef}
                                     {...provided.draggableProps}
-                                    {...provided.dragHandleProps}
+                                    style={draggableStyle}
                                   >
-                                    <Track
-                                      music={track}
-                                      key={track.id}
-                                      showMoveBtn={canEdit}
-                                    />
+                                    <div
+                                      {...provided.dragHandleProps}
+                                      style={{
+                                        position: 'relative',
+                                        marginBottom: '8px',
+                                        backgroundColor: snapshot.isDragging
+                                          ? 'rgba(255, 255, 255, 0.98)'
+                                          : 'transparent',
+                                        boxShadow: snapshot.isDragging
+                                          ? '0 12px 24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 123, 255, 0.3)'
+                                          : 'none',
+                                        borderRadius: '12px',
+                                        transition: snapshot.isDragging
+                                          ? 'none'
+                                          : 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                                        zIndex: snapshot.isDragging ? 999 : 1,
+                                        cursor: 'grab',
+                                        opacity: snapshot.isDragging ? 0.95 : 1,
+                                        border: snapshot.isDragging
+                                          ? 'none'
+                                          : '1px solid transparent',
+                                        overflow: 'hidden'
+                                      }}
+                                      onMouseEnter={(e) => {
+                                        if (!snapshot.isDragging) {
+                                          e.currentTarget.style.backgroundColor = 'rgba(0, 123, 255, 0.02)';
+                                        }
+                                      }}
+                                      onMouseLeave={(e) => {
+                                        if (!snapshot.isDragging) {
+                                          e.currentTarget.style.backgroundColor = 'transparent';
+                                        }
+                                      }}
+                                    >
+                                      <Track
+                                        music={track}
+                                        key={track.id}
+                                        showMoveBtn={canEdit}
+                                      />
+                                      {canEdit && (
+                                        <Button
+                                          type="text"
+                                          danger
+                                          size="small"
+                                          icon={<FaTrash />}
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            confirmDeleteTrack(track.id.toString(), track.title);
+                                          }}
+                                          style={{
+                                            position: 'absolute',
+                                            right: '15px',
+                                            top: '50%',
+                                            transform: 'translateY(-50%)',
+                                            zIndex: 10,
+                                            opacity: snapshot.isDragging ? 0.3 : 0.7,
+                                            transition: 'all 0.2s ease',
+                                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                            borderRadius: '50%',
+                                            width: '32px',
+                                            height: '32px',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center'
+                                          }}
+                                          onMouseEnter={(e) => {
+                                            e.currentTarget.style.opacity = '1';
+                                            e.currentTarget.style.backgroundColor = 'rgba(255, 59, 48, 0.1)';
+                                          }}
+                                          onMouseLeave={(e) => {
+                                            e.currentTarget.style.opacity = snapshot.isDragging ? '0.3' : '0.7';
+                                            e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+                                          }}
+                                          title="Remove track from playlist"
+                                        />
+                                      )}
+
+                                      {/* Drag indicator */}
+                                      {snapshot.isDragging && (
+                                        <div
+                                          style={{
+                                            position: 'absolute',
+                                            left: '-4px',
+                                            top: '0',
+                                            bottom: '0',
+                                            width: '4px',
+                                            backgroundColor: '#007bff',
+                                            borderRadius: '0 2px 2px 0',
+                                            animation: 'pulse 1.5s infinite'
+                                          }}
+                                        />
+                                      )}
+                                    </div>
                                   </li>
-                                )}
+                                  );
+                                }}
                               </Draggable>
                             )
                           )}
@@ -289,7 +452,29 @@ const Details: NextPage = () => {
                 ) : (
                   <>
                     {filteredTracks.map((track) => (
-                      <Track music={track} key={track.id} />
+                      <div key={track.id} style={{ position: 'relative' }}>
+                        <Track music={track} />
+                        {canEdit && (
+                          <Button
+                            type="text"
+                            danger
+                            size="small"
+                            icon={<FaTrash />}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              confirmDeleteTrack(track.id.toString(), track.title);
+                            }}
+                            style={{
+                              position: 'absolute',
+                              right: '10px',
+                              top: '50%',
+                              transform: 'translateY(-50%)',
+                              zIndex: 10
+                            }}
+                            title="Remove track from playlist"
+                          />
+                        )}
+                      </div>
                     ))}
                   </>
                 )}

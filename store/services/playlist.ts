@@ -109,3 +109,11 @@ export const addTracksToPlaylist = createAsyncThunk(
     return response.data
   }
 )
+
+export const removeTrackFromPlaylist = createAsyncThunk(
+  'playList/removeTrack',
+  async (payload: { playlistId: string; trackId: string }, thunkAPI) => {
+    const response = await baseAxios.delete(`/playlists/${payload.playlistId}/tracks/${payload.trackId}`)
+    return response.data
+  }
+)
