@@ -71,17 +71,15 @@ const AuthControl = ({ handleNavClose }) => {
                       ? "profile active"
                       : "profile"
                   }
+                  onClick={() => {
+                    const href = user?.role
+                      ? (user?.role === "artist" ? "/artists/profiles" : "/collaborator/artists")
+                      : "/user/edit";
+                    router.push(href);
+                    handleNavClose();
+                  }}
                 >
-                  <Link
-                    href={
-                      user?.role
-                        ? (user?.role === "artist" ? "/artists/profiles" : "/collaborator/artists")
-                        : "/user/edit"
-                    }
-                    onClick={handleNavClose}
-                  >
-                    <span>{user?.role === "collaborator" ? "Manage Artist's" : "Profile"} </span>
-                  </Link>
+                  <span>{user?.role === "collaborator" ? "Manage Artist's" : "Profile"} </span>
                 </NavDropdown.Item>
                 {!["artist", "collaborator"].includes(user?.role) && (
                   <>
@@ -91,10 +89,12 @@ const AuthControl = ({ handleNavClose }) => {
                           ? "licenses active"
                           : "licenses"
                       }
+                      onClick={() => {
+                        router.push("/user/licenses");
+                        handleNavClose();
+                      }}
                     >
-                      <Link href="/user/licenses" onClick={handleNavClose}>
-                        <span>Licenses</span>
-                      </Link>
+                      <span>Licenses</span>
                     </NavDropdown.Item>
                     <NavDropdown.Item
                       className={
@@ -102,10 +102,12 @@ const AuthControl = ({ handleNavClose }) => {
                           ? "downloads active"
                           : "downloads"
                       }
+                      onClick={() => {
+                        router.push("/user/downloads");
+                        handleNavClose();
+                      }}
                     >
-                      <Link href="/user/downloads" onClick={handleNavClose}>
-                        <span>Downloads</span>
-                      </Link>
+                      <span>Downloads</span>
                     </NavDropdown.Item>
                     <NavDropdown.Item
                       // @ts-ignore
@@ -114,10 +116,12 @@ const AuthControl = ({ handleNavClose }) => {
                           ? "playlists active"
                           : "playlists"
                       }
+                      onClick={() => {
+                        router.push("/playlists/list/my");
+                        handleNavClose();
+                      }}
                     >
-                      <Link href="/playlists/list/my" onClick={handleNavClose}>
-                        <span>Playlists</span>
-                      </Link>
+                      <span>Playlists</span>
                     </NavDropdown.Item>
                     <NavDropdown.Item
                       className={
@@ -125,10 +129,12 @@ const AuthControl = ({ handleNavClose }) => {
                           ? "favorites active"
                           : "favorites"
                       }
+                      onClick={() => {
+                        router.push("/user/favorites");
+                        handleNavClose();
+                      }}
                     >
-                      <Link href="/user/favorites" onClick={handleNavClose}>
-                        <span>Favorites</span>
-                      </Link>
+                      <span>Favorites</span>
                     </NavDropdown.Item>
                     {/* <NavDropdown.Item
                   href="/user/following"
@@ -156,11 +162,14 @@ const AuthControl = ({ handleNavClose }) => {
               </NavDropdown>
               {user?.role !== "artist" && (
                 <Nav.Item>
-                  <Link
-                    href="/cart"
+                  <div
                     className={`cartItem${router.pathname.toLowerCase() === "/cart" ? " active" : ""
                       }`}
-                    onClick={handleNavClose}
+                    onClick={() => {
+                      router.push("/cart");
+                      handleNavClose();
+                    }}
+                    style={{ cursor: "pointer" }}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -267,7 +276,7 @@ const AuthControl = ({ handleNavClose }) => {
                         {items.length}
                       </span>
                     )}
-                  </Link>
+                  </div>
                 </Nav.Item>
               )}
             </>

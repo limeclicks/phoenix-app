@@ -15,6 +15,7 @@ import pricingSlice from "./pricingSlice";
 import artistSlice from "./artistSlice";
 import profileSlice from "./profileSlice";
 import channelSlice from "./channelSlice";
+import navigationSlice from "./navigationSlice";
 
 export const store = configureStore({
   reducer: {
@@ -34,6 +35,7 @@ export const store = configureStore({
     pricing: pricingSlice,
     artist: artistSlice,
     profile: profileSlice,
+    navigation: navigationSlice,
   },
 });
 

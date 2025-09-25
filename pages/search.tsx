@@ -78,14 +78,24 @@ const Search: NextPage = () => {
 
   // 3) Whenever `search` in Redux changes (query or sort), reflect in URL
   useEffect(() => {
-    const encodedQuery = encodeURIComponent(JSON.stringify(search.query));
-    const encodedSort = encodeURIComponent(JSON.stringify(search.sort));
+    // Only update URL if we're on the search page and router is ready
+    if (router.pathname !== '/search' || !router.isReady) return;
 
-    router.push(
-      `?query=${encodedQuery}&sort=${encodedSort}`,
-      undefined,
-      { shallow: true }
-    );
+    const timeoutId = setTimeout(() => {
+      const encodedQuery = encodeURIComponent(JSON.stringify(search.query));
+      const encodedSort = encodeURIComponent(JSON.stringify(search.sort));
+      const newQuery = `?query=${encodedQuery}&sort=${encodedSort}`;
+
+      // Only update if the URL would actually change
+      if (router.asPath !== `/search${newQuery}`) {
+        // Use router.replace to update URL without adding to history
+        router.replace(`/search${newQuery}`, undefined, { shallow: true }).catch(() => {
+          // Ignore router errors - they shouldn't happen with shallow replace
+        });
+      }
+    }, 300);
+
+    return () => clearTimeout(timeoutId);
   }, [search.query, search.sort, router]);
 
   // 4) If user becomes eligible for YouTube filter, add it—but only once

@@ -96,6 +96,9 @@ const playerSlice = createSlice({
     }
   },
   extraReducers: (builder) => {
+    builder.addCase(fetchTracks.pending, (state) => {
+      state.loading = true;
+    });
     builder.addCase(fetchTracks.fulfilled, (state, action) => {
       state.tracks = action.payload.tracks;
       state.childTracks = action.payload.childTracks;
@@ -103,6 +106,10 @@ const playerSlice = createSlice({
       state.tracksRecords = action.payload.tracksRecords;
       state.totalPages = Math.ceil(action.payload.totalRecords / state.limit);
       state.order = action.payload.order;
+      state.loading = false;
+    });
+    builder.addCase(fetchTracks.rejected, (state, action) => {
+      console.error('fetchTracks failed:', action.error);
       state.loading = false;
     });
     builder.addCase(fetchTrack.fulfilled, (state, action) => {

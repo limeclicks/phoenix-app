@@ -160,33 +160,27 @@ function Header() {
                       !store.vanityUrl.includes("watermelon") &&
                       !store.vanityUrl.includes("intunes") &&
                       !store.vanityUrl.includes("stingray") && (
-                        <NavDropdown.Item>
-                          <Link href="/playlists/list/all" onClick={handleNavClose}>
-                            <span>Curated Playlists</span>
-                          </Link>
+                        <NavDropdown.Item
+                          onClick={() => {
+                            RefreshTo("/playlists/list/all");
+                            handleNavClose();
+                          }}
+                        >
+                          <span>Curated Playlists</span>
                         </NavDropdown.Item>
                       )}
-                    <NavDropdown.Item>
-                      {user ? (
-                        <Link
-                          href="/playlists/list/my"
-                          className={`${router.pathname.toLowerCase() ===
-                            "/playlists/list/my"
-                            ? " active"
-                            : ""
-                            }`}
-                          onClick={handleNavClose}
-                        >
-                          <span>My Playlists</span>
-                        </Link>
-                      ) : (
-                        <a
-                          onClick={() => dispatch(setStatus("in"))}
-                          style={{ width: "100px", height: "16px" }}
-                        >
-                          My Playlists
-                        </a>
-                      )}
+                    <NavDropdown.Item
+                      onClick={() => {
+                        if (user) {
+                          RefreshTo("/playlists/list/my");
+                          handleNavClose();
+                        } else {
+                          dispatch(setStatus("in"));
+                        }
+                      }}
+                      className={`${router.pathname.toLowerCase() === "/playlists/list/my" ? "active" : ""}`}
+                    >
+                      <span>My Playlists</span>
                     </NavDropdown.Item>
 
                     {/* <NavDropdown.Item href='/playlist/creatorKits'>

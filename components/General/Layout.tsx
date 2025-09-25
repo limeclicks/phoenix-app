@@ -8,8 +8,10 @@ import user from "../../styles/User.module.scss";
 import CheckoutDrawer from "../Checkout/CheckoutDrawer";
 import Header from './Header';
 import Footer from './Footer';
+import NavigationLoader from './NavigationLoader';
 import dynamic from "next/dynamic";
 import { setIsPortal } from "../../store/storesSlice";
+import { setNavigating } from "../../store/navigationSlice";
 
 const AudioPlayer = dynamic(() => import("../AudioPlayer"), {
   ssr: false,
@@ -33,8 +35,36 @@ const Layout = ({ children }) => {
     }
   }, []);
 
+  useEffect(() => {
+    const handleRouteChangeStart = (url) => {
+      dispatch(setNavigating(true));
+    };
+
+    const handleRouteChangeComplete = (url) => {
+      dispatch(setNavigating(false));
+    };
+
+    const handleRouteChangeError = (err, url) => {
+      dispatch(setNavigating(false));
+    };
+
+    // Ensure navigation state is reset on initial load
+    dispatch(setNavigating(false));
+
+    router.events.on('routeChangeStart', handleRouteChangeStart);
+    router.events.on('routeChangeComplete', handleRouteChangeComplete);
+    router.events.on('routeChangeError', handleRouteChangeError);
+
+    return () => {
+      router.events.off('routeChangeStart', handleRouteChangeStart);
+      router.events.off('routeChangeComplete', handleRouteChangeComplete);
+      router.events.off('routeChangeError', handleRouteChangeError);
+    };
+  }, [router, dispatch]);
+
   return (
     <>
+      <NavigationLoader />
       <Notification />
       <Header />
       <div className="content-area">
