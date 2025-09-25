@@ -117,3 +117,13 @@ export const removeTrackFromPlaylist = createAsyncThunk(
     return response.data
   }
 )
+
+export const reorderTracks = createAsyncThunk(
+  'playList/reorderTracks',
+  async (payload: { playlistId: string; trackItems: Array<{ item: number; order: number }> }, thunkAPI) => {
+    const response = await baseAxios.patch(`/playlists/${payload.playlistId}/tracks/reorder`, {
+      trackItems: payload.trackItems
+    })
+    return response.data
+  }
+)

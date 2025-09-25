@@ -17,7 +17,7 @@ import {
   updateCurrent,
   setCanEdit,
 } from "../../../store/playListSlice";
-import { show, update, removeTrackFromPlaylist } from "../../../store/services/playlist";
+import { show, update, removeTrackFromPlaylist, reorderTracks } from "../../../store/services/playlist";
 import EditPlaylistDraw from "../../../components/Playlists/EditPlaylistDraw";
 import RemovePlaylist from "../../../components/Playlists/RemovePlaylist";
 import SharePlaylist from "../../../components/Playlists/SharePlaylist";
@@ -111,12 +111,12 @@ const Details: NextPage = () => {
     const updatedPlaylist = { ...current, trackItems: newTracks };
     dispatch(updateCurrent(updatedPlaylist));
 
-    // Update server with new order
-    const updateItems = newTracks.map((track: any, index) => ({
+    // Update server with new order using the reorder endpoint
+    const trackItems = newTracks.map((track: any, index) => ({
       item: track.id,
       order: index + 1,
     }));
-    dispatch(update({ id: current._id, trackItems: updateItems }));
+    dispatch(reorderTracks({ playlistId: current._id, trackItems }));
   }, [current, dispatch]);
 
   const formatTime = (totalSeconds: number): string => {
