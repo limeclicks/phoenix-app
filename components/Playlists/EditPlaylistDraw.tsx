@@ -28,27 +28,27 @@ const EditPlaylistDraw = () => {
     dispatch(setEditDrawerStatus(false));
   };
 
-  function handleOnDragEnd(result) {
-    if (result.destination) {
-      let clonedCurrent = cloneDeep(current);
-      const swapItem = clonedCurrent.trackItems.splice(
-        result.source.index,
-        1
-      )[0];
-      clonedCurrent.trackItems.splice(result.destination.index, 0, swapItem);
-      dispatch(updateCurrent(clonedCurrent));
-    }
-  }
+  // function handleOnDragEnd(result) {
+  //   if (result.destination) {
+  //     let clonedCurrent = cloneDeep(current);
+  //     const swapItem = clonedCurrent.trackItems.splice(
+  //       result.source.index,
+  //       1
+  //     )[0];
+  //     clonedCurrent.trackItems.splice(result.destination.index, 0, swapItem);
+  //     dispatch(updateCurrent(clonedCurrent));
+  //   }
+  // }
 
-  const removeItem = (removeTtemId: number) => {
-    let clonedCurrent = cloneDeep(current);
-    const removeIndex = findIndex(clonedCurrent.trackItems, (item) => {
-      // @ts-ignore
-      return item.id === removeTtemId;
-    });
-    clonedCurrent.trackItems.splice(removeIndex, 1);
-    dispatch(updateCurrent(clonedCurrent));
-  };
+  // const removeItem = (removeTtemId: number) => {
+  //   let clonedCurrent = cloneDeep(current);
+  //   const removeIndex = findIndex(clonedCurrent.trackItems, (item) => {
+  //     // @ts-ignore
+  //     return item.id === removeTtemId;
+  //   });
+  //   clonedCurrent.trackItems.splice(removeIndex, 1);
+  //   dispatch(updateCurrent(clonedCurrent));
+  // };
 
   return (
     <Drawer
@@ -61,9 +61,9 @@ const EditPlaylistDraw = () => {
     >
       <NewOrEditForm edit={true} />
       <hr />
-      <h4>Track&#39;s ({current.trackItems.length})</h4>
-      <hr />
-      <DragDropContext onDragEnd={handleOnDragEnd}>
+      {/* <h4>Track&#39;s ({current.trackItems.length})</h4>
+      <hr /> */}
+      {/* <DragDropContext onDragEnd={handleOnDragEnd}>
         <Droppable droppableId="tracks">
           {(provided) => (
             <ul
@@ -113,7 +113,7 @@ const EditPlaylistDraw = () => {
             </ul>
           )}
         </Droppable>
-      </DragDropContext>
+      </DragDropContext> */}
     </Drawer>
   );
 };
