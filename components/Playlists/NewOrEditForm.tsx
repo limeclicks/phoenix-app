@@ -180,7 +180,7 @@ const NewOrEditForm = ({ edit = false }) => {
             hasFeedback
           >
             <div style={{ position: 'relative', zIndex: 1100 }}>
-              <ImgCrop rotate>
+              <ImgCrop rotationSlider>
                 <Upload
                   listType="picture-card"
                   customRequest={({ file, onError, onSuccess, onProgress }) => uploadThumb(file, onError, onSuccess, onProgress)}

@@ -99,3 +99,13 @@ export const exportPartner = createAsyncThunk(
     return response.data
   }
 )
+
+export const addTracksToPlaylist = createAsyncThunk(
+  'playList/addTracks',
+  async (payload: { playlistId: string; trackIds: number[] }, thunkAPI) => {
+    const response = await baseAxios.post(`/playlists/${payload.playlistId}/tracks`, {
+      trackIds: payload.trackIds
+    })
+    return response.data
+  }
+)

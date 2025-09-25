@@ -20,7 +20,7 @@ import {
   updateItems,
   updateCurrent,
 } from "../../store/playListSlice";
-import { my, showExisting, update } from "../../store/services/playlist";
+import { my, showExisting, update, addTracksToPlaylist } from "../../store/services/playlist";
 import NewOrEditForm from "./NewOrEditForm";
 import TrackPlay from "../SearchTracks/TrackPlay";
 import TrackInfo from "../SearchTracks/TrackInfo";
@@ -39,6 +39,7 @@ const PlayListDrawer = () => {
   });
   const [filterPlaylists, setFilterPlaylists] = useState([]);
   const [switcher, setSwitcher] = useState("new");
+  const [selectedPlaylist, setSelectedPlaylist] = useState(null);
 
   useEffect(() => {
     if (!loading && drawer) {
@@ -48,7 +49,8 @@ const PlayListDrawer = () => {
 
   useEffect(() => {
     if (!existing) {
-      form.resetFields()
+      form.resetFields();
+      setSelectedPlaylist(null);
     }
   }, [existing]);
 
@@ -58,7 +60,7 @@ const PlayListDrawer = () => {
         cloneDeep(existingPlaylists),
         (playlist) => {
           // if (playlist.type === "music") {
-            return playlist;
+          return playlist;
           // }
         }
       );
@@ -83,17 +85,15 @@ const PlayListDrawer = () => {
 
   const onExistingFinish = (values: any) => {
     dispatch(setLoadingStatus(true));
-    let tempItems = cloneDeep(items);
-    let existingItems = cloneDeep(existing.trackItems);
-    existingItems = existingItems.concat(tempItems);
-    existingItems = uniqBy(existingItems, (item) => {
-      // @ts-ignore
-      return item.id;
+    const trackIds = items.map(item => item.id);
+    dispatch(addTracksToPlaylist({
+      playlistId: values.existing,
+      trackIds: trackIds
+    })).finally(() => {
+      dispatch(setLoadingStatus(false));
+      dispatch(setDrawerStatus(false));
+      dispatch(updateItems([]));
     });
-    existingItems = existingItems.map((track, index) => {
-      return { item: track.id, order: index + 1 };
-    });
-    dispatch(update({ id: values.existing, trackItems: existingItems }));
   };
 
   const onExistingFinishFailed = (errorInfo: any) => {
@@ -182,7 +182,7 @@ const PlayListDrawer = () => {
                   // @ts-ignore
                   return { label: playlist.title, value: playlist._id };
                 })}
-                onChange={loadPlaylist}
+                onChange={(value) => setSelectedPlaylist(value)}
                 disabled={existingPlaylists.length === 0}
               />
             </Form.Item>
@@ -193,7 +193,7 @@ const PlayListDrawer = () => {
                 htmlType="submit"
                 className="pop-up-submit"
                 size="middle"
-                disabled={loading || existingPlaylists.length === 0 || !existing}
+                disabled={loading || existingPlaylists.length === 0 || !selectedPlaylist}
               >
                 Add {items.length} Track(s)
               </Button>
@@ -257,7 +257,7 @@ const PlayListDrawer = () => {
           )}
         </Droppable>
       </DragDropContext>
-      {existing && switcher === "existing" && (
+      {/* {existing && switcher === "existing" && (
         <>
           <hr />
           <h4>Track&#39;s ({existing.trackItems.length})</h4>
@@ -281,7 +281,7 @@ const PlayListDrawer = () => {
             </>
           ))}
         </>
-      )}
+      )} */}
     </Drawer>
   );
 };
