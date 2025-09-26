@@ -5,33 +5,110 @@ const nextConfig = {
   experimental: {
     esmExternals: false,
   },
+  transpilePackages: [
+    '@ant-design/icons',
+    '@ant-design/icons-svg',
+    '@babel/runtime',
+    'antd',
+    'rc-align', 'rc-cascader', 'rc-checkbox', 'rc-collapse', 'rc-dialog', 'rc-drawer',
+    'rc-dropdown', 'rc-field-form', 'rc-image', 'rc-input', 'rc-input-number', 'rc-mentions',
+    'rc-menu', 'rc-motion', 'rc-notification', 'rc-overflow', 'rc-pagination', 'rc-picker',
+    'rc-progress', 'rc-rate', 'rc-resize-observer', 'rc-segmented', 'rc-select', 'rc-slider',
+    'rc-steps', 'rc-switch', 'rc-table', 'rc-tabs', 'rc-textarea', 'rc-tooltip', 'rc-tree',
+    'rc-tree-select', 'rc-trigger', 'rc-upload', 'rc-util', 'rc-virtual-list'
+  ],
   webpack: (config, { isServer }) => {
-    // Fix for rc-util ESM module resolution issue with Node.js 20
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      'rc-util/es': 'rc-util/lib',
-      'rc-field-form/es': 'rc-field-form/lib',
-      'rc-form/es': 'rc-form/lib',
-    };
+    const webpack = require('webpack');
 
-    // Add fallbacks for ESM modules
+    // Force CommonJS for all problematic ESM packages
+    config.plugins.push(
+      new webpack.NormalModuleReplacementPlugin(
+        /@ant-design\/icons\/es\//,
+        (resource) => {
+          resource.request = resource.request.replace('/es/', '/lib/');
+        }
+      ),
+      new webpack.NormalModuleReplacementPlugin(
+        /@ant-design\/icons-svg\/es\//,
+        (resource) => {
+          resource.request = resource.request.replace('/es/', '/lib/');
+        }
+      ),
+      new webpack.NormalModuleReplacementPlugin(
+        /@babel\/runtime\/helpers\/esm\//,
+        (resource) => {
+          resource.request = resource.request.replace('/helpers/esm/', '/helpers/');
+        }
+      ),
+      new webpack.NormalModuleReplacementPlugin(
+        /rc-util\/es\//,
+        (resource) => {
+          resource.request = resource.request.replace('/es/', '/lib/');
+        }
+      ),
+      new webpack.NormalModuleReplacementPlugin(
+        /rc-field-form\/es\//,
+        (resource) => {
+          resource.request = resource.request.replace('/es/', '/lib/');
+        }
+      ),
+      new webpack.NormalModuleReplacementPlugin(
+        /rc-form\/es\//,
+        (resource) => {
+          resource.request = resource.request.replace('/es/', '/lib/');
+        }
+      ),
+      // Replace all rc-* packages ES with lib
+      new webpack.NormalModuleReplacementPlugin(
+        /^rc-[^/]+\/es\//,
+        (resource) => {
+          resource.request = resource.request.replace('/es/', '/lib/');
+        }
+      ),
+      // Fix for missing .js extensions in Node.js 20 ESM
+      new webpack.NormalModuleReplacementPlugin(
+        /^rc-util\/(es|lib)\/[^.]*$/,
+        (resource) => {
+          // Add .js extension if not present and it's not already a directory import
+          if (!resource.request.endsWith('.js') && !resource.request.endsWith('/index')) {
+            resource.request = resource.request + '.js';
+          }
+        }
+      ),
+      new webpack.NormalModuleReplacementPlugin(
+        /^rc-table\/(es|lib)\/[^.]*$/,
+        (resource) => {
+          if (!resource.request.endsWith('.js') && !resource.request.endsWith('/index')) {
+            resource.request = resource.request + '.js';
+          }
+        }
+      ),
+      new webpack.NormalModuleReplacementPlugin(
+        /^rc-field-form\/(es|lib)\/[^.]*$/,
+        (resource) => {
+          if (!resource.request.endsWith('.js') && !resource.request.endsWith('/index')) {
+            resource.request = resource.request + '.js';
+          }
+        }
+      ),
+      // General rule for all rc-* packages .js extension
+      new webpack.NormalModuleReplacementPlugin(
+        /^rc-[^/]+\/(es|lib)\/[^.]*$/,
+        (resource) => {
+          if (!resource.request.endsWith('.js') && !resource.request.endsWith('/index') && !resource.request.includes('.')) {
+            resource.request = resource.request + '.js';
+          }
+        }
+      )
+    );
+
+    // Add fallbacks for Node.js modules
     config.resolve.fallback = {
       ...config.resolve.fallback,
       fs: false,
       path: false,
       crypto: false,
     };
-
-    // Force CommonJS for problematic ESM modules
-    config.module.rules.push({
-      test: /node_modules\/(rc-util|rc-field-form|rc-form)/,
-      use: {
-        loader: 'babel-loader',
-        options: {
-          presets: [['@babel/preset-env', { modules: 'commonjs' }]],
-        },
-      },
-    });
 
     return config;
   },

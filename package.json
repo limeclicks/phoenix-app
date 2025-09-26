@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ant-design/icons": "^5.0.1",
+    "@ant-design/icons-svg": "^4.4.2",
     "@emotion/styled": "^11.10.5",
     "@itseasy21/react-elastic-carousel": "^0.12.3",
     "@mui/material": "^5.10.16",
