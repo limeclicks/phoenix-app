@@ -91,6 +91,14 @@ const nextConfig = {
           }
         }
       ),
+      // Specific fix for rc-table hooks with .js extension
+      new webpack.NormalModuleReplacementPlugin(
+        /^rc-table\/(lib|es)\/hooks\/.*\.js$/,
+        (resource) => {
+          // Remove .js extension and let webpack resolve correctly
+          resource.request = resource.request.replace('.js', '');
+        }
+      ),
       // General rule for all rc-* packages .js extension
       new webpack.NormalModuleReplacementPlugin(
         /^rc-[^/]+\/(es|lib)\/[^.]*$/,
