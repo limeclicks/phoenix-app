@@ -20,7 +20,7 @@ module.exports = {
       repo: process.env.GITHUB_URL,
       path: '/home/ubuntu/phoenix-app',
       'post-deploy':
-        'npm install && npm run build && pm2 reload ecosystem.config.js --env production',
+        'source ~/.nvm/nvm.sh && nvm use 20 && npm install && npm run build && pm2 reload ecosystem.config.js --env production',
       env: {
         NODE_ENV: 'production',
         PORT: 6500,
