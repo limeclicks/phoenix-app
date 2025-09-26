@@ -2,6 +2,29 @@
 const nextConfig = {
   reactStrictMode: false,
   swcMinify: true,
+  experimental: {
+    esmExternals: false,
+  },
+  webpack: (config, { isServer }) => {
+    // Fix for rc-util ESM module resolution issue with Node.js 20
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      'rc-util/es': 'rc-util/lib',
+    };
+
+    // Force CommonJS for problematic ESM modules
+    config.module.rules.push({
+      test: /node_modules\/rc-util/,
+      use: {
+        loader: 'babel-loader',
+        options: {
+          presets: [['@babel/preset-env', { modules: 'commonjs' }]],
+        },
+      },
+    });
+
+    return config;
+  },
   env: {
     baseUrl: process.env.BASE_URL,
     cloudFront: process.env.CLOUD_FRONT,
