@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { forget, reset, updateArtistProfile, updatePassword } from "./services/auth";
-import { create, update, remove } from "./services/playlist";
+import { create, update, remove, addTracksToPlaylist } from "./services/playlist";
 import { createDownload, removeDownload } from "./services/download";
 import { createLicense } from "./services/license";
 import { createCustomQuote } from "./services/contact";
@@ -57,6 +57,11 @@ const notificationSlice = createSlice({
       state.message = "Successfully removed!";
       state.description = `Playlist removed!`;
       state.type = "warning";
+    });
+    builder.addCase(addTracksToPlaylist.fulfilled, (state, action: PayloadAction<any>) => {
+      state.message = "Successfully added tracks!";
+      state.description = `Tracks have been added to the playlist.`;
+      state.type = "success";
     });
     builder.addCase(
       createDownload.fulfilled,
