@@ -10,11 +10,21 @@ const nextConfig = {
     config.resolve.alias = {
       ...config.resolve.alias,
       'rc-util/es': 'rc-util/lib',
+      'rc-field-form/es': 'rc-field-form/lib',
+      'rc-form/es': 'rc-form/lib',
+    };
+
+    // Add fallbacks for ESM modules
+    config.resolve.fallback = {
+      ...config.resolve.fallback,
+      fs: false,
+      path: false,
+      crypto: false,
     };
 
     // Force CommonJS for problematic ESM modules
     config.module.rules.push({
-      test: /node_modules\/rc-util/,
+      test: /node_modules\/(rc-util|rc-field-form|rc-form)/,
       use: {
         loader: 'babel-loader',
         options: {
