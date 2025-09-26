@@ -156,7 +156,7 @@ const playListSlice = createSlice({
       state.loading = false;
       state.removed = true;
     });
-    builder.addCase(addTracksToPlaylist.fulfilled, (state, action: PayloadAction<any>) => {
+    builder.addCase(addTracksToPlaylist.fulfilled, (state, action) => {
       state.loading = false;
       // Optionally update the current playlist if it matches
       if (state.current && action.meta.arg.playlistId === state.current._id) {
@@ -164,7 +164,7 @@ const playListSlice = createSlice({
         state.current = { ...state.current, trackItems: action.payload.trackItems || state.current.trackItems };
       }
     });
-    builder.addCase(removeTrackFromPlaylist.fulfilled, (state, action: PayloadAction<any>) => {
+    builder.addCase(removeTrackFromPlaylist.fulfilled, (state, action) => {
       state.loading = false;
       // Remove the track from current playlist if it matches
       if (state.current && action.meta.arg.playlistId === state.current._id) {
