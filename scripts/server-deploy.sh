@@ -65,13 +65,15 @@ if command -v lsof >/dev/null 2>&1; then
     fi
 fi
 
-# Clean npm cache and install dependencies
-echo "🧹 Cleaning npm cache..."
-npm cache clean --force
-
-echo "📦 Installing production dependencies..."
-rm -rf node_modules package-lock.json
-npm install --production
+# Install/update dependencies (preserve node_modules if possible)
+echo "📦 Installing/updating dependencies..."
+if [ ! -d "node_modules" ]; then
+    echo "📁 No node_modules found, installing from scratch..."
+    npm ci --only=production
+else
+    echo "📁 node_modules exists, updating dependencies..."
+    npm ci --only=production
+fi
 
 # Build the application
 echo "🔨 Building application..."
