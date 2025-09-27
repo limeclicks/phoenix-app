@@ -1,37 +1,31 @@
-# Phoenix App Deployment
+# Phoenix App Production Deployment
 
-This document describes the deployment setup for the Phoenix App using PM2 and GitHub Actions.
+This document describes the production deployment setup for the Phoenix App using PM2 with multiple instances for high availability.
 
 ## Overview
 
-The application is configured to run with:
+The application runs with:
 - **Node.js Version**: 20.19.5
-- **Port**: 6500
-- **PM2 Instances**: 2 (cluster mode)
+- **Ports**: 6500, 6501, 6502, 6503
+- **PM2 Instances**: 4 (fork mode)
+- **Load Balancing**: Nginx upstream
 - **Environment**: Production
 
 ## Files
 
-### 1. `ecosystem.config.js`
-PM2 configuration file that defines:
-- Application name: `phoenix-app`
-- Port: 6500
-- Instances: 2 (cluster mode)
-- Node.js version: 20.19.5
+### 1. `scripts/deploy-production.sh`
+Production deployment script that:
+- Uses Node.js 20.19.5 via NVM
+- Installs dependencies and builds the app
+- Starts 4 Next.js instances on ports 6500-6503
+- Uses fork mode for stability
+- Includes health checks and verification
 
-### 2. `scripts/deploy.sh`
-Main deployment script that:
-- Sets up Node.js 20.19.5 using NVM
-- Installs dependencies
-- Builds the application
-- Manages PM2 processes
-- Starts the app on port 6500 with 2 instances
+### 2. `scripts/stop-production.sh`
+Script to stop all production instances
 
 ### 3. `.github/workflows/deploy.yml`
 GitHub Actions workflow for automated deployment
-
-### 4. `scripts/local-deploy.sh`
-Local testing script for the deployment process
 
 ## GitHub Actions Setup
 
@@ -54,25 +48,31 @@ The deployment workflow runs on:
 - Push to `staging` branch (staging)
 - Manual trigger via GitHub Actions UI
 
-## Local Testing
+## Quick Start
 
-To test the deployment script locally:
+### Production Deployment
 
 ```bash
-# From the project root directory
-./scripts/local-deploy.sh
+# On the server
+cd /home/ubuntu/phoenix-app/current
+./scripts/deploy-production.sh
 ```
 
-## Manual Deployment
-
-To deploy manually on the server:
+### Stop Production
 
 ```bash
-# Navigate to project directory
-cd /path/to/phoenix-app
+# Stop all instances
+./scripts/stop-production.sh
+```
 
-# Run deployment script
-./scripts/deploy.sh
+### Manual Commands
+
+```bash
+# Start individual instances
+PORT=6500 pm2 start ./node_modules/next/dist/bin/next --name "phoenix-app-1" -- start
+PORT=6501 pm2 start ./node_modules/next/dist/bin/next --name "phoenix-app-2" -- start
+PORT=6502 pm2 start ./node_modules/next/dist/bin/next --name "phoenix-app-3" -- start
+PORT=6503 pm2 start ./node_modules/next/dist/bin/next --name "phoenix-app-4" -- start
 ```
 
 ## PM2 Commands
