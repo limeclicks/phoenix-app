@@ -53,9 +53,9 @@ The deployment workflow runs on:
 ### Production Deployment
 
 ```bash
-# On the server
+# Complete deployment: npm install + build + zero-downtime rollout
 cd /home/ubuntu/phoenix-app/current
-./scripts/deploy-production.sh
+./scripts/deploy.sh
 ```
 
 ### Stop Production
