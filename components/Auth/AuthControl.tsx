@@ -66,16 +66,16 @@ const AuthControl = ({ handleNavClose }) => {
                 id="collasible-nav-dropdown"
               >
                 <NavDropdown.Item
+                  as={Link}
+                  href={user?.role
+                    ? (user?.role === "artist" ? "/artists/profiles" : "/collaborator/artists")
+                    : "/user/edit"}
                   className={
                     router.pathname.toLowerCase() === "/user/edit"
                       ? "profile active"
                       : "profile"
                   }
                   onClick={() => {
-                    const href = user?.role
-                      ? (user?.role === "artist" ? "/artists/profiles" : "/collaborator/artists")
-                      : "/user/edit";
-                    router.push(href);
                     handleNavClose();
                   }}
                 >
@@ -84,32 +84,36 @@ const AuthControl = ({ handleNavClose }) => {
                 {!["artist", "collaborator"].includes(user?.role) && (
                   <>
                     <NavDropdown.Item
+                      as={Link}
+                      href="/user/licenses"
                       className={
                         router.pathname.toLowerCase() === "/user/licenses"
                           ? "licenses active"
                           : "licenses"
                       }
                       onClick={() => {
-                        router.push("/user/licenses");
                         handleNavClose();
                       }}
                     >
                       <span>Licenses</span>
                     </NavDropdown.Item>
                     <NavDropdown.Item
+                      as={Link}
+                      href="/user/downloads"
                       className={
                         router.pathname.toLowerCase() === "/user/downloads"
                           ? "downloads active"
                           : "downloads"
                       }
                       onClick={() => {
-                        router.push("/user/downloads");
                         handleNavClose();
                       }}
                     >
                       <span>Downloads</span>
                     </NavDropdown.Item>
                     <NavDropdown.Item
+                      as={Link}
+                      href="/playlists/list/my"
                       // @ts-ignore
                       className={
                         router.pathname.toLowerCase() === "/playlists/list/my"
@@ -117,20 +121,20 @@ const AuthControl = ({ handleNavClose }) => {
                           : "playlists"
                       }
                       onClick={() => {
-                        router.push("/playlists/list/my");
                         handleNavClose();
                       }}
                     >
                       <span>Playlists</span>
                     </NavDropdown.Item>
                     <NavDropdown.Item
+                      as={Link}
+                      href="/user/favorites"
                       className={
                         router.pathname.toLowerCase() === "/user/favorites"
                           ? "favorites active"
                           : "favorites"
                       }
                       onClick={() => {
-                        router.push("/user/favorites");
                         handleNavClose();
                       }}
                     >
@@ -162,15 +166,15 @@ const AuthControl = ({ handleNavClose }) => {
               </NavDropdown>
               {user?.role !== "artist" && (
                 <Nav.Item>
-                  <div
-                    className={`cartItem${router.pathname.toLowerCase() === "/cart" ? " active" : ""
-                      }`}
-                    onClick={() => {
-                      router.push("/cart");
-                      handleNavClose();
-                    }}
-                    style={{ cursor: "pointer" }}
-                  >
+                  <Link href="/cart">
+                    <div
+                      className={`cartItem${router.pathname.toLowerCase() === "/cart" ? " active" : ""
+                        }`}
+                      onClick={() => {
+                        handleNavClose();
+                      }}
+                      style={{ cursor: "pointer" }}
+                    >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="22.994"
@@ -276,7 +280,8 @@ const AuthControl = ({ handleNavClose }) => {
                         {items.length}
                       </span>
                     )}
-                  </div>
+                    </div>
+                  </Link>
                 </Nav.Item>
               )}
             </>

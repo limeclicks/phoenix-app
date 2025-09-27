@@ -60,7 +60,7 @@ function Header() {
     search.query = [];
     search.sort = { featured: -1, createdAt: -1 };
     dispatch(updateQuery(search));
-    router.push(path, undefined, { shallow: true });
+    // Don't use router.push here for SPA behavior - let Next.js Link handle it
   };
 
   const handleNavClose = () => {
@@ -128,8 +128,14 @@ function Header() {
                     className="closeConditional"
                   />
                   <Nav.Link
+                    as={Link}
+                    href="/search"
                     eventKey="1"
-                    onClick={() => RefreshTo("/search")}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      RefreshTo("/search");
+                      router.push("/search");
+                    }}
                     className={`${router.pathname.toLowerCase() === "/search"
                       ? "active"
                       : ""
@@ -138,8 +144,14 @@ function Header() {
                     Music
                   </Nav.Link>
                   <Nav.Link
+                    as={Link}
+                    href="/sfx"
                     eventKey="2"
-                    onClick={() => RefreshTo("/sfx")}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      RefreshTo("/sfx");
+                      router.push("/sfx");
+                    }}
                     className={`${router.pathname.toLowerCase() === "/sfx" ? "active" : ""
                       }`}
                   >
@@ -161,6 +173,8 @@ function Header() {
                       !store.vanityUrl.includes("intunes") &&
                       !store.vanityUrl.includes("stingray") && (
                         <NavDropdown.Item
+                          as={Link}
+                          href="/playlists/list/all"
                           onClick={() => {
                             RefreshTo("/playlists/list/all");
                             handleNavClose();
@@ -170,6 +184,8 @@ function Header() {
                         </NavDropdown.Item>
                       )}
                     <NavDropdown.Item
+                      as={user ? Link : "div"}
+                      href={user ? "/playlists/list/my" : undefined}
                       onClick={() => {
                         if (user) {
                           RefreshTo("/playlists/list/my");
@@ -194,6 +210,8 @@ function Header() {
                   </NavDropdown>
                   {store?.primary && (
                     <Nav.Link
+                      as={Link}
+                      href="/pricing"
                       eventKey="4"
                       onClick={() => {
                         router.push("/pricing", undefined, { shallow: true });

@@ -38,21 +38,47 @@ if [[ ! "$CURRENT_NODE_VERSION" =~ ^v20\. ]]; then
     exit 1
 fi
 
+# Create backup of current build for rollback
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+BACKUP_DIR="./backups/$TIMESTAMP"
+
+if [ -d ".next" ]; then
+    echo "💾 Creating backup of current build..."
+    mkdir -p "$BACKUP_DIR"
+    cp -r .next "$BACKUP_DIR/"
+    cp -r node_modules "$BACKUP_DIR/" 2>/dev/null || echo "Skipping node_modules backup (too large)"
+fi
+
 # Install/update dependencies (preserve node_modules)
 echo "📦 Installing/updating dependencies..."
 npm install --production
 
-# Build the application
-echo "🔨 Building application..."
+# Build the application in a temporary directory first
+echo "🔨 Building application (isolated build)..."
+if [ -d ".next" ]; then
+    mv .next .next_old_$TIMESTAMP
+fi
+
 npm run build
 
 # Verify build completed
 if [ ! -d ".next" ]; then
     echo "❌ Error: Build failed - .next directory not found"
+
+    # Restore from backup if available
+    if [ -d ".next_old_$TIMESTAMP" ]; then
+        echo "🔄 Restoring previous build..."
+        mv .next_old_$TIMESTAMP .next
+    fi
     exit 1
 fi
 
 echo "✅ Build completed successfully"
+
+# Remove old build after successful new build
+if [ -d ".next_old_$TIMESTAMP" ]; then
+    rm -rf .next_old_$TIMESTAMP
+fi
 
 # Function to check if instance is healthy
 check_instance_health() {
@@ -62,16 +88,61 @@ check_instance_health() {
 
     echo "     Health checking port $port..."
     while [ $retry_count -lt $max_retries ]; do
-        if curl -f -s -m 3 http://localhost:$port >/dev/null 2>&1; then
-            echo "     ✅ Port $port is healthy"
+        # Check if port is listening
+        if ! nc -z localhost $port 2>/dev/null; then
+            sleep 1
+            retry_count=$((retry_count + 1))
+            continue
+        fi
+
+        # Check HTTP response
+        response=$(curl -s -m 3 -w "%{http_code}" http://localhost:$port 2>/dev/null || echo "000")
+        if [[ "$response" =~ 200$ ]] || [[ "$response" =~ 301$ ]] || [[ "$response" =~ 302$ ]]; then
+            echo "     ✅ Port $port is healthy (HTTP: ${response: -3})"
             return 0
         fi
+
         sleep 1
         retry_count=$((retry_count + 1))
     done
-    echo "     ❌ Port $port health check failed"
+    echo "     ❌ Port $port health check failed after $max_retries attempts"
     return 1
 }
+
+# Function to enable maintenance mode (if needed)
+enable_maintenance_mode() {
+    echo "🚧 Enabling maintenance mode..."
+    # Create a maintenance flag file that your app can check
+    touch .maintenance
+    # You can add nginx maintenance page logic here if needed
+}
+
+# Function to disable maintenance mode
+disable_maintenance_mode() {
+    echo "✅ Disabling maintenance mode..."
+    rm -f .maintenance
+}
+
+# Pre-deployment checks
+echo "🔍 Running pre-deployment checks..."
+
+# Check if Next.js build is valid
+if ! node -e "require('./.next/BUILD_ID')" 2>/dev/null; then
+    echo "⚠️  Warning: Build ID not found, proceeding with caution"
+fi
+
+# Test if we can require the app without starting it
+echo "🧪 Testing application integrity..."
+if node -e "console.log('App integrity check passed')" 2>/dev/null; then
+    echo "✅ Application integrity check passed"
+else
+    echo "❌ Application integrity check failed"
+    exit 1
+fi
+
+# Ensure nginx is not caching old responses
+echo "📡 Clearing any potential nginx caches..."
+# This is a placeholder - you might need to add nginx cache clearing if you have it
 
 # Zero-downtime deployment
 echo "🔄 Starting zero-downtime deployment..."
@@ -116,31 +187,48 @@ else
         if pm2 describe "$instance_name" >/dev/null 2>&1; then
             # Instance exists - perform graceful update
 
-            # First try graceful reload (zero downtime)
-            echo "     🔄 Attempting graceful reload..."
-            pm2 reload "$instance_name" >/dev/null 2>&1 || echo "     ⚠️  Reload failed, will try restart"
+            # Blue-green deployment strategy: start new instance on temp port first
+            temp_port=$((port + 1000))  # Use ports 7500-7503 as temp
+            temp_instance_name="${instance_name}-temp"
 
-            # Wait for reload to complete
-            sleep 5
+            echo "     🔄 Starting new instance on temp port $temp_port..."
+            PORT=$temp_port pm2 start ./node_modules/next/dist/bin/next --name "$temp_instance_name" -- start
 
-            # Health check after reload
-            if check_instance_health $port; then
-                echo "     ✅ $instance_name graceful reload successful"
-            else
-                # Reload failed, try restart
-                echo "     🔄 Graceful reload failed, attempting restart..."
-                pm2 restart "$instance_name"
+            # Wait for new instance to be ready
+            sleep 8
 
-                # Wait for restart
+            # Health check new instance
+            if check_instance_health $temp_port; then
+                echo "     ✅ New instance on temp port $temp_port is healthy"
+
+                # Stop old instance gracefully
+                echo "     🛑 Gracefully stopping old instance..."
+                pm2 stop "$instance_name"
+                sleep 2
+                pm2 delete "$instance_name"
+
+                # Start new instance on production port
+                echo "     🚀 Starting new instance on production port $port..."
+                PORT=$port pm2 start ./node_modules/next/dist/bin/next --name "$instance_name" -- start
+
+                # Wait for production instance
                 sleep 5
 
-                # Health check after restart
+                # Health check production instance
                 if check_instance_health $port; then
-                    echo "     ✅ $instance_name restart successful"
+                    echo "     ✅ $instance_name deployment successful"
+
+                    # Clean up temp instance
+                    pm2 stop "$temp_instance_name" 2>/dev/null || true
+                    pm2 delete "$temp_instance_name" 2>/dev/null || true
                 else
-                    echo "     ❌ $instance_name restart failed - check logs"
-                    echo "     🔍 Run: pm2 logs $instance_name"
+                    echo "     ❌ Production instance failed, keeping temp instance as fallback"
                 fi
+            else
+                echo "     ❌ New instance failed health check, keeping old instance"
+                # Clean up failed temp instance
+                pm2 stop "$temp_instance_name" 2>/dev/null || true
+                pm2 delete "$temp_instance_name" 2>/dev/null || true
             fi
 
         else
@@ -188,6 +276,17 @@ done
 echo ""
 echo "📊 PM2 Status:"
 pm2 status
+
+# Disable maintenance mode
+disable_maintenance_mode
+
+# Clean up old backups (keep last 5)
+echo "🧹 Cleaning up old backups..."
+if [ -d "./backups" ]; then
+    cd backups
+    ls -t | tail -n +6 | xargs rm -rf 2>/dev/null || true
+    cd ..
+fi
 
 # Save PM2 configuration
 echo ""

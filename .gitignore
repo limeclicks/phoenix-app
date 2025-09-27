@@ -43,3 +43,8 @@ next-env.d.ts
 
 # PM2 logs
 /logs
+
+# Deployment files
+/backups
+.maintenance
+.next_old_*
