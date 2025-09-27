@@ -14,6 +14,17 @@ PORTS=(6500 6501 6502 6503)
 INSTANCES=4
 NODE_VERSION="20.19.5"
 
+# Cloudflare Configuration
+# Set these environment variables or uncomment and set values below:
+# CLOUDFLARE_ZONE_ID="your_zone_id_here"           # Required: Your Cloudflare Zone ID
+# CLOUDFLARE_API_TOKEN="your_api_token_here"       # Option 1: API Token (recommended)
+# CLOUDFLARE_EMAIL="your_email@example.com"        # Option 2: Email + Global API Key
+# CLOUDFLARE_API_KEY="your_global_api_key_here"    # Option 2: Global API Key
+
+# Auto-detect domain from nginx config or set manually
+DOMAIN="${CLOUDFLARE_DOMAIN:-www.lidcore.com}"
+CLOUDFLARE_ENABLED="${CLOUDFLARE_ENABLED:-true}"
+
 # Navigate to project directory
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
@@ -406,6 +417,191 @@ EOF
     echo "   - Show status: ./scripts/monitor-deployment.sh status"
 }
 
+# Cloudflare Cache Management Functions
+check_cloudflare_config() {
+    if [ "$CLOUDFLARE_ENABLED" != "true" ]; then
+        echo "   ⏩ Cloudflare cache purge disabled"
+        return 1
+    fi
+
+    if [ -z "$CLOUDFLARE_ZONE_ID" ]; then
+        echo "   ⚠️  CLOUDFLARE_ZONE_ID not set - skipping cache purge"
+        return 1
+    fi
+
+    # Check if we have either API token or email+key combination
+    if [ -z "$CLOUDFLARE_API_TOKEN" ] && ([ -z "$CLOUDFLARE_EMAIL" ] || [ -z "$CLOUDFLARE_API_KEY" ]); then
+        echo "   ⚠️  Cloudflare credentials not configured - skipping cache purge"
+        echo "   💡 Set either CLOUDFLARE_API_TOKEN or both CLOUDFLARE_EMAIL and CLOUDFLARE_API_KEY"
+        return 1
+    fi
+
+    return 0
+}
+
+# Get Cloudflare auth headers
+get_cloudflare_headers() {
+    if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+        echo "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+    elif [ -n "$CLOUDFLARE_EMAIL" ] && [ -n "$CLOUDFLARE_API_KEY" ]; then
+        echo "X-Auth-Email: $CLOUDFLARE_EMAIL"$'\n'"X-Auth-Key: $CLOUDFLARE_API_KEY"
+    fi
+}
+
+# Purge Cloudflare cache
+purge_cloudflare_cache() {
+    if ! check_cloudflare_config; then
+        return 0
+    fi
+
+    echo ""
+    echo "☁️  Purging Cloudflare cache..."
+
+    local auth_headers=$(get_cloudflare_headers)
+    local build_id=$(cat .next/BUILD_ID 2>/dev/null || echo "")
+
+    # Define URLs to purge
+    local urls_to_purge=(
+        "https://$DOMAIN/"
+        "https://$DOMAIN/api/*"
+    )
+
+    # Add build-specific static files
+    if [ -n "$build_id" ]; then
+        urls_to_purge+=(
+            "https://$DOMAIN/_next/static/$build_id/*"
+            "https://$DOMAIN/_next/static/$build_id/_buildManifest.js"
+            "https://$DOMAIN/_next/static/$build_id/_ssgManifest.js"
+        )
+    fi
+
+    # Add common static paths
+    urls_to_purge+=(
+        "https://$DOMAIN/_next/static/chunks/*"
+        "https://$DOMAIN/_next/static/css/*"
+        "https://$DOMAIN/_next/static/media/*"
+        "https://$DOMAIN/favicon.ico"
+        "https://$DOMAIN/robots.txt"
+        "https://$DOMAIN/sitemap.xml"
+    )
+
+    # Create JSON payload for selective purge (more robust method)
+    local files_json=""
+    for url in "${urls_to_purge[@]}"; do
+        if [ -n "$files_json" ]; then
+            files_json="$files_json,"
+        fi
+        files_json="$files_json\"$url\""
+    done
+    local json_payload="{\"files\":[$files_json]}"
+
+    echo "   🎯 Purging specific files and patterns..."
+    echo "   📁 BUILD_ID: ${build_id:-'unknown'}"
+    echo "   🌐 Domain: $DOMAIN"
+
+    # Debug: Show payload (first 200 chars)
+    echo "   📋 Payload preview: ${json_payload:0:200}..."
+
+    # Make API request
+    local response=$(curl -s -w "\nHTTP_CODE:%{http_code}" -X POST "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" \
+        -H "Content-Type: application/json" \
+        -H "$auth_headers" \
+        -d "$json_payload")
+
+    # Extract HTTP code and response body
+    local http_code=$(echo "$response" | grep "HTTP_CODE:" | cut -d: -f2)
+    local response_body=$(echo "$response" | sed '/HTTP_CODE:/d')
+
+    # Check response
+    if echo "$response_body" | grep -q '"success":true'; then
+        echo "   ✅ Cloudflare cache purged successfully (HTTP $http_code)"
+
+        # Log purged URLs for verification (first 5)
+        echo "   📋 Purged URLs (showing first 5):"
+        local count=0
+        for url in "${urls_to_purge[@]}"; do
+            if [ $count -lt 5 ]; then
+                echo "      - $url"
+                count=$((count + 1))
+            else
+                echo "      - ... and $((${#urls_to_purge[@]} - 5)) more"
+                break
+            fi
+        done
+    else
+        echo "   ❌ Cloudflare cache purge failed (HTTP $http_code)"
+        echo "   📝 Response: $response_body"
+
+        # Show specific error if available
+        if echo "$response_body" | grep -q '"code":'; then
+            local error_code=$(echo "$response_body" | grep -o '"code":[0-9]*' | cut -d: -f2)
+            local error_msg=$(echo "$response_body" | grep -o '"message":"[^"]*"' | cut -d'"' -f4)
+            echo "   🔍 Error $error_code: $error_msg"
+        fi
+
+        # Don't fail deployment on cache purge failure
+        echo "   ⚠️  Continuing deployment despite cache purge failure"
+    fi
+}
+
+# Purge everything (emergency use)
+purge_cloudflare_everything() {
+    if ! check_cloudflare_config; then
+        return 0
+    fi
+
+    echo ""
+    echo "🧹 Emergency: Purging ALL Cloudflare cache..."
+
+    local auth_headers=$(get_cloudflare_headers)
+    local json_payload='{"purge_everything":true}'
+
+    local response=$(curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" \
+        -H "Content-Type: application/json" \
+        -H "$auth_headers" \
+        -d "$json_payload")
+
+    if echo "$response" | grep -q '"success":true'; then
+        echo "   ✅ All Cloudflare cache purged successfully"
+    else
+        echo "   ❌ Cloudflare cache purge failed"
+        echo "   📝 Response: $response"
+    fi
+}
+
+# Validate Cloudflare cache purge
+validate_cache_purge() {
+    if ! check_cloudflare_config; then
+        return 0
+    fi
+
+    echo ""
+    echo "🔍 Validating cache purge..."
+
+    local build_id=$(cat .next/BUILD_ID 2>/dev/null || echo "")
+    local test_url="https://$DOMAIN/"
+
+    if [ -n "$build_id" ]; then
+        test_url="https://$DOMAIN/_next/static/$build_id/_buildManifest.js"
+    fi
+
+    echo "   🧪 Testing: $test_url"
+
+    # Test with cache-busting parameter and check headers
+    local cache_status=$(curl -s -I "$test_url?cache_bust=$(date +%s)" | grep -i "cf-cache-status" | cut -d' ' -f2 | tr -d '\r\n')
+
+    if [ -n "$cache_status" ]; then
+        echo "   📊 Cache status: $cache_status"
+        if [ "$cache_status" = "MISS" ] || [ "$cache_status" = "EXPIRED" ]; then
+            echo "   ✅ Cache purge validated - fresh content being served"
+        else
+            echo "   ⚠️  Cache may still be active - status: $cache_status"
+        fi
+    else
+        echo "   ℹ️  Could not determine cache status"
+    fi
+}
+
 # Function to enable maintenance mode (if needed)
 enable_maintenance_mode() {
     echo "🚧 Enabling maintenance mode..."
@@ -590,6 +786,12 @@ if verify_deployment; then
     # Create monitoring script for ongoing health checks
     create_monitoring_script
 
+    # Purge Cloudflare cache after successful deployment
+    purge_cloudflare_cache
+
+    # Validate cache purge worked
+    validate_cache_purge
+
     echo ""
     echo "🎉 Deployment verification successful!"
 else
@@ -654,6 +856,8 @@ echo "   - View status: pm2 status"
 echo "   - View logs: pm2 logs"
 echo "   - Monitor: pm2 monit"
 echo "   - Stop all: ./scripts/stop-production.sh"
+echo "   - Monitor deployment: ./scripts/monitor-deployment.sh monitor"
+echo "   - Purge Cloudflare cache: ./scripts/cloudflare-cache.sh purge"
 echo ""
 echo "🌐 Nginx upstream configuration:"
 echo "   upstream phoenix_app {"

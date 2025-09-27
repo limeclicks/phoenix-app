@@ -1,0 +1,39 @@
+# Cloudflare Configuration Template
+# Copy this file to .env or export these variables
+
+# Required: Your Cloudflare Zone ID
+# Find this in: Cloudflare Dashboard > Your Domain > API section (Zone ID)
+export CLOUDFLARE_ZONE_ID="your_zone_id_here"
+
+# Authentication Method 1 (Recommended): API Token
+# Create at: Cloudflare Dashboard > My Profile > API Tokens > Create Token
+# Use "Custom token" with these permissions:
+#   - Zone:Zone Settings:Read
+#   - Zone:Zone:Read
+#   - Zone:Cache Purge:Edit
+# Include your specific zone in "Zone Resources"
+export CLOUDFLARE_API_TOKEN="your_api_token_here"
+
+# Authentication Method 2 (Alternative): Global API Key
+# Find at: Cloudflare Dashboard > My Profile > API Tokens > Global API Key
+# export CLOUDFLARE_EMAIL="your_email@example.com"
+# export CLOUDFLARE_API_KEY="your_global_api_key_here"
+
+# Optional: Domain override (auto-detected from nginx if not set)
+# export CLOUDFLARE_DOMAIN="www.lidcore.com"
+
+# Optional: Enable/disable cache purging (default: true)
+# export CLOUDFLARE_ENABLED="true"
+
+# Usage Examples:
+# 1. Source this file: source scripts/cloudflare-config.template
+# 2. Test configuration: ./scripts/cloudflare-cache.sh status
+# 3. Manual cache purge: ./scripts/cloudflare-cache.sh purge
+# 4. Emergency purge all: ./scripts/cloudflare-cache.sh purge-all
+
+# Security Notes:
+# - Keep your API credentials secure
+# - Use API tokens (method 1) instead of Global API Key when possible
+# - API tokens have more granular permissions and are safer
+# - Never commit credentials to version control
+# - Consider using environment-specific configuration files

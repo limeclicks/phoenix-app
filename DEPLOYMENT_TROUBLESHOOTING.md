@@ -268,6 +268,90 @@ If monitoring detects issues:
 - **BUILD_ID mismatch**: Auto-correction and restart
 - **Static file errors**: Detected and logged
 
+## Cloudflare Cache Management
+
+### 1. Automatic Cache Purge
+
+During deployment, Cloudflare cache is automatically purged for:
+- Main pages (`/`, `/api/*`)
+- Build-specific static files (`/_next/static/[BUILD_ID]/*`)
+- Common static assets (CSS, JS, media files)
+- Manifest files (`_buildManifest.js`, `_ssgManifest.js`)
+
+### 2. Manual Cache Management
+
+Use the dedicated Cloudflare script for manual operations:
+
+```bash
+# Check configuration status
+./scripts/cloudflare-cache.sh status
+
+# Purge specific files (recommended)
+./scripts/cloudflare-cache.sh purge
+
+# Emergency: purge everything
+./scripts/cloudflare-cache.sh purge-all
+
+# Validate cache purge worked
+./scripts/cloudflare-cache.sh validate
+```
+
+### 3. Setup Cloudflare Integration
+
+**Step 1: Get your credentials**
+- Zone ID: Cloudflare Dashboard → Your Domain → API section
+- API Token: Dashboard → My Profile → API Tokens → Create Token
+
+**Step 2: Configure environment variables**
+```bash
+# Copy the template
+cp scripts/cloudflare-config.template .env
+
+# Edit with your credentials
+nano .env
+
+# Source the configuration
+source .env
+```
+
+**Step 3: Test the configuration**
+```bash
+./scripts/cloudflare-cache.sh status
+```
+
+### 4. Required Permissions for API Token
+
+Create a Custom Token with these permissions:
+- **Zone:Zone Settings:Read**
+- **Zone:Zone:Read**
+- **Zone:Cache Purge:Edit**
+
+Include your specific zone in "Zone Resources".
+
+### 5. Troubleshooting Cache Issues
+
+**Problem**: Static files still showing old content after deployment
+```bash
+# Check cache status
+./scripts/cloudflare-cache.sh validate
+
+# Force purge everything
+./scripts/cloudflare-cache.sh purge-all
+
+# Check BUILD_ID consistency
+cat .next/BUILD_ID
+ls .next/static/
+```
+
+**Problem**: Cloudflare purge fails
+```bash
+# Check configuration
+./scripts/cloudflare-cache.sh status
+
+# Verify credentials are correct
+# Check API token permissions in Cloudflare dashboard
+```
+
 ## Recent Fixes Applied
 
 - ✅ Added nginx reload to deployment script
@@ -280,3 +364,6 @@ If monitoring detects issues:
 - ✅ **NEW**: Post-deployment verification system
 - ✅ **NEW**: Continuous monitoring with auto-recovery
 - ✅ **NEW**: Enhanced health checks for all instances
+- ✅ **NEW**: Automatic Cloudflare cache purging
+- ✅ **NEW**: Manual Cloudflare cache management tools
+- ✅ **NEW**: Cache validation and status checking
