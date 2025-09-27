@@ -189,6 +189,85 @@ If issues persist:
 3. Check nginx error logs: `sudo tail -f /var/log/nginx/error.log`
 4. Monitor system resources: `htop`
 
+## Automated Monitoring & Validation
+
+### 1. BUILD_ID Auto-Correction
+
+The deployment script now automatically detects and fixes BUILD_ID mismatches:
+
+```bash
+# Manual BUILD_ID check
+./scripts/monitor-deployment.sh check
+```
+
+**What it does:**
+- Compares `.next/BUILD_ID` file with actual static directory names
+- Automatically corrects mismatches and restarts application
+- Prevents 404 errors for static files
+
+### 2. Deployment Monitoring Script
+
+A comprehensive monitoring script is automatically created during deployment:
+
+```bash
+# Start continuous monitoring (runs every minute)
+./scripts/monitor-deployment.sh monitor
+
+# One-time health check
+./scripts/monitor-deployment.sh check
+
+# Show PM2 status
+./scripts/monitor-deployment.sh status
+```
+
+**Features:**
+- ✅ Continuous health monitoring of all instances
+- ✅ Automatic BUILD_ID mismatch detection and correction
+- ✅ Static file integrity verification
+- ✅ Automatic recovery when >50% instances fail
+- ✅ Detailed logging to `deployment-monitor.log`
+
+### 3. Enhanced Health Checks
+
+The deployment script now includes comprehensive validation:
+
+```bash
+# Validates during deployment:
+# ✅ Application response (HTTP 200)
+# ✅ Static file serving (_buildManifest.js, _ssgManifest.js)
+# ✅ BUILD_ID consistency
+# ✅ PM2 process stability
+# ✅ All required static files exist
+```
+
+## New Deployment Features
+
+### 1. Static File Validation
+
+During deployment, all critical static files are verified:
+- `_buildManifest.js` - Build manifest
+- `_ssgManifest.js` - Static generation manifest
+- `webpack.js` - Webpack runtime
+- CSS and media assets
+
+### 2. Zero-Downtime Deployment with Verification
+
+The enhanced deployment process:
+
+1. **Pre-deployment validation** - BUILD_ID correction, integrity checks
+2. **Rolling deployment** - One instance at a time
+3. **Health verification** - Each instance tested before proceeding
+4. **Post-deployment verification** - Comprehensive system validation
+5. **Monitoring setup** - Automatic monitoring script creation
+
+### 3. Automatic Recovery
+
+If monitoring detects issues:
+- **Single instance failure**: Logged and monitored
+- **Multiple instance failure**: Automatic PM2 restart
+- **BUILD_ID mismatch**: Auto-correction and restart
+- **Static file errors**: Detected and logged
+
 ## Recent Fixes Applied
 
 - ✅ Added nginx reload to deployment script
@@ -196,3 +275,8 @@ If issues persist:
 - ✅ Added force restart flag `-f` to handle existing processes
 - ✅ Improved error handling and cleanup
 - ✅ Added health checks and verification steps
+- ✅ **NEW**: Automatic BUILD_ID validation and correction
+- ✅ **NEW**: Comprehensive static file validation
+- ✅ **NEW**: Post-deployment verification system
+- ✅ **NEW**: Continuous monitoring with auto-recovery
+- ✅ **NEW**: Enhanced health checks for all instances

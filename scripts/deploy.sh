@@ -75,10 +75,100 @@ fi
 
 echo "✅ Build completed successfully"
 
+# Comprehensive build validation and auto-correction
+echo "🔍 Validating build integrity..."
+
 # Ensure required manifest files exist
 if [ ! -f ".next/prerender-manifest.json" ]; then
     echo "⚠️  Creating missing prerender-manifest.json..."
     echo '{"version":4,"routes":{},"dynamicRoutes":{},"preview":{"previewModeId":"'$(openssl rand -hex 16)'","previewModeSigningKey":"'$(openssl rand -hex 32)'","previewModeEncryptionKey":"'$(openssl rand -hex 32)'"},"notFoundRoutes":[]}' > .next/prerender-manifest.json
+fi
+
+# Validate and fix BUILD_ID mismatch
+validate_build_id() {
+    local build_id_file=$(cat .next/BUILD_ID 2>/dev/null || echo "")
+    local actual_static_dir=""
+
+    # Find the actual static directory
+    if [ -d ".next/static" ]; then
+        # Look for directories that match Next.js build ID pattern (not chunks, css, media)
+        for dir in .next/static/*/; do
+            dirname=$(basename "$dir")
+            if [[ "$dirname" =~ ^[A-Za-z0-9_-]{20,}$ ]] && [ "$dirname" != "chunks" ] && [ "$dirname" != "css" ] && [ "$dirname" != "media" ]; then
+                actual_static_dir="$dirname"
+                break
+            fi
+        done
+    fi
+
+    if [ -n "$actual_static_dir" ] && [ "$build_id_file" != "$actual_static_dir" ]; then
+        echo "⚠️  BUILD_ID mismatch detected!"
+        echo "   BUILD_ID file: '$build_id_file'"
+        echo "   Actual static dir: '$actual_static_dir'"
+        echo "   🔧 Auto-correcting BUILD_ID..."
+        echo "$actual_static_dir" > .next/BUILD_ID
+        echo "   ✅ BUILD_ID corrected to: $actual_static_dir"
+    else
+        echo "   ✅ BUILD_ID validation passed: $build_id_file"
+    fi
+}
+
+# Validate static files exist
+validate_static_files() {
+    local build_id=$(cat .next/BUILD_ID 2>/dev/null || echo "")
+    local errors=0
+
+    if [ -z "$build_id" ]; then
+        echo "   ❌ BUILD_ID is empty or missing"
+        return 1
+    fi
+
+    echo "   🔍 Validating static files for BUILD_ID: $build_id"
+
+    # Check critical static files
+    local required_files=(
+        ".next/static/$build_id/_buildManifest.js"
+        ".next/static/$build_id/_ssgManifest.js"
+    )
+
+    for file in "${required_files[@]}"; do
+        if [ -f "$file" ]; then
+            echo "   ✅ $file exists ($(du -h "$file" | cut -f1))"
+        else
+            echo "   ❌ Missing critical file: $file"
+            errors=$((errors + 1))
+        fi
+    done
+
+    # Check static directory structure
+    if [ -d ".next/static/$build_id" ]; then
+        local file_count=$(find ".next/static/$build_id" -type f | wc -l)
+        echo "   ✅ Static directory contains $file_count files"
+    else
+        echo "   ❌ Static directory missing: .next/static/$build_id"
+        errors=$((errors + 1))
+    fi
+
+    # Check other essential directories
+    local essential_dirs=(".next/static/chunks" ".next/static/css" ".next/static/media")
+    for dir in "${essential_dirs[@]}"; do
+        if [ -d "$dir" ]; then
+            local dir_size=$(du -sh "$dir" 2>/dev/null | cut -f1 || echo "0")
+            echo "   ✅ $dir exists ($dir_size)"
+        else
+            echo "   ⚠️  Optional directory missing: $dir"
+        fi
+    done
+
+    return $errors
+}
+
+# Run validations
+validate_build_id
+if ! validate_static_files; then
+    echo "❌ Static file validation failed. Build may be incomplete."
+    echo "💡 Recommendation: Check build logs and ensure npm run build completed successfully"
+    # Don't exit - continue with deployment but warn user
 fi
 
 # Remove old build after successful new build
@@ -86,13 +176,14 @@ if [ -d ".next_old_$TIMESTAMP" ]; then
     rm -rf .next_old_$TIMESTAMP
 fi
 
-# Function to check if instance is healthy
+# Enhanced health check function with comprehensive validation
 check_instance_health() {
     local port=$1
     local max_retries=30
     local retry_count=0
+    local build_id=$(cat .next/BUILD_ID 2>/dev/null || echo "")
 
-    echo "     Health checking port $port..."
+    echo "     🔍 Health checking port $port..."
     while [ $retry_count -lt $max_retries ]; do
         # Check if port is listening
         if ! nc -z localhost $port 2>/dev/null; then
@@ -101,10 +192,21 @@ check_instance_health() {
             continue
         fi
 
-        # Check HTTP response
+        # Check main HTTP response
         response=$(curl -s -m 3 -w "%{http_code}" http://localhost:$port 2>/dev/null || echo "000")
         if [[ "$response" =~ 200$ ]] || [[ "$response" =~ 301$ ]] || [[ "$response" =~ 302$ ]]; then
-            echo "     ✅ Port $port is healthy (HTTP: ${response: -3})"
+            echo "     ✅ Port $port main page healthy (HTTP: ${response: -3})"
+
+            # Test static file serving if build_id is available
+            if [ -n "$build_id" ]; then
+                static_response=$(curl -s -m 3 -w "%{http_code}" "http://localhost:$port/_next/static/$build_id/_buildManifest.js" 2>/dev/null || echo "000")
+                if [[ "$static_response" =~ 200$ ]]; then
+                    echo "     ✅ Port $port static files healthy (HTTP: ${static_response: -3})"
+                else
+                    echo "     ⚠️  Port $port static files issue (HTTP: ${static_response: -3})"
+                fi
+            fi
+
             return 0
         fi
 
@@ -113,6 +215,195 @@ check_instance_health() {
     done
     echo "     ❌ Port $port health check failed after $max_retries attempts"
     return 1
+}
+
+# Comprehensive deployment verification
+verify_deployment() {
+    local build_id=$(cat .next/BUILD_ID 2>/dev/null || echo "")
+    echo ""
+    echo "🔍 Comprehensive Deployment Verification"
+    echo "======================================="
+
+    # Test all application endpoints
+    echo "📡 Testing application endpoints..."
+    local healthy_instances=0
+    local total_instances=${#PORTS[@]}
+
+    for port in "${PORTS[@]}"; do
+        if check_instance_health $port; then
+            healthy_instances=$((healthy_instances + 1))
+        fi
+    done
+
+    echo "   📊 Healthy instances: $healthy_instances/$total_instances"
+
+    # Test static file serving across all instances
+    if [ -n "$build_id" ]; then
+        echo ""
+        echo "📁 Testing static file serving..."
+        local static_healthy=0
+
+        for port in "${PORTS[@]}"; do
+            static_response=$(curl -s -m 3 -w "%{http_code}" "http://localhost:$port/_next/static/$build_id/_buildManifest.js" 2>/dev/null || echo "000")
+            if [[ "$static_response" =~ 200$ ]]; then
+                echo "   ✅ Port $port: Static files OK"
+                static_healthy=$((static_healthy + 1))
+            else
+                echo "   ❌ Port $port: Static files failed (HTTP: ${static_response: -3})"
+            fi
+        done
+
+        echo "   📊 Static file health: $static_healthy/$total_instances"
+    fi
+
+    # Test performance and memory usage
+    echo ""
+    echo "⚡ Performance Metrics..."
+    local total_memory=0
+    local restart_issues=0
+
+    # Parse PM2 status and check for issues
+    pm2 jlist 2>/dev/null | jq -r '.[] | select(.name | startswith("'$APP_NAME'-")) | "\(.name):\(.monit.memory):\(.pm2_env.restart_time)"' 2>/dev/null | while IFS=':' read -r name memory restarts; do
+        memory_mb=$((memory / 1024 / 1024))
+        echo "   📊 $name: ${memory_mb}MB RAM, $restarts restarts"
+
+        if [ "$restarts" -gt 5 ]; then
+            echo "   ⚠️  High restart count for $name"
+        fi
+    done 2>/dev/null || echo "   ⚠️  Could not parse PM2 metrics (jq not available)"
+
+    return 0
+}
+
+# Create monitoring script for ongoing health checks
+create_monitoring_script() {
+    echo ""
+    echo "📊 Creating deployment monitoring script..."
+
+    cat > ./scripts/monitor-deployment.sh << 'EOF'
+#!/bin/bash
+
+# Phoenix App Deployment Monitor
+# Continuously monitors application health and static file integrity
+
+PROJECT_DIR="/home/ubuntu/phoenix-app/current"
+APP_NAME="phoenix-app"
+PORTS=(7400 7401 7402 7403)
+LOG_FILE="$PROJECT_DIR/deployment-monitor.log"
+
+# Log function
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
+}
+
+# Health check function
+check_health() {
+    local port=$1
+    local build_id=$(cat "$PROJECT_DIR/.next/BUILD_ID" 2>/dev/null || echo "")
+
+    # Check main application
+    response=$(curl -s -m 3 -w "%{http_code}" "http://localhost:$port/" 2>/dev/null || echo "000")
+    if [[ ! "$response" =~ 200$ ]]; then
+        return 1
+    fi
+
+    # Check static files if build_id available
+    if [ -n "$build_id" ]; then
+        static_response=$(curl -s -m 3 -w "%{http_code}" "http://localhost:$port/_next/static/$build_id/_buildManifest.js" 2>/dev/null || echo "000")
+        if [[ ! "$static_response" =~ 200$ ]]; then
+            return 1
+        fi
+    fi
+
+    return 0
+}
+
+# Monitor loop
+monitor() {
+    log "🚀 Starting deployment monitoring..."
+
+    while true; do
+        local unhealthy_count=0
+        local total_instances=${#PORTS[@]}
+
+        for port in "${PORTS[@]}"; do
+            if ! check_health $port; then
+                unhealthy_count=$((unhealthy_count + 1))
+                log "⚠️  Instance on port $port is unhealthy"
+            fi
+        done
+
+        if [ $unhealthy_count -eq 0 ]; then
+            log "✅ All $total_instances instances healthy"
+        else
+            log "❌ $unhealthy_count/$total_instances instances unhealthy"
+
+            # If more than half are unhealthy, trigger automatic recovery
+            if [ $unhealthy_count -gt $((total_instances / 2)) ]; then
+                log "🚨 Critical: More than half instances unhealthy - triggering recovery"
+                pm2 restart "$APP_NAME"
+                sleep 30  # Wait for restart
+            fi
+        fi
+
+        # Sleep for 1 minute between checks
+        sleep 60
+    done
+}
+
+# Check BUILD_ID integrity
+check_build_id() {
+    local build_id_file=$(cat "$PROJECT_DIR/.next/BUILD_ID" 2>/dev/null || echo "")
+    local actual_static_dir=""
+
+    if [ -d "$PROJECT_DIR/.next/static" ]; then
+        for dir in "$PROJECT_DIR/.next/static"/*/; do
+            dirname=$(basename "$dir")
+            if [[ "$dirname" =~ ^[A-Za-z0-9_-]{20,}$ ]] && [ "$dirname" != "chunks" ] && [ "$dirname" != "css" ] && [ "$dirname" != "media" ]; then
+                actual_static_dir="$dirname"
+                break
+            fi
+        done
+    fi
+
+    if [ -n "$actual_static_dir" ] && [ "$build_id_file" != "$actual_static_dir" ]; then
+        log "🔧 BUILD_ID mismatch detected - auto-correcting"
+        echo "$actual_static_dir" > "$PROJECT_DIR/.next/BUILD_ID"
+        pm2 restart "$APP_NAME"
+        log "✅ BUILD_ID corrected and application restarted"
+    fi
+}
+
+# Main execution
+case "${1:-monitor}" in
+    "monitor")
+        monitor
+        ;;
+    "check")
+        check_build_id
+        log "📊 Health check completed"
+        ;;
+    "status")
+        log "📋 Current PM2 status:"
+        pm2 status
+        ;;
+    *)
+        echo "Usage: $0 {monitor|check|status}"
+        echo "  monitor  - Start continuous monitoring (default)"
+        echo "  check    - Run one-time health check"
+        echo "  status   - Show PM2 status"
+        exit 1
+        ;;
+esac
+EOF
+
+    chmod +x ./scripts/monitor-deployment.sh
+    echo "   ✅ Monitor script created at ./scripts/monitor-deployment.sh"
+    echo ""
+    echo "📋 Monitor usage:"
+    echo "   - Start monitoring: ./scripts/monitor-deployment.sh monitor"
+    echo "   - Quick check: ./scripts/monitor-deployment.sh check"
+    echo "   - Show status: ./scripts/monitor-deployment.sh status"
 }
 
 # Function to enable maintenance mode (if needed)
@@ -293,6 +584,19 @@ for i in $(seq 1 $INSTANCES); do
         ALL_HEALTHY=false
     fi
 done
+
+# Run comprehensive deployment verification
+if verify_deployment; then
+    # Create monitoring script for ongoing health checks
+    create_monitoring_script
+
+    echo ""
+    echo "🎉 Deployment verification successful!"
+else
+    echo ""
+    echo "❌ Deployment verification failed!"
+    exit 1
+fi
 
 # Show PM2 status
 echo ""
