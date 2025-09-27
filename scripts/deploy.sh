@@ -150,6 +150,16 @@ else
     echo "   ℹ️  Nginx not found on this system"
 fi
 
+# Clean up any failed/orphaned PM2 processes before deployment
+echo "🧹 Cleaning up any orphaned PM2 processes..."
+for i in $(seq 1 $INSTANCES); do
+    instance_name="${APP_NAME}-${i}"
+    temp_instance_name="${instance_name}-temp"
+
+    # Clean up any temp instances from previous failed deployments
+    pm2 delete "$temp_instance_name" 2>/dev/null || true
+done
+
 # Zero-downtime deployment
 echo "🔄 Starting zero-downtime deployment..."
 
@@ -165,7 +175,7 @@ if [ ${#RUNNING_INSTANCES[@]} -eq 0 ]; then
         instance_name="${APP_NAME}-${i}"
 
         echo "   Starting $instance_name on port $port..."
-        PORT=$port pm2 start ./node_modules/next/dist/bin/next --name "$instance_name" -- start
+        PORT=$port pm2 start --cwd "$PROJECT_DIR" ./node_modules/next/dist/bin/next --name "$instance_name" -f -- start
 
         # Health check
         if check_instance_health $port; then
@@ -198,7 +208,7 @@ else
             temp_instance_name="${instance_name}-temp"
 
             echo "     🔄 Starting new instance on temp port $temp_port..."
-            PORT=$temp_port pm2 start ./node_modules/next/dist/bin/next --name "$temp_instance_name" -- start
+            PORT=$temp_port pm2 start --cwd "$PROJECT_DIR" ./node_modules/next/dist/bin/next --name "$temp_instance_name" -f -- start
 
             # Wait for new instance to be ready
             sleep 8
@@ -215,7 +225,7 @@ else
 
                 # Start new instance on production port
                 echo "     🚀 Starting new instance on production port $port..."
-                PORT=$port pm2 start ./node_modules/next/dist/bin/next --name "$instance_name" -- start
+                PORT=$port pm2 start --cwd "$PROJECT_DIR" ./node_modules/next/dist/bin/next --name "$instance_name" -f -- start
 
                 # Wait for production instance
                 sleep 5
@@ -240,7 +250,7 @@ else
         else
             # Instance doesn't exist - start new one
             echo "     🆕 Starting new instance $instance_name..."
-            PORT=$port pm2 start ./node_modules/next/dist/bin/next --name "$instance_name" -- start
+            PORT=$port pm2 start --cwd "$PROJECT_DIR" ./node_modules/next/dist/bin/next --name "$instance_name" -f -- start
 
             # Wait for startup
             sleep 5

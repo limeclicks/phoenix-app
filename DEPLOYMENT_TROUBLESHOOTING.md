@@ -1,0 +1,198 @@
+# Phoenix App Deployment Troubleshooting Guide
+
+## Common Issues and Solutions
+
+### 1. Next.js Static File 404 Errors
+
+**Symptoms:**
+- Browser shows 404 errors for `_buildManifest.js` and `_ssgManifest.js`
+- Console errors: `GET /_next/static/[BUILD_ID]/_buildManifest.js net::ERR_ABORTED 404`
+
+**Root Cause:**
+- Next.js processes not restarted after new build
+- Build ID mismatch between cached HTML and current build
+
+**Solution:**
+```bash
+# 1. Restart all PM2 processes
+pm2 restart phoenix-app-1 phoenix-app-2 phoenix-app-3 phoenix-app-4
+
+# 2. Reload nginx
+sudo systemctl reload nginx
+
+# 3. Clear Cloudflare cache if applicable
+```
+
+### 2. PM2 "Script already launched" Error
+
+**Symptoms:**
+- `[PM2][ERROR] Script already launched, add -f option to force re-execution`
+
+**Root Cause:**
+- Deployment script tries to start PM2 processes that already exist
+
+**Solution:**
+- Deploy script now includes `-f` flag automatically
+- Clean up orphaned processes before deployment
+
+### 3. Internal Server Error / 502 Bad Gateway
+
+**Symptoms:**
+- Website shows "Internal Server Error" or 502 Bad Gateway
+- PM2 processes show high restart counts
+
+**Root Cause:**
+- PM2 working directory mismatch
+- Next.js looking for files in wrong directory
+
+**Solution:**
+```bash
+# Stop all processes
+pm2 delete all
+
+# Start with correct working directory
+cd /home/ubuntu/phoenix-app/current
+PORT=6500 pm2 start --cwd /home/ubuntu/phoenix-app/current ./node_modules/next/dist/bin/next --name 'phoenix-app-1' -- start
+PORT=6501 pm2 start --cwd /home/ubuntu/phoenix-app/current ./node_modules/next/dist/bin/next --name 'phoenix-app-2' -- start
+PORT=6502 pm2 start --cwd /home/ubuntu/phoenix-app/current ./node_modules/next/dist/bin/next --name 'phoenix-app-3' -- start
+PORT=6503 pm2 start --cwd /home/ubuntu/phoenix-app/current ./node_modules/next/dist/bin/next --name 'phoenix-app-4' -- start
+```
+
+### 4. Missing Static Pages Error
+
+**Symptoms:**
+- `MissingStaticPage [Error]: Failed to load static file for page`
+- `ENOENT: no such file or directory, open '.next/server/pages/[page].html'`
+
+**Root Cause:**
+- Incomplete build or build failure
+- Missing prerender manifest
+
+**Solution:**
+```bash
+# 1. Clean rebuild
+rm -rf .next
+npm run build
+
+# 2. Verify build completed
+ls -la .next/server/pages/
+
+# 3. Check for build errors in logs
+npm run build 2>&1 | tee build.log
+```
+
+## Deployment Best Practices
+
+### 1. Zero-Downtime Deployment Steps
+
+```bash
+# Always use the deployment script
+./scripts/deploy.sh
+```
+
+The deployment script now includes:
+- ✅ Nginx cache clearing
+- ✅ PM2 process cleanup
+- ✅ Correct working directory (`--cwd`)
+- ✅ Force restart flag (`-f`)
+- ✅ Health checks
+- ✅ Rolling deployment strategy
+
+### 2. Manual Deployment (Emergency)
+
+If deployment script fails:
+
+```bash
+# 1. Stop all instances
+pm2 delete all
+
+# 2. Build application
+npm install --production
+npm run build
+
+# 3. Start instances manually
+cd /home/ubuntu/phoenix-app/current
+PORT=6500 pm2 start --cwd $(pwd) ./node_modules/next/dist/bin/next --name 'phoenix-app-1' -- start
+PORT=6501 pm2 start --cwd $(pwd) ./node_modules/next/dist/bin/next --name 'phoenix-app-2' -- start
+PORT=6502 pm2 start --cwd $(pwd) ./node_modules/next/dist/bin/next --name 'phoenix-app-3' -- start
+PORT=6503 pm2 start --cwd $(pwd) ./node_modules/next/dist/bin/next --name 'phoenix-app-4' -- start
+
+# 4. Reload nginx
+sudo systemctl reload nginx
+
+# 5. Save PM2 config
+pm2 save
+```
+
+### 3. Health Check Commands
+
+```bash
+# Check PM2 status
+pm2 status
+
+# Test local endpoints
+curl -I http://localhost:6500
+curl -I http://localhost:6501
+curl -I http://localhost:6502
+curl -I http://localhost:6503
+
+# Test external website
+curl -I http://lidcore.com
+
+# Check recent logs
+pm2 logs --lines 20
+
+# Monitor real-time
+pm2 monit
+```
+
+## File Structure Verification
+
+### Required Files After Build:
+```
+.next/
+├── BUILD_ID                           # Current build identifier
+├── build-manifest.json               # Build manifest
+├── prerender-manifest.json           # Prerender manifest
+├── static/
+│   └── [BUILD_ID]/
+│       ├── _buildManifest.js         # Build manifest JS
+│       └── _ssgManifest.js           # SSG manifest JS
+└── server/
+    └── pages/                        # Server-side rendered pages
+```
+
+### Verification Commands:
+```bash
+# Check build ID
+cat .next/BUILD_ID
+
+# Verify static files exist
+ls -la .next/static/$(cat .next/BUILD_ID)/
+
+# Check server pages
+ls -la .next/server/pages/
+```
+
+## Environment Requirements
+
+- **Node.js**: 20.19.5 (via NVM)
+- **PM2**: Latest version
+- **Nginx**: Running and configured
+- **Working Directory**: `/home/ubuntu/phoenix-app/current`
+
+## Emergency Contacts
+
+If issues persist:
+1. Check GitHub Actions deployment logs
+2. Review PM2 logs: `pm2 logs`
+3. Check nginx error logs: `sudo tail -f /var/log/nginx/error.log`
+4. Monitor system resources: `htop`
+
+## Recent Fixes Applied
+
+- ✅ Added nginx reload to deployment script
+- ✅ Fixed PM2 working directory issue with `--cwd` flag
+- ✅ Added force restart flag `-f` to handle existing processes
+- ✅ Improved error handling and cleanup
+- ✅ Added health checks and verification steps
