@@ -75,6 +75,12 @@ fi
 
 echo "✅ Build completed successfully"
 
+# Ensure required manifest files exist
+if [ ! -f ".next/prerender-manifest.json" ]; then
+    echo "⚠️  Creating missing prerender-manifest.json..."
+    echo '{"version":4,"routes":{},"dynamicRoutes":{},"preview":{"previewModeId":"'$(openssl rand -hex 16)'","previewModeSigningKey":"'$(openssl rand -hex 32)'","previewModeEncryptionKey":"'$(openssl rand -hex 32)'"},"notFoundRoutes":[]}' > .next/prerender-manifest.json
+fi
+
 # Remove old build after successful new build
 if [ -d ".next_old_$TIMESTAMP" ]; then
     rm -rf .next_old_$TIMESTAMP
@@ -175,7 +181,7 @@ if [ ${#RUNNING_INSTANCES[@]} -eq 0 ]; then
         instance_name="${APP_NAME}-${i}"
 
         echo "   Starting $instance_name on port $port..."
-        PORT=$port pm2 start --cwd "$PROJECT_DIR" ./node_modules/next/dist/bin/next --name "$instance_name" -f -- start
+        NODE_ENV=production PORT=$port pm2 start --cwd "$PROJECT_DIR" npm --name "$instance_name" -f -- start
 
         # Health check
         if check_instance_health $port; then
@@ -208,7 +214,7 @@ else
             temp_instance_name="${instance_name}-temp"
 
             echo "     🔄 Starting new instance on temp port $temp_port..."
-            PORT=$temp_port pm2 start --cwd "$PROJECT_DIR" ./node_modules/next/dist/bin/next --name "$temp_instance_name" -f -- start
+            NODE_ENV=production PORT=$temp_port pm2 start --cwd "$PROJECT_DIR" npm --name "$temp_instance_name" -f -- start
 
             # Wait for new instance to be ready
             sleep 8
@@ -225,7 +231,7 @@ else
 
                 # Start new instance on production port
                 echo "     🚀 Starting new instance on production port $port..."
-                PORT=$port pm2 start --cwd "$PROJECT_DIR" ./node_modules/next/dist/bin/next --name "$instance_name" -f -- start
+                NODE_ENV=production PORT=$port pm2 start --cwd "$PROJECT_DIR" npm --name "$instance_name" -f -- start
 
                 # Wait for production instance
                 sleep 5
@@ -250,7 +256,7 @@ else
         else
             # Instance doesn't exist - start new one
             echo "     🆕 Starting new instance $instance_name..."
-            PORT=$port pm2 start --cwd "$PROJECT_DIR" ./node_modules/next/dist/bin/next --name "$instance_name" -f -- start
+            NODE_ENV=production PORT=$port pm2 start --cwd "$PROJECT_DIR" npm --name "$instance_name" -f -- start
 
             # Wait for startup
             sleep 5
