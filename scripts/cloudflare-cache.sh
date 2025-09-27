@@ -95,55 +95,6 @@ show_status() {
     fi
 }
 
-# Main script execution
-case "${1:-help}" in
-    "purge")
-        if cd "$PROJECT_DIR" 2>/dev/null; then
-            purge_cloudflare_cache
-        else
-            echo "❌ Could not access project directory: $PROJECT_DIR"
-            exit 1
-        fi
-        ;;
-    "purge-all"|"purge-everything")
-        if cd "$PROJECT_DIR" 2>/dev/null; then
-            echo "⚠️  WARNING: This will purge ALL cache for the entire zone!"
-            read -p "Are you sure? (y/N): " -n 1 -r
-            echo
-            if [[ $REPLY =~ ^[Yy]$ ]]; then
-                purge_cloudflare_everything
-            else
-                echo "❌ Operation cancelled"
-            fi
-        else
-            echo "❌ Could not access project directory: $PROJECT_DIR"
-            exit 1
-        fi
-        ;;
-    "validate"|"check")
-        if cd "$PROJECT_DIR" 2>/dev/null; then
-            validate_cache_purge
-        else
-            echo "❌ Could not access project directory: $PROJECT_DIR"
-            exit 1
-        fi
-        ;;
-    "status"|"config")
-        show_status
-        ;;
-    "debug"|"test")
-        echo "🔍 Debugging Cloudflare API connection..."
-        debug_cloudflare_api
-        ;;
-    "help"|"--help"|"-h")
-        show_help
-        ;;
-    *)
-        echo "❌ Unknown command: $1"
-        echo ""
-        show_help
-        exit 1
-        ;;
 # Debug function to test API connectivity
 debug_cloudflare_api() {
     echo "Cloudflare API Debug Information"
@@ -223,4 +174,53 @@ debug_cloudflare_api() {
     fi
 }
 
+# Main script execution
+case "${1:-help}" in
+    "purge")
+        if cd "$PROJECT_DIR" 2>/dev/null; then
+            purge_cloudflare_cache
+        else
+            echo "❌ Could not access project directory: $PROJECT_DIR"
+            exit 1
+        fi
+        ;;
+    "purge-all"|"purge-everything")
+        if cd "$PROJECT_DIR" 2>/dev/null; then
+            echo "⚠️  WARNING: This will purge ALL cache for the entire zone!"
+            read -p "Are you sure? (y/N): " -n 1 -r
+            echo
+            if [[ $REPLY =~ ^[Yy]$ ]]; then
+                purge_cloudflare_everything
+            else
+                echo "❌ Operation cancelled"
+            fi
+        else
+            echo "❌ Could not access project directory: $PROJECT_DIR"
+            exit 1
+        fi
+        ;;
+    "validate"|"check")
+        if cd "$PROJECT_DIR" 2>/dev/null; then
+            validate_cache_purge
+        else
+            echo "❌ Could not access project directory: $PROJECT_DIR"
+            exit 1
+        fi
+        ;;
+    "status"|"config")
+        show_status
+        ;;
+    "debug"|"test")
+        echo "🔍 Debugging Cloudflare API connection..."
+        debug_cloudflare_api
+        ;;
+    "help"|"--help"|"-h")
+        show_help
+        ;;
+    *)
+        echo "❌ Unknown command: $1"
+        echo ""
+        show_help
+        exit 1
+        ;;
 esac
