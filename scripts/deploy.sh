@@ -14,9 +14,9 @@ PORTS=(6500 6501 6502 6503)
 INSTANCES=4
 NODE_VERSION="20.19.5"
 
-# Navigate to project directory
+# Navigate to project directory - use source directly (no symlinks)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+PROJECT_DIR="/home/ubuntu/phoenix-app/source"
 echo "📂 Working in: $PROJECT_DIR"
 cd "$PROJECT_DIR"
 
@@ -63,9 +63,9 @@ if [ ! -d ".next" ]; then
     exit 1
 fi
 
-# Quick build fixes
+# Quick build fixes - ensure prerender-manifest.json has proper content
 if [ -f ".next/prerender-manifest.json" ] && [ ! -s ".next/prerender-manifest.json" ]; then
-    echo "{}" > .next/prerender-manifest.json
+    echo '{"version":3,"routes":{},"dynamicRoutes":{},"notFoundRoutes":[],"preview":{"previewModeId":"__next_preview_data","previewModeSigningKey":"__next_preview_signature","previewModeEncryptionKey":"__next_preview_encryption"}}' > .next/prerender-manifest.json
 fi
 
 BUILD_ID=$(cat .next/BUILD_ID 2>/dev/null || echo "unknown")
