@@ -142,7 +142,13 @@ fi
 
 # Ensure nginx is not caching old responses
 echo "📡 Clearing any potential nginx caches..."
-# This is a placeholder - you might need to add nginx cache clearing if you have it
+# Reload nginx to clear any cache and ensure fresh routing
+if command -v nginx &> /dev/null; then
+    echo "   🔄 Reloading nginx configuration..."
+    sudo systemctl reload nginx 2>/dev/null || echo "   ⚠️  Could not reload nginx (may need sudo privileges)"
+else
+    echo "   ℹ️  Nginx not found on this system"
+fi
 
 # Zero-downtime deployment
 echo "🔄 Starting zero-downtime deployment..."
@@ -292,6 +298,14 @@ fi
 echo ""
 echo "💾 Saving PM2 configuration..."
 pm2 save
+
+# Final nginx reload to ensure fresh routing
+echo "🔄 Final nginx reload..."
+if command -v nginx &> /dev/null; then
+    sudo systemctl reload nginx 2>/dev/null || echo "⚠️  Could not reload nginx (may need sudo privileges)"
+else
+    echo "ℹ️  Nginx not found on this system"
+fi
 
 # Summary
 echo ""
