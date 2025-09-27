@@ -40,3 +40,6 @@ next-env.d.ts
 .env
 # Sentry Auth Token
 .sentryclirc
+
+# PM2 logs
+/logs

@@ -10,9 +10,9 @@ module.exports = {
       exec_mode: 'cluster',
       watch: false,
       max_memory_restart: '1G',
-      error_file: '/home/ubuntu/.pm2/logs/phoenix-app-error.log',
-      out_file: '/home/ubuntu/.pm2/logs/phoenix-app-out.log',
-      log_file: '/home/ubuntu/.pm2/logs/phoenix-app-combined.log',
+      error_file: './logs/phoenix-app-error.log',
+      out_file: './logs/phoenix-app-out.log',
+      log_file: './logs/phoenix-app-combined.log',
       time: true,
       env: {
         NODE_ENV: 'production',
