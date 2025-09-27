@@ -1,0 +1,52 @@
+name: Deploy Phoenix App
+
+on:
+  push:
+    branches: [ main, staging ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js 20.19.5
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.19.5'
+        cache: 'npm'
+
+    - name: Deploy to server
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USERNAME }}
+        key: ${{ secrets.SSH_KEY }}
+        port: ${{ secrets.PORT || 22 }}
+        script: |
+          cd ${{ secrets.DEPLOY_PATH || '/home/ubuntu/phoenix-app' }}
+
+          # Pull latest changes
+          git fetch origin
+          git reset --hard origin/${{ github.ref_name }}
+
+          # Load NVM and use Node.js 20.19.5
+          export NVM_DIR="$HOME/.nvm"
+          [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+          nvm use 20.19.5
+
+          # Run deployment script
+          chmod +x scripts/deploy.sh
+          ./scripts/deploy.sh
+
+    - name: Notify deployment status
+      if: always()
+      run: |
+        if [ ${{ job.status }} == 'success' ]; then
+          echo "✅ Deployment successful!"
+        else
+          echo "❌ Deployment failed!"
+        fi

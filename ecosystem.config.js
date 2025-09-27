@@ -6,9 +6,12 @@ module.exports = {
       name: 'phoenix-app',
       script: 'npm',
       args: 'start',
+      instances: 2,
+      exec_mode: 'cluster',
       env: {
         NODE_ENV: 'production',
         NODE_VERSION: '20.19.5',
+        PORT: 6500,
       },
     },
   ],
