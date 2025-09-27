@@ -17,7 +17,7 @@ const nextConfig = {
     'rc-steps', 'rc-switch', 'rc-table', 'rc-tabs', 'rc-textarea', 'rc-tooltip', 'rc-tree',
     'rc-tree-select', 'rc-trigger', 'rc-upload', 'rc-util', 'rc-virtual-list'
   ],
-  webpack: (config, { isServer }) => {
+  webpack: (config, { dev, isServer }) => {
     const webpack = require('webpack');
 
     // Force CommonJS for all problematic ESM packages
@@ -66,6 +66,19 @@ const nextConfig = {
         }
       )
     );
+
+    // Fix import.meta issue in @babel/runtime
+    config.module.rules.push({
+      test: /node_modules\/@babel\/runtime\/helpers\/.*\.js$/,
+      use: {
+        loader: 'string-replace-loader',
+        options: {
+          search: 'import.meta.webpackHot.accept();',
+          replace: '// import.meta.webpackHot.accept(); // disabled for compatibility',
+          flags: 'g'
+        }
+      }
+    });
 
     // Add fallbacks for Node.js modules
     config.resolve.fallback = {
