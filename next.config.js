@@ -4,6 +4,7 @@ const nextConfig = {
   swcMinify: true,
   experimental: {
     esmExternals: false,
+    externalDir: false,
   },
   transpilePackages: [
     '@ant-design/icons',
@@ -67,18 +68,56 @@ const nextConfig = {
       )
     );
 
-    // Fix import.meta issue in @babel/runtime
-    config.module.rules.push({
-      test: /node_modules\/@babel\/runtime\/helpers\/.*\.js$/,
-      use: {
-        loader: 'string-replace-loader',
-        options: {
-          search: 'import.meta.webpackHot.accept();',
-          replace: '// import.meta.webpackHot.accept(); // disabled for compatibility',
-          flags: 'g'
+
+    // Comprehensive fix for import.meta issues in development
+    if (dev) {
+      // Add string replacement rule for all @babel/runtime helpers
+      config.module.rules.unshift({
+        test: /node_modules\/@babel\/runtime\/helpers\/.*\.js$/,
+        use: {
+          loader: 'string-replace-loader',
+          options: {
+            multiple: [
+              {
+                search: 'import\\.meta\\.webpackHot\\.accept\\(\\);',
+                replace: '// import.meta.webpackHot.accept(); // disabled for compatibility',
+                flags: 'g'
+              },
+              {
+                search: 'import\\.meta\\.webpackHot',
+                replace: '(typeof module !== "undefined" && module.hot)',
+                flags: 'g'
+              },
+              {
+                search: 'import\\.meta(?!\\.webpackHot)',
+                replace: '({})',
+                flags: 'g'
+              }
+            ]
+          }
         }
-      }
-    });
+      });
+
+      // Exclude node_modules from React Fast Refresh processing to prevent injection of import.meta
+      config.module.rules.forEach(rule => {
+        if (rule.use && Array.isArray(rule.use)) {
+          rule.use.forEach(use => {
+            if (use.loader && use.loader.includes('react-refresh-utils')) {
+              use.options = use.options || {};
+              use.options.exclude = [
+                ...(use.options.exclude || []),
+                /node_modules/
+              ];
+            }
+          });
+        } else if (rule.use && rule.use.loader && rule.use.loader.includes('react-refresh-utils')) {
+          rule.exclude = [
+            ...(rule.exclude || []),
+            /node_modules/
+          ];
+        }
+      });
+    }
 
     // Add fallbacks for Node.js modules
     config.resolve.fallback = {
