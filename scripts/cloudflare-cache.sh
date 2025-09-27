@@ -144,8 +144,6 @@ case "${1:-help}" in
         show_help
         exit 1
         ;;
-esac
-
 # Debug function to test API connectivity
 debug_cloudflare_api() {
     echo "Cloudflare API Debug Information"
@@ -224,3 +222,5 @@ debug_cloudflare_api() {
         fi
     fi
 }
+
+esac
