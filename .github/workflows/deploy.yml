@@ -39,8 +39,8 @@ jobs:
           nvm use 20.19.5
 
           # Run deployment script
-          chmod +x scripts/deploy.sh
-          ./scripts/deploy.sh
+          chmod +x scripts/deploy-simple.sh
+          ./scripts/deploy-simple.sh
 
     - name: Notify deployment status
       if: always()
