@@ -33,6 +33,13 @@ const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
 });
 
+const AltVersionTrack = dynamic(
+  () => import("../../../components/SearchTracks/AltVersionTrack"),
+  {
+    ssr: false,
+  }
+);
+
 const Details: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading, current, removed, canEdit } = useSelector(
@@ -340,105 +347,109 @@ const Details: NextPage = () => {
                                   };
 
                                   return (
-                                  <li
-                                    ref={provided.innerRef}
-                                    {...provided.draggableProps}
-                                    style={draggableStyle}
-                                  >
-                                    <div
-                                      {...provided.dragHandleProps}
-                                      style={{
-                                        position: 'relative',
-                                        marginBottom: '8px',
-                                        backgroundColor: snapshot.isDragging
-                                          ? 'rgba(255, 255, 255, 0.98)'
-                                          : 'transparent',
-                                        boxShadow: snapshot.isDragging
-                                          ? '0 12px 24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 123, 255, 0.3)'
-                                          : 'none',
-                                        borderRadius: '12px',
-                                        transition: snapshot.isDragging
-                                          ? 'none'
-                                          : 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        zIndex: snapshot.isDragging ? 999 : 1,
-                                        cursor: 'grab',
-                                        opacity: snapshot.isDragging ? 0.95 : 1,
-                                        border: snapshot.isDragging
-                                          ? 'none'
-                                          : '1px solid transparent',
-                                        overflow: 'hidden'
-                                      }}
-                                      onMouseEnter={(e) => {
-                                        if (!snapshot.isDragging) {
-                                          e.currentTarget.style.backgroundColor = 'rgba(0, 123, 255, 0.02)';
-                                        }
-                                      }}
-                                      onMouseLeave={(e) => {
-                                        if (!snapshot.isDragging) {
-                                          e.currentTarget.style.backgroundColor = 'transparent';
-                                        }
-                                      }}
+                                    <li
+                                      ref={provided.innerRef}
+                                      {...provided.draggableProps}
+                                      style={draggableStyle}
                                     >
-                                      <Track
-                                        music={track}
-                                        key={track.id}
-                                        showMoveBtn={canEdit}
-                                      />
-                                      {canEdit && (
-                                        <Button
-                                          type="text"
-                                          danger
-                                          size="small"
-                                          icon={<FaTrash />}
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            confirmDeleteTrack(track.id.toString(), track.title);
-                                          }}
-                                          style={{
-                                            position: 'absolute',
-                                            right: '15px',
-                                            top: '50%',
-                                            transform: 'translateY(-50%)',
-                                            zIndex: 10,
-                                            opacity: snapshot.isDragging ? 0.3 : 0.7,
-                                            transition: 'all 0.2s ease',
-                                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                                            borderRadius: '50%',
-                                            width: '32px',
-                                            height: '32px',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'center'
-                                          }}
-                                          onMouseEnter={(e) => {
-                                            e.currentTarget.style.opacity = '1';
-                                            e.currentTarget.style.backgroundColor = 'rgba(255, 59, 48, 0.1)';
-                                          }}
-                                          onMouseLeave={(e) => {
-                                            e.currentTarget.style.opacity = snapshot.isDragging ? '0.3' : '0.7';
-                                            e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
-                                          }}
-                                          title="Remove track from playlist"
-                                        />
-                                      )}
+                                      <div
+                                        {...provided.dragHandleProps}
+                                        style={{
+                                          position: 'relative',
+                                          marginBottom: '8px',
+                                          backgroundColor: snapshot.isDragging
+                                            ? 'rgba(255, 255, 255, 0.98)'
+                                            : 'transparent',
+                                          boxShadow: snapshot.isDragging
+                                            ? '0 12px 24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 123, 255, 0.3)'
+                                            : 'none',
+                                          borderRadius: '12px',
+                                          transition: snapshot.isDragging
+                                            ? 'none'
+                                            : 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                                          zIndex: snapshot.isDragging ? 999 : 1,
+                                          cursor: 'grab',
+                                          opacity: snapshot.isDragging ? 0.95 : 1,
+                                          border: snapshot.isDragging
+                                            ? 'none'
+                                            : '1px solid transparent',
+                                          overflow: 'hidden'
+                                        }}
+                                        onMouseEnter={(e) => {
+                                          if (!snapshot.isDragging) {
+                                            e.currentTarget.style.backgroundColor = 'rgba(0, 123, 255, 0.02)';
+                                          }
+                                        }}
+                                        onMouseLeave={(e) => {
+                                          if (!snapshot.isDragging) {
+                                            e.currentTarget.style.backgroundColor = 'transparent';
+                                          }
+                                        }}
+                                      >
+                                        <>
+                                          <Track
+                                            music={track}
+                                            key={track.id}
+                                            showMoveBtn={canEdit}
+                                          />
+                                          <AltVersionTrack track={track} isFromPlaylist={true} />
+                                        </>
 
-                                      {/* Drag indicator */}
-                                      {snapshot.isDragging && (
-                                        <div
-                                          style={{
-                                            position: 'absolute',
-                                            left: '-4px',
-                                            top: '0',
-                                            bottom: '0',
-                                            width: '4px',
-                                            backgroundColor: '#007bff',
-                                            borderRadius: '0 2px 2px 0',
-                                            animation: 'pulse 1.5s infinite'
-                                          }}
-                                        />
-                                      )}
-                                    </div>
-                                  </li>
+                                        {canEdit && (
+                                          <Button
+                                            type="text"
+                                            danger
+                                            size="small"
+                                            icon={<FaTrash />}
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              confirmDeleteTrack(track.id.toString(), track.title);
+                                            }}
+                                            style={{
+                                              position: 'absolute',
+                                              right: '15px',
+                                              top: '50%',
+                                              transform: 'translateY(-50%)',
+                                              zIndex: 10,
+                                              opacity: snapshot.isDragging ? 0.3 : 0.7,
+                                              transition: 'all 0.2s ease',
+                                              backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                              borderRadius: '50%',
+                                              width: '32px',
+                                              height: '32px',
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'center'
+                                            }}
+                                            onMouseEnter={(e) => {
+                                              e.currentTarget.style.opacity = '1';
+                                              e.currentTarget.style.backgroundColor = 'rgba(255, 59, 48, 0.1)';
+                                            }}
+                                            onMouseLeave={(e) => {
+                                              e.currentTarget.style.opacity = snapshot.isDragging ? '0.3' : '0.7';
+                                              e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+                                            }}
+                                            title="Remove track from playlist"
+                                          />
+                                        )}
+
+                                        {/* Drag indicator */}
+                                        {snapshot.isDragging && (
+                                          <div
+                                            style={{
+                                              position: 'absolute',
+                                              left: '-4px',
+                                              top: '0',
+                                              bottom: '0',
+                                              width: '4px',
+                                              backgroundColor: '#007bff',
+                                              borderRadius: '0 2px 2px 0',
+                                              animation: 'pulse 1.5s infinite'
+                                            }}
+                                          />
+                                        )}
+                                      </div>
+                                    </li>
                                   );
                                 }}
                               </Draggable>

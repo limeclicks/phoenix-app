@@ -12,19 +12,28 @@ const Track = dynamic(() => import("./Track"), {
 
 interface ITrackProps {
   track: ITrack;
+  isFromPlaylist?: boolean;
 }
 
-const AltVersionTrack = ({ track }: ITrackProps) => {
-  const { childTracks } = useSelector((state: RootState) => state.tracks);
+const AltVersionTrack = ({ track, isFromPlaylist }: ITrackProps) => {
+  const tracksChildTracks = useSelector((state: RootState) => state.tracks.childTracks);
+  const playlistChildTracks = useSelector((state: RootState) => state.playList.current?.childTracks);
   const [tracks, setTracks] = useState<ITrack[]>([]);
   const { Panel } = Collapse;
 
   useEffect(() => {
-    const tracks = filter(childTracks, (childTrack) => {
+    const childTracks = isFromPlaylist ? playlistChildTracks : tracksChildTracks;
+
+    if (!childTracks) {
+      setTracks([]);
+      return;
+    }
+
+    const filteredTracks = filter(childTracks, (childTrack) => {
       return childTrack.parentID === track.id;
     });
-    setTracks(tracks);
-  }, []);
+    setTracks(filteredTracks);
+  }, [isFromPlaylist, playlistChildTracks, tracksChildTracks, track.id]);
 
   return (
     <>

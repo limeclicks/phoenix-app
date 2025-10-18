@@ -29,7 +29,8 @@ export interface IPlayList {
   removed: boolean;
   canEdit: boolean;
   downloadPopup: boolean;
-  copyPopup: boolean;  
+  copyPopup: boolean;
+  childTracks?: Array<any>;
 }
 
 const initialState = {
