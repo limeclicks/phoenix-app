@@ -45,8 +45,6 @@ const ExportPartner: React.FC = () => {
     [user?.email]
   );
 
-  if (!isAuthorized) return null;
-
   // Pre-populate form fields when modal opens and values are available
   useEffect(() => {
     if (open && current) {
@@ -56,6 +54,8 @@ const ExportPartner: React.FC = () => {
       });
     }
   }, [open, current, form]);
+
+  if (!isAuthorized) return null;
 
   const handleOpen = () => setOpen(true);
   const handleCancel = () => {
