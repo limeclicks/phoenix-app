@@ -36,7 +36,7 @@ const Edit: NextPage = () => {
             />
           </div>
           <div className="boxWithShadow">
-            <div className="boxHeading">WhiteList Youtube Channels</div>
+            <div className="boxHeading">Whitelist Youtube Channels</div>
             {
               user?.youtubeWhiteListing ?
                 <Channels /> : <div style={{ textAlign: 'center' }} >
