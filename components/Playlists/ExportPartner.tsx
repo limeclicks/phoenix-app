@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Button, Modal, notification, Form, Select, Input } from 'antd';
 import { RootState, AppDispatch } from '../../store';
@@ -46,6 +46,16 @@ const ExportPartner: React.FC = () => {
   );
 
   if (!isAuthorized) return null;
+
+  // Pre-populate form fields when modal opens and values are available
+  useEffect(() => {
+    if (open && current) {
+      form.setFieldsValue({
+        station: current.partnerStation || undefined,
+        destination: current.partnerDestination || '',
+      });
+    }
+  }, [open, current, form]);
 
   const handleOpen = () => setOpen(true);
   const handleCancel = () => {

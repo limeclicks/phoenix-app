@@ -31,6 +31,8 @@ export interface IPlayList {
   downloadPopup: boolean;
   copyPopup: boolean;
   childTracks?: Array<any>;
+  partnerDestination?: string;
+  partnerStation?: string;
 }
 
 const initialState = {
