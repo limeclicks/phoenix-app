@@ -465,6 +465,7 @@ const Details: NextPage = () => {
                     {filteredTracks.map((track) => (
                       <div key={track.id} style={{ position: 'relative' }}>
                         <Track music={track} />
+                        <AltVersionTrack track={track} isFromPlaylist={true} />
                         {canEdit && (
                           <Button
                             type="text"
