@@ -9,9 +9,30 @@ const OtherChannels = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { user, loading } = useSelector((state: RootState) => state.auth);
 
+  // Function to strip query parameters and hash fragments from URLs
+  const cleanUrl = (url: string | undefined): string | undefined => {
+    if (!url) return url;
+    try {
+      const urlObj = new URL(url.startsWith('http') ? url : `https://${url}`);
+      return `${urlObj.protocol}//${urlObj.host}${urlObj.pathname}`.replace(/\/$/, '');
+    } catch {
+      // If URL parsing fails, try simple string manipulation
+      return url.split('?')[0].split('#')[0].replace(/\/$/, '');
+    }
+  };
+
   const onFinish = (values: any) => {
+    // Clean all social media URLs before submitting
+    const cleanedValues = {
+      ...values,
+      facebookLink: cleanUrl(values.facebookLink),
+      instagramLink: cleanUrl(values.instagramLink),
+      tiktokLink: cleanUrl(values.tiktokLink),
+      twitterLink: cleanUrl(values.twitterLink),
+      webLink: cleanUrl(values.webLink),
+    };
     dispatch(setLoadingStatus(true));
-    dispatch(updateProfile(values));
+    dispatch(updateProfile(cleanedValues));
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -34,10 +55,10 @@ const OtherChannels = () => {
             <Col xs={24} sm={12}>
               <h4 className="profileInput">Facebook</h4>
               <Form.Item
-                name="facebook"
+                name="facebookLink"
                 rules={[
                   {
-                    pattern: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9.]+$/,
+                    pattern: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9.]+\/?(\?[^\s]*)?$/,
                     message: "Please enter a valid Facebook URL",
                   },
                 ]}
@@ -51,10 +72,10 @@ const OtherChannels = () => {
             <Col xs={24} sm={12}>
               <h4 className="profileInput">Instagram</h4>
               <Form.Item
-                name="instagram"
+                name="instagramLink"
                 rules={[
                   {
-                    pattern: /^(https?:\/\/)?(www\.)?instagram\.com\/[a-zA-Z0-9._]+\/?$/,
+                    pattern: /^(https?:\/\/)?(www\.)?instagram\.com\/[a-zA-Z0-9._]+\/?(\?[^\s]*)?$/,
                     message: "Please enter a valid Instagram URL",
                   },
                 ]}
@@ -70,10 +91,10 @@ const OtherChannels = () => {
             <Col xs={24} sm={12}>
               <h4 className="profileInput">TikTok</h4>
               <Form.Item
-                name="tiktok"
+                name="tiktokLink"
                 rules={[
                   {
-                    pattern: /^(https?:\/\/)?(www\.)?tiktok\.com\/@[a-zA-Z0-9._]+\/?$/,
+                    pattern: /^(https?:\/\/)?(www\.)?tiktok\.com\/@[a-zA-Z0-9._]+\/?(\?[^\s]*)?$/,
                     message: "Please enter a valid TikTok URL",
                   },
                 ]}
@@ -85,55 +106,19 @@ const OtherChannels = () => {
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>
-              <h4 className="profileInput">Twitch</h4>
+              <h4 className="profileInput">Twitter</h4>
               <Form.Item
-                name="twitch"
+                name="twitterLink"
                 rules={[
                   {
-                    pattern: /^(https?:\/\/)?(www\.)?twitch\.tv\/[a-zA-Z0-9_]{4,25}$/,
-                    message: "Please enter a valid Twitch URL",
+                    pattern: /^(https?:\/\/)?(www\.)?(twitter\.com|x\.com)\/[a-zA-Z0-9_]{1,15}\/?(\?[^\s]*)?$/,
+                    message: "Please enter a valid Twitter/X URL",
                   },
                 ]}
               >
                 <Input
                   className="inputProfile"
-                  placeholder="https://twitch.tv/username"
-                />
-              </Form.Item>
-            </Col>
-          </Row>
-          <Row gutter={16}>
-            <Col xs={24} sm={12}>
-              <h4 className="profileInput">Discord</h4>
-              <Form.Item
-                name="discord"
-                rules={[
-                  {
-                    pattern: /^[a-zA-Z0-9_]{3,32}#[0-9]{4}$/,
-                    message: "Please enter a valid Discord username (e.g., username#1234)",
-                  },
-                ]}
-              >
-                <Input
-                  className="inputProfile"
-                  placeholder="username#1234"
-                />
-              </Form.Item>
-            </Col>
-            <Col xs={24} sm={12}>
-              <h4 className="profileInput">Podcast</h4>
-              <Form.Item
-                name="podcast"
-                rules={[
-                  {
-                    pattern: /^https?:\/\/.+/,
-                    message: "Please enter a valid podcast URL",
-                  },
-                ]}
-              >
-                <Input
-                  className="inputProfile"
-                  placeholder="https://your-podcast-url.com"
+                  placeholder="https://twitter.com/username"
                 />
               </Form.Item>
             </Col>
@@ -142,7 +127,7 @@ const OtherChannels = () => {
             <Col xs={24} sm={24}>
               <h4 className="profileInput">Website</h4>
               <Form.Item
-                name="website"
+                name="webLink"
                 rules={[
                   {
                     pattern: /^https?:\/\/.+/,
