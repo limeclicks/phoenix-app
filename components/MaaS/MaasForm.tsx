@@ -9,7 +9,8 @@ import {
   Row,
   Select
 } from "antd";
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import ReCAPTCHA from 'react-google-recaptcha';
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../store";
 import { createCustomQuote } from "../../store/services/contact";
@@ -19,12 +20,21 @@ const MaasForm = () => {
   const [form] = Form.useForm();
   const dispatch = useDispatch<AppDispatch>();
   const [loading, setLoading] = useState(false);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [isRecaptchaVerified, setIsRecaptchaVerified] = useState(false);
+
   const onFinish = (values: any) => {
     if(values.botField) {
       console.log("Bot Detected!");
       return;
     }
-    dispatch(createCustomQuote(values));
+    const recaptchaValue = recaptchaRef.current?.getValue();
+    const payload = { ...values, recaptcha: recaptchaValue };
+    dispatch(createCustomQuote(payload));
+  };
+
+  const onRecaptchaChange = (value: string | null) => {
+    setIsRecaptchaVerified(!!value);
   };
 
   return (
@@ -99,6 +109,18 @@ const MaasForm = () => {
           <Input />
         </Form.Item>
 
+        <Row gutter={12} className="mt-2 mb-0">
+          <Col span={24}>
+            <Form.Item>
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey={process.env.googleRecaptcha}
+                onChange={onRecaptchaChange}
+              />
+            </Form.Item>
+          </Col>
+        </Row>
+
         <Row gutter={12} className="text-center mb-3">
           <Col span={6}></Col>
           <Col span={12}>
@@ -110,7 +132,7 @@ const MaasForm = () => {
                 htmlType="submit"
                 loading={loading}
                 onClick={() => setLoading(true)}
-                // loading={loading}
+                disabled={!isRecaptchaVerified}
               >
                 <span style={{ fontSize: 16, fontWeight: 500 }}>
                   Send Message <ArrowRightOutlined style={{ fontSize: 14 }} />

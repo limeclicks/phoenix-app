@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import ReCAPTCHA from 'react-google-recaptcha';
 import { Button, Checkbox, Col, Form, Input, Row, Select } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
 import { useDispatch } from "react-redux";
@@ -10,8 +11,17 @@ import handIcon from "../../images/redesign/hand-icon.svg"
 const ContactForm: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
   const [loading, setLoading] = useState(false);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [isRecaptchaVerified, setIsRecaptchaVerified] = useState(false);
+
   const onFinish = (values: any) => {
-    dispatch(createCustomQuote(values));
+    const recaptchaValue = recaptchaRef.current?.getValue();
+    const payload = { ...values, recaptcha: recaptchaValue };
+    dispatch(createCustomQuote(payload));
+  };
+
+  const onRecaptchaChange = (value: string | null) => {
+    setIsRecaptchaVerified(!!value);
   };
 
   const useTypes = [
@@ -110,7 +120,19 @@ const ContactForm: React.FC = () => {
         </Col>
       </Row>
 
-      <Row gutter={12} className="text-center mb-3">
+      <Row gutter={12} className="mt-2 mb-3">
+        <Col span={24}>
+          <Form.Item>
+            <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={process.env.googleRecaptcha}
+              onChange={onRecaptchaChange}
+            />
+          </Form.Item>
+        </Col>
+      </Row>
+
+      <Row gutter={12} className="text-center mb-3 mt-3">
         <Col span={6}></Col>
         <Col span={24}>
           <Form.Item className="request-quote-item">
@@ -120,7 +142,7 @@ const ContactForm: React.FC = () => {
               htmlType="submit"
               loading={loading}
               onClick={() => setLoading(true) }
-              // loading={loading}
+              disabled={!isRecaptchaVerified}
             >
               <span>
                 <span className="pe-2">Request Quote</span>
