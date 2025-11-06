@@ -29,6 +29,8 @@ const OtherChannels = () => {
       instagramLink: cleanUrl(values.instagramLink),
       tiktokLink: cleanUrl(values.tiktokLink),
       twitterLink: cleanUrl(values.twitterLink),
+      discordLink: cleanUrl(values.discordLink),
+      podcastLink: cleanUrl(values.podcastLink),
       webLink: cleanUrl(values.webLink),
     };
     dispatch(setLoadingStatus(true));
@@ -119,6 +121,42 @@ const OtherChannels = () => {
                 <Input
                   className="inputProfile"
                   placeholder="https://twitter.com/username"
+                />
+              </Form.Item>
+            </Col>
+          </Row>
+          <Row gutter={16}>
+            <Col xs={24} sm={12}>
+              <h4 className="profileInput">Discord</h4>
+              <Form.Item
+                name="discordLink"
+                rules={[
+                  {
+                    pattern: /^(https?:\/\/)?(www\.)?(discord\.gg\/|discord\.com\/invite\/)[a-zA-Z0-9]+\/?$/,
+                    message: "Please enter a valid Discord invite URL",
+                  },
+                ]}
+              >
+                <Input
+                  className="inputProfile"
+                  placeholder="https://discord.gg/invitecode"
+                />
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12}>
+              <h4 className="profileInput">Podcast</h4>
+              <Form.Item
+                name="podcastLink"
+                rules={[
+                  {
+                    pattern: /^https?:\/\/.+/,
+                    message: "Please enter a valid podcast URL",
+                  },
+                ]}
+              >
+                <Input
+                  className="inputProfile"
+                  placeholder="https://your-podcast-link.com"
                 />
               </Form.Item>
             </Col>
