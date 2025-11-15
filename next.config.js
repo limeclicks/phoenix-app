@@ -130,20 +130,20 @@ const nextConfig = {
     return config;
   },
   env: {
-    baseUrl: process.env.BASE_URL,
-    cloudFront: process.env.CLOUD_FRONT,
-    assetsUrl: process.env.ASSETS_URL,
-    ownStoreUrl: process.env.OWN_STORE_URL,
-    ablyKey: process.env.ABLY_KEY,
-    googleRecaptcha: process.env.GOOGLE_RECAPTCHA,
+    baseUrl: process.env.NEXT_PUBLIC_BASE_URL,
+    cloudFront: process.env.NEXT_PUBLIC_CLOUD_FRONT,
+    assetsUrl: process.env.NEXT_PUBLIC_ASSETS_URL,
+    ownStoreUrl: process.env.NEXT_PUBLIC_OWN_STORE_URL,
+    ablyKey: process.env.NEXT_PUBLIC_ABLY_KEY,
+    googleRecaptcha: process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA,
   },
   publicRuntimeConfig: {
-    baseUrl: process.env.BASE_URL,
-    cloudFront: process.env.CLOUD_FRONT,
-    assetsUrl: process.env.ASSETS_URL,
-    ownStoreUrl: process.env.OWN_STORE_URL,
-    ablyKey: process.env.ABLY_KEY,
-    googleRecaptcha: process.env.GOOGLE_RECAPTCHA,
+    baseUrl: process.env.NEXT_PUBLIC_BASE_URL,
+    cloudFront: process.env.NEXT_PUBLIC_CLOUD_FRONT,
+    assetsUrl: process.env.NEXT_PUBLIC_ASSETS_URL,
+    ownStoreUrl: process.env.NEXT_PUBLIC_OWN_STORE_URL,
+    ablyKey: process.env.NEXT_PUBLIC_ABLY_KEY,
+    googleRecaptcha: process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA,
   },
 
   // setting below images for profile cdn image
