@@ -1,11 +1,11 @@
 import React from "react";
-import { Row, Col } from "react-bootstrap";
+import { Row, Col } from "antd";
 
 const MusicJourney = () => {
   return (
     <div className="musical-journey">
       <Row>
-          <Col lg={6}>
+          <Col lg={12} xs={24}>
             <h1>Your Musical Journey Awaits.</h1>
             <p>Discover the perfect soundtrack from our deep and diverse
               catalog of over <span className="bands-text">3,000 indie bands and artists.</span> Search like

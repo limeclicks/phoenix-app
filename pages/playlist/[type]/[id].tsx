@@ -7,8 +7,8 @@ import Image from "next/image";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { cloneDeep, sum } from "lodash";
 import playlist from "../../../styles/playlist.module.scss";
-import { Row, Col, Breadcrumb } from "react-bootstrap";
-import { Button, Modal } from "antd";
+import { Breadcrumb } from "react-bootstrap";
+import { Row, Col, Button, Modal } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
 import {
@@ -293,7 +293,7 @@ const Details: NextPage = () => {
             <div className="generalContent">
               <div className="fixed-container">
                 <Row>
-                  <Col lg={8} md={6} sm={4}>
+                  <Col lg={16} md={12} sm={8} xs={24}>
                     <div
                       style={{ color: "#6e7377", paddingLeft: "25px" }}
                       className="sortingHeading"
@@ -301,7 +301,7 @@ const Details: NextPage = () => {
                       <div className="sortingArtistName">Title/Artist</div>
                     </div>
                   </Col>
-                  <Col lg={4} md={6} sm={8}>
+                  <Col lg={8} md={12} sm={16} xs={24}>
                     <div
                       className="sortingHeadDuration"
                       style={{

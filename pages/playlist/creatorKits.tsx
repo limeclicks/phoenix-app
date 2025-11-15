@@ -1,6 +1,6 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import { Row, Col } from "react-bootstrap";
+import { Row, Col } from "antd";
 import Link from "next/link";
 import Image from "next/image";
 import image1 from "../../images/image.jpeg";

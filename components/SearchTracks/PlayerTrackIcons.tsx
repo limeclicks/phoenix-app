@@ -1,5 +1,5 @@
 import React from "react";
-import { Dropdown, Tooltip, Row, Col } from "react-bootstrap";
+import { Dropdown, Tooltip } from "react-bootstrap";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import { ITrack } from "../../store/tracksSlice";
 import AddToFavorites from "./AddToFavorites";

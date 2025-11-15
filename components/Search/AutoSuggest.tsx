@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import Image from 'next/image';
 import { Audio } from "react-loader-spinner";
 import { useSelector, useDispatch } from "react-redux";
-import { Row, Col } from "react-bootstrap";
-import { Button } from "antd";
+import { Row, Col, Button } from "antd";
 import { DebounceInput } from "react-debounce-input";
 import { MdCancel } from "react-icons/md";
 import { AppDispatch, RootState } from "../../store";
@@ -145,8 +144,8 @@ const AutoSuggest = () => {
 
   return (
     <div className="auto-suggest-drop-down">
-      <Row style={{ border: "none" }}>
-        <Col xxl={9} xl={9} lg={9} md={12} className="p-0">
+      <Row style={{ border: "none" }} gutter={[16, 16]}>
+        <Col xxl={18} xl={18} lg={18} md={24} xs={24} className="p-0">
           <DebounceInput
             minLength={2}
             debounceTimeout={300}
@@ -176,11 +175,11 @@ const AutoSuggest = () => {
             <div className="suggestions">
               {filters.map((filter) => {
                 return (
-                  <Row key={`autoSuggest-${filter[0]}`}>
-                    <Col md={1} sm={2} xs={3} className="filter-title">
+                  <Row key={`autoSuggest-${filter[0]}`} gutter={[8, 8]}>
+                    <Col md={2} sm={4} xs={6} className="filter-title">
                       {filter[0]}
                     </Col>
-                    <Col className="filter-suggestion">
+                    <Col md={22} sm={20} xs={18} className="filter-suggestion">
                       <FilterList
                         type={filter[0]}
                         list={filter[1]}
@@ -193,7 +192,7 @@ const AutoSuggest = () => {
             </div>
           )}
         </Col>
-        <Col xxl={3} xl={3} lg={3} md={12} className="p-0 mob-flex-center justify-content-end">
+        <Col xxl={6} xl={6} lg={6} md={24} xs={24} className="p-0 mob-flex-center" style={{ display: "flex", justifyContent: "flex-end" }}>
           <Button
             type="primary"
             className="txt-search-btn"

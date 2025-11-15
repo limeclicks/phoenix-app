@@ -1,5 +1,5 @@
 import React from "react";
-import { Row, Col } from "react-bootstrap";
+import { Row, Col } from "antd";
 import { RootState } from "../../store";
 import Waveform from "../AudioPlayer/Waveform";
 import { useSelector } from "react-redux";
@@ -38,13 +38,13 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
   
   return (
     <>
-      <Row className="trackingRow">
+      <Row className="trackingRow" gutter={[16, 16]}>
         <div className="trackRowWrapper">
           <div className="trackRow">
-            <Col className="trackingMusicArtist" lg={2} md={3} sm={12} xs={12}>
+            <Col className="trackingMusicArtist" lg={4} md={6} sm={24} xs={24}>
               <TrackPlay music={music} showMoveBtn={showMoveBtn} />
             </Col>
-            <Col className="trackingWave" lg={6} md={3} sm={12} xs={12}>
+            <Col className="trackingWave" lg={12} md={6} sm={24} xs={24}>
               {!music.processed ? (
                 <span>Processing....</span>
               ) : (
@@ -58,7 +58,7 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
                 />
               )}
             </Col>
-            <Col lg={1} md={2} sm={12} xs={12}>
+            <Col lg={2} md={4} sm={24} xs={24}>
               {!music.processed ? null : (
                 <div className="rowParticipant duration">
                   <div style={{ display: "flex", alignItems: "center" }}>
@@ -68,7 +68,7 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
               )}
             </Col>
 
-            <Col className="TrackingIcons" lg={3} md={4} sm={12} xs={12}>
+            <Col className="TrackingIcons" lg={6} md={8} sm={24} xs={24}>
               {isArtist ? (
                 <TrackArtistIcons track={music} />
               ) : (

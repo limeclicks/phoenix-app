@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import RangSlider from "./RangSlider";
 import FilterList from "../Search/FilterList";
 import { IMapping } from "../../store/searchSlice";
-import { Row, Col } from "react-bootstrap";
+import { Row, Col } from "antd";
 import { sortBy } from "lodash";
 import BPMSlider from "./BPMSlider";
 
@@ -34,15 +34,15 @@ const DurationTempo = ({ list }: Ipropos) => {
 
   return (
     <>
-      <Row className="filter-duration-tempo" guttar={16}>
-        <Col md={24} sm={24} xs={24} className="p-0">
+      <Row className="filter-duration-tempo" gutter={16}>
+        <Col span={24} className="p-0">
           {/* <h6 className='durationHeading2'>Tempo</h6> */}
           <FilterList type="tempo" list={orderedList} key="tempo" />
         </Col>
       </Row>
 
-      <Row className="filter-duration-tempo" guttar={16}>
-        <Col md={24} sm={24} xs={24} className="p-4">
+      <Row className="filter-duration-tempo" gutter={16}>
+        <Col span={24} className="p-4">
           <h6 className="durationHeading">Duration</h6>
           <div className="durationCon">
             <RangSlider />
@@ -50,8 +50,8 @@ const DurationTempo = ({ list }: Ipropos) => {
         </Col>
       </Row>
 
-      <Row className="filter-duration-tempo" guttar={16}>
-        <Col md={24} sm={24} xs={24}>
+      <Row className="filter-duration-tempo" gutter={16}>
+        <Col span={24}>
           <h6 className="durationHeading">BPM</h6>
           <div className="durationCon">
             <BPMSlider />

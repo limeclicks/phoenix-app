@@ -1,6 +1,7 @@
 import { capitalize, isEmpty } from "lodash";
 import React from "react";
-import { OverlayTrigger, Popover, Row, Col } from "react-bootstrap";
+import { OverlayTrigger, Popover } from "react-bootstrap";
+import { Row, Col } from "antd";
 import { IoIosInformationCircleOutline } from "react-icons/io";
 import { ITrack } from "../../store/tracksSlice";
 
@@ -17,28 +18,28 @@ const TrackInfo = ({ track }: ITrackProps) => {
       overlay={
         <Popover className="poper">
           <Popover.Body>
-            <Row>
-              <Col xs={4}>
+            <Row gutter={[8, 8]}>
+              <Col span={8}>
                 <span className="trackPoper">Track ID</span>
               </Col>
-              <Col xs={8}>
+              <Col span={16}>
                 <p className="trackPara">{track.id}</p>
               </Col>
             </Row>
-            <Row>
-              <Col xs={4}>
+            <Row gutter={[8, 8]}>
+              <Col span={8}>
                 <span className="trackPoper">Artist</span>
               </Col>
-              <Col xs={8}>
+              <Col span={16}>
                 <p className="trackPara">{track.artist}</p>
               </Col>
             </Row>
             {track.genres.length > 0 && (
-              <Row>
-                <Col xs={4}>
+              <Row gutter={[8, 8]}>
+                <Col span={8}>
                   <span className="trackPoper">Genres</span>
                 </Col>
-                <Col xs={8}>
+                <Col span={16}>
                   <p className="trackPara">
                     {track.genres
                       .map((genre: string) => {
@@ -50,11 +51,11 @@ const TrackInfo = ({ track }: ITrackProps) => {
               </Row>
             )}
             {track.themes.length > 0 && (
-              <Row>
-                <Col xs={4}>
+              <Row gutter={[8, 8]}>
+                <Col span={8}>
                   <span className="trackPoper">Themes</span>
                 </Col>
-                <Col xs={8}>
+                <Col span={16}>
                   <p className="trackPara">
                     {track.themes
                       .map((theme: string) => {
@@ -66,11 +67,11 @@ const TrackInfo = ({ track }: ITrackProps) => {
               </Row>
             )}
             {track.moods.length > 0 && (
-              <Row>
-                <Col xs={4}>
+              <Row gutter={[8, 8]}>
+                <Col span={8}>
                   <span className="trackPoper">Moods</span>
                 </Col>
-                <Col xs={8}>
+                <Col span={16}>
                   <p className="trackPara">
                     {track.moods
                       .map((mood: string) => {
@@ -82,22 +83,22 @@ const TrackInfo = ({ track }: ITrackProps) => {
               </Row>
             )}
             {!isEmpty(track.musicalKey) && (
-              <Row>
-                <Col xs={4}>
+              <Row gutter={[8, 8]}>
+                <Col span={8}>
                   <span className="trackPoper">Key</span>
                 </Col>
-                <Col xs={8}>
+                <Col span={16}>
                   <p className="trackPara">{track.musicalKey}</p>
                 </Col>
               </Row>
             )}
 
             {track.instruments.length > 0 && (
-              <Row>
-                <Col xs={4}>
+              <Row gutter={[8, 8]}>
+                <Col span={8}>
                   <span className="trackPoper">Instruments</span>
                 </Col>
-                <Col xs={8}>
+                <Col span={16}>
                   <p className="trackPara">
                     {track.instruments
                       .map((instrument: string) => {

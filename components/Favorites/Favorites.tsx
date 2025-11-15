@@ -1,11 +1,10 @@
 import React, { useEffect } from "react";
 import dynamic from "next/dynamic";
 import { useDispatch, useSelector } from "react-redux";
-import { Row, Col } from "react-bootstrap";
+import { Row, Col, Skeleton } from "antd";
 import { AppDispatch, RootState } from "../../store";
 import { fetchFavorites } from "../../store/services/auth";
 import { times } from "lodash";
-import { Skeleton } from "antd";
 const Track = dynamic(() => import("../SearchTracks/Track"), {
   ssr: false,
 });
@@ -27,7 +26,7 @@ const Favorites = () => {
       {!loading && favorites.length !== 0 && (
         <>
           <Row>
-            <Col lg={8} md={6} sm={4}>
+            <Col lg={16} md={12} sm={8} xs={24}>
               <div
                 style={{ color: "#6e7377", paddingLeft: "25px" }}
                 className="sortingHeading"
@@ -35,7 +34,7 @@ const Favorites = () => {
                 <div className="sortingArtistName">Title/Artist</div>
               </div>
             </Col>
-            <Col lg={4} md={6} sm={8}>
+            <Col lg={8} md={12} sm={16} xs={24}>
               <div
                 className="sortingHeadDuration"
                 style={{
