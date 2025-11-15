@@ -2,7 +2,6 @@ import React, { useState, useRef } from "react";
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useSelector, useDispatch } from "react-redux";
 import Link from "next/link";
-import { Modal } from "react-bootstrap";
 import { Alert, Row, Col, Button, Form, Input, Select } from "antd";
 import signup from "../../styles/Signup.module.scss";
 import { setLoadingStatus } from "../../store/authSlice";
@@ -55,15 +54,15 @@ const SignUp = ({ changeForm }: IProps) => {
   };
 
   return (
-    <Modal.Body>
+    <>
       <div className={signup.signupWrapper}>
         <div className={signup.signupHeading}>
           <div className={signup.useEmail}>
             <div className={signup.formwrapper}>
               <div className={signup.useEmail}>
-                <Modal.Header closeButton>
+                <div className={signup.formHeader}>
                   <h2 style={{ borderBottom: "none" }}>Create Account</h2>
-                </Modal.Header>
+                </div>
                 <div className={signup.wrapper}>
                   <Form
                     name="signup"
@@ -264,7 +263,7 @@ const SignUp = ({ changeForm }: IProps) => {
           </div>
         </div>
       </div>
-    </Modal.Body>
+    </>
   );
 };
 

@@ -1,7 +1,6 @@
 import React from 'react'
 import { useSelector, useDispatch } from 'react-redux';
-import Modal from "react-bootstrap/Modal"
-import Button from "react-bootstrap/Button";
+import { Modal, Button } from "antd";
 import { AppDispatch, RootState } from '../../store';
 import { setStatus } from '../../store/authSlice';
 import SignUp from './SignUp'
@@ -21,13 +20,13 @@ const AuthPopUp = (props: any) => {
   return (
     <>
       {!isPortal && (
-        <div className="d-inline-flex align-items-center">
-          <Button variant="default" className="nav-link" onClick={() => dispatch(setStatus('in'))} >
+        <div style={{ display: 'inline-flex', alignItems: 'center' }}>
+          <Button type="text" className="nav-link" onClick={() => dispatch(setStatus('in'))} >
             Sign in
           </Button>
           {store && store.internal ? null : (
             <Button
-              variant="primary"
+              type="primary"
               className="headerAccount btn btnMainSmall sign-up-btn"
               style={{ marginLeft: '10px' }}
               onClick={() => dispatch(setStatus('up'))}
@@ -39,12 +38,13 @@ const AuthPopUp = (props: any) => {
       )}
 
       <Modal
-        size="lg"
-        show={(status !== '')}
-        onHide={() => dispatch(setStatus(''))}
-        dialogClassName="my-modal"
-        aria-labelledby="example-custom-modal-styling-title"
-        backdrop='static'
+        width={800}
+        open={(status !== '')}
+        onCancel={() => dispatch(setStatus(''))}
+        className="my-modal"
+        footer={null}
+        closable={true}
+        maskClosable={false}
       >
         {/* @ts-ignore */}
         {status === 'up' && <SignUp changeForm={showPopUp} />}

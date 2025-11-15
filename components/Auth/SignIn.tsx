@@ -1,6 +1,5 @@
 import React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { Modal } from "react-bootstrap"
 import { Alert, Row, Col, Button, Form, Input } from 'antd'
 import login from "../../styles/Login.module.scss"
 import { AppDispatch, RootState } from '../../store'
@@ -39,14 +38,14 @@ const SignIn = ({ changeForm }: IProps) => {
   };
 
   return (
-    <Modal.Body>
+    <>
       <div className={login.loginWrapper}>
         <div className={login.loginHeading}>
 
           <div className={login.formwrapper}>
-            <Modal.Header closeButton>
+            <div className={login.formHeader}>
               <h1>Sign In</h1>
-            </Modal.Header>
+            </div>
             <div className={login.useEmail}>
               <h2>Use your email address</h2>
               <div className={login.wrapper}>
@@ -161,7 +160,7 @@ const SignIn = ({ changeForm }: IProps) => {
           </div>
         </div>
       </div>
-    </Modal.Body>
+    </>
   )
 }
 
