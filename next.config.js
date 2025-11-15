@@ -1,10 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
-  experimental: {
-    esmExternals: false,
-    externalDir: false,
-  },
   transpilePackages: [
     '@ant-design/icons',
     '@ant-design/icons-svg',
@@ -129,6 +125,16 @@ const nextConfig = {
     return config;
   },
   env: {
+    baseUrl: process.env.BASE_URL,
+    cloudFront: process.env.CLOUD_FRONT,
+    assetsUrl: process.env.ASSETS_URL,
+    ownStoreUrl: process.env.OWN_STORE_URL,
+    ablyKey: process.env.ABLY_KEY,
+    googleRecaptcha: process.env.GOOGLE_RECAPTCHA,
+  },
+  // Note: publicRuntimeConfig is deprecated in Next.js 16
+  // TODO: Migrate to NEXT_PUBLIC_ env vars before upgrading to Next.js 16
+  publicRuntimeConfig: {
     baseUrl: process.env.BASE_URL,
     cloudFront: process.env.CLOUD_FRONT,
     assetsUrl: process.env.ASSETS_URL,
