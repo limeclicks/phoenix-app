@@ -1,5 +1,5 @@
 import React from "react";
-import { Col, Row } from "react-bootstrap";
+import { Col, Row } from "antd";
 import { BsPeopleFill } from "react-icons/bs";
 import Back from "../Checkout/Back";
 import ContactStyles from "../../styles/Contact.module.scss";
@@ -25,13 +25,13 @@ const Contact = () => {
       </div>
       <Back onClick={handleBackButton} />
       <div>
-        <Row>
-          <Col md={6} style={{ padding: 20 }}>
-            <Row>
-              <Col sm={2}>
+        <Row gutter={16}>
+          <Col md={12} xs={24} style={{ padding: 20 }}>
+            <Row gutter={8}>
+              <Col span={4}>
                 <BsPeopleFill fontSize={40} color="#c0d72d" />
               </Col>
-              <Col sm={10}>
+              <Col span={20}>
                 <h3 style={{ fontWeight: 400 }}>Enterprise Plan</h3>
               </Col>
             </Row>
@@ -50,7 +50,7 @@ const Contact = () => {
               </p>
             </div>
           </Col>
-          <Col md={6}>
+          <Col md={12} xs={24}>
             <CustomQoute />
           </Col>
         </Row>

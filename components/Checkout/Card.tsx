@@ -1,7 +1,6 @@
 import React from "react";
-import { Button, Card } from "antd";
+import { Button, Card, Col, Row } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
-import { Col, Row } from "react-bootstrap";
 import useWindowResize from "../../hooks/useWindowSize";
 
 const CheckoutCard = ({
@@ -21,8 +20,8 @@ const CheckoutCard = ({
       onClick={() => onClick(heading)}
       className="pointerCursor plan-options"
     >
-      <Row>
-        <Col xs={12}>
+      <Row gutter={16}>
+        <Col span={22}>
           <div>
             <div className="flex-item">
               <h5>{heading}</h5>
@@ -35,13 +34,13 @@ const CheckoutCard = ({
             >
               {optionIcon}
             </Button>
-            
+
             </div>
             <p className="m-0">{description}</p>
           </div>
         </Col>
-        <Col xs={1}>
-          
+        <Col span={2}>
+
         </Col>
       </Row>
     </div>

@@ -1,9 +1,8 @@
 import React from "react";
-import { Col, Row } from "react-bootstrap";
+import { Col, Row, Modal } from "antd";
 import { BsPeopleFill } from "react-icons/bs";
 import CustomQoute from "./CustomQoute";
 import ContactStyles from "../../styles/Contact.module.scss";
-import { Modal } from "antd";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
 import { setContactPopup } from "../../store/checkoutSlice";
@@ -28,8 +27,8 @@ const ContactPopUp = () => {
       width={700}
       className="contact-us-form"
     >
-      <Row className="custom-qoute-model">
-        <Col md={5}>
+      <Row className="custom-qoute-model" gutter={16}>
+        <Col md={10} xs={24}>
           <div>
             <Image
             className="left-banner"
@@ -38,7 +37,7 @@ const ContactPopUp = () => {
               />
           </div>
         </Col>
-        <Col md={7}>
+        <Col md={14} xs={24}>
           <CustomQoute />
         </Col>
       </Row>
