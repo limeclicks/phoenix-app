@@ -1,7 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { Row, Col } from "react-bootstrap";
+import { Row, Col } from "antd";
 import React, { useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import dynamic from "next/dynamic";
@@ -172,18 +172,18 @@ const Search: NextPage = () => {
           {!loading && tracks.length !== 0 && (
             <>
               <Row className="mt-4" style={{ marginBottom: "25px" }}>
-                <Col lg={9}>
+                <Col lg={9} xs={24}>
                   <h2 className="totalTracking">
                     Tracks{" "}
                     <span className="grey-text">({tracksRecords})</span>
                   </h2>
                 </Col>
-                <Col className="featuringTrack" lg={3}>
+                <Col className="featuringTrack" lg={3} xs={24}>
                   <SortBy />
                 </Col>
               </Row>
               <Row>
-                <Col lg={8} md={6} sm={4}>
+                <Col lg={8} md={6} sm={4} xs={24}>
                   <div
                     style={{ color: "#6e7377", paddingLeft: "25px" }}
                     className="sortingHeading"
@@ -191,7 +191,7 @@ const Search: NextPage = () => {
                     <div className="sortingArtistName">Title/Artist</div>
                   </div>
                 </Col>
-                <Col lg={4} md={6} sm={8}>
+                <Col lg={4} md={6} sm={8} xs={24}>
                   <div
                     className="sortingHeadDuration"
                     style={{ marginBottom: "5px", color: "#6e7377" }}
@@ -229,10 +229,10 @@ const Search: NextPage = () => {
 
           {(totalRecords > 0) && !hasSimilarFilter && (
             <Row>
-              <Col md={4} className="d-flex pageColumn justify-content-end">
+              <Col md={4} xs={24} className="d-flex pageColumn justify-content-end">
                 <PerPage />
               </Col>
-              <Col md={6} className="paginateColumn">
+              <Col md={6} xs={24} className="paginateColumn">
                 <ReactPaginate
                   nextLabel="next"
                   previousLabel="prev"

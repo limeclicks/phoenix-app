@@ -1,7 +1,7 @@
 import type { NextPage } from "next";
 import Image from "next/image";
 import SarahImg from "../images/redesign/sarah-hunt.jpg";
-import { Col, Row } from "react-bootstrap";
+import { Col, Row } from "antd";
 
 const SarahHunt: NextPage = () => {
   return (
@@ -29,7 +29,7 @@ const SarahHunt: NextPage = () => {
               <div className="separator"></div>
 
               <Row>
-                <Col md={6}>
+                <Col md={6} xs={24}>
                   <div className="right-padding">
                     <p><b>About the Sarah Hunt Memorial Award</b></p>
                     <p>To celebrate Sarah&apos;s memory and to carry forward her values and spirit, the Sarah Hunt Memorial Award recognizes exceptional
@@ -46,7 +46,7 @@ const SarahHunt: NextPage = () => {
                     </div>
                   </div>
                 </Col>
-                <Col md={6}>
+                <Col md={6} xs={24}>
                   <div className="left-padding">
                     <p><b>Application:</b></p>
                     <p>Applications for the Sarah Hunt Memorial Award are open until <b>May 31st</b>. To nominate an artist or apply,
