@@ -34,7 +34,13 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
       partialRender: true,
     })
 
-    fetch(`${process.env.NEXT_PUBLIC_CLOUD_FRONT}/${peakData}`,
+    const cloudFrontUrl = process.env.NEXT_PUBLIC_CLOUD_FRONT;
+    if (!cloudFrontUrl) {
+      console.error('NEXT_PUBLIC_CLOUD_FRONT is not defined');
+      return;
+    }
+
+    fetch(`${cloudFrontUrl}/${peakData}`,
       {
         method: "get",
         headers: {
