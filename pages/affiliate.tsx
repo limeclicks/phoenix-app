@@ -4,7 +4,7 @@ import Image from "next/image";
 import partner from "../images/affiliate/partner-img.png";
 import arrowsSlide from "../images/arrows-slide.png";
 import about from "../images/affiliate/about.jpg";
-import { Accordion } from "react-bootstrap";
+import { Collapse } from "antd";
 
 const Affiliate: NextPage = () => {
   return (
@@ -205,31 +205,34 @@ const Affiliate: NextPage = () => {
               <div className="about-accordion">
                 <h1 className="mb-5">Amplify Artists, Create Impact</h1>
 
-                <Accordion defaultActiveKey="">
-                  <Accordion.Item eventKey="0">
-                    <Accordion.Header>Championing Artists</Accordion.Header>
-                    <Accordion.Body>
-                      We work with a diverse roster of 3,000+ artists across 250 genres,
-                      each meticulously selected for their ability to inspire and elevate
-                      content. These creators receive fair pay for their work, ensuring
-                      their artistry is valued and their careers are supported.
-                    </Accordion.Body>
-                  </Accordion.Item>
-
-                  <Accordion.Item eventKey="1">
-                    <Accordion.Header>Your Role in Their Journey</Accordion.Header>
-                    <Accordion.Body>
-                      When you share Audiosocket, you&apos;re doing more than promoting an indie music company—you&apos;re helping creators thrive. Every new subscriber you refer directly contributes to the livelihoods of the musicians and sound designers who provide the emotional backbone of Audiosocket&apos;s catalog.
-                    </Accordion.Body>
-                  </Accordion.Item>
-
-                  <Accordion.Item eventKey="2">
-                    <Accordion.Header>Transforming Stories, Together</Accordion.Header>
-                    <Accordion.Body>
-                      From Hollywood blockbusters to indie projects and viral videos, the music you promote powers moments that resonate with audiences everywhere. As an affiliate, you become part of a mission to amplify artists, inspire creators, and elevate storytelling to new heights.
-                    </Accordion.Body>
-                  </Accordion.Item>
-                </Accordion>
+                <Collapse
+                  items={[
+                    {
+                      key: "0",
+                      label: "Championing Artists",
+                      children: <>
+                        We work with a diverse roster of 3,000+ artists across 250 genres,
+                        each meticulously selected for their ability to inspire and elevate
+                        content. These creators receive fair pay for their work, ensuring
+                        their artistry is valued and their careers are supported.
+                      </>
+                    },
+                    {
+                      key: "1",
+                      label: "Your Role in Their Journey",
+                      children: <>
+                        When you share Audiosocket, you&apos;re doing more than promoting an indie music company—you&apos;re helping creators thrive. Every new subscriber you refer directly contributes to the livelihoods of the musicians and sound designers who provide the emotional backbone of Audiosocket&apos;s catalog.
+                      </>
+                    },
+                    {
+                      key: "2",
+                      label: "Transforming Stories, Together",
+                      children: <>
+                        From Hollywood blockbusters to indie projects and viral videos, the music you promote powers moments that resonate with audiences everywhere. As an affiliate, you become part of a mission to amplify artists, inspire creators, and elevate storytelling to new heights.
+                      </>
+                    }
+                  ]}
+                />
               </div>
             </div>
           </div>
