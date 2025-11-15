@@ -129,7 +129,7 @@ const Faq = () => {
                 <p>2. From the left Menu, click Videos.</p>
                 <p>3. Filter for Copyright claims.</p>
                 <p>
-                  4. Hover over "Copyright claim" in the Restrictions column and
+                  4. Hover over &quot;Copyright claim&quot; in the Restrictions column and
                   click SEE DETAILS.
                 </p>
                 <br />

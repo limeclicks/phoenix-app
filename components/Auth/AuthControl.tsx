@@ -1,8 +1,7 @@
 import React, { useEffect } from "react";
 import { InfinitySpin } from "react-loader-spinner";
-import Button from "react-bootstrap/Button";
-import Nav from "react-bootstrap/Nav";
-import NavDropdown from "react-bootstrap/NavDropdown";
+import { Dropdown, Menu } from "antd";
+import type { MenuProps } from "antd";
 import { useSelector, useDispatch } from "react-redux";
 import { useRouter } from "next/router";
 import AuthPopUp from "./AuthPopUp";
@@ -43,6 +42,94 @@ const AuthControl = ({ handleNavClose }) => {
     router.push("/");
   };
 
+  const menuItems: MenuProps['items'] = [
+    {
+      key: 'profile',
+      label: (
+        <Link
+          href={user?.role
+            ? (user?.role === "artist" ? "/artists/profiles" : "/collaborator/artists")
+            : "/user/edit"}
+          onClick={() => {
+            handleNavClose();
+          }}
+        >
+          <span>{user?.role === "collaborator" ? "Manage Artist's" : "Profile"} </span>
+        </Link>
+      ),
+      className: router.pathname.toLowerCase() === "/user/edit" ? "profile active" : "profile",
+    },
+    ...(!["artist", "collaborator"].includes(user?.role || '') ? [
+      {
+        key: 'licenses',
+        label: (
+          <Link
+            href="/user/licenses"
+            onClick={() => {
+              handleNavClose();
+            }}
+          >
+            <span>Licenses</span>
+          </Link>
+        ),
+        className: router.pathname.toLowerCase() === "/user/licenses" ? "licenses active" : "licenses",
+      },
+      {
+        key: 'downloads',
+        label: (
+          <Link
+            href="/user/downloads"
+            onClick={() => {
+              handleNavClose();
+            }}
+          >
+            <span>Downloads</span>
+          </Link>
+        ),
+        className: router.pathname.toLowerCase() === "/user/downloads" ? "downloads active" : "downloads",
+      },
+      {
+        key: 'playlists',
+        label: (
+          <Link
+            href="/playlists/list/my"
+            onClick={() => {
+              handleNavClose();
+            }}
+          >
+            <span>Playlists</span>
+          </Link>
+        ),
+        className: router.pathname.toLowerCase() === "/playlists/list/my" ? "playlists active" : "playlists",
+      },
+      {
+        key: 'favorites',
+        label: (
+          <Link
+            href="/user/favorites"
+            onClick={() => {
+              handleNavClose();
+            }}
+          >
+            <span>Favorites</span>
+          </Link>
+        ),
+        className: router.pathname.toLowerCase() === "/user/favorites" ? "favorites active" : "favorites",
+      },
+    ] : []),
+    {
+      key: 'signout',
+      label: (
+        <span>Sign Out</span>
+      ),
+      className: "signout-area",
+      onClick: () => {
+        signOut();
+        handleNavClose();
+      },
+    },
+  ];
+
   return (
     <>
       {loading ? (
@@ -60,112 +147,15 @@ const AuthControl = ({ handleNavClose }) => {
         <>
           {user ? (
             <>
-              <NavDropdown
-                title="Account"
+              <Dropdown
+                menu={{ items: menuItems }}
+                trigger={['click']}
                 className="headerAccount btn btnMainSmall account-menu"
-                id="collasible-nav-dropdown"
               >
-                <NavDropdown.Item
-                  as={Link}
-                  href={user?.role
-                    ? (user?.role === "artist" ? "/artists/profiles" : "/collaborator/artists")
-                    : "/user/edit"}
-                  className={
-                    router.pathname.toLowerCase() === "/user/edit"
-                      ? "profile active"
-                      : "profile"
-                  }
-                  onClick={() => {
-                    handleNavClose();
-                  }}
-                >
-                  <span>{user?.role === "collaborator" ? "Manage Artist's" : "Profile"} </span>
-                </NavDropdown.Item>
-                {!["artist", "collaborator"].includes(user?.role) && (
-                  <>
-                    <NavDropdown.Item
-                      as={Link}
-                      href="/user/licenses"
-                      className={
-                        router.pathname.toLowerCase() === "/user/licenses"
-                          ? "licenses active"
-                          : "licenses"
-                      }
-                      onClick={() => {
-                        handleNavClose();
-                      }}
-                    >
-                      <span>Licenses</span>
-                    </NavDropdown.Item>
-                    <NavDropdown.Item
-                      as={Link}
-                      href="/user/downloads"
-                      className={
-                        router.pathname.toLowerCase() === "/user/downloads"
-                          ? "downloads active"
-                          : "downloads"
-                      }
-                      onClick={() => {
-                        handleNavClose();
-                      }}
-                    >
-                      <span>Downloads</span>
-                    </NavDropdown.Item>
-                    <NavDropdown.Item
-                      as={Link}
-                      href="/playlists/list/my"
-                      // @ts-ignore
-                      className={
-                        router.pathname.toLowerCase() === "/playlists/list/my"
-                          ? "playlists active"
-                          : "playlists"
-                      }
-                      onClick={() => {
-                        handleNavClose();
-                      }}
-                    >
-                      <span>Playlists</span>
-                    </NavDropdown.Item>
-                    <NavDropdown.Item
-                      as={Link}
-                      href="/user/favorites"
-                      className={
-                        router.pathname.toLowerCase() === "/user/favorites"
-                          ? "favorites active"
-                          : "favorites"
-                      }
-                      onClick={() => {
-                        handleNavClose();
-                      }}
-                    >
-                      <span>Favorites</span>
-                    </NavDropdown.Item>
-                    {/* <NavDropdown.Item
-                  href="/user/following"
-                  className={
-                    router.pathname.toLowerCase() === "/user/following"
-                      ? "following active"
-                      : "following"
-                  }
-                >
-                  <Link href="/user/following" onClick={handleNavClose}>
-                    <span>Following</span>
-                  </Link>
-                </NavDropdown.Item> */}
-                  </>
-                )}
-                <NavDropdown.Item
-                  onClick={() => {
-                    signOut();
-                    handleNavClose();
-                  }}
-                  className="signout-area"
-                >
-                  <span>Sign Out</span>
-                </NavDropdown.Item>
-              </NavDropdown>
+                <a onClick={(e) => e.preventDefault()}>Account</a>
+              </Dropdown>
               {user?.role !== "artist" && (
-                <Nav.Item>
+                <div>
                   <Link href="/cart">
                     <div
                       className={`cartItem${router.pathname.toLowerCase() === "/cart" ? " active" : ""
@@ -282,7 +272,7 @@ const AuthControl = ({ handleNavClose }) => {
                     )}
                     </div>
                   </Link>
-                </Nav.Item>
+                </div>
               )}
             </>
           ) : (

@@ -540,12 +540,12 @@ const Pricing: NextPage = () => {
                     <Image src={Rob} alt="Picture" className="" />
                   </div>
                   <p>
-                    "My preference is for moody ambient music and I find it in
+                    &quot;My preference is for moody ambient music and I find it in
                     spades on Audiosocket. Their similarity search also solves
                     a big issue in my workflow when I use temp tracks to match
                     a creative vision but then am unable to license those
-                    specific temps. It's been a great help for me to quickly
-                    find similar songs when these cases arise."
+                    specific temps. It&apos;s been a great help for me to quickly
+                    find similar songs when these cases arise.&quot;
                   </p>
                   <div className="authorStatus">
                     <p className="authorName">Rob Ellis</p>
@@ -560,11 +560,11 @@ const Pricing: NextPage = () => {
                     <Image src={JJ} alt="Picture" className="" />
                   </div>
                   <p>
-                    "Audiosocket is the leader in music licensing with a huge
+                    &quot;Audiosocket is the leader in music licensing with a huge
                     library of amazing assets that make it incredibly easy to
                     find high-quality music for all of your projects and with
-                    their find similar feature, it's faster than ever before
-                    to find music for your project. Highly recommend!!"
+                    their find similar feature, it&apos;s faster than ever before
+                    to find music for your project. Highly recommend!!&quot;
                   </p>
                   <div className="authorStatus">
                     <p className="authorName">JJ Englert</p>
@@ -579,14 +579,14 @@ const Pricing: NextPage = () => {
                     <Image src={Scott} alt="Picture" className="" />
                   </div>
                   <p>
-                    "Just wanted to let you know that the interface and
-                    licensing platform are just awesome. Couldn't be more
-                    intuitive and easy to use, and the stuff I'm finding is
+                    &quot;Just wanted to let you know that the interface and
+                    licensing platform are just awesome. Couldn&apos;t be more
+                    intuitive and easy to use, and the stuff I&apos;m finding is
                     perfect for my needs. So this is just a note to say thanks
                     for building and maintaining a platform that works great
-                    for people like me. I'm also grateful to y'all for
-                    suggesting very cool tracks. I'm sure I'll be using more
-                    of them soon."
+                    for people like me. I&apos;m also grateful to y&apos;all for
+                    suggesting very cool tracks. I&apos;m sure I&apos;ll be using more
+                    of them soon.&quot;
                   </p>
                   <div className="authorStatus">
                     <p className="authorName">Scott Aiges</p>
@@ -608,15 +608,15 @@ const Pricing: NextPage = () => {
                       <Image src={Joel} alt="Picture" className="" />
                     </div>
                     <p>
-                      "I have been playing around with your new Similarity
+                      &quot;I have been playing around with your new Similarity
                       Search and am excited to put it to work for us. We have
                       licensed individual songs from you in the past and have
                       consistently been impressed with the music content we
                       are able to find on your site. So far, I am impressed
                       with the collection of music your AI supplies. I have a
                       hard time believing I could find some of these tracks by
-                      using keywords only to try and match the sound I'm
-                      looking for."
+                      using keywords only to try and match the sound I&apos;m
+                      looking for.&quot;
                     </p>
                     <div className="authorStatus">
                       <p className="authorName">
@@ -633,10 +633,10 @@ const Pricing: NextPage = () => {
                       <Image src={Peter} alt="Picture" className="" />
                     </div>
                     <p>
-                      "I've spent some time on Audiosocket's website and am
+                      &quot;I&apos;ve spent some time on Audiosocket&apos;s website and am
                       extremely impressed by the quality music that you
                       provide. Having used several competitors, I definitely
-                      think that your offering is far superior."
+                      think that your offering is far superior.&quot;
                     </p>
                     <div className="authorStatus">
                       <p className="authorName">Peter Larson</p>
@@ -651,12 +651,12 @@ const Pricing: NextPage = () => {
                       <Image src={Kent} alt="Picture" className="" />
                     </div>
                     <p>
-                      "Audiosocket has always been our secret weapon for the
+                      &quot;Audiosocket has always been our secret weapon for the
                       biggest variety of music genres. Audiosocket has styles
                       of music we have never found anywhere else your new
                       search feature using YouTube as a reference is really
-                      working! This is a big time saver, which you know I'm
-                      obsessed with."
+                      working! This is a big time saver, which you know I&apos;m
+                      obsessed with.&quot;
                     </p>
                     <div className="authorStatus">
                       <p className="authorName">Kent Rayhill - Ohana Films</p>
@@ -671,8 +671,8 @@ const Pricing: NextPage = () => {
                       <Image src={Brenda} alt="Picture" className="" />
                     </div>
                     <p>
-                      "WOW you folks have AMAZING music and the search
-                      function is really wonderful."
+                      &quot;WOW you folks have AMAZING music and the search
+                      function is really wonderful.&quot;
                     </p>
                     <div className="authorStatus">
                       <p className="authorName">
@@ -689,10 +689,10 @@ const Pricing: NextPage = () => {
                       <Image src={Zach} alt="Picture" className="" />
                     </div>
                     <p>
-                      "I thought similarity search seemed a little gimmicky,
+                      &quot;I thought similarity search seemed a little gimmicky,
                       but it has seriously proved to be a time-saving asset
-                      for me on multiple edits so far. It's kind of crazy how
-                      it works"
+                      for me on multiple edits so far. It&apos;s kind of crazy how
+                      it works&quot;
                     </p>
                     <div className="authorStatus">
                       <p className="authorName">
