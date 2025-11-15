@@ -13,7 +13,7 @@ import { AppDispatch, RootState } from "../../store";
 import { setCurrentPage, setLoadingStatus } from "../../store/downloadSlice";
 import { InfinitySpin } from "react-loader-spinner";
 import { cloneDeep, find } from "lodash";
-import moment from "moment";
+import dayjs from "dayjs";
 import ReactPaginate from "react-paginate";
 import TrackPlay from "../SearchTracks/TrackPlay";
 import {
@@ -163,7 +163,7 @@ const Downloads = ({ }) => {
                         License Track
                       </Button>
                     </Td>
-                    <Td>{moment(download.createdAt).format("MMM Do, YYYY")}</Td>
+                    <Td>{dayjs(download.createdAt).format("MMM Do, YYYY")}</Td>
                     <Td className="text-center">
                       <Popconfirm
                         placement="topLeft"

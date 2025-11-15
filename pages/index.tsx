@@ -31,7 +31,6 @@ import artist from "../images/artist.jpeg";
 import arrowsSlide from "../images/arrows-slide.png";
 import Carousel from "@itseasy21/react-elastic-carousel";
 import "react-multi-carousel/lib/styles.css";
-import $ from "jquery";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import { useRouter } from "next/router";
@@ -74,8 +73,8 @@ function toggleClass(e: {
   var x = e.clientX;
   var y = e.clientY;
   var result = 690 - y;
-  $(".tab").each(function (i, obj) {
-    obj.classList.remove("tabSelected");
+  document.querySelectorAll(".tab").forEach((element) => {
+    element.classList.remove("tabSelected");
   });
 
   e.currentTarget.classList.add("tabSelected");

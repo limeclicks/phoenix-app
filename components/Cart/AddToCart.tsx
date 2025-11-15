@@ -1,6 +1,5 @@
 import { Modal, Radio, Button } from "antd";
 import { cloneDeep, find, findIndex, isEmpty } from "lodash";
-import { Report } from "notiflix/build/notiflix-report-aio";
 import React, { useEffect, useState } from "react";
 import { Row, Col, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
@@ -52,14 +51,15 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   const openSinglePopUp = () => {
     if (store?.name === 'synchits' && !track.collections?.includes('synchits')) {
-      Report.failure(
-        "Oops!",
-        "This track is not available for download. <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
-        "Close",
-        {
-          plainText: false,
-        }
-      );
+      Modal.error({
+        title: "Oops!",
+        content: (
+          <div>
+            This track is not available for download. <a href='mailto:storefront@audiosocket.com' style={{color: '#000', fontWeight: 'bold'}} >storefront@audiosocket.com</a>. <br/> Thank you!
+          </div>
+        ),
+        okText: "Close",
+      });
       return true;
     }
 
@@ -159,7 +159,11 @@ const AddToCart = ({ track }: { track: ITrack }) => {
   };
 
   const NotAllowed = (message: string) => {
-    Report.failure("Alert", message, "Ok");
+    Modal.error({
+      title: "Alert",
+      content: message,
+      okText: "Ok",
+    });
   };
 
   return (

@@ -1,4 +1,3 @@
-import moment from "moment";
 import dayjs from "dayjs";
 import React, { useEffect } from "react";
 import { Form, Input, Button, Row, Col, DatePicker } from "antd";
@@ -210,7 +209,7 @@ const LicenseList = () => {
                     </>
                   )}
                 </Td>
-                <Td>{moment(license.createdAt).format("MMM Do, YYYY")}</Td>
+                <Td>{dayjs(license.createdAt).format("MMM Do, YYYY")}</Td>
                 <Td className="text-center">
                   <Downloads licenseId={license._id} />
                 </Td>
