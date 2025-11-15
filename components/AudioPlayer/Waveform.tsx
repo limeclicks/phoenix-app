@@ -34,7 +34,7 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
       partialRender: true,
     })
 
-    fetch(`${process.env.cloudFront}/${peakData}`,
+    fetch(`${process.env.NEXT_PUBLIC_CLOUD_FRONT}/${peakData}`,
       {
         method: "get",
         headers: {

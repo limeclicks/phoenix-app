@@ -28,7 +28,7 @@ const LogIn = ({ changeForm }: IProps) => {
       if (roles.includes(user.role)) {
         router.push('/artists/agreement');
       } else {
-        router.push(`https://${process.env.ownStoreUrl}`);
+        router.push(`https://${process.env.NEXT_PUBLIC_OWN_STORE_URL}`);
       }
     }
   }, [user])

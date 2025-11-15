@@ -38,7 +38,7 @@ const Settings = () => {
   const needCheckoutDrawer = () => {
     return (
       user?.stripeSubscriptionStatus != "active" &&
-      window.location.hostname === process.env.ownStoreUrl
+      window.location.hostname === process.env.NEXT_PUBLIC_OWN_STORE_URL
     );
   };
 

@@ -125,7 +125,7 @@ const ContactForm: React.FC = () => {
           <Form.Item>
             <ReCAPTCHA
               ref={recaptchaRef}
-              sitekey={process.env.googleRecaptcha}
+              sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
               onChange={onRecaptchaChange}
             />
           </Form.Item>
