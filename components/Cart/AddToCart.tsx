@@ -1,7 +1,6 @@
-import { Modal, Radio, Button } from "antd";
+import { Modal, Radio, Button, Row, Col, Tooltip } from "antd";
 import { cloneDeep, find, findIndex, isEmpty } from "lodash";
 import React, { useEffect, useState } from "react";
-import { Row, Col, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState, store } from "../../store";
 import { setStatus } from "../../store/authSlice";
@@ -168,7 +167,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   return (
     <>
-      <OverlayTrigger overlay={<Tooltip>License Track</Tooltip>}>
+      <Tooltip title="License Track">
         <a onClick={() => openSinglePopUp()}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -259,7 +258,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
             </g>
           </svg>
         </a>
-      </OverlayTrigger>
+      </Tooltip>
       <Modal
         title={`License Track #${track.id}`}
         open={isModalOpen}

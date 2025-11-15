@@ -1,7 +1,6 @@
 import { useRouter } from "next/router";
 import React, { MouseEventHandler, useState } from "react";
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
+import { Form, Button, Input } from "antd";
 
 const LinkSearch = ({
   placeholder = "Enter a keyword, YouTube link, or Spotify song link…",
@@ -70,11 +69,11 @@ const LinkSearch = ({
   return (
     <Form
       className="stickySearch searchFormMain"
-      onSubmit={(e) => {
-        e.preventDefault();
+      onFinish={(e) => {
+        handleSearch(e);
       }}
     >
-      <Form.Control
+      <Input
         type="text"
         placeholder={placeholder}
         value={searchValue}
@@ -83,8 +82,8 @@ const LinkSearch = ({
         }}
       />
       <Button
-        variant="default"
-        type="submit"
+        type="primary"
+        htmlType="submit"
         className="btnMainLarge stickyBtn"
         onClick={(e) => handleSearch(e)}
       >

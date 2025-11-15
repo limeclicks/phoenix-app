@@ -1,6 +1,5 @@
-import { notification, Modal } from "antd";
+import { notification, Modal, Tooltip } from "antd";
 import React from "react";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
 import { ITrack } from "../../store/tracksSlice";
 import AuthRequired from "../Auth/AuthRequired";
 import { useDispatch, useSelector } from "react-redux";
@@ -63,7 +62,7 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
   return (
     <AuthRequired action={openPopup}>
       {contextHolder}
-      <OverlayTrigger overlay={<Tooltip>Download Track</Tooltip>}>
+      <Tooltip title="Download Track">
         <a>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -107,7 +106,7 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
             </g>
           </svg>
         </a>
-      </OverlayTrigger>
+      </Tooltip>
     </AuthRequired>
   );
 };

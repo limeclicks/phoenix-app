@@ -1,6 +1,6 @@
 import { cloneDeep, find, uniq } from "lodash";
 import React, { useEffect, useState } from "react";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
+import { Tooltip } from "antd";
 import { useSelector, useDispatch } from "react-redux";
 import { RiHeartsFill } from "react-icons/ri";
 import { AppDispatch, RootState } from "../../store";
@@ -56,9 +56,7 @@ const AddToFavorites = ({ id }: FavoritesProps) => {
   };
   return (
     <AuthRequired action={updateFavorites}>
-      <OverlayTrigger
-        overlay={<Tooltip>{exists ? "Remove" : "Add"} to favorites</Tooltip>}
-      >
+      <Tooltip title={`${exists ? "Remove" : "Add"} to favorites`}>
         {exists ? (
           <a>
             <RiHeartsFill size={28} color="#C1D72E" />
@@ -121,7 +119,7 @@ const AddToFavorites = ({ id }: FavoritesProps) => {
             </svg>
           </a>
         )}
-      </OverlayTrigger>
+      </Tooltip>
     </AuthRequired>
   );
 };

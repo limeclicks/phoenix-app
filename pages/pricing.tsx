@@ -27,7 +27,6 @@ import LeftPanelPersonal from "../components/Pricing/LeftPanelPersonal";
 import LeftPanelMaaS from "../components/Pricing/LeftPanelMaaS";
 import RightPanelPersonal from "../components/Pricing/RightPanelPersonal";
 import CustomQoute from "../components/Contact/CustomQoute";
-import { Breadcrumb } from "react-bootstrap";
 import { Carousel } from "antd";
 
 import Faq from "../components/Pricing/Faq";
@@ -178,12 +177,13 @@ const Pricing: NextPage = () => {
           </div>
           {optionSelected && <Back onClick={handleBackClick} />}
 
+          {/* TODO: Replace react-bootstrap Breadcrumb with Ant Design Breadcrumb */}
           {optionSelected &&
             option == "Commercial" &&
             commercialOption != "Expanded Rights" &&
             commercialOption != "Over 50 Employees" && (
               <div className="themeBreadcrumb inPricingWay mb-5">
-                <Breadcrumb>
+                {/* <Breadcrumb>
                   <Breadcrumb.Item
                     href="#"
                     className={commercialOption == "Commercial" ? "active" : ""}
@@ -210,16 +210,17 @@ const Pricing: NextPage = () => {
                       Under 50 Employess
                     </Breadcrumb.Item>
                   )}
-                </Breadcrumb>
+                </Breadcrumb> */}
               </div>
             )}
 
+          {/* TODO: Replace react-bootstrap Breadcrumb with Ant Design Breadcrumb */}
           {optionSelected &&
             option == "MaaS" &&
             commercialOption != "Commercial Rights" &&
             commercialOption != "Medium / Large Business" && (
               <div className="themeBreadcrumb inPricingWay mb-5">
-                <Breadcrumb>
+                {/* <Breadcrumb>
                   <Breadcrumb.Item
                     href="#"
                     className={commercialOption == "MaaS" ? "active" : ""}
@@ -246,7 +247,7 @@ const Pricing: NextPage = () => {
                       Small Business
                     </Breadcrumb.Item>
                   )}
-                </Breadcrumb>
+                </Breadcrumb> */}
               </div>
             )}
 

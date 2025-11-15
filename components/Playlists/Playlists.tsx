@@ -12,7 +12,7 @@ import Link from "next/link";
 import { setLoadingStatus } from "../../store/playListSlice";
 import { curated, my } from "../../store/services/playlist";
 import { filter, isEmpty } from "lodash";
-import { Button, Dropdown, Form } from "react-bootstrap";
+import { Dropdown } from "antd";
 import logo from "../../images/staticThumb.png";
 import Image from "next/image";
 import playlistStyles from "../../styles/playlist.module.scss";
@@ -181,34 +181,21 @@ const Playlists = () => {
                       >
                         Moods
                       </Link>
-                      <Dropdown>
-                        <>
-                          <Dropdown.Toggle
-                            split
-                            variant="default"
-                            id="dropdown-autoclose-outside"
-                          />
-                          <Dropdown.Menu>
-                            <div className="filterWrapper">
-                              {moodItems.map((playlist) => {
-                                return (
-                                  <div
-                                    className="filterSelf"
-                                    key={`mood${playlist._id}`}
-                                  >
-                                    <Dropdown.Item>
-                                      <Link
-                                        href={`/playlist/music/${playlist._id}`}
-                                      >
-                                        {playlist.title}
-                                      </Link>
-                                    </Dropdown.Item>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </Dropdown.Menu>
-                        </>
+                      <Dropdown
+                        menu={{
+                          items: moodItems.map((playlist) => ({
+                            key: `mood${playlist._id}`,
+                            label: (
+                              <Link href={`/playlist/music/${playlist._id}`}>
+                                {playlist.title}
+                              </Link>
+                            )
+                          }))
+                        }}
+                      >
+                        <a onClick={(e) => e.preventDefault()}>
+                          <span className="dropdown-toggle"></span>
+                        </a>
                       </Dropdown>
                       <Link
                         href="/playlists/list/genre"
@@ -216,34 +203,21 @@ const Playlists = () => {
                       >
                         Genres
                       </Link>
-                      <Dropdown>
-                        <>
-                          <Dropdown.Toggle
-                            split
-                            variant="default"
-                            id="dropdown-autoclose-outside"
-                          />
-                          <Dropdown.Menu>
-                            <div className="filterWrapper">
-                              {genresItems.map((playlist) => {
-                                return (
-                                  <div
-                                    className="filterSelf"
-                                    key={`mood${playlist._id}`}
-                                  >
-                                    <Dropdown.Item>
-                                      <Link
-                                        href={`/playlist/music/${playlist._id}`}
-                                      >
-                                        {playlist.title}
-                                      </Link>
-                                    </Dropdown.Item>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </Dropdown.Menu>
-                        </>
+                      <Dropdown
+                        menu={{
+                          items: genresItems.map((playlist) => ({
+                            key: `genre${playlist._id}`,
+                            label: (
+                              <Link href={`/playlist/music/${playlist._id}`}>
+                                {playlist.title}
+                              </Link>
+                            )
+                          }))
+                        }}
+                      >
+                        <a onClick={(e) => e.preventDefault()}>
+                          <span className="dropdown-toggle"></span>
+                        </a>
                       </Dropdown>
                       <Link
                         href="/playlists/list/theme"
@@ -251,34 +225,21 @@ const Playlists = () => {
                       >
                         Themes
                       </Link>
-                      <Dropdown>
-                        <>
-                          <Dropdown.Toggle
-                            split
-                            variant="default"
-                            id="dropdown-autoclose-outside"
-                          />
-                          <Dropdown.Menu>
-                            <div className="filterWrapper">
-                              {themesItems.map((playlist) => {
-                                return (
-                                  <div
-                                    className="filterSelf"
-                                    key={`mood${playlist._id}`}
-                                  >
-                                    <Dropdown.Item>
-                                      <Link
-                                        href={`/playlist/music/${playlist._id}`}
-                                      >
-                                        {playlist.title}
-                                      </Link>
-                                    </Dropdown.Item>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </Dropdown.Menu>
-                        </>
+                      <Dropdown
+                        menu={{
+                          items: themesItems.map((playlist) => ({
+                            key: `theme${playlist._id}`,
+                            label: (
+                              <Link href={`/playlist/music/${playlist._id}`}>
+                                {playlist.title}
+                              </Link>
+                            )
+                          }))
+                        }}
+                      >
+                        <a onClick={(e) => e.preventDefault()}>
+                          <span className="dropdown-toggle"></span>
+                        </a>
                       </Dropdown>
                     </div>
                   </div>

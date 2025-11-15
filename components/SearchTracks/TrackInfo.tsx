@@ -1,7 +1,6 @@
 import { capitalize, isEmpty } from "lodash";
 import React from "react";
-import { OverlayTrigger, Popover } from "react-bootstrap";
-import { Row, Col } from "antd";
+import { Row, Col, Popover } from "antd";
 import { IoIosInformationCircleOutline } from "react-icons/io";
 import { ITrack } from "../../store/tracksSlice";
 
@@ -10,14 +9,8 @@ interface ITrackProps {
 }
 
 const TrackInfo = ({ track }: ITrackProps) => {
-  return (
-    <OverlayTrigger
-      placement="top"
-      trigger="click"
-      rootClose
-      overlay={
-        <Popover className="poper">
-          <Popover.Body>
+  const popoverContent = (
+    <div>
             <Row gutter={[8, 8]}>
               <Col span={8}>
                 <span className="trackPoper">Track ID</span>
@@ -109,11 +102,18 @@ const TrackInfo = ({ track }: ITrackProps) => {
                 </Col>
               </Row>
             )}
-          </Popover.Body>
-        </Popover>
-      }
+    </div>
+  );
+
+  return (
+    <Popover
+      content={popoverContent}
+      title="Track Information"
+      trigger="click"
+      placement="top"
+      className="poper"
     >
-      <a>    
+      <a>
         <IoIosInformationCircleOutline
           size={28}
           style={{
@@ -125,7 +125,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
           }}
         />
       </a>
-    </OverlayTrigger>
+    </Popover>
   );
 };
 

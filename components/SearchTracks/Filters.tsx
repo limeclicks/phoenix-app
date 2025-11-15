@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Image from 'next/image';
 import { useDispatch, useSelector } from "react-redux";
-import { Button } from "react-bootstrap";
+import { Button } from "antd";
 import { HiChevronDown, HiChevronUp } from "react-icons/hi";
 import { groupBy } from "lodash";
 import { InfinitySpin } from "react-loader-spinner";

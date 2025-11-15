@@ -1,7 +1,7 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
+import { Tooltip } from "antd";
 import { cloneDeep, findIndex } from "lodash";
 import { RootState } from "../../store";
 import { ITrack, setLoadStatus } from "../../store/tracksSlice";
@@ -31,7 +31,7 @@ const SimilarSearch = ({ track }: { track: ITrack }) => {
   };
 
   return (
-    <OverlayTrigger overlay={<Tooltip>Similar Search</Tooltip>}>
+    <Tooltip title="Similar Search">
       <a onClick={() => searchSimilar()}>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -95,7 +95,7 @@ const SimilarSearch = ({ track }: { track: ITrack }) => {
           </g>
         </svg>
       </a>
-    </OverlayTrigger>
+    </Tooltip>
   );
 };
 

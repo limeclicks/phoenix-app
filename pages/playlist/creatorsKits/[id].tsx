@@ -1,7 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import Image from "next/image";
-import { Breadcrumb, Button } from "react-bootstrap";
+import { Button } from "antd";
 import playlist from "../../../styles/playlist.module.scss";
 import image1 from "../../../images/image (1).jpeg";
 
@@ -16,14 +16,15 @@ const Details: NextPage = () => {
       </Head>
       <div className={playlist.creatorKits}>
         <section className={playlist.playlistBanner}>
+          {/* TODO: Replace react-bootstrap Breadcrumb with Ant Design Breadcrumb */}
           <div className="themeBreadcrumb">
             <div className="fixed-container">
-              <Breadcrumb>
+              {/* <Breadcrumb>
                 <Breadcrumb.Item href="/playlist/creatorKits">
                   Creator Kits
                 </Breadcrumb.Item>
                 <Breadcrumb.Item active> </Breadcrumb.Item>
-              </Breadcrumb>
+              </Breadcrumb> */}
             </div>
           </div>
 
@@ -49,7 +50,7 @@ const Details: NextPage = () => {
                     <div className={playlist.tracksDuration}>Sound Design</div>
                   </div>
                   <div className={playlist.cardBtnWrapper}>
-                    <Button variant="link" className="btn btnMainLarge">
+                    <Button type="link" className="btn btnMainLarge">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="16.927"
@@ -94,7 +95,7 @@ const Details: NextPage = () => {
                       </svg>
                       Share
                     </Button>
-                    <Button variant="link" className="btn btnMainLarge">
+                    <Button type="link" className="btn btnMainLarge">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="14.987"
@@ -141,7 +142,7 @@ const Details: NextPage = () => {
                       </svg>
                       Download
                     </Button>
-                    <Button variant="link" className="btn btnMainLarge">
+                    <Button type="link" className="btn btnMainLarge">
                       {/* <svg
                       xmlns='http://www.w3.org/2000/svg'
                       width='17.39'

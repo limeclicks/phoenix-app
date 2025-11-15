@@ -3,7 +3,7 @@ import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { filter, isEmpty } from "lodash";
-import Form from "react-bootstrap/Form";
+import { Form, Input, Select, Radio } from "antd";
 import Image, { StaticImageData } from "next/image";
 import disnep from "../images/brands/disney.svg";
 import hbo from "../images/brands/hbo.svg";
@@ -380,75 +380,73 @@ const Home: NextPage = () => {
                 </Link>
               </div>
               <div className="MoodFilterDropdown ShowOntablet">
-                <Form>
-                  <div className="roundedForm">
-                    <select
-                      aria-label="Default select example"
-                      className="form-control circularInput"
-                      onChange={(event) => {
-                        if (!isEmpty(event.target.value)) {
-                          router.push(
-                            `/playlists/list/${event.target.value}`,
-                            undefined,
-                            {
-                              shallow: true,
-                            }
-                          );
-                        }
-                      }}
+                <div className="roundedForm">
+                  <select
+                    aria-label="Default select example"
+                    className="form-control circularInput"
+                    onChange={(event) => {
+                      if (!isEmpty(event.target.value)) {
+                        router.push(
+                          `/playlists/list/${event.target.value}`,
+                          undefined,
+                          {
+                            shallow: true,
+                          }
+                        );
+                      }
+                    }}
+                  >
+                    {/* <option>Creator Kits</option> */}
+                    <option value="">Select...</option>
+                    <option value="mood">Moods</option>
+                    <option value="genre">Genres</option>
+                    <option value="theme">Themes</option>
+                  </select>
+                  <div className="circularBtn">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="13.328"
+                      height="16.414"
+                      viewBox="0 0 13.328 16.414"
                     >
-                      {/* <option>Creator Kits</option> */}
-                      <option value="">Select...</option>
-                      <option value="mood">Moods</option>
-                      <option value="genre">Genres</option>
-                      <option value="theme">Themes</option>
-                    </select>
-                    <div className="circularBtn">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="13.328"
-                        height="16.414"
-                        viewBox="0 0 13.328 16.414"
-                      >
-                        <g id="icon-arrow-down" transform="translate(1.414 1)">
-                          <path
-                            id="Shape_1938"
-                            data-name="Shape 1938"
-                            d="M334.432,2393.5v14"
-                            transform="translate(-329.182 -2393.497)"
-                            fill="none"
-                            stroke="#313438"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                          />
-                          <path
-                            id="Shape_1939"
-                            data-name="Shape 1939"
-                            d="M337.432,2402.5l-5.25-5.25"
-                            transform="translate(-332.182 -2388.497)"
-                            fill="none"
-                            stroke="#313438"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                          />
-                          <path
-                            id="Shape_1940"
-                            data-name="Shape 1940"
-                            d="M334.432,2402.5l5.25-5.25"
-                            transform="translate(-329.182 -2388.497)"
-                            fill="none"
-                            stroke="#313438"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                          />
-                        </g>
-                      </svg>
-                    </div>
+                      <g id="icon-arrow-down" transform="translate(1.414 1)">
+                        <path
+                          id="Shape_1938"
+                          data-name="Shape 1938"
+                          d="M334.432,2393.5v14"
+                          transform="translate(-329.182 -2393.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        />
+                        <path
+                          id="Shape_1939"
+                          data-name="Shape 1939"
+                          d="M337.432,2402.5l-5.25-5.25"
+                          transform="translate(-332.182 -2388.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        />
+                        <path
+                          id="Shape_1940"
+                          data-name="Shape 1940"
+                          d="M334.432,2402.5l5.25-5.25"
+                          transform="translate(-329.182 -2388.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        />
+                      </g>
+                    </svg>
                   </div>
-                </Form>
+                </div>
               </div>
             </div>
 
@@ -719,77 +717,72 @@ const Home: NextPage = () => {
                           </p>
                         </div>
                         <div className="stepContent selectOption">
-                          <Form>
-                            {/* <Form.Label className="stepsLabel">
-                          Select Genre : <span>{genre}</span>
-                        </Form.Label> */}
-                            <div className="roundedForm">
-                              <select
-                                aria-label="Default select example"
-                                className="form-control circularInput"
-                                onChange={handleGenreChange}
-                                placeholder="Select Genre"
-                              >
-                                <option key="selectGenre" value="">
-                                  {" "}
-                                  Select Genre
+                          <div className="roundedForm">
+                            <select
+                              aria-label="Default select example"
+                              className="form-control circularInput"
+                              onChange={handleGenreChange}
+                              placeholder="Select Genre"
+                            >
+                              <option key="selectGenre" value="">
+                                {" "}
+                                Select Genre
+                              </option>
+                              {genresArray.map((filter) => (
+                                <option key={filter.id} value={filter.value}>
+                                  {filter.value}
                                 </option>
-                                {genresArray.map((filter) => (
-                                  <option key={filter.id} value={filter.value}>
-                                    {filter.value}
-                                  </option>
-                                ))}
-                              </select>
+                              ))}
+                            </select>
 
-                              <div className="circularBtn">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="13.328"
-                                  height="16.414"
-                                  viewBox="0 0 13.328 16.414"
+                            <div className="circularBtn">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="13.328"
+                                height="16.414"
+                                viewBox="0 0 13.328 16.414"
+                              >
+                                <g
+                                  id="icon-arrow-down"
+                                  transform="translate(1.414 1)"
                                 >
-                                  <g
-                                    id="icon-arrow-down"
-                                    transform="translate(1.414 1)"
-                                  >
-                                    <path
-                                      id="Shape_1938"
-                                      data-name="Shape 1938"
-                                      d="M334.432,2393.5v14"
-                                      transform="translate(-329.182 -2393.497)"
-                                      fill="none"
-                                      stroke="#313438"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth="2"
-                                    />
-                                    <path
-                                      id="Shape_1939"
-                                      data-name="Shape 1939"
-                                      d="M337.432,2402.5l-5.25-5.25"
-                                      transform="translate(-332.182 -2388.497)"
-                                      fill="none"
-                                      stroke="#313438"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth="2"
-                                    />
-                                    <path
-                                      id="Shape_1940"
-                                      data-name="Shape 1940"
-                                      d="M334.432,2402.5l5.25-5.25"
-                                      transform="translate(-329.182 -2388.497)"
-                                      fill="none"
-                                      stroke="#313438"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth="2"
-                                    />
-                                  </g>
-                                </svg>
-                              </div>
+                                  <path
+                                    id="Shape_1938"
+                                    data-name="Shape 1938"
+                                    d="M334.432,2393.5v14"
+                                    transform="translate(-329.182 -2393.497)"
+                                    fill="none"
+                                    stroke="#313438"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                  />
+                                  <path
+                                    id="Shape_1939"
+                                    data-name="Shape 1939"
+                                    d="M337.432,2402.5l-5.25-5.25"
+                                    transform="translate(-332.182 -2388.497)"
+                                    fill="none"
+                                    stroke="#313438"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                  />
+                                  <path
+                                    id="Shape_1940"
+                                    data-name="Shape 1940"
+                                    d="M334.432,2402.5l5.25-5.25"
+                                    transform="translate(-329.182 -2388.497)"
+                                    fill="none"
+                                    stroke="#313438"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                  />
+                                </g>
+                              </svg>
                             </div>
-                          </Form>
+                          </div>
                         </div>
                       </div>
                       <div className="stepsWrapper">
@@ -801,26 +794,16 @@ const Home: NextPage = () => {
                           </p>
                         </div>
                         <div className="stepContent">
-                          <Form className="newThemeRadio">
-                            {/* <Form.Label className="stepsLabel">
-                          Select Vocals : <span>{vocal}</span>
-                        </Form.Label> */}
-                            {["radio"].map((type) => (
-                              <div key={`inline-${type}`}>
-                                {vocalsArray.map((filter) => (
-                                  <Form.Check
-                                    key={filter.id}
-                                    label={filter.value}
-                                    name="group1"
-                                    type={type}
-                                    id={`inline-${filter.id}-1`}
-                                    value={filter.value}
-                                    onClick={handleVocalsChange}
-                                  />
-                                ))}
-                              </div>
+                          <Radio.Group className="newThemeRadio" onChange={handleVocalsChange}>
+                            {vocalsArray.map((filter) => (
+                              <Radio
+                                key={filter.id}
+                                value={filter.value}
+                              >
+                                {filter.value}
+                              </Radio>
                             ))}
-                          </Form>
+                          </Radio.Group>
                         </div>
                       </div>
                       <div className="stepsWrapper">

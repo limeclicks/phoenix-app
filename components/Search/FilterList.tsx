@@ -1,7 +1,7 @@
 import { capitalize, cloneDeep, findIndex, pull } from 'lodash'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../store'
-import { Button, ButtonGroup, Dropdown } from 'react-bootstrap'
+import { Button, Dropdown } from 'antd'
 import { emptySuggestions, IMapping } from '../../store/searchSlice'
 import { updateQuery } from '../../store/searchSlice'
 import { fetchTracks } from '../../store/services/track'
@@ -51,26 +51,34 @@ const FilterList = ({ type, list }: ICountProps) => {
   return (
     <div className='filter-items'>
       {list.map((item: IMapping) => {
-        return <Dropdown className={`subs-dropdown ${(search.query.length > 0 && isActive(item)) ? 'filter-item-active' : ''}`} as={ButtonGroup} autoClose="outside" key={item.value} >
-          <Button onClick={(e) => searchTracks(item)} size='sm' className={`filter-btn filter-item ${type}-text`}>
-            {item.key}  {!store?.internal && <span>({search.isSFX ? item.SFXcount : item.count})</span>}
-          </Button>
-          {(item && item.meta && item.meta.length > 0) &&
-            <>
-              <Dropdown.Toggle split variant="default" id="dropdown-autoclose-outside" />
-              <Dropdown.Menu>
-                {item.meta.map((sub) => {
-                  return <>
-                    {(sub.count || sub.SFXcount || 0) > 0 && <Dropdown.Item onClick={(e) => searchSubTracks(sub, item)} key={`${sub.key}-${sub.key}`}
-                      className={(search.query.length > 0 && isSubActive(sub, `sub${capitalize(item.type)}`)) ? 'sub-item-active' : ''}>
-                      <span dangerouslySetInnerHTML={{ __html: `${sub.key} <span class="white-text">(${sub.count || sub.SFXcount || 0})</span>` }} />
-                    </Dropdown.Item>}
-                  </>
-                })}
-              </Dropdown.Menu>
-            </>
-          }
-        </Dropdown>
+        const hasSubItems = item && item.meta && item.meta.length > 0;
+
+        return (
+          <div key={item.value} className={`subs-dropdown ${(search.query.length > 0 && isActive(item)) ? 'filter-item-active' : ''}`} style={{ display: 'inline-block' }}>
+            {hasSubItems ? (
+              <Dropdown
+                menu={{
+                  items: (item.meta || [])
+                    .filter((sub) => (sub.count || sub.SFXcount || 0) > 0)
+                    .map((sub) => ({
+                      key: `${sub.key}-${sub.key}`,
+                      label: <span dangerouslySetInnerHTML={{ __html: `${sub.key} <span class="white-text">(${sub.count || sub.SFXcount || 0})</span>` }} />,
+                      onClick: () => searchSubTracks(sub, item),
+                      className: (search.query.length > 0 && isSubActive(sub, `sub${capitalize(item.type)}`)) ? 'sub-item-active' : ''
+                    }))
+                }}
+              >
+                <Button onClick={() => searchTracks(item)} size='small' className={`filter-btn filter-item ${type}-text`}>
+                  {item.key}  {!store?.internal && <span>({search.isSFX ? item.SFXcount : item.count})</span>}
+                </Button>
+              </Dropdown>
+            ) : (
+              <Button onClick={() => searchTracks(item)} size='small' className={`filter-btn filter-item ${type}-text`}>
+                {item.key}  {!store?.internal && <span>({search.isSFX ? item.SFXcount : item.count})</span>}
+              </Button>
+            )}
+          </div>
+        );
       })}
     </div>
   );

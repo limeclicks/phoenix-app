@@ -7,7 +7,6 @@ import Image from "next/image";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { cloneDeep, sum } from "lodash";
 import playlist from "../../../styles/playlist.module.scss";
-import { Breadcrumb } from "react-bootstrap";
 import { Row, Col, Button, Modal } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
@@ -197,9 +196,10 @@ const Details: NextPage = () => {
                   : {}
               }
             >
+              {/* TODO: Replace react-bootstrap Breadcrumb with Ant Design Breadcrumb */}
               <div className="themeBreadcrumb">
                 <div className="fixed-container">
-                  <Breadcrumb>
+                  {/* <Breadcrumb>
                     {router.query.type === "my" ? (
                       <Breadcrumb.Item href="/playlists/list/my">
                         My Playlist
@@ -210,7 +210,7 @@ const Details: NextPage = () => {
                       </Breadcrumb.Item>
                     )}
                     <Breadcrumb.Item active>{current.title}</Breadcrumb.Item>
-                  </Breadcrumb>
+                  </Breadcrumb> */}
                 </div>
               </div>
 

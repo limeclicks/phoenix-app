@@ -1,5 +1,4 @@
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
+import { Form, Button, Input } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "../../images/logoAudiosocket.svg";
@@ -372,14 +371,14 @@ const Footer = () => {
                   <div className="footer-list">
                     <Form className="footerForm">
                       <div className="roundedForm">
-                        <Form.Control
+                        <Input
                           type="text"
                           className="circularInput invert"
                           placeholder="Enter your email."
                         />
                         <Button
-                          variant="default"
-                          type="submit"
+                          type="primary"
+                          htmlType="submit"
                           className="circularBtn"
                         >
                           <svg
