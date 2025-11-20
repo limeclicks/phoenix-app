@@ -102,29 +102,30 @@ const EditProfile = () => {
                       position: "relative", // <-- allow absolute child
                     }}
                   >
-                    {playlist.profileImage && (
-                      <Image
-                        src={playlist.profileImage}
-                        alt={playlist.artistName}
-                        width={80}
-                        height={80}
-                        style={{
-                          objectFit: "cover",
-                          display: "flex",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          gap: "5px",
-                          height: "120px",
-                          width: "120px",
-                          borderRadius: "100px",
-                          border: "1px solid black",
-                          borderStyle: "dashed",
-                          boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
-                          cursor: "pointer",
-                          // backgroundColor: "yellow",
-                        }}
-                      />
-                    )}
+                    <Image
+                      src={
+                        playlist.profileImage ||
+                        "https://audio-socket-public-assets.s3.us-east-1.amazonaws.com/albums/audiosocket_thumbnail.png"
+                      }
+                      alt={playlist.artistName}
+                      width={80}
+                      height={80}
+                      style={{
+                        objectFit: "cover",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        gap: "5px",
+                        height: "120px",
+                        width: "120px",
+                        borderRadius: "100px",
+                        border: "1px solid black",
+                        borderStyle: "dashed",
+                        boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px",
+                        cursor: "pointer",
+                        // backgroundColor: "yellow",
+                      }}
+                    />
                     {/* edit icon, absolutely centered over image */}
                     <span
                       style={{
