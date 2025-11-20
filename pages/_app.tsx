@@ -9,7 +9,11 @@ import { Elements } from "@stripe/react-stripe-js";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+<<<<<<< HEAD
 const stripePromise = loadStripe(`${process.env.NEXT_PUBLIC_STRIPE_PUBLICE_KEY}`);
+=======
+const stripePromise = loadStripe(`${process.env.NEXT_PUBLIC_STRIPE_KEY}`);
+>>>>>>> main
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (

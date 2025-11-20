@@ -147,8 +147,13 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "s3.amazonaws.com", // ✅ this is the new one needed
-        pathname: "/audio-socket-public-assets/**", // adjust if needed
+        hostname: "s3.amazonaws.com",
+        pathname: "/audio-socket-public-assets/**",
+      },
+      {
+        protocol: "https",
+        hostname: "audio-socket-public-assets.s3.us-east-1.amazonaws.com",
+        pathname: "/**",
       },
     ],
   },
