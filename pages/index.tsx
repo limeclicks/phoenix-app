@@ -497,16 +497,17 @@ const Home: NextPage = () => {
         </div>
       </section>
 
+      {/* /***************** TRENDING & VIRAL SCSS CODE *********************/}
+
       <section className="trendingSection">
         <div className="curveUp">
           <Image src={curveGrey} alt="curve-brown" />
         </div>
         <div className="fixed-container">
-          <div className="row">
-            <div className="col-md-12 col-lg-6 col-one">
+          <div className="trending-row">
+            <div className="trending-col col-one">
               <div className="textContent">
                 <h1>
-                  {" "}
                   {isSyncHit
                     ? "On-Trend Sounds, Zero Hassle."
                     : "Viral sounds, at the ready."}
@@ -538,7 +539,7 @@ const Home: NextPage = () => {
                 </Link>
               </div>
             </div>
-            <div className="col-md-12 col-lg-6 col-two">
+            <div className="trending-col col-two">
               <div className="imgDiv">
                 <Image src={trending} alt="trending" />
               </div>
@@ -547,10 +548,12 @@ const Home: NextPage = () => {
         </div>
       </section>
 
+      {/* /***************** ARTIST HEARTBEAT CSCC CODE *********************/}
+
       <section className="featureArtistSection">
-        <div className="container-fluid">
-          <div className="row">
-            <div className="col-lg-6 p-0">
+        <div className="featureArtistContainer">
+          <div className="featureArtistRow">
+            <div className="featureArtistCol imgCol">
               <div className="imgDiv">
                 <Image src={artist} alt="artist" className="imgArtistMob" />
                 <div className="artists-area">
@@ -558,11 +561,9 @@ const Home: NextPage = () => {
                 </div>
               </div>
             </div>
-            <div className="col-lg-6 p-0">
+            <div className="featureArtistCol textCol">
               <div className="textContent">
-                {/* <Image src={fire} alt="fire" className="imgFire" /> */}
                 <h1>
-                  {" "}
                   {isSyncHit
                     ? "Creators First. Always."
                     : "Artists are the heartbeat of Audiosocket."}
@@ -570,7 +571,7 @@ const Home: NextPage = () => {
                 <span className="blueBar"></span>
                 {isSyncHit ? (
                   <p>
-                    SyncHits was made for today’s creators—YouTubers,
+                    SyncHits was made for today's creators—YouTubers,
                     podcasters, streamers, and storytellers who need music that
                     connects. Your content deserves more than background noise.
                     It deserves sound that enhances, elevates, and inspires.
@@ -590,6 +591,7 @@ const Home: NextPage = () => {
           </div>
         </div>
       </section>
+
       {!store?.internal && (
         <>
           <section className="howToUse">
@@ -794,18 +796,19 @@ const Home: NextPage = () => {
                           </p>
                         </div>
                         <div className="stepContent">
-                          <Radio.Group className="newThemeRadio" onChange={handleVocalsChange}>
+                          <Radio.Group
+                            className="newThemeRadio"
+                            onChange={handleVocalsChange}
+                          >
                             {vocalsArray.map((filter) => (
-                              <Radio
-                                key={filter.id}
-                                value={filter.value}
-                              >
+                              <Radio key={filter.id} value={filter.value}>
                                 {filter.value}
                               </Radio>
                             ))}
                           </Radio.Group>
                         </div>
                       </div>
+
                       <div className="stepsWrapper">
                         <div className="stepSection">
                           <h5>Step 3 :</h5>

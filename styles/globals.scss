@@ -264,6 +264,7 @@ ol {
       text-align: left;
       color: $nav-link;
       margin-bottom: 65px;
+      // background-color: yellow;
     }
 
     .heroForm {
@@ -1449,6 +1450,239 @@ footer {
   .invalid {
     .react-select__control {
       border-color: #cccccc;
+    }
+  }
+}
+
+/***************** TRENDING & VIRAL styling *********************/
+
+.trendingSection {
+  .trending-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .trending-col {
+    width: 100%;
+
+    @media (min-width: 992px) {
+      width: 50%;
+    }
+  }
+
+  .col-one {
+    .textContent {
+      padding-right: 30px;
+
+      @media (max-width: 991px) {
+        padding-right: 0;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        max-width: 100%;
+        white-space: normal;
+        word-wrap: break-word;
+        text-align: center;
+
+        @media (max-width: 480px) {
+          width: 100%;
+          padding: 15px 20px;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+
+  .col-two {
+    .imgDiv {
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+}
+
+/***************** ARTIST HEARTBEAT styling *********************/
+
+/***************** Feature Artist *************/
+.featureArtistSection {
+  width: 100%;
+
+  .featureArtistContainer {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .featureArtistRow {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+
+  .featureArtistCol {
+    padding: 0;
+
+    &.imgCol {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+
+    &.textCol {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+  }
+
+  .imgDiv {
+    position: relative;
+    height: 100%;
+
+    .imgArrows {
+      position: absolute;
+      right: 0px;
+      height: 100%;
+      width: 100px;
+    }
+  }
+
+  .artists-area {
+    background: url("../images/artist.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+    min-height: 500px;
+  }
+
+  .imgArtistMob {
+    display: none;
+  }
+
+  .textContent {
+    position: relative;
+    background-color: #c1d72d;
+    height: 100%;
+    padding-left: 20px;
+    padding-bottom: 80px;
+
+    .imgFire {
+      position: absolute;
+      top: -65px;
+      right: 245px;
+      transform: rotate(11deg);
+      width: 225px;
+      height: 207px;
+    }
+
+    h1 {
+      font-size: 56px;
+      font-weight: 600;
+      color: $white;
+      line-height: 1;
+      padding-top: 165px;
+      padding-right: 175px;
+    }
+
+    .blueBar {
+      display: inline-block;
+      width: 70px;
+      height: 18px;
+      background-color: $blur-color;
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      padding-right: 275px;
+    }
+
+    a.btn {
+      border: 2px solid $headerColor;
+      color: $headerColor;
+      border-radius: 25px;
+      padding: 10px 20px;
+      font-size: 20px;
+      font-weight: 600;
+      background-color: $blur-color;
+      text-decoration: none;
+      display: inline-block;
+
+      &:hover {
+        color: $white;
+      }
+    }
+  }
+
+  // Tablet & smaller (replaces $desktop-start media query)
+  @media (max-width: 991px) {
+    .featureArtistCol {
+      &.imgCol,
+      &.textCol {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+    }
+
+    .artists-area {
+      background: none;
+    }
+
+    .imgArtistMob {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .imgDiv {
+      .imgArrows {
+        display: none;
+      }
+    }
+
+    .textContent {
+      padding-bottom: 50px;
+
+      .imgFire {
+        display: none;
+      }
+
+      h1 {
+        padding-top: 50px;
+        font-size: 36px;
+      }
+
+      p {
+        padding-right: 20px;
+      }
+    }
+  }
+
+  // Mobile
+  @media (max-width: 576px) {
+    .featureArtistCol.imgCol {
+      display: none;
+    }
+
+    .textContent {
+      padding: 40px 20px;
+
+      h1 {
+        font-size: 28px;
+        padding-right: 20px;
+      }
+
+      p {
+        font-size: 16px;
+        padding-right: 10px;
+      }
     }
   }
 }
@@ -8653,23 +8887,23 @@ input[type="number"]::-webkit-outer-spin-button {
     }
   }
 
-  .stickySearch:not(.discountCode) {
-    // .form-control {
-    //   height: 32px;
-    //   font-size: 13px;
-    //   padding-inline: 10px;
-    // }
+  // .stickySearch:not(.discountCode) {
+  //   .form-control {
+  //     height: 32px;
+  //     font-size: 13px;
+  //     padding-inline: 10px;
+  //   }
 
-    // .stickyBtn {
-    //   position: absolute;
-    //   top: 42px;
-    //   height: 30px;
-    //   font-size: 14px;
-    //   padding: 8px 16px;
-    //   line-height: 14px;
-    //   width: 100%;
-    // }
-  }
+  //   .stickyBtn {
+  //     position: absolute;
+  //     top: 42px;
+  //     height: 30px;
+  //     font-size: 14px;
+  //     padding: 8px 16px;
+  //     line-height: 14px;
+  //     width: 100%;
+  //   }
+  // }
 
   .heroSection {
     // min-height: 575px;
@@ -9019,6 +9253,37 @@ input[type="number"]::-webkit-outer-spin-button {
 
   .custom-drawer .ant-upload-list-item-done {
     border: none !important;
+  }
+}
+
+// This should be at ROOT level - not inside any other class
+@media only screen and (max-width: 768px) {
+  .stickySearch:not(.discountCode) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px;
+    align-items: center; // For centering
+    // background-color: red; // Test to confirm it's working
+    margin: 0 auto; // CENTER the container
+
+    .form-control {
+      height: 45px !important;
+      font-size: 14px;
+      padding: 10px 20px !important;
+      border-radius: 25px !important;
+      width: 100%;
+    }
+
+    .stickyBtn {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      height: 45px !important;
+      font-size: 14px;
+      padding: 8px 16px;
+      width: 100%;
+      border-radius: 25px !important;
+    }
   }
 }
 

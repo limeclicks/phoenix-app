@@ -6,7 +6,7 @@ const LinkSearch = ({
   placeholder = "Enter a keyword, YouTube link, or Spotify song link…",
   genre,
   vocal,
-  filtersAndKeyswords = false
+  filtersAndKeyswords = false,
 }) => {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState("");
@@ -41,7 +41,7 @@ const LinkSearch = ({
           value: genre.toLowerCase(),
           type: "genres",
           count: 625,
-          __v: 0
+          __v: 0,
         });
       }
       if (vocal != "") {
@@ -53,7 +53,7 @@ const LinkSearch = ({
           type: "vocals",
           count: 147,
           meta: [],
-          __v: 0
+          __v: 0,
         });
       }
     }
@@ -77,6 +77,7 @@ const LinkSearch = ({
         type="text"
         placeholder={placeholder}
         value={searchValue}
+        className="form-control" // Add this line
         onChange={(e) => {
           setSearchValue(e.target.value);
         }}
