@@ -32,8 +32,11 @@ const Solutions = () => {
                 <div>
                   <h6>Audiosocket</h6>
                   <p>
-                    Audiosocket is a music licensing company that makes finding and
-                    licensing great music simple via its intuitive search and unlimited music subscriptions.
+                    Audiosocket is a music licensing company that makes finding
+                    and licensing great music simple via its intuitive search
+                    and unlimited music subscriptions.
+                    <br />
+                    <br />
                   </p>
                 </div>
                 <Link href="/search" className="btn">
@@ -51,9 +54,9 @@ const Solutions = () => {
                 <div>
                   <h6>ASX</h6>
                   <p>
-                    ASX is Audiosocket&apos;s premium music catalog for ad agencies,
-                    trailer houses, film/tv studios, music supervisors,
-                    networks, brands, and more.
+                    ASX is Audiosocket&apos;s premium music catalog for ad
+                    agencies, trailer houses, film/tv studios, music
+                    supervisors, networks, brands, and more.
                     <br />
                     <br />
                   </p>
@@ -71,7 +74,12 @@ const Solutions = () => {
           <div className="col-xs-6 col-sm-12 col-md-6 col-lg-4">
             <div className="audioItem">
               <div className="imgDiv">
-                <Image src={maas} alt="maas" className="maas-img" quality={100} />
+                <Image
+                  src={maas}
+                  alt="maas"
+                  className="maas-img"
+                  quality={100}
+                />
               </div>
               <div className="contentArea">
                 <div>

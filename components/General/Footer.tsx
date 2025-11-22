@@ -16,8 +16,14 @@ const Footer = () => {
     <>
       <footer>
         <div className="fixed-container">
-          <div className="row">
-            <div className="footer-logo col-md-12 col-lg-3">
+          <div
+            // className="row"
+            className="footer-row"
+          >
+            <div
+              // className="footer-logo col-md-12 col-lg-3"
+              className="footer-col footer-col-logo"
+            >
               {loading ? (
                 <InfinitySpin
                   // @ts-ignore
@@ -53,7 +59,10 @@ const Footer = () => {
                 </>
               )}
             </div>
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links">
+            <div
+              // className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links"
+              className="footer-col footer-col-links"
+            >
               <div className="footerListPack">
                 <span className="footer-heading">Music</span>
                 <div className="footer-list">
@@ -112,7 +121,10 @@ const Footer = () => {
                 </div>
               ) : null}
             </div>
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links">
+            <div
+              // className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links"
+              className="footer-col footer-col-links"
+            >
               <div className="footerListPack">
                 <span className="footer-heading">Company</span>
                 <div className="footer-list">
@@ -181,7 +193,10 @@ const Footer = () => {
                 </div>
               ) : null}
             </div>
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links socialSection">
+            <div
+              // className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links socialSection"
+              className="footer-col footer-col-social"
+            >
               <div className="footerListPack">
                 <span className="footer-heading">Connect with us.</span>
                 <div className="footer-list">
@@ -434,7 +449,10 @@ const Footer = () => {
                 </div>
               ) : null}
             </div>
-            <div className="copyRight col-xs-12 col-md-12 col-lg-12">
+            <div
+              // className="copyRight col-xs-12 col-md-12 col-lg-12"
+              className="footer-col footer-col-social"
+            >
               <span>
                 ©2021 Audiosocket. All Rights Reserved. Privacy Policy
               </span>

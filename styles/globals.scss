@@ -1621,6 +1621,7 @@ footer {
   }
 
   // Tablet & smaller (replaces $desktop-start media query)
+  // Tablet & smaller (replaces $desktop-start media query)
   @media (max-width: 991px) {
     .featureArtistCol {
       &.imgCol,
@@ -1634,17 +1635,24 @@ footer {
       background: none;
     }
 
+    .imgDiv {
+      width: 100%;
+      height: 100%;
+      max-height: 500px; // Constrain the height
+      overflow: hidden;
+
+      .imgArrows {
+        display: none;
+      }
+    }
+
     .imgArtistMob {
       display: block;
       width: 100%;
       height: 100%;
+      max-height: 500px; // Match container
       object-fit: cover;
-    }
-
-    .imgDiv {
-      .imgArrows {
-        display: none;
-      }
+      object-position: center top; // Focus on faces/top of image
     }
 
     .textContent {
@@ -1656,6 +1664,7 @@ footer {
 
       h1 {
         padding-top: 50px;
+        padding-right: 20px; // Add this - was missing
         font-size: 36px;
       }
 
@@ -1665,10 +1674,16 @@ footer {
     }
   }
 
-  // Mobile
+  // Mobile - DON'T hide the image, just make it smaller
   @media (max-width: 576px) {
-    .featureArtistCol.imgCol {
-      display: none;
+    .imgDiv {
+      width: 100%;
+      max-height: 250px; // Remove max-height constraint
+    }
+
+    .imgArtistMob {
+      width: 100%;
+      max-height: 250px;
     }
 
     .textContent {
@@ -1682,6 +1697,360 @@ footer {
       p {
         font-size: 16px;
         padding-right: 10px;
+      }
+    }
+  }
+}
+
+/***************** Select VOCALS styling *********************/
+
+.customRadioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  // background-color: red;
+}
+
+.customRadioLabel {
+  display: flex;
+  // flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+  // background-color: yellow;
+}
+
+.customRadioInput {
+  display: none;
+
+  // When checked, style the box
+  &:checked + .customRadioBox {
+    background-color: #c1d72d; // Lime green background
+    border-color: #c1d72d;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+.customRadioBox {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  background-color: transparent;
+  position: relative;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+
+  // Checkmark - dark colored
+  &::after {
+    content: "";
+    // background-color: red;
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    width: 8px;
+    height: 14px;
+    border: solid #1a1a2e; // Dark checkmark color
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+}
+
+.customRadioText {
+  font-size: 20px;
+  color: #fff;
+}
+
+// Hover effect
+.customRadioLabel:hover .customRadioBox {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.customRadioInput:checked ~ .customRadioText {
+  // font-weight: 600; // Bold text when selected (optional)
+}
+
+/***************** SOLUTION styling *********************/
+
+// Bootstrap Breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+
+// Ensure box-sizing is correct (Bootstrap includes this globally)
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Row - Flexbox container
+.row {
+  display: flex;
+  flex-wrap: wrap;
+
+  // All columns base styling
+  > [class*="col-"] {
+    position: relative;
+    width: 100%;
+    // background-color: red;
+    // padding-right: 15px;
+    // padding-left: 15px;
+  }
+}
+
+// Default (xs) - Mobile first, starts at 100%
+[class*="col-"] {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+// Extra Small (xs) - Default, no media query needed
+.col-xs-6 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+// Small (sm) - >= 576px
+@media (min-width: $breakpoint-sm) {
+  .col-sm-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+// Medium (md) - >= 768px
+@media (min-width: $breakpoint-md) {
+  .col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+// Large (lg) - >= 992px
+@media (min-width: $breakpoint-lg) {
+  .col-lg-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+  }
+}
+
+/************* Footer Styles ************/
+footer {
+  background-color: $headerColor; // dark background
+  padding: 60px 0 30px;
+
+  // Footer Grid
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+  }
+
+  // Base column styles
+  .footer-col {
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  // Logo column - full width on mobile/tablet, 25% on desktop
+  .footer-col-logo {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 30px;
+
+    @media (min-width: 992px) {
+      flex: 0 0 25%;
+      max-width: 25%;
+      margin-bottom: 0;
+    }
+
+    .logo-icon {
+      width: 200px;
+      height: auto;
+    }
+  }
+
+  // Link columns - 50% on small, 33.33% on medium, 25% on large
+  .footer-col-links {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 30px;
+
+    @media (min-width: 576px) {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+
+    @media (min-width: 768px) {
+      flex: 0 0 33.333333%;
+      max-width: 33.333333%;
+    }
+
+    @media (min-width: 992px) {
+      flex: 0 0 25%;
+      max-width: 25%;
+      margin-bottom: 0;
+    }
+  }
+
+  // Social/Subscribe column
+  .footer-col-social {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 30px;
+
+    @media (min-width: 576px) {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+
+    @media (min-width: 768px) {
+      flex: 0 0 33.333333%;
+      max-width: 33.333333%;
+    }
+
+    @media (min-width: 992px) {
+      flex: 0 0 25%;
+      max-width: 25%;
+      margin-bottom: 0;
+    }
+  }
+
+  // Copyright row - always full width
+  .footer-col-copyright {
+    flex: 0 0 100%;
+    max-width: 100%;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    span {
+      color: #979da2;
+      font-size: 14px;
+    }
+  }
+
+  // Footer List Pack styling
+  .footerListPack {
+    margin-bottom: 25px;
+
+    .footer-heading {
+      display: block;
+      // color: $lemon-color; // yellowish green color
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      text-transform: capitalize;
+    }
+
+    .footer-list {
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+          margin-bottom: 8px;
+
+          a {
+            color: #979da2;
+            font-size: 16px;
+            text-decoration: none;
+            text-transform: capitalize;
+            transition: color 0.3s ease;
+
+            &:hover {
+              color: $white;
+            }
+          }
+        }
+      }
+
+      // Social links list
+      .socialList {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        li {
+          margin-bottom: 0;
+
+          .socialLinks {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid #979da2;
+            transition: all 0.3s ease;
+
+            &:hover {
+              // border-color: $lemon-color;
+
+              svg path {
+                // fill: $lemon-color;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Subscribe form
+  .footerForm {
+    .roundedForm {
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      border: 1px solid #979da2;
+      border-radius: 30px;
+      overflow: hidden;
+      max-width: 280px;
+
+      .circularInput {
+        flex: 1;
+        background: transparent;
+        border: none;
+        padding: 12px 20px;
+        color: $white;
+        font-size: 14px;
+
+        &::placeholder {
+          color: #979da2;
+        }
+
+        &:focus {
+          outline: none;
+          box-shadow: none;
+        }
+      }
+
+      .circularBtn {
+        background: transparent;
+        border: none;
+        padding: 12px 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
       }
     }
   }
@@ -4971,6 +5340,19 @@ hr {
     font-weight: 600;
   }
 
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+
+    > [class*="col-"] {
+      // padding-right: 15px;
+      // padding-left: 15px;
+      margin-bottom: 30px; // Add spacing between rows on mobile
+    }
+  }
+
   .audioItem {
     text-align: center;
 
@@ -5013,10 +5395,27 @@ hr {
         background-color: $pink-color;
         border: 2px solid $headerColor;
         color: $headerColor;
+        border-radius: 35px;
+        padding: 10px 20px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: $pink-color;
+        border: 2px solid $headerColor;
+        color: $headerColor;
         border-radius: 25px;
         padding: 10px 20px;
         font-size: 18px;
         font-weight: 600;
+        text-decoration: none;
+        margin-top: auto;
+
+        &:hover {
+          opacity: 0.9;
+        }
       }
     }
   }
@@ -7754,7 +8153,7 @@ input[type="number"]::-webkit-outer-spin-button {
       }
 
       .contentArea {
-        padding: 0 0;
+        padding: 0 80;
 
         div {
           min-height: 100px;

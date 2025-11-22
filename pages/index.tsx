@@ -795,7 +795,7 @@ const Home: NextPage = () => {
                             Select Vocals : <span>{vocal}</span>
                           </p>
                         </div>
-                        <div className="stepContent">
+                        {/* <div className="stepContent">
                           <Radio.Group
                             className="newThemeRadio"
                             onChange={handleVocalsChange}
@@ -806,6 +806,29 @@ const Home: NextPage = () => {
                               </Radio>
                             ))}
                           </Radio.Group>
+                        </div> */}
+
+                        <div className="stepContent">
+                          <div className="newThemeRadio customRadioGroup">
+                            {vocalsArray.map((filter) => (
+                              <label
+                                key={filter.id}
+                                className="customRadioLabel "
+                              >
+                                <input
+                                  type="radio"
+                                  name="vocals"
+                                  value={filter.value}
+                                  onChange={handleVocalsChange}
+                                  className="customRadioInput"
+                                />
+                                <span className="customRadioBox"></span>
+                                <span className="customRadioText">
+                                  {filter.value}
+                                </span>
+                              </label>
+                            ))}
+                          </div>
                         </div>
                       </div>
 
