@@ -499,6 +499,55 @@ const Home: NextPage = () => {
 
       {/* /***************** TRENDING & VIRAL SCSS CODE *********************/}
 
+      {/* <section className="trendingSection">
+        <div className="curveUp">
+          <Image src={curveGrey} alt="curve-brown" />
+        </div>
+        <div className="fixed-container">
+          <div className="trending-row">
+            <div className="trending-col col-one">
+              <div className="textContent">
+                <h1>
+                  {isSyncHit
+                    ? "On-Trend Sounds, Zero Hassle."
+                    : "Viral sounds, at the ready."}
+                </h1>
+                <span></span>
+                {isSyncHit ? (
+                  <p>
+                    Our artists have millions of streams across TikTok, Spotify,
+                    and YouTube. The SyncHits catalog is packed with catchy
+                    hooks, emotional builds, and viral energy—no generic stock
+                    music here. Everything is cleared, curated, and
+                    creator-ready.
+                  </p>
+                ) : (
+                  <p>
+                    Our artists boast millions of streams across TikTok,
+                    Spotify, and YouTube, capturing the pulse of today&#39;s
+                    trends. This isn&#39;t stock music—our catalog is an emotive
+                    mix of expertly-curated songs that span 250 genres designed
+                    to elevate your creative vision.
+                  </p>
+                )}
+
+                <Link
+                  href="/playlist/all/64e644b7bc4be85e8b483f8f"
+                  className="btn"
+                >
+                  Listen to &#34;Trending & Viral&#34;
+                </Link>
+              </div>
+            </div>
+            <div className="trending-col col-two">
+              <div className="trendingImg">
+                <Image src={trending} alt="trending" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> */}
+
       <section className="trendingSection">
         <div className="curveUp">
           <Image src={curveGrey} alt="curve-brown" />
@@ -540,7 +589,7 @@ const Home: NextPage = () => {
               </div>
             </div>
             <div className="trending-col col-two">
-              <div className="imgDiv">
+              <div className="trendingImg">
                 <Image src={trending} alt="trending" />
               </div>
             </div>
@@ -1278,7 +1327,12 @@ const Home: NextPage = () => {
 
           <Solutions />
           <Plans />
-          <section className="slickSlider p-0">
+          <section
+            className="slickSlider p-0"
+            style={{
+              background: "red",
+            }}
+          >
             <div className="featuredPlacementSection">
               {/* <div className="stars">
             <Image src={stars} alt="stars" />

@@ -22,7 +22,7 @@ const Footer = () => {
           >
             <div
               // className="footer-logo col-md-12 col-lg-3"
-              className="footer-col footer-col-logo"
+              className="footer-col footer-col-logo footer-logo"
             >
               {loading ? (
                 <InfinitySpin
@@ -61,7 +61,7 @@ const Footer = () => {
             </div>
             <div
               // className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links"
-              className="footer-col footer-col-links"
+              className="footer-col footer-col-links footer-links"
             >
               <div className="footerListPack">
                 <span className="footer-heading">Music</span>
@@ -123,7 +123,7 @@ const Footer = () => {
             </div>
             <div
               // className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links"
-              className="footer-col footer-col-links"
+              className="footer-col footer-col-links footer-links"
             >
               <div className="footerListPack">
                 <span className="footer-heading">Company</span>
@@ -195,7 +195,7 @@ const Footer = () => {
             </div>
             <div
               // className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links socialSection"
-              className="footer-col footer-col-social"
+              className="footer-col footer-col-social footer-links socialSection"
             >
               <div className="footerListPack">
                 <span className="footer-heading">Connect with us.</span>
@@ -386,9 +386,9 @@ const Footer = () => {
                   <div className="footer-list">
                     <Form className="footerForm">
                       <div className="roundedForm">
-                        <Input
+                        <input
                           type="text"
-                          className="circularInput invert"
+                          className="circularInput invert "
                           placeholder="Enter your email."
                         />
                         <Button
@@ -451,7 +451,7 @@ const Footer = () => {
             </div>
             <div
               // className="copyRight col-xs-12 col-md-12 col-lg-12"
-              className="footer-col footer-col-social"
+              className="footer-col  copyRight"
             >
               <span>
                 ©2021 Audiosocket. All Rights Reserved. Privacy Policy
