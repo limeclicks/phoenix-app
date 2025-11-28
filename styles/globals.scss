@@ -7490,9 +7490,10 @@ input[type="number"]::-webkit-outer-spin-button {
         align-items: baseline;
         border-bottom: 2px solid #cccccc;
         margin-bottom: 10px;
+        background-color: yellow;
 
         & h5 {
-          font-weight: 600;
+          font-weight: 600 !important;
         }
 
         button {
@@ -7500,7 +7501,7 @@ input[type="number"]::-webkit-outer-spin-button {
         }
 
         & p {
-          font-size: 16px;
+          font-size: 16px !important;
           margin: 0;
         }
       }
@@ -10116,7 +10117,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
   &:hover,
   &:focus {
-    color: #fff;
+    color: #fff !important;
     text-decoration: none;
   }
 
@@ -10853,9 +10854,165 @@ ul.pagination {
   }
 }
 
+// .auto-suggest-drop-down {
+//   position: relative;
+//   margin-bottom: 20px;
+
+//   .suggestions {
+//     position: absolute;
+//     border: 1px solid $nav-link;
+//     box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+//     width: 101%;
+//     margin-left: -10px;
+//     z-index: 10;
+//   }
+
+//   .suggestion-input {
+//     font-size: 16px;
+//     width: 100%;
+//     height: 35px;
+//     padding: 5px;
+//     border-radius: 10px;
+//     height: 60px;
+//     font-size: 16px;
+//     font-weight: 400;
+//     line-height: 1.19;
+//     letter-spacing: -0.4px;
+//     color: $charcoal-color;
+//     padding-inline: 20px 50px;
+//     padding-block: 10px 10px;
+//     border: 2px solid $charcoal-color;
+//     background-color: $white;
+//     z-index: 1;
+//     border-top-left-radius: 30px;
+//     border-bottom-left-radius: 30px;
+
+//     &::placeholder {
+//       color: $charcoal-color;
+//     }
+
+//     // &:focus {
+//     //   border: 1px solid $green-light !important;
+//     //   box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
+//     // }
+
+//     // &:focus-visible {
+//     //   border: 1px solid $green-light !important;
+//     //   box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
+//     //   outline: none;
+//     // }
+//   }
+
+//   .suggestion-loader {
+//     position: absolute;
+//     top: 5px;
+//     right: 10px;
+//   }
+
+//   .row {
+//     margin: 0px;
+//     border-bottom: 1px solid $nav-link;
+//   }
+
+//   .filter-title {
+//     color: $middleGrey;
+//     background-color: $extraLightGrey;
+//     padding: 15px 0px;
+//     font-weight: 500;
+//     text-transform: capitalize;
+//     text-align: center;
+//   }
+
+//   .filter-suggestion {
+//     padding: 5px;
+//     background-color: $darkGrey;
+
+//     .filter-items {
+//       max-height: 100px;
+//       overflow-y: auto;
+//     }
+//   }
+
+//   .ant-btn-primary {
+//     position: relative;
+//     font-family: "apertura" !important;
+//     font-weight: 500;
+//     font-style: normal !important;
+//     font-size: 14px;
+//     color: $charcoal-color;
+//     height: 60px;
+//     border-radius: 30px;
+//     border: 2px solid $charcoal-color;
+//     background: $green-light;
+//     padding: 0px 20px;
+//     font-weight: 600;
+
+//     &:hover {
+//       color: $charcoal-color;
+//       background-color: $white !important;
+//     }
+//   }
+
+//   .txt-search-btn {
+//     margin-left: -15px;
+//     z-index: 2;
+//     width: 149px;
+//     border-top-right-radius: 30px;
+//     border-bottom-right-radius: 30px;
+//     background-color: #d5e354;
+//     border-top-left-radius: 0px;
+//     border-bottom-left-radius: 0px;
+//   }
+
+//   .upload-track-btn {
+//     width: 90%;
+//     margin-left: 10%;
+
+//     span {
+//       padding-right: 10px;
+//     }
+//   }
+// }
+
 .auto-suggest-drop-down {
   position: relative;
   margin-bottom: 20px;
+
+  .search-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-input-wrapper {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+
+    @media (min-width: 993px) {
+      flex: 0 0 75%;
+      max-width: 75%;
+    }
+  }
+
+  .search-buttons {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    @media (min-width: 993px) {
+      flex: 0 0 25%;
+      max-width: 25%;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 992px) {
+      width: 100%;
+      justify-content: flex-end;
+      margin-top: 15px;
+    }
+  }
 
   .suggestions {
     position: absolute;
@@ -10869,11 +11026,8 @@ ul.pagination {
   .suggestion-input {
     font-size: 16px;
     width: 100%;
-    height: 35px;
-    padding: 5px;
-    border-radius: 10px;
     height: 60px;
-    font-size: 16px;
+    padding: 5px;
     font-weight: 400;
     line-height: 1.19;
     letter-spacing: -0.4px;
@@ -10883,29 +11037,27 @@ ul.pagination {
     border: 2px solid $charcoal-color;
     background-color: $white;
     z-index: 1;
-    border-top-left-radius: 30px;
-    border-bottom-left-radius: 30px;
+
+    // Desktop: connected to search button
+    @media (min-width: 993px) {
+      border-radius: 30px 0 0 30px;
+    }
+
+    // Tablet and mobile: full rounded
+    @media (max-width: 992px) {
+      border-radius: 30px;
+      margin-bottom: 0;
+    }
 
     &::placeholder {
       color: $charcoal-color;
     }
-
-    // &:focus {
-    //   border: 1px solid $green-light !important;
-    //   box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
-    // }
-
-    // &:focus-visible {
-    //   border: 1px solid $green-light !important;
-    //   box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
-    //   outline: none;
-    // }
   }
 
   .suggestion-loader {
     position: absolute;
-    top: 5px;
-    right: 10px;
+    top: 15px;
+    right: 15px;
   }
 
   .row {
@@ -10935,7 +11087,7 @@ ul.pagination {
   .ant-btn-primary {
     position: relative;
     font-family: "apertura" !important;
-    font-weight: 500;
+    font-weight: 600;
     font-style: normal !important;
     font-size: 14px;
     color: $charcoal-color;
@@ -10944,32 +11096,60 @@ ul.pagination {
     border: 2px solid $charcoal-color;
     background: $green-light;
     padding: 0px 20px;
-    font-weight: 600;
 
     &:hover {
-      color: $charcoal-color;
+      color: $charcoal-color !important;
       background-color: $white !important;
     }
   }
 
   .txt-search-btn {
-    margin-left: -15px;
     z-index: 2;
     width: 149px;
-    border-top-right-radius: 30px;
-    border-bottom-right-radius: 30px;
     background-color: #d5e354;
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
+
+    // Desktop: connected to input
+    @media (min-width: 993px) {
+      margin-left: -2px;
+      border-radius: 0 30px 30px 0;
+    }
+
+    // Tablet and mobile: fully rounded
+    @media (max-width: 992px) {
+      border-radius: 30px;
+      margin-left: 0;
+    }
   }
 
-  .upload-track-btn {
-    width: 90%;
-    margin-left: 10%;
+  .upload-track-btn,
+  .upload-track-search {
+    margin-left: 10px;
+
+    @media (max-width: 992px) {
+      border-radius: 30px;
+    }
 
     span {
       padding-right: 10px;
     }
+  }
+}
+
+// Additional responsive adjustments
+@media (max-width: 1300px) {
+  .auto-suggest-drop-down .txt-search-btn {
+    width: 130px;
+  }
+
+  .auto-suggest-drop-down .upload-track-search,
+  .auto-suggest-drop-down .upload-track-btn {
+    width: 160px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 992px) {
+  .auto-suggest-drop-down .suggestion-input {
+    margin-bottom: 0;
   }
 }
 
@@ -12047,12 +12227,6 @@ ul.pagination {
 @media #{$tablet-below} {
   .download-pdf-button {
     width: 100%;
-  }
-}
-
-@media (min-width: 576px) and (max-width: 992px) {
-  .auto-suggest-drop-down .suggestion-input {
-    margin-bottom: 25px;
   }
 }
 

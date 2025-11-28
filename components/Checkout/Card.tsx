@@ -10,9 +10,9 @@ const CheckoutCard = ({
   onClick,
 }: {
   heading: string;
-    description: string;
-    optionIcon?: JSX.Element;
-    onClick: Function;
+  description: string;
+  optionIcon?: JSX.Element;
+  onClick: Function;
 }) => {
   const isMobile = useWindowResize();
   return (
@@ -26,22 +26,19 @@ const CheckoutCard = ({
             <div className="flex-item">
               <h5>{heading}</h5>
               <Button
-              style={{
-                textDecoration: "none",
-                border: "none",
-                padding: 0,
-              }}
-            >
-              {optionIcon}
-            </Button>
-
+                style={{
+                  textDecoration: "none",
+                  border: "none",
+                  padding: 0,
+                }}
+              >
+                {optionIcon}
+              </Button>
             </div>
             <p className="m-0">{description}</p>
           </div>
         </Col>
-        <Col span={2}>
-
-        </Col>
+        <Col span={2}></Col>
       </Row>
     </div>
   );

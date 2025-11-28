@@ -63,7 +63,7 @@ const SignIn = ({ changeForm, onClose }: IProps) => {
                   onFinishFailed={onFinishFailed}
                   autoComplete="off"
                 >
-                  <Row gutter={12} className="mb-10">
+                  <Row gutter={12} className="mb-3">
                     <Col span={24}>
                       <Form.Item
                         name="email"

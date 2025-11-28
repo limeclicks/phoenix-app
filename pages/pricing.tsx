@@ -18,7 +18,7 @@ import { AppDispatch, RootState } from "../store";
 import {
   setCommercialOption,
   setOption,
-  setOptionSelected
+  setOptionSelected,
 } from "../store/pricingSlice";
 import { getPlans } from "../store/services/checkout";
 import pricingStyles from "../styles/Pricing.module.scss";
@@ -49,60 +49,66 @@ const Pricing: NextPage = () => {
   const options = [
     {
       heading: "Personal",
-      description: "Unlimited music for creating and publishing videos on your personal channels."
+      description:
+        "Unlimited music for creating and publishing videos on your personal channels.",
     },
     {
       heading: "Commercial",
-      description: "Unlimited music for businesses or freelancers."
+      description: "Unlimited music for businesses or freelancers.",
     },
     {
       heading: "MaaS",
-      description: "Integrate music within your app, tool, metaverse, game, or website."
-    }
+      description:
+        "Integrate music within your app, tool, metaverse, game, or website.",
+    },
   ];
 
   const commercialOptions = [
     {
       heading: "Web Only",
-      description: "Website, social media, web ads"
+      description: "Website, social media, web ads",
     },
     {
       heading: "Expanded Rights",
-      description: "Film, TV, VOD, Games, Apps"
-    }
+      description: "Film, TV, VOD, Games, Apps",
+    },
   ];
 
   const webOnlyOptions = [
     {
       heading: "Under 50 Employees",
-      description: "Commercial License"
+      description: "Commercial License",
     },
     {
       heading: "Over 50 Employees",
-      description: "Film, TV, VOD and other"
-    }
+      description: "Film, TV, VOD and other",
+    },
   ];
 
   const maasOptions = [
     {
       heading: "Personal Rights",
-      description: "Our users are individuals. They will only need rights for their personal media or streaming."
+      description:
+        "Our users are individuals. They will only need rights for their personal media or streaming.",
     },
     {
       heading: "Commercial Rights",
-      description: "Our users may be businesses and /or they can use the music for business purposes."
-    }
+      description:
+        "Our users may be businesses and /or they can use the music for business purposes.",
+    },
   ];
 
   const personalRights = [
     {
       heading: "Small Business",
-      description: "The company makes less than 2.5 Million USD per year and has fewer than 500,000 users."
+      description:
+        "The company makes less than 2.5 Million USD per year and has fewer than 500,000 users.",
     },
     {
       heading: "Medium / Large Business",
-      description: "The company makes more than 2.5 Million USD per year AND / OR has more than 500,000 users."
-    }
+      description:
+        "The company makes more than 2.5 Million USD per year AND / OR has more than 500,000 users.",
+    },
   ];
 
   const handleBackClick = () => {
@@ -135,7 +141,7 @@ const Pricing: NextPage = () => {
       } else if (router.query.type === "enterprise") {
         dispatch(setOption("Commercial"));
         dispatch(setCommercialOption("Expanded Rights"));
-      }else if (router.query.type === "MaaS") {
+      } else if (router.query.type === "MaaS") {
         dispatch(setOption("MaaS"));
         dispatch(setCommercialOption("Small Business"));
       }
@@ -388,7 +394,7 @@ const Pricing: NextPage = () => {
               "Over 50 Employees",
               "Expanded Rights",
               "Commercial Rights",
-              "Medium / Large Business"
+              "Medium / Large Business",
             ].includes(commercialOption) && (
               <div className={pricingStyles.enterprisePricing}>
                 <div className={pricingStyles.pricingLeftSec}>
@@ -524,13 +530,15 @@ const Pricing: NextPage = () => {
             )}
         </div>
 
-        {(option == "Personal" || ["Under 50 Employees", "Small Business"].includes(commercialOption)) && (
-          <Comparison />
-        )}
+        {(option == "Personal" ||
+          ["Under 50 Employees", "Small Business"].includes(
+            commercialOption
+          )) && <Comparison />}
 
-        {(option == "Personal" || ["Under 50 Employees", "Small Business"].includes(commercialOption)) && (
-          <Sponsers />
-        )}
+        {(option == "Personal" ||
+          ["Under 50 Employees", "Small Business"].includes(
+            commercialOption
+          )) && <Sponsers />}
 
         {option == "Personal" ? (
           <section className="testimonial">
@@ -541,12 +549,12 @@ const Pricing: NextPage = () => {
                     <Image src={Rob} alt="Picture" className="" />
                   </div>
                   <p>
-                    &quot;My preference is for moody ambient music and I find it in
-                    spades on Audiosocket. Their similarity search also solves
-                    a big issue in my workflow when I use temp tracks to match
-                    a creative vision but then am unable to license those
-                    specific temps. It&apos;s been a great help for me to quickly
-                    find similar songs when these cases arise.&quot;
+                    &quot;My preference is for moody ambient music and I find it
+                    in spades on Audiosocket. Their similarity search also
+                    solves a big issue in my workflow when I use temp tracks to
+                    match a creative vision but then am unable to license those
+                    specific temps. It&apos;s been a great help for me to
+                    quickly find similar songs when these cases arise.&quot;
                   </p>
                   <div className="authorStatus">
                     <p className="authorName">Rob Ellis</p>
@@ -561,11 +569,12 @@ const Pricing: NextPage = () => {
                     <Image src={JJ} alt="Picture" className="" />
                   </div>
                   <p>
-                    &quot;Audiosocket is the leader in music licensing with a huge
-                    library of amazing assets that make it incredibly easy to
-                    find high-quality music for all of your projects and with
-                    their find similar feature, it&apos;s faster than ever before
-                    to find music for your project. Highly recommend!!&quot;
+                    &quot;Audiosocket is the leader in music licensing with a
+                    huge library of amazing assets that make it incredibly easy
+                    to find high-quality music for all of your projects and with
+                    their find similar feature, it&apos;s faster than ever
+                    before to find music for your project. Highly
+                    recommend!!&quot;
                   </p>
                   <div className="authorStatus">
                     <p className="authorName">JJ Englert</p>
@@ -584,10 +593,10 @@ const Pricing: NextPage = () => {
                     licensing platform are just awesome. Couldn&apos;t be more
                     intuitive and easy to use, and the stuff I&apos;m finding is
                     perfect for my needs. So this is just a note to say thanks
-                    for building and maintaining a platform that works great
-                    for people like me. I&apos;m also grateful to y&apos;all for
-                    suggesting very cool tracks. I&apos;m sure I&apos;ll be using more
-                    of them soon.&quot;
+                    for building and maintaining a platform that works great for
+                    people like me. I&apos;m also grateful to y&apos;all for
+                    suggesting very cool tracks. I&apos;m sure I&apos;ll be
+                    using more of them soon.&quot;
                   </p>
                   <div className="authorStatus">
                     <p className="authorName">Scott Aiges</p>
@@ -600,7 +609,9 @@ const Pricing: NextPage = () => {
             </div>
           </section>
         ) : (
-          ["Under 50 Employees", "Small Business"].includes(commercialOption) && (
+          ["Under 50 Employees", "Small Business"].includes(
+            commercialOption
+          ) && (
             <section className="testimonial">
               <div className="testimonialContainer">
                 <Carousel autoplay autoplaySpeed={3000}>
@@ -612,12 +623,12 @@ const Pricing: NextPage = () => {
                       &quot;I have been playing around with your new Similarity
                       Search and am excited to put it to work for us. We have
                       licensed individual songs from you in the past and have
-                      consistently been impressed with the music content we
-                      are able to find on your site. So far, I am impressed
-                      with the collection of music your AI supplies. I have a
-                      hard time believing I could find some of these tracks by
-                      using keywords only to try and match the sound I&apos;m
-                      looking for.&quot;
+                      consistently been impressed with the music content we are
+                      able to find on your site. So far, I am impressed with the
+                      collection of music your AI supplies. I have a hard time
+                      believing I could find some of these tracks by using
+                      keywords only to try and match the sound I&apos;m looking
+                      for.&quot;
                     </p>
                     <div className="authorStatus">
                       <p className="authorName">
@@ -634,10 +645,10 @@ const Pricing: NextPage = () => {
                       <Image src={Peter} alt="Picture" className="" />
                     </div>
                     <p>
-                      &quot;I&apos;ve spent some time on Audiosocket&apos;s website and am
-                      extremely impressed by the quality music that you
-                      provide. Having used several competitors, I definitely
-                      think that your offering is far superior.&quot;
+                      &quot;I&apos;ve spent some time on Audiosocket&apos;s
+                      website and am extremely impressed by the quality music
+                      that you provide. Having used several competitors, I
+                      definitely think that your offering is far superior.&quot;
                     </p>
                     <div className="authorStatus">
                       <p className="authorName">Peter Larson</p>
@@ -652,9 +663,9 @@ const Pricing: NextPage = () => {
                       <Image src={Kent} alt="Picture" className="" />
                     </div>
                     <p>
-                      &quot;Audiosocket has always been our secret weapon for the
-                      biggest variety of music genres. Audiosocket has styles
-                      of music we have never found anywhere else your new
+                      &quot;Audiosocket has always been our secret weapon for
+                      the biggest variety of music genres. Audiosocket has
+                      styles of music we have never found anywhere else your new
                       search feature using YouTube as a reference is really
                       working! This is a big time saver, which you know I&apos;m
                       obsessed with.&quot;
@@ -690,10 +701,10 @@ const Pricing: NextPage = () => {
                       <Image src={Zach} alt="Picture" className="" />
                     </div>
                     <p>
-                      &quot;I thought similarity search seemed a little gimmicky,
-                      but it has seriously proved to be a time-saving asset
-                      for me on multiple edits so far. It&apos;s kind of crazy how
-                      it works&quot;
+                      &quot;I thought similarity search seemed a little
+                      gimmicky, but it has seriously proved to be a time-saving
+                      asset for me on multiple edits so far. It&apos;s kind of
+                      crazy how it works&quot;
                     </p>
                     <div className="authorStatus">
                       <p className="authorName">
@@ -710,12 +721,14 @@ const Pricing: NextPage = () => {
           )
         )}
 
-        {(option == "Personal" || ["Under 50 Employees", "Small Business"].includes(commercialOption)) && (
-          <Plans />
-        )}
-        {(option == "Personal" || ["Under 50 Employees", "Small Business"].includes(commercialOption)) && (
-          <Faq />
-        )}
+        {(option == "Personal" ||
+          ["Under 50 Employees", "Small Business"].includes(
+            commercialOption
+          )) && <Plans />}
+        {(option == "Personal" ||
+          ["Under 50 Employees", "Small Business"].includes(
+            commercialOption
+          )) && <Faq />}
       </div>
     </>
   );

@@ -51,7 +51,12 @@ const AuthPopUp = (props: any) => {
         maskClosable={false}
       >
         {/* @ts-ignore */}
-        {status === "up" && <SignUp changeForm={showPopUp} />}
+        {status === "up" && (
+          <SignUp
+            changeForm={showPopUp}
+            onClose={() => dispatch(setStatus(""))}
+          />
+        )}
         {/* @ts-ignore */}
         {status === "in" && (
           <SignIn

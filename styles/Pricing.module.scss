@@ -708,7 +708,7 @@
   .pricingWrapper {
     .pricingLeftSec {
       max-width: unset;
-      p{
+      p {
         text-align: center !important;
       }
     }
@@ -724,9 +724,10 @@
       }
     }
   }
-  
+
   .pricingWrapper {
-    .choosePlans, .enterprisePricing {
+    .choosePlans,
+    .enterprisePricing {
       display: block !important;
     }
 

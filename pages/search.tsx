@@ -41,7 +41,7 @@ const Search: NextPage = () => {
     tracksRecords,
   } = useSelector((state: RootState) => state.tracks);
   const search = useSelector((state: RootState) => state.search);
-  const hasSimilarFilter = search.query.some(f => f.type === "similar");
+  const hasSimilarFilter = search.query.some((f) => f.type === "similar");
   const { user } = useSelector((state: RootState) => state.auth);
 
   // 1) On mount: parse URL query & load first page
@@ -55,7 +55,7 @@ const Search: NextPage = () => {
       try {
         const newQuery = JSON.parse(decodeURIComponent(rawQueryEncoded));
         const newSort = JSON.parse(decodeURIComponent(rest));
-        newSearch = { ...search, query: newQuery, sort: newSort }
+        newSearch = { ...search, query: newQuery, sort: newSort };
         dispatch(updateQuery(newSearch));
       } catch {
         // ignore parse errors
@@ -79,7 +79,7 @@ const Search: NextPage = () => {
   // 3) Whenever `search` in Redux changes (query or sort), reflect in URL
   useEffect(() => {
     // Only update URL if we're on the search page and router is ready
-    if (router.pathname !== '/search' || !router.isReady) return;
+    if (router.pathname !== "/search" || !router.isReady) return;
 
     const timeoutId = setTimeout(() => {
       const encodedQuery = encodeURIComponent(JSON.stringify(search.query));
@@ -89,9 +89,11 @@ const Search: NextPage = () => {
       // Only update if the URL would actually change
       if (router.asPath !== `/search${newQuery}`) {
         // Use router.replace to update URL without adding to history
-        router.replace(`/search${newQuery}`, undefined, { shallow: true }).catch(() => {
-          // Ignore router errors - they shouldn't happen with shallow replace
-        });
+        router
+          .replace(`/search${newQuery}`, undefined, { shallow: true })
+          .catch(() => {
+            // Ignore router errors - they shouldn't happen with shallow replace
+          });
       }
     }, 300);
 
@@ -174,8 +176,7 @@ const Search: NextPage = () => {
               <Row className="mt-4" style={{ marginBottom: "25px" }}>
                 <Col lg={9} xs={24}>
                   <h2 className="totalTracking">
-                    Tracks{" "}
-                    <span className="grey-text">({tracksRecords})</span>
+                    Tracks <span className="grey-text">({tracksRecords})</span>
                   </h2>
                 </Col>
                 <Col className="featuringTrack" lg={3} xs={24}>
@@ -227,9 +228,13 @@ const Search: NextPage = () => {
             {!loading && tracks.length === 0 && <h2>No Tracks Found</h2>}
           </div>
 
-          {(totalRecords > 0) && !hasSimilarFilter && (
+          {totalRecords > 0 && !hasSimilarFilter && (
             <Row>
-              <Col md={4} xs={24} className="d-flex pageColumn justify-content-end">
+              <Col
+                md={4}
+                xs={24}
+                className="d-flex pageColumn justify-content-end"
+              >
                 <PerPage />
               </Col>
               <Col md={6} xs={24} className="paginateColumn">

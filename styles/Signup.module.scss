@@ -1,4 +1,4 @@
-@import './variables-mixins.scss';
+@import "./variables-mixins.scss";
 
 /************** Steps and Heading Component ***********/
 .signupHeading {
@@ -66,7 +66,7 @@
       }
 
       &:after {
-        content: '';
+        content: "";
         background: url(../images/rightChevron.svg) no-repeat right center;
         background-size: 8px;
         display: inline-block;
@@ -107,7 +107,7 @@
     height: 1px;
     background-color: #dcdfe2;
     position: absolute;
-    content: '';
+    content: "";
     left: 0;
     transform: translateY(-50%);
     top: 50%;
@@ -126,11 +126,31 @@
   }
 
   .formwrapper {
-    padding: 24px 27px 20px 30px;
-    border-radius: 30px;
-    box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.16);
-    border: solid 1px #979da2;
+    // padding: 24px 27px 20px 30px;
+    // border-radius: 30px;
+    // box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.16);
+    // border: solid 1px #979da2;
     background-color: white;
+
+    // Add close button styles
+    .closeBtn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+      line-height: 1;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+
+      &:hover {
+        color: #333;
+      }
+    }
   }
 
   h2 {
@@ -190,7 +210,7 @@
           @include align-items(center);
 
           .icon {
-            background: url('../images/iconFacebook.svg') no-repeat center;
+            background: url("../images/iconFacebook.svg") no-repeat center;
             height: 20px;
             width: 20px;
           }
@@ -201,7 +221,7 @@
           color: $white;
 
           .icon {
-            background: url('../images/iconFacebookhover.svg') no-repeat center;
+            background: url("../images/iconFacebookhover.svg") no-repeat center;
           }
         }
       }
@@ -223,24 +243,22 @@
           @include align-items(center);
 
           .icon {
-            background: url('../images/iconGoogle.svg') no-repeat center;
+            background: url("../images/iconGoogle.svg") no-repeat center;
             height: 20px;
             width: 20px;
           }
         }
 
         &:hover {
-          background-color: #DB4437;
-          border-color: #DB4437;
+          background-color: #db4437;
+          border-color: #db4437;
           color: $white;
         }
       }
 
       .apple {
         border: 1px solid $headerColor;
-        ;
         color: $headerColor;
-        ;
         background-color: transparent;
         text-align: left;
         border-radius: 100px;
@@ -252,7 +270,7 @@
           @include align-items(center);
 
           .icon {
-            background: url('../images/apple-logo-black.svg') no-repeat center;
+            background: url("../images/apple-logo-black.svg") no-repeat center;
             height: 20px;
             width: 20px;
             background-size: contain;
@@ -264,7 +282,7 @@
           color: $white;
 
           .icon {
-            background: url('../images/apple-logo-hover.svg') no-repeat center;
+            background: url("../images/apple-logo-hover.svg") no-repeat center;
             background-size: contain;
           }
         }
@@ -276,6 +294,31 @@
     .wrapper {
       width: 100%;
       margin: 0 auto;
+      padding-top: 20px;
+
+      // Use :global() to target Ant Design classes
+      :global {
+        .ant-row {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          width: 100%;
+        }
+
+        .ant-col-12 {
+          flex: 0 0 50% !important;
+          max-width: 50% !important;
+        }
+
+        .ant-col-24 {
+          flex: 0 0 100% !important;
+          max-width: 100% !important;
+        }
+
+        .ant-form-item {
+          width: 100%;
+          margin-bottom: 16px;
+        }
+      }
 
       .fieldControl {
         margin-bottom: 20px;
@@ -299,6 +342,22 @@
             }
           }
         }
+      }
+
+      .ant-row {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .ant-col-12 {
+        flex: 0 0 50%;
+        max-width: 50%;
+      }
+
+      .ant-col-24 {
+        flex: 0 0 100%;
+        max-width: 100%;
       }
     }
 
@@ -325,7 +384,8 @@
       @include align-items(center);
       margin: 6px auto 20px auto;
       width: auto;
-      background: url('../images/icon-right-arrow.svg') no-repeat 104px 18px $clr-green-bright;
+      background: url("../images/icon-right-arrow.svg") no-repeat 104px 18px
+        $clr-green-bright;
       padding: 0 45px 0 30px;
 
       &:hover {
@@ -460,7 +520,7 @@
         }
 
         &:before {
-          content: '';
+          content: "";
           background: url(../images/tick.svg) no-repeat center;
           display: inline-block;
           background-size: 13px;
@@ -475,7 +535,7 @@
           }
 
           &:before {
-            content: '';
+            content: "";
             background: url(../images/featureCross.svg) no-repeat center;
             display: inline-block;
             background-size: 12px;
@@ -504,7 +564,7 @@
     }
   }
   &.stepThreeWrapper {
-    .signUpInner { 
+    .signUpInner {
       padding-block: 36px 60px;
     }
     .stepHeading {
@@ -592,17 +652,17 @@
 
 @media #{$phone-portrait} {
   .signUpInner {
-      :global(.pricingwrapperGlobal) {
-        :global(.pricingContentGlobal) {
+    :global(.pricingwrapperGlobal) {
+      :global(.pricingContentGlobal) {
         padding-inline: 20px;
       }
     }
   }
-  
+
   .signupWrapper {
     .formwrapper {
       padding-inline: 15px;
-    } 
+    }
   }
   .steps {
     ul {
@@ -617,7 +677,7 @@
         font-weight: 600;
         text-align: left;
         &:after {
-          content: none
+          content: none;
         }
       }
     }

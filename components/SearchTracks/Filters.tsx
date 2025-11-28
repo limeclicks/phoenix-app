@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Image from 'next/image';
+import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
 import { Button } from "antd";
 import { HiChevronDown, HiChevronUp } from "react-icons/hi";
@@ -23,14 +23,14 @@ const Filters = () => {
 
   const filters = !isSFX
     ? [
-      "vocals",
-      "genres",
-      "moods",
-      "themes",
-      "duration/bpm/Tempo",
-      "instruments",
-      "settings",
-    ]
+        "vocals",
+        "genres",
+        "moods",
+        "themes",
+        "duration/bpm/Tempo",
+        "instruments",
+        "settings",
+      ]
     : ["soundEffects", "soundDesign", "duration/bpm/Tempo"];
   const [active, setActive] = useState("");
 
@@ -53,9 +53,21 @@ const Filters = () => {
       case "themes":
         return <FilterList type={active} list={maps["themes"]} key="themes" />;
       case "soundEffects":
-        return <FilterList type={active} list={maps["soundEffects"]} key="soundEffects" />;
+        return (
+          <FilterList
+            type={active}
+            list={maps["soundEffects"]}
+            key="soundEffects"
+          />
+        );
       case "soundDesign":
-        return <FilterList type={active} list={maps["soundDesign"]} key="soundDesign" />;
+        return (
+          <FilterList
+            type={active}
+            list={maps["soundDesign"]}
+            key="soundDesign"
+          />
+        );
       case "duration/bpm/Tempo":
         return <DurationTempo list={maps["tempo"]} />;
       case "instruments":
@@ -91,11 +103,13 @@ const Filters = () => {
           return (
             <Button
               onClick={(e) => handleActive(filter)}
-              className={`filter-btn ${filter.replace(/\//g, '-')}-btn-txt ${active === filter ? "filter-active-btn" : ""
-                }`}
+              className={`filter-btn ${filter.replace(/\//g, "-")}-btn-txt ${
+                active === filter ? "filter-active-btn" : ""
+              }`}
               key={filter}
             >
-              {filter === 'duration/bpm/Tempo' ? 'duration/BPM/Tempo' : filter} {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
+              {filter === "duration/bpm/Tempo" ? "duration/BPM/Tempo" : filter}{" "}
+              {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
             </Button>
           );
         })}
