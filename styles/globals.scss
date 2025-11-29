@@ -127,6 +127,7 @@ ol {
 .fixed-container {
   max-width: 1280px;
   width: 100%;
+  // background-color: yellow;
   padding: 0 20px;
 }
 
@@ -2851,311 +2852,674 @@ hr {
 }
 
 /******************* Filter bar *****************/
-.filterBar {
+// .filterBar {
+//   position: relative;
+//   border-radius: 30px;
+//   // border-bottom-left-radius: 0;
+//   // border-bottom-right-radius: 0;
+//   // border-bottom: none;
+
+//   .toggle-icon {
+//     margin: 0 10px;
+//   }
+
+//   .dropdown {
+//     .dropdown-toggle {
+//       background-color: transparent;
+//       border-color: transparent;
+//       color: $middleGrey;
+//       padding: 13px 15px 11px;
+//       font-size: 16px;
+//       font-weight: 400;
+//       line-height: 1.19;
+//       letter-spacing: -0.4px;
+//       border-radius: 0;
+
+//       &:focus,
+//       &:active:focus {
+//         box-shadow: none;
+//       }
+
+//       &:after {
+//         content: "";
+//         background: url(../images/dropdownDown.svg) no-repeat center;
+//         background-size: 10px;
+//         width: 10px;
+//         height: 10px;
+//         border: 0;
+//         border: 0;
+//         vertical-align: middle;
+//         opacity: 0.4;
+//         transform: rotate(0deg);
+//         @include transition(all 0.1s ease-in-out);
+//       }
+//     }
+
+//     .dropdown-menu {
+//       // background-color: $darkGrey;
+//       // border-radius: 10px;
+//       // top: -5px !important;
+//       // border: 3px solid $white;
+//       // padding: 0;
+//       // overflow: hidden;
+//       // transform: translate(0px, 53px) !important;
+
+//       .filterWrapper {
+//         columns: 5;
+//         padding: 25px 15px 20px;
+//         overflow: hidden;
+//         // ::-webkit-scrollbar-track {
+//         //   -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+//         //   border-radius: 10px;
+//         //   background-color: transparent;
+//         // }
+
+//         // ::-webkit-scrollbar {
+//         //   width: 6px;
+//         //   background-color: #3f4348;
+//         // }
+
+//         // ::-webkit-scrollbar-thumb {
+//         //   border-radius: 10px;
+//         //   -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+//         //   background-color: #555;
+//         // }
+
+//         .filterSelf {
+//           @include flexbox;
+//           @include align-items(center);
+
+//           a {
+//             color: #000;
+
+//             &:hover {
+//               color: #313438;
+//             }
+//           }
+
+//           .dropdown-item {
+//             font-size: 14px;
+//             font-weight: 500;
+//             text-transform: capitalize;
+//             color: $white;
+//             line-height: 1;
+//             letter-spacing: -0.35px;
+//             color: $white;
+//             padding: 10px 15px;
+//             white-space: nowrap;
+//             @include transition(all 0.2s ease-in-out);
+
+//             span {
+//               font-size: 11px;
+//               font-weight: 500;
+//               line-height: 1;
+//               letter-spacing: -0.28px;
+//             }
+//           }
+
+//           .filterControl {
+//             min-width: 27px;
+//             width: 27px;
+//             height: 34px;
+//             @include flexbox;
+//             @include justify-content(center);
+//             @include align-items(center);
+//             background-color: $middleGrey;
+//             opacity: 0;
+//             visibility: hidden;
+//             cursor: pointer;
+//             @include transition(all 0.2s ease-in-out);
+//           }
+
+//           .discardFilter {
+//             margin-left: 1px;
+//           }
+
+//           &.activeFilter {
+//             .dropdown-item {
+//               background-color: $green-light;
+//               color: $darkGrey;
+//               pointer-events: none;
+//             }
+//           }
+
+//           &:hover,
+//           &.activeFilter {
+//             .dropdown-item {
+//               background-color: $green-light;
+//               color: $darkGrey;
+//             }
+
+//             .filterControl {
+//               opacity: 1;
+//               visibility: visible;
+
+//               &:hover {
+//                 opacity: 0.85;
+//               }
+//             }
+//           }
+//         }
+
+//         &.filterChildren,
+//         &.filterSibling {
+//           background-color: $middleGrey;
+
+//           .filterSelf {
+//             .dropdown-item {
+//               font-weight: 400;
+//             }
+//           }
+
+//           .filterControl {
+//             background-color: $darkGrey;
+//           }
+//         }
+
+//         &.filterChildren {
+//           display: grid;
+//           grid-template-columns: repeat(3, 33%);
+//           overflow-y: scroll;
+//           overflow-x: hidden;
+//           background-color: $middleGrey;
+//           max-height: 30vh;
+//           @include scrollbar;
+//         }
+//       }
+//     }
+
+//     &.active,
+//     &:active,
+//     &.show {
+//       .dropdown-toggle {
+//         // background-color: $darkGrey;
+//         // border-color: $darkGrey;
+//         color: $white;
+//         border: 3px solid $white;
+//         border-bottom: none;
+//         z-index: 2;
+//         border-top-left-radius: 5px;
+//         border-top-right-radius: 5px;
+//         margin-left: 0.16rem;
+
+//         &:after {
+//           content: "";
+//           transform: rotate(180deg);
+//           opacity: 1;
+//           // filter: invert(1);
+//         }
+//       }
+//     }
+
+//     &.miniEdition {
+//       .dropdown-menu {
+//         .filterWrapper {
+//           grid-template-columns: repeat(3, auto);
+//         }
+//       }
+//     }
+
+//     &.setting {
+//       .dropdown-menu {
+//         .settingFilterWrapper {
+//           padding: 25px 15px 20px;
+
+//           form {
+//             display: grid;
+//             grid-template-columns: repeat(2, auto);
+//             gap: 25px;
+
+//             .toogleSwitch {
+//               @include flexbox;
+//               @include align-items(center);
+
+//               label {
+//                 margin: 0 10px 0 0;
+//               }
+
+//               .switchText {
+//                 font-size: 14px;
+//                 margin-left: 5px;
+//                 font-weight: 400;
+//                 line-height: 1.29;
+//                 letter-spacing: -0.35px;
+//                 color: $white;
+//                 white-space: nowrap;
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+
+//     &.noChild {
+//       &.show {
+//         .dropdown-toggle {
+//           background-color: transparent;
+//           border: 0;
+//           color: $middleGrey;
+
+//           &:after {
+//             content: none;
+//           }
+//         }
+//       }
+//     }
+
+//     &.durationTempo {
+//       .dropdown-menu {
+//         @include flexbox;
+
+//         h3 {
+//           font-size: 16px;
+//           font-weight: 500;
+//           line-height: normal;
+//           letter-spacing: -0.4px;
+//           color: $green-light;
+//           margin: 0 0 10px 15px;
+//           grid-column: span 2;
+//         }
+
+//         .durationBlock {
+//           display: block;
+//           padding: 30px;
+//           columns: initial;
+
+//           h3 {
+//             margin-left: 0;
+//           }
+
+//           .rangeSliderWrapper {
+//             padding-top: 15px;
+//             margin-bottom: 25px;
+//           }
+
+//           .filterSelf {
+//             width: 50%;
+//           }
+//         }
+
+//         .filterSibling {
+//           display: grid;
+//           grid-template-columns: repeat(2, auto);
+
+//           h3 {
+//             grid-column: span 2;
+//           }
+//         }
+//       }
+//     }
+//   }
+
+//   &.brandWall {
+//     padding: 0px;
+//     margin-bottom: 10px;
+//   }
+// }
+
+/******************* Filter bar - Exact Match to Original *****************/
+
+// Variables - adjust to match your project
+// $darkGrey: #1a1a1a;
+// $middleGrey: #6b6b6b;
+// $white: #ffffff;
+// $green-light: #c1d72e;
+
+/******************* Main Filter Bar Container *****************/
+.filterBar.brandWall.music-filters-area {
   position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #f5f7f8;
+  border: 2px solid #252324;
   border-radius: 30px;
-  // border-bottom-left-radius: 0;
-  // border-bottom-right-radius: 0;
-  // border-bottom: none;
+  padding: 0;
+  margin-bottom: 10px;
 
-  .toggle-icon {
-    margin: 0 10px;
-  }
-
-  .dropdown {
-    .dropdown-toggle {
-      background-color: transparent;
-      border-color: transparent;
-      color: $middleGrey;
-      padding: 13px 15px 11px;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.19;
-      letter-spacing: -0.4px;
-      border-radius: 0;
-
-      &:focus,
-      &:active:focus {
-        box-shadow: none;
-      }
-
-      &:after {
-        content: "";
-        background: url(../images/dropdownDown.svg) no-repeat center;
-        background-size: 10px;
-        width: 10px;
-        height: 10px;
-        border: 0;
-        border: 0;
-        vertical-align: middle;
-        opacity: 0.4;
-        transform: rotate(0deg);
-        @include transition(all 0.1s ease-in-out);
-      }
-    }
-
-    .dropdown-menu {
-      // background-color: $darkGrey;
-      // border-radius: 10px;
-      // top: -5px !important;
-      // border: 3px solid $white;
-      // padding: 0;
-      // overflow: hidden;
-      // transform: translate(0px, 53px) !important;
-
-      .filterWrapper {
-        columns: 5;
-        padding: 25px 15px 20px;
-        overflow: hidden;
-        // ::-webkit-scrollbar-track {
-        //   -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
-        //   border-radius: 10px;
-        //   background-color: transparent;
-        // }
-
-        // ::-webkit-scrollbar {
-        //   width: 6px;
-        //   background-color: #3f4348;
-        // }
-
-        // ::-webkit-scrollbar-thumb {
-        //   border-radius: 10px;
-        //   -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
-        //   background-color: #555;
-        // }
-
-        .filterSelf {
-          @include flexbox;
-          @include align-items(center);
-
-          a {
-            color: #000;
-
-            &:hover {
-              color: #313438;
-            }
-          }
-
-          .dropdown-item {
-            font-size: 14px;
-            font-weight: 500;
-            text-transform: capitalize;
-            color: $white;
-            line-height: 1;
-            letter-spacing: -0.35px;
-            color: $white;
-            padding: 10px 15px;
-            white-space: nowrap;
-            @include transition(all 0.2s ease-in-out);
-
-            span {
-              font-size: 11px;
-              font-weight: 500;
-              line-height: 1;
-              letter-spacing: -0.28px;
-            }
-          }
-
-          .filterControl {
-            min-width: 27px;
-            width: 27px;
-            height: 34px;
-            @include flexbox;
-            @include justify-content(center);
-            @include align-items(center);
-            background-color: $middleGrey;
-            opacity: 0;
-            visibility: hidden;
-            cursor: pointer;
-            @include transition(all 0.2s ease-in-out);
-          }
-
-          .discardFilter {
-            margin-left: 1px;
-          }
-
-          &.activeFilter {
-            .dropdown-item {
-              background-color: $green-light;
-              color: $darkGrey;
-              pointer-events: none;
-            }
-          }
-
-          &:hover,
-          &.activeFilter {
-            .dropdown-item {
-              background-color: $green-light;
-              color: $darkGrey;
-            }
-
-            .filterControl {
-              opacity: 1;
-              visibility: visible;
-
-              &:hover {
-                opacity: 0.85;
-              }
-            }
-          }
-        }
-
-        &.filterChildren,
-        &.filterSibling {
-          background-color: $middleGrey;
-
-          .filterSelf {
-            .dropdown-item {
-              font-weight: 400;
-            }
-          }
-
-          .filterControl {
-            background-color: $darkGrey;
-          }
-        }
-
-        &.filterChildren {
-          display: grid;
-          grid-template-columns: repeat(3, 33%);
-          overflow-y: scroll;
-          overflow-x: hidden;
-          background-color: $middleGrey;
-          max-height: 30vh;
-          @include scrollbar;
-        }
-      }
-    }
-
-    &.active,
-    &:active,
-    &.show {
-      .dropdown-toggle {
-        // background-color: $darkGrey;
-        // border-color: $darkGrey;
-        color: $white;
-        border: 3px solid $white;
-        border-bottom: none;
-        z-index: 2;
-        border-top-left-radius: 5px;
-        border-top-right-radius: 5px;
-        margin-left: 0.16rem;
-
-        &:after {
-          content: "";
-          transform: rotate(180deg);
-          opacity: 1;
-          // filter: invert(1);
-        }
-      }
-    }
-
-    &.miniEdition {
-      .dropdown-menu {
-        .filterWrapper {
-          grid-template-columns: repeat(3, auto);
-        }
-      }
-    }
-
-    &.setting {
-      .dropdown-menu {
-        .settingFilterWrapper {
-          padding: 25px 15px 20px;
-
-          form {
-            display: grid;
-            grid-template-columns: repeat(2, auto);
-            gap: 25px;
-
-            .toogleSwitch {
-              @include flexbox;
-              @include align-items(center);
-
-              label {
-                margin: 0 10px 0 0;
-              }
-
-              .switchText {
-                font-size: 14px;
-                margin-left: 5px;
-                font-weight: 400;
-                line-height: 1.29;
-                letter-spacing: -0.35px;
-                color: $white;
-                white-space: nowrap;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    &.noChild {
-      &.show {
-        .dropdown-toggle {
-          background-color: transparent;
-          border: 0;
-          color: $middleGrey;
-
-          &:after {
-            content: none;
-          }
-        }
-      }
-    }
-
-    &.durationTempo {
-      .dropdown-menu {
-        @include flexbox;
-
-        h3 {
-          font-size: 16px;
-          font-weight: 500;
-          line-height: normal;
-          letter-spacing: -0.4px;
-          color: $green-light;
-          margin: 0 0 10px 15px;
-          grid-column: span 2;
-        }
-
-        .durationBlock {
-          display: block;
-          padding: 30px;
-          columns: initial;
-
-          h3 {
-            margin-left: 0;
-          }
-
-          .rangeSliderWrapper {
-            padding-top: 15px;
-            margin-bottom: 25px;
-          }
-
-          .filterSelf {
-            width: 50%;
-          }
-        }
-
-        .filterSibling {
-          display: grid;
-          grid-template-columns: repeat(2, auto);
-
-          h3 {
-            grid-column: span 2;
-          }
-        }
-      }
-    }
-  }
-
-  &.brandWall {
-    padding: 0px;
-    margin-bottom: 10px;
+  // When a filter is active, adjust border for seamless connection
+  &.filter-open {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: none;
   }
 }
 
+/******************* Toggle Icon *****************/
+.filterBar .toggle-icon {
+  margin: 0 10px;
+  opacity: 0.6;
+}
+
+/******************* Filter Buttons - Ant Design Override *****************/
+.filterBar {
+  .ant-btn.filter-btn,
+  button.filter-btn {
+    // Reset all Ant Design styles
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    // Match original styling
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    background-color: transparent;
+    border: 3px solid transparent;
+
+    padding: 13px 15px 11px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.19;
+    letter-spacing: -0.4px;
+    text-transform: capitalize;
+    white-space: nowrap;
+
+    transition: all 0.2s ease-in-out;
+
+    // Chevron icon
+    svg {
+      font-size: 16px;
+      opacity: 0.5;
+      transition: transform 0.1s ease-in-out;
+    }
+
+    // Hover state
+    &:hover {
+      color: $white;
+      background-color: #252324;
+
+      svg {
+        opacity: 0.8;
+      }
+    }
+
+    // Active/Open state - white border connecting to dropdown
+    &.filter-active-btn {
+      color: $white;
+      border: 3px solid $white;
+      border-bottom: 3px solid $darkGrey; // Same as background to hide bottom border
+
+      position: relative;
+      z-index: 2;
+      margin-bottom: -2px; // Pull down to overlap with dropdown border
+
+      svg {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+/******************* No Vocals Toggle *****************/
+.filterBar .to-be-vocal-or-not {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  color: $middleGrey;
+  font-size: 14px;
+  font-weight: 400;
+
+  .ant-switch {
+    background-color: rgba($middleGrey, 0.4);
+
+    &.ant-switch-checked {
+      background-color: $green-light;
+    }
+  }
+}
+
+/******************* Filter Dropdown Content *****************/
+.filterBar .filter-items {
+  width: 100%;
+  flex-basis: 100%;
+  // background-color: $darkGrey;
+  // border: 3px solid $white;
+  border-top: none;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  position: relative;
+  z-index: 1;
+
+  // Loading state
+  &.text-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+  }
+}
+
+/******************* Filter Wrapper - Options Grid *****************/
+.filterWrapper {
+  columns: 5;
+  column-gap: 0;
+  padding: 25px 15px 20px;
+  overflow: hidden;
+
+  .filterSelf {
+    display: flex;
+    align-items: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 0;
+
+    .dropdown-item,
+    .filter-item,
+    a {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: capitalize;
+      color: $white;
+      line-height: 1;
+      letter-spacing: -0.35px;
+      padding: 10px 15px;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease-in-out;
+
+      span {
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.28px;
+        opacity: 0.6;
+        margin-left: 4px;
+      }
+    }
+
+    // Hover state
+    &:hover {
+      .dropdown-item,
+      .filter-item,
+      a {
+        background-color: $green-light;
+        color: $darkGrey;
+
+        span {
+          opacity: 1;
+        }
+      }
+
+      .filterControl {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+    // Active/Selected filter
+    &.activeFilter {
+      .dropdown-item,
+      .filter-item,
+      a {
+        background-color: $green-light;
+        color: $darkGrey;
+        pointer-events: none;
+      }
+
+      .filterControl {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+    // Filter control buttons
+    .filterControl {
+      min-width: 27px;
+      width: 27px;
+      height: 34px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: $middleGrey;
+      opacity: 0;
+      visibility: hidden;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+
+      &:hover {
+        opacity: 0.85;
+      }
+    }
+
+    .discardFilter {
+      margin-left: 1px;
+    }
+  }
+
+  // Children/Nested filters
+  &.filterChildren,
+  &.filterSibling {
+    background-color: $middleGrey;
+
+    .filterSelf {
+      .dropdown-item,
+      .filter-item,
+      a {
+        font-weight: 400;
+      }
+    }
+
+    .filterControl {
+      background-color: $darkGrey;
+    }
+  }
+
+  &.filterChildren {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    columns: initial;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 30vh;
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: #3f4348;
+      border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #555;
+      border-radius: 10px;
+    }
+  }
+}
+
+/******************* Duration/Tempo Section *****************/
+.durationTempo,
+.filter-items .durationTempo {
+  display: flex;
+}
+
+.durationBlock {
+  display: block;
+  padding: 30px;
+  columns: initial;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.4px;
+    color: $green-light;
+    margin: 0 0 10px 0;
+  }
+
+  .rangeSliderWrapper {
+    padding-top: 15px;
+    margin-bottom: 25px;
+  }
+
+  .filterSelf {
+    width: 50%;
+    display: inline-flex;
+  }
+}
+
+.filterSibling {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 25px 15px 20px;
+  background-color: $middleGrey;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.4px;
+    color: $green-light;
+    margin: 0 0 10px 15px;
+    grid-column: span 2;
+  }
+}
+
+/******************* Settings Section *****************/
+.settingFilterWrapper {
+  padding: 25px 15px 20px;
+
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 25px;
+
+    .toogleSwitch {
+      display: flex;
+      align-items: center;
+
+      label {
+        margin: 0 10px 0 0;
+      }
+
+      .switchText {
+        font-size: 14px;
+        margin-left: 5px;
+        font-weight: 400;
+        line-height: 1.29;
+        letter-spacing: -0.35px;
+        color: $white;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+/******************* Mini Edition *****************/
+.miniEdition .filterWrapper {
+  grid-template-columns: repeat(3, auto);
+  columns: initial;
+}
+
+// end
 .music-filters-area {
   .dropdown .dropdown-toggle:after {
     filter: grayscale(100%) brightness(0) invert(1) sepia(1) hue-rotate(180deg)
@@ -9972,15 +10336,6 @@ input[type="number"]::-webkit-outer-spin-button {
   background-color: black; // Dark header background
 }
 
-.fixed-container {
-  width: 100%;
-  max-width: 1200px;
-  padding-right: 15px;
-  padding-left: 15px;
-  margin-right: auto;
-  margin-left: auto;
-}
-
 // Custom Nav
 .custom-nav {
   display: flex;
@@ -10291,31 +10646,6 @@ input[type="number"]::-webkit-outer-spin-button {
   .navbar-brand {
     z-index: 1030;
     position: relative;
-  }
-}
-
-// Responsive Container Adjustments
-@media (min-width: 576px) {
-  .fixed-container {
-    max-width: 540px;
-  }
-}
-
-@media (min-width: 768px) {
-  .fixed-container {
-    max-width: 720px;
-  }
-}
-
-@media (min-width: 992px) {
-  .fixed-container {
-    max-width: 960px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .fixed-container {
-    max-width: 1140px;
   }
 }
 
@@ -10974,6 +11304,8 @@ ul.pagination {
 //   }
 // }
 
+/************* MUSIC and SFX SEARCH ************/
+
 .auto-suggest-drop-down {
   position: relative;
   margin-bottom: 20px;
@@ -10990,9 +11322,14 @@ ul.pagination {
     min-width: 0;
     width: 100%;
 
+    // @media (min-width: 993px) {
+    //   flex: 0 0 75%;
+    //   max-width: 75%;
+    // }
+
     @media (min-width: 993px) {
-      flex: 0 0 75%;
-      max-width: 75%;
+      flex: 1;
+      max-width: calc(100% - 149px); // 149px is button width
     }
   }
 
@@ -11002,9 +11339,10 @@ ul.pagination {
     flex-shrink: 0;
 
     @media (min-width: 993px) {
-      flex: 0 0 25%;
-      max-width: 25%;
-      justify-content: flex-end;
+      flex: 0 0 auto; // Let it size to content
+      // flex: 0 0 25%;
+      // max-width: 25%;
+      // justify-content: flex-end;
     }
 
     @media (max-width: 992px) {

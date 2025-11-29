@@ -40,7 +40,9 @@ const Registration: NextPage = () => {
             work!
           </p>
           <p>
-            <strong>PLEASE NOTE:</strong> We do NOT accept covers, tracks with samples, or AI generated music. Your submissions must be 100% original and fully owned by you.
+            <strong>PLEASE NOTE:</strong> We do NOT accept covers, tracks with
+            samples, or AI generated music. Your submissions must be 100%
+            original and fully owned by you.
           </p>
           <Row gutter={16}>
             <Col sm={12} xs={24}>

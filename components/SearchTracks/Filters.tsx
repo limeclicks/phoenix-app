@@ -99,7 +99,7 @@ const Filters = () => {
             alt="toggle"
           />
         </span>
-        {filters.map((filter) => {
+        {/* {filters.map((filter) => {
           return (
             <Button
               onClick={(e) => handleActive(filter)}
@@ -112,19 +112,52 @@ const Filters = () => {
               {active === filter ? <HiChevronUp /> : <HiChevronDown />}{" "}
             </Button>
           );
-        })}
+        })} */}
+
+        <div className="filter-buttons-wrapper">
+          {filters.map((filter) => {
+            return (
+              <Button
+                type="text"
+                onClick={() => handleActive(filter)}
+                className={`filter-btn ${filter.replace(/\//g, "-")}-btn-txt ${
+                  active === filter ? "filter-active-btn" : ""
+                }`}
+                key={filter}
+              >
+                {filter === "duration/bpm/Tempo"
+                  ? "Duration/BPM/Tempo"
+                  : filter}
+                {active === filter ? <HiChevronUp /> : <HiChevronDown />}
+              </Button>
+            );
+          })}
+        </div>
         {!isSFX && (
           <span className="to-be-vocal-or-not">
             <ToggleFilter label="No Vocals" filter="instrumental" />
           </span>
         )}
-        {mappings.length === 0 ? (
+        {/* {mappings.length === 0 ? (
           <div className="filter-items text-center">
             <InfinitySpin width="200" color="#C1D72E" />
           </div>
         ) : (
           options()
-        )}
+        )} */}
+
+        {/* 
+          IMPORTANT: Only render dropdown content when a filter is active!
+          This is the key fix - wrap everything in {active && (...)}
+        */}
+        {active &&
+          (mappings.length === 0 ? (
+            <div className="filter-items text-center">
+              <InfinitySpin width="200" color="#C1D72E" />
+            </div>
+          ) : (
+            <div className="filter-items">{options()}</div>
+          ))}
       </div>
       <CurrentSearch />
     </>
