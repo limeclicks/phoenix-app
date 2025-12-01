@@ -44,7 +44,10 @@ const Registration: NextPage = () => {
             samples, or AI generated music. Your submissions must be 100%
             original and fully owned by you.
           </p>
-          <Row gutter={16}>
+          <Row
+            gutter={16}
+            // style={{ background: "red", display: "flex", flexDirection: "row" }}
+          >
             <Col sm={12} xs={24}>
               <ConditionallyRender
                 condition={!showPostRegisterView}

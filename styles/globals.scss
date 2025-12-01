@@ -7186,6 +7186,26 @@ input[type="number"]::-webkit-outer-spin-button {
   padding-block: 50px;
   color: $headerColor;
 
+  // Fix for registration page grid
+  // changes in ant row and col
+  .ant-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    flex-direction: row !important;
+  }
+
+  .ant-col-sm-12 {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+
+  .ant-col-xs-24 {
+    @media (max-width: 576px) {
+      flex: 0 0 100% !important;
+      max-width: 100% !important;
+    }
+  }
+
   .musical-journey {
     background-image: url(../images/journey.jpg);
     background-size: cover;
@@ -7235,6 +7255,15 @@ input[type="number"]::-webkit-outer-spin-button {
     font-weight: 500;
     line-height: 1.23;
     letter-spacing: -0.65px;
+    margin-bottom: 12px;
+  }
+
+  // Add h5 styling for section headings (Privacy Policy, Terms, etc.)
+  h5 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-top: 28px;
     margin-bottom: 12px;
   }
 
@@ -7648,6 +7677,14 @@ input[type="number"]::-webkit-outer-spin-button {
 // }
 
 .pricingwrapperGlobal {
+  h5 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+
   .plan-options {
     border-radius: 20px;
     border: 1px solid rgb(232, 232, 232);
