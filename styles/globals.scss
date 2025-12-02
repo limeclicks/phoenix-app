@@ -595,6 +595,7 @@ input:-webkit-autofill:active {
   padding: 8px 25px;
   font-size: 16px;
   color: $headerColor;
+  width: 100%;
   @include transition(all 0.25s ease-in-out);
 
   &::placeholder {
@@ -1130,6 +1131,7 @@ footer {
         height: 55px;
         color: #ccc1b7;
         padding-left: 12px;
+        // background-color: red;
       }
 
       .circularBtn {
@@ -1786,7 +1788,6 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  // background-color: red;
 }
 
 .customRadioLabel {
@@ -1826,7 +1827,6 @@ footer {
   // Checkmark - dark colored
   &::after {
     content: "";
-    // background-color: red;
     position: absolute;
     top: 4px;
     left: 8px;
@@ -1878,7 +1878,6 @@ $breakpoint-xl: 1200px;
   > [class*="col-"] {
     position: relative;
     width: 100%;
-    // background-color: red;
     // padding-right: 15px;
     // padding-left: 15px;
   }
@@ -1990,7 +1989,6 @@ footer {
     flex: 0 0 100%;
     max-width: 100%;
     margin-bottom: 30px;
-    // background-color: red;
 
     @media (min-width: 576px) {
       flex: 0 0 50%;
@@ -2575,6 +2573,7 @@ footer {
 
     &:hover {
       background-color: $green-light;
+      color: #1a1c1d !important;
     }
 
     &:focus {
@@ -5622,7 +5621,6 @@ hr {
   background-position: center;
   padding: 170px 0 140px 0;
   position: relative;
-  // background-color: red;
 
   .pricingPlans {
     @include flexbox;
@@ -5924,6 +5922,7 @@ hr {
     flex-wrap: wrap;
     margin-right: -15px;
     margin-left: -15px;
+    // background-color: yellow;
 
     > [class*="col-"] {
       // padding-right: 15px;
@@ -7158,7 +7157,7 @@ input[type="number"]::-webkit-outer-spin-button {
     border-radius: 10px;
     box-shadow: none;
     background-color: $white;
-    border: 2px solid;
+    // border: 2px solid !important;
     height: 50px;
     border-radius: 25px;
 
@@ -7178,6 +7177,69 @@ input[type="number"]::-webkit-outer-spin-button {
     border-bottom-right-radius: 30px;
     border-top-left-radius: 0px;
     border-bottom-left-radius: 0px;
+  }
+}
+
+// --------------------------------------------
+// VARIABLES (matching Bootstrap defaults)
+// --------------------------------------------
+$playlist-gutter-x: 1.5rem;
+$playlist-gutter-y: 0;
+
+// --------------------------------------------
+// PLAYLIST ROW
+// --------------------------------------------
+.playlist-row {
+  --playlist-gutter-x: #{$playlist-gutter-x};
+  --playlist-gutter-y: #{$playlist-gutter-y};
+
+  vertical-align: middle;
+
+  margin-top: 20px !important;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(-1 * var(--playlist-gutter-y));
+  margin-right: calc(-0.5 * var(--playlist-gutter-x));
+  margin-left: calc(-0.5 * var(--playlist-gutter-x));
+
+  // All direct children columns get padding
+  > * {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-right: calc(var(--playlist-gutter-x) * 0.5);
+    padding-left: calc(var(--playlist-gutter-x) * 0.5);
+    margin-top: var(--playlist-gutter-y);
+  }
+}
+
+// Row with vertical gap
+.playlist-row-gap {
+  --playlist-gutter-y: 1rem;
+}
+
+.playlist-col-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+// --------------------------------------------
+// SM BREAKPOINT (≥576px)
+// --------------------------------------------
+@media (min-width: 576px) {
+  .playlist-col-sm-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+// --------------------------------------------
+// MD BREAKPOINT (≥768px)
+// --------------------------------------------
+@media (min-width: 768px) {
+  .playlist-col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
   }
 }
 
@@ -10546,6 +10608,7 @@ input[type="number"]::-webkit-outer-spin-button {
   display: block;
   padding: 0.75rem 1rem;
   color: rgba(255, 255, 255, 0.85);
+
   background: none;
   border: none;
   cursor: pointer;
@@ -11083,6 +11146,24 @@ ul.pagination {
   }
 }
 
+// Bootstrap badge classes (since Bootstrap isn't loaded)
+.badge {
+  display: inline-block;
+  padding: var(--bs-badge-padding-y, 0.35em) var(--bs-badge-padding-x, 0.65em);
+  font-size: var(--bs-badge-font-size, 0.75em);
+  font-weight: var(--bs-badge-font-weight, 700);
+  line-height: 1;
+  color: var(--bs-badge-color, #fff);
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: var(--bs-badge-border-radius, 0.375rem);
+}
+
+.badge-pill {
+  border-radius: 50rem; // Fully rounded pill shape
+}
+
 .heading-badge-pill {
   display: inline-block;
   margin-right: 5px;
@@ -11105,6 +11186,7 @@ ul.pagination {
 
     img {
       cursor: pointer;
+      vertical-align: middle;
     }
   }
 }
@@ -11128,6 +11210,27 @@ ul.pagination {
     background: $dropdown-bg;
     color: $white;
     padding: 0.4rem 0.8rem;
+  }
+
+  .heading-badge-pill {
+    display: inline-block;
+    margin: 0;
+    cursor: pointer;
+
+    .badge.badge-pill.clear-all-pill {
+      display: inline-block;
+      background-color: #555555;
+      color: #fff;
+      padding: 0.35em 0.65em;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      border-radius: 0.375rem;
+
+      &:hover {
+        background-color: #666666;
+      }
+    }
   }
 }
 
@@ -11873,9 +11976,11 @@ ul.pagination {
 
 .ant-input {
   border-color: $headerColor;
-  border-radius: 20px;
-  height: 40px;
+  border-radius: 24px;
+  border-width: 2px;
+  height: 50px;
   padding-left: 15px;
+  // background-color: yellow;
 }
 
 .ant-input-affix-wrapper {
@@ -12049,7 +12154,9 @@ ul.pagination {
     font-weight: 600;
     width: 100%;
     margin-inline: auto;
-    margin-bottom: 20px;
+    // margin-bottom: 20px !important;
+    // background-color: yellow !important;
+    font-size: 36px;
   }
 
   .filterBar {
@@ -12141,7 +12248,7 @@ ul.pagination {
   font-family: "apertura" !important;
   font-weight: 500;
   font-style: normal !important;
-  font-size: 14px;
+  font-size: 16px;
   color: $headerColor;
   height: 43px;
   border-radius: 40px;

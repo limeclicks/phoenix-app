@@ -159,14 +159,26 @@ const Playlists = () => {
                 </Row>
               </div>
             ) : (
-              <h1 style={{ margin: "0px" }}>Curated Playlists</h1>
+              <h1 style={{ margin: "0px", paddingTop: "40px" }}>
+                Curated Playlists
+              </h1>
             )}
 
             {router.query.subtype !== "my" && (
               <div>
-                <div className="row" style={{ alignItems: "center" }}>
-                  <div className="col-sm-12 col-md-6">
-                    <div className="filterBar mt-4">
+                <div
+                  // className="row"
+                  className="playlist-row"
+                  style={{
+                    alignItems: "center",
+                  }}
+                >
+                  {/* playlist-col-sm-12 playlist-col-md-6 */}
+                  <div className="playlist-col-sm-12 playlist-col-md-6">
+                    <div
+                      className="filterBar mt-4"
+                      // style={{ marginTop: "12px" }}
+                    >
                       <br />
                       <Image src={ToggleIcon} width={35} alt="toggle" />
                       <Link
@@ -189,8 +201,8 @@ const Playlists = () => {
                               <Link href={`/playlist/music/${playlist._id}`}>
                                 {playlist.title}
                               </Link>
-                            )
-                          }))
+                            ),
+                          })),
                         }}
                       >
                         <a onClick={(e) => e.preventDefault()}>
@@ -211,8 +223,8 @@ const Playlists = () => {
                               <Link href={`/playlist/music/${playlist._id}`}>
                                 {playlist.title}
                               </Link>
-                            )
-                          }))
+                            ),
+                          })),
                         }}
                       >
                         <a onClick={(e) => e.preventDefault()}>
@@ -233,8 +245,8 @@ const Playlists = () => {
                               <Link href={`/playlist/music/${playlist._id}`}>
                                 {playlist.title}
                               </Link>
-                            )
-                          }))
+                            ),
+                          })),
                         }}
                       >
                         <a onClick={(e) => e.preventDefault()}>
@@ -244,11 +256,8 @@ const Playlists = () => {
                     </div>
                   </div>
 
-                  <div className="col-sm-12 col-md-6">
-                    <div
-                      className="mt-4"
-                      //  style={{ width: "42%", marginLeft: 20 }}
-                    >
+                  <div className="playlist-col-sm-12 playlist-col-md-6">
+                    <div className="mt-4" style={{ marginTop: "6px" }}>
                       <Search
                         searchQuery={searchQuery}
                         setSearchQuery={setSearchQuery}
