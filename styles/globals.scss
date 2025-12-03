@@ -134,6 +134,7 @@ ol {
 .maas-container {
   max-width: 1280px;
   width: 100%;
+  // background-color: yellow;
 }
 
 .bold-text-3 {
@@ -220,6 +221,7 @@ ol {
   border-radius: 20px;
   text-align: center;
   max-height: 534px;
+  width: 315px;
 }
 
 .maas-banner-section {
@@ -237,6 +239,60 @@ ol {
     text-transform: capitalize;
     width: 100% !important;
     padding: 0 25rem;
+  }
+}
+
+/********** MASS removing bootstrap dependency classes *******/
+
+// MaaS Ease Section - Specific styles
+.maas-ease-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+// .maas-ease-content {
+//   flex: 1;
+//   max-width: 600px;
+// }
+
+.maas-ease-image {
+  flex-shrink: 0;
+  padding: 0 40px;
+}
+
+// Responsive - stack on smaller screens
+@media (max-width: 992px) {
+  .maas-ease-layout {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .maas-ease-image {
+    padding: 0;
+    margin-top: 30px;
+  }
+}
+
+/********** MASS card design  *******/
+
+// MaaS Items Section - Grid layout
+.maas-items-grid {
+  display: flex;
+}
+
+// Responsive - wrap on smaller screens
+@media (max-width: 1200px) {
+  .maas-items-grid {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .maas-items-grid {
+    flex-direction: column;
+    align-items: center;
   }
 }
 
@@ -301,6 +357,40 @@ ol {
   }
 }
 
+// SPEAKER SECTION RESPONSIVENESS removing row and col
+.artists-maas-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.artists-maas-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.artists-maas-col {
+  flex: 0 0 50%;
+  max-width: 50%;
+
+  @media (max-width: 991px) {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+.speaker-col {
+  .speaker-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+
 .mass-tiles-section {
   position: relative;
 
@@ -311,6 +401,7 @@ ol {
 
     img {
       width: 100%;
+      vertical-align: middle !important;
     }
   }
 
@@ -327,6 +418,7 @@ ol {
   .speaker-soundtrack {
     height: 100%;
     padding: 11rem 8rem 0 5rem;
+    width: 100%;
 
     h3 {
       font-size: 52px;
@@ -363,6 +455,35 @@ ol {
       background-color: $green-light;
     }
   }
+}
+
+.maas-cards-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap; // This is needed for responsive to work!
+  width: 100%;
+  gap: 0;
+
+  // Responsive: change to column on smaller screens
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.maas-card-col {
+  flex: 1 1 calc(33.333% - 30px);
+  padding: 15px;
+
+  // Responsive: full width on smaller screens
+  @media (max-width: 768px) {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+// Make sure MaasCard takes full height/width of its container
+.maas-card {
+  width: 100%;
+  height: 100%;
 }
 
 .mass-feature-section {
@@ -7953,7 +8074,7 @@ $playlist-gutter-y: 0;
         align-items: baseline;
         border-bottom: 2px solid #cccccc;
         margin-bottom: 10px;
-        background-color: yellow;
+        // background-color: yellow;
 
         & h5 {
           font-weight: 600 !important;

@@ -22,7 +22,7 @@ import { RootState } from "../store";
 import Link from "next/link";
 import curveGrey from "../images/top-curve-brown.png";
 import curveUp from "../images/solution-curveUp.png";
-import curveDown from "../images/solution-curveDown.png"
+import curveDown from "../images/solution-curveDown.png";
 
 const MaaS: NextPage = () => {
   const maasItems = [
@@ -30,26 +30,26 @@ const MaaS: NextPage = () => {
       icon: chatIcon,
       header: "Unparalleled Flexibility",
       content:
-        "Deliver the perfect music experience with MaaS. Our robust APIs, advanced AI, and white-label solutions adapt to meet your needs and bring your vision to life."
+        "Deliver the perfect music experience with MaaS. Our robust APIs, advanced AI, and white-label solutions adapt to meet your needs and bring your vision to life.",
     },
     {
       icon: thunderIcon,
       header: "Hassle-Free Licensing",
       content:
-        "Cut clearance cycles by 12-24 months with our globally-cleared commercial music catalog of 85,000+ tracks from 3000+ hand-picked artists. Available immediately and for any use."
+        "Cut clearance cycles by 12-24 months with our globally-cleared commercial music catalog of 85,000+ tracks from 3000+ hand-picked artists. Available immediately and for any use.",
     },
     {
       icon: rightArrow,
       header: "Unleash The Power Of AI",
       content:
-        "Enable enhanced searches, auto curate personalized playlists or stem and edit tracks effortlessly with the MaaS Toolkit — an advanced suite of AI tools to transform musical interactions."
+        "Enable enhanced searches, auto curate personalized playlists or stem and edit tracks effortlessly with the MaaS Toolkit — an advanced suite of AI tools to transform musical interactions.",
     },
     {
       icon: smileIcon,
       header: "Scale As You Grow",
       content:
-        "With affordable startup rates and flexible pricing, we scale with your needs, accompanying your success story at every stage."
-    }
+        "With affordable startup rates and flexible pricing, we scale with your needs, accompanying your success story at every stage.",
+    },
   ];
 
   const maasCards = [
@@ -57,120 +57,120 @@ const MaaS: NextPage = () => {
       image: maasApi,
       header: "MaaS API",
       content:
-        "Integrate music into your offerings with MaaS API. Our music and Sound Effects can be licensed for any use within your tools, apps, games and virtual worlds. Stream it, sync it or sell it to your users."
+        "Integrate music into your offerings with MaaS API. Our music and Sound Effects can be licensed for any use within your tools, apps, games and virtual worlds. Stream it, sync it or sell it to your users.",
     },
     {
       image: maasStorefront,
       header: "MaaS Storefront",
       content:
-        "MaaS Storefront is a white-label solution which offers a fully hosted, completely customizable, partner-branded version of our sister site, audiosocket.com."
+        "MaaS Storefront is a white-label solution which offers a fully hosted, completely customizable, partner-branded version of our sister site, audiosocket.com.",
     },
     {
       image: maasToolkit,
       header: "MaaS Toolkit",
       content:
-        "MaaS Toolkit offers our catalog of music with access to all of the AI bells and whistles including intuitive search, dynamic playlisting, AI-driven stemming, and precision editing & remixing features."
-    }
+        "MaaS Toolkit offers our catalog of music with access to all of the AI bells and whistles including intuitive search, dynamic playlisting, AI-driven stemming, and precision editing & remixing features.",
+    },
   ];
 
   const column1 = [
     {
       title: "What is MaaS (Music-as-a-Service)™?",
       content:
-        "MaaS (Music as a Service)™ is a music search and licensing technology that lets our media partners provide music licensing solutions to their end users. Your users can search, stream, and sync tens of thousands of pre-cleared tracks from our quality roster of bands and award-winning composers. MaaS™ is fundamentally designed for a seamless integration into a variety of platforms including gaming, mobile, video editing and AR/VR sites. With MaaS™ you can deliver over 80,000 unique tracks, for use in any media."
+        "MaaS (Music as a Service)™ is a music search and licensing technology that lets our media partners provide music licensing solutions to their end users. Your users can search, stream, and sync tens of thousands of pre-cleared tracks from our quality roster of bands and award-winning composers. MaaS™ is fundamentally designed for a seamless integration into a variety of platforms including gaming, mobile, video editing and AR/VR sites. With MaaS™ you can deliver over 80,000 unique tracks, for use in any media.",
     },
     {
       title: "What is MaaS Storefront?",
       content:
-        "MaaS™ Storefront offers digital media partners a hosted, individually-branded, and customizable version of our sister site audiosocket.com. Storefront is hosted by Audiosocket and eliminates the need for integration on the partner’s end. Just provide your brand guidelines, and our team will 'skin' a Storefront to match your brand identity. For filmmakers and content creators, the MaaS™ Storefront provides a plug-and-play web presence. Storefront delivers affordable, copyright-compliant music for immediate discovery and licensing for any partner site or platform. Have questions about MaaS™ Storefront? Please get in touch."
+        "MaaS™ Storefront offers digital media partners a hosted, individually-branded, and customizable version of our sister site audiosocket.com. Storefront is hosted by Audiosocket and eliminates the need for integration on the partner’s end. Just provide your brand guidelines, and our team will 'skin' a Storefront to match your brand identity. For filmmakers and content creators, the MaaS™ Storefront provides a plug-and-play web presence. Storefront delivers affordable, copyright-compliant music for immediate discovery and licensing for any partner site or platform. Have questions about MaaS™ Storefront? Please get in touch.",
     },
     {
       title: "What is Audiosocket's family of brands?",
       content:
-        "Audiosocket's family of brands include SyncHits, ASX and Audiosocket. Each brand uniquely serves a different clientele depending on the type of licensing needs. Audiosocket offers creators and small businesses an easy way to secure web licenses for content published online. ASX serves large businesses, networks, trailer houses, media studios and other customers in need of music licenses for Film, TV, Broadcast and additional extended media rights. ASX also has an exclusive catalog of premium film and tv music with a dedicated sales staff offering white glove services. SyncHits services enterprise clients and developers through direct integrations and partnerships. With SyncHits, platform providers can offer their end-users over 100,000 songs and sound effects directly from their app, game or website."
+        "Audiosocket's family of brands include SyncHits, ASX and Audiosocket. Each brand uniquely serves a different clientele depending on the type of licensing needs. Audiosocket offers creators and small businesses an easy way to secure web licenses for content published online. ASX serves large businesses, networks, trailer houses, media studios and other customers in need of music licenses for Film, TV, Broadcast and additional extended media rights. ASX also has an exclusive catalog of premium film and tv music with a dedicated sales staff offering white glove services. SyncHits services enterprise clients and developers through direct integrations and partnerships. With SyncHits, platform providers can offer their end-users over 100,000 songs and sound effects directly from their app, game or website.",
     },
     {
       title: "What genres of music does MaaS offer?",
       content:
-        "MaaS offers over 250 genres of music such as: pop, rock, electronic, hip-hop, orchestral, ambient, jazz, world, and classical. Find the right music for your apps, games, and more, with trending tracks and a broad selection. Create immersive experiences across styles and genres."
+        "MaaS offers over 250 genres of music such as: pop, rock, electronic, hip-hop, orchestral, ambient, jazz, world, and classical. Find the right music for your apps, games, and more, with trending tracks and a broad selection. Create immersive experiences across styles and genres.",
     },
     {
       title: "Are there APIs available to simplify the integration process?",
       content:
-        "Yes, via our API developers can seamlessly integrate music playback, metadata retrieval, search, and more into their apps or platforms."
+        "Yes, via our API developers can seamlessly integrate music playback, metadata retrieval, search, and more into their apps or platforms.",
     },
     {
       title:
         "Is the music in the MaaS catalog royalty-free, or will I need to pay additional fees for usage?",
       content:
-        "Not all the music in the MaaS catalog is royalty-free. Additional fees may apply for usage. Licensing agreements and fees vary. Please review terms to understand usage rights or contact support@audiosocket.com"
+        "Not all the music in the MaaS catalog is royalty-free. Additional fees may apply for usage. Licensing agreements and fees vary. Please review terms to understand usage rights or contact support@audiosocket.com",
     },
     {
       title:
         "Can I customize the music playback, such as volume, looping, or transitioning between tracks?",
       content:
-        "Yes, you can customize music playback and all features within your product. Control volume, looping, and track transitions. Enhance audio balance, create continuous loops, and switch seamlessly between tracks. Tailor music to apps, games, metaverses, and more for immersive user experiences."
+        "Yes, you can customize music playback and all features within your product. Control volume, looping, and track transitions. Enhance audio balance, create continuous loops, and switch seamlessly between tracks. Tailor music to apps, games, metaverses, and more for immersive user experiences.",
     },
     {
       title:
         "What is the level of customer support provided by MaaS, and are there any resources or documentation available for developers?",
       content:
-        "MaaS provides customer support, resources, and documentation for developers. The level of support depends on the terms of your agreement. Explore the developer docs or reach out for assistance if you have any questions."
+        "MaaS provides customer support, resources, and documentation for developers. The level of support depends on the terms of your agreement. Explore the developer docs or reach out for assistance if you have any questions.",
     },
     {
       title:
         "Can I use MaaS to integrate music into both offline and online experiences within my project?",
       content:
-        "MaaS offers versatile music integrations across platforms, devices, and environments and you may use MaaS in both online and offline experiences per the terms of your agreement. Please get in touch with us to discuss these Terms and secure the needed rights to support your products."
-    }
+        "MaaS offers versatile music integrations across platforms, devices, and environments and you may use MaaS in both online and offline experiences per the terms of your agreement. Please get in touch with us to discuss these Terms and secure the needed rights to support your products.",
+    },
   ];
 
   const column2 = [
     {
       title: "What is MaaS API?",
       content:
-        "MaaS™ API enables any digital media company to deliver music to their end-users via a direct integration. Our API enables our partners to build a custom music solution, to suit any use-case, directly into their site or platform. You control all the design, features, search functionality, file formats and delivery. Have questions about MaaS™ API? Please get in touch."
+        "MaaS™ API enables any digital media company to deliver music to their end-users via a direct integration. Our API enables our partners to build a custom music solution, to suit any use-case, directly into their site or platform. You control all the design, features, search functionality, file formats and delivery. Have questions about MaaS™ API? Please get in touch.",
     },
     {
       title: "I'm a developer, can I use MaaS™?",
       content:
-        "MaaS API was created with developers in mind. We're always excited to explore new opportunities for our artists. Get in touch with us to share an overview of your idea and request an API key. We'll review your idea and grant your team access after we execute a mutual NDA."
+        "MaaS API was created with developers in mind. We're always excited to explore new opportunities for our artists. Get in touch with us to share an overview of your idea and request an API key. We'll review your idea and grant your team access after we execute a mutual NDA.",
     },
     {
       title: "How extensive is MaaS's music catalog?",
       content:
-        "MaaS offers access to 100,000+ songs & sound effects across genres for developers. Find energetic tracks, ambient melodies, and sound effects to enhance user interactions. Elevate your projects with diverse music options for immersive app, game, social platform experiences, and more."
+        "MaaS offers access to 100,000+ songs & sound effects across genres for developers. Find energetic tracks, ambient melodies, and sound effects to enhance user interactions. Elevate your projects with diverse music options for immersive app, game, social platform experiences, and more.",
     },
     {
       title:
         "Can I preview the tracks before integrating them into my project?",
       content:
-        "MaaS offers access to 100,000+ songs & sound effects across genres for developers. Find energetic tracks, ambient melodies, and sound effects to enhance user interactions. Elevate your projects with diverse music options for immersive app, game, social platform experiences, and more."
+        "MaaS offers access to 100,000+ songs & sound effects across genres for developers. Find energetic tracks, ambient melodies, and sound effects to enhance user interactions. Elevate your projects with diverse music options for immersive app, game, social platform experiences, and more.",
     },
     {
       title:
         "Are there any limitations or restrictions on how the music can be used within my project?",
       content:
-        "MaaS can enable any type of use, but the terms of each plan vary. Users must adhere to their agreement's terms, including usage rights and restrictions on platforms, duration, and distribution. Reviewing and understanding the terms of your agreement ensures compliance and aligns your music integration with the negotiated rights."
+        "MaaS can enable any type of use, but the terms of each plan vary. Users must adhere to their agreement's terms, including usage rights and restrictions on platforms, duration, and distribution. Reviewing and understanding the terms of your agreement ensures compliance and aligns your music integration with the negotiated rights.",
     },
     {
       title:
         "How does MaaS handle in-app music purchases or sublicensing for user-generated content?",
       content:
-        "MaaS enables in-app music purchases and sublicensing for user-generated content. Developers can monetize projects by offering sync rights, streaming and premium content purchases. Users can incorporate music in their creations, complying with copyrights. Implementation varies based on agreements."
+        "MaaS enables in-app music purchases and sublicensing for user-generated content. Developers can monetize projects by offering sync rights, streaming and premium content purchases. Users can incorporate music in their creations, complying with copyrights. Implementation varies based on agreements.",
     },
     {
       title:
         "Can I use the music from MaaS for promotional materials, such as trailers or social media posts?",
       content:
-        "Yes, you can use music from MaaS for promos, trailers, or social media posts based on your agreement's terms. Be sure to discuss these rights when you reach out or check your licensing agreement for specifics if you're an existing customer. Complying with terms ensures legal and ethical use of our artist's work."
+        "Yes, you can use music from MaaS for promos, trailers, or social media posts based on your agreement's terms. Be sure to discuss these rights when you reach out or check your licensing agreement for specifics if you're an existing customer. Complying with terms ensures legal and ethical use of our artist's work.",
     },
     {
       title:
         "How does MaaS ensure the security and privacy of the music and user data within my project?",
       content:
-        "MaaS prioritizes security and privacy of music and user data. We use industry-standard practices, encryption, access controls, and secure storage. And we comply with all data protection laws. Please review terms for specific measures."
-    }
+        "MaaS prioritizes security and privacy of music and user data. We use industry-standard practices, encryption, access controls, and secure storage. And we comply with all data protection laws. Please review terms for specific measures.",
+    },
   ];
 
   const { done } = useSelector((state: RootState) => state.notification);
@@ -198,9 +198,7 @@ const MaaS: NextPage = () => {
       <section id="home" className="maasSection maas-banner-section">
         <div className="heroContent">
           <div className="maas-container">
-            <h1>
-              High-Quality Music For Creators & Developers.
-            </h1>
+            <h1>High-Quality Music For Creators & Developers.</h1>
             <button
               onClick={() => scrollToAbout("about")}
               className="maas-button"
@@ -210,15 +208,14 @@ const MaaS: NextPage = () => {
           </div>
         </div>
       </section>
-      <section
-        id="about"
-        className="maasSection mass-ease-section"
-      >
+
+      <section id="about" className="maasSection mass-ease-section">
         <div className="heroContent">
           <div className="maas-container">
-            <div className="d-flex justify-content-between align-content-center">
-              <div>
+            <div className="maas-ease-layout">
+              <div className="">
                 <h1
+                  // className=""
                   style={{
                     fontSize: 40,
                   }}
@@ -235,7 +232,11 @@ const MaaS: NextPage = () => {
                   project.
                 </p>
               </div>
-              <div className="about-of-picture" style={{ padding: "0px 40px" }}>
+              <div
+                // className="maas-ease-image" showing image on mobile view
+                className="about-of-picture" // hiding image on mobile view
+                style={{ padding: "0px 40px" }}
+              >
                 <Image
                   src={aboutImage}
                   alt="picture of about"
@@ -247,18 +248,14 @@ const MaaS: NextPage = () => {
           </div>
         </div>
       </section>
-      <section
-        id="menuItemsMaas"
-        className="maasSection mass-items-section"
-      >
+
+      <section id="menuItemsMaas" className="maasSection mass-items-section">
         <div className="curveUp">
           <Image src={curveGrey} alt="curve-brown" />
         </div>
         <div className="heroContent">
-          <div
-            className="maas-container"
-          >
-            <div className="d-flex">
+          <div className="maas-container">
+            <div className="maas-items-grid">
               {maasItems.map((item) => {
                 return (
                   <MaasItem
@@ -273,6 +270,7 @@ const MaaS: NextPage = () => {
           </div>
         </div>
       </section>
+
       <section
         id="artistsMaas"
         className="maasSection mass-tiles-section"
@@ -281,63 +279,56 @@ const MaaS: NextPage = () => {
         <div className="curveUp">
           <Image src={curveUp} alt="curve-brown" />
         </div>
-        <div className="">
-          <Row>
-            <Col xl={12} lg={24} sm={24}>
+        <div className="artists-maas-container">
+          <div className="artists-maas-row">
+            <div className="artists-maas-col ">
               <div className="speaker-image">
-                <Image
-                  src={speaker}
-                  alt="left speaker"
-                />
+                <Image src={speaker} alt="left speaker" />
               </div>
-            </Col>
-            <Col xl={12} lg={24} sm={24}>
+            </div>
+            <div className="artists-maas-col speaker-col ">
               <div className="speaker-soundtrack">
-                <h3>
-                  Your Perfect Soundtrack Awaits
-                </h3>
+                <h3>Your Perfect Soundtrack Awaits</h3>
                 <span className="blueBar"></span>
                 <p>
-                  With MaaS you’ll have access to one of the deepest and most
-                  diverse catalogs of authentic, original music. Our artists’
+                  With MaaS you'll have access to one of the deepest and most
+                  diverse catalogs of authentic, original music. Our artists'
                   music is trending on TikTok and being used by the biggest
-                  brands, influencers, and networks in the world. Stand out
-                  with incredible artistry.
+                  brands, influencers, and networks in the world. Stand out with
+                  incredible artistry.
                 </p>
-                  
+
                 <div className="get-started-btn">
                   <Link href="/pricing?type=MaaS" className="">
                     Get Started
                   </Link>
                 </div>
               </div>
-            </Col>
-          </Row>
+            </div>
+          </div>
         </div>
       </section>
-      <section
-        className="maasSection mass-feature-section"
-        id="toolSetMaas"
-      >
+
+      <section className="maasSection mass-feature-section" id="toolSetMaas">
         <div className="heroContent" style={{ padding: 0 }}>
           <div
             className="maas-container"
             style={{ maxWidth: 1280, padding: "112px 0px" }}
           >
             <h1>Maas Integrations</h1>
-            <Row>
+            <div className="maas-cards-row">
               {maasCards.map((card) => {
                 return (
-                  <Col md={8} sm={24} style={{ padding: 15 }} key={card.header}>
+                  <div className="maas-card-col" key={card.header}>
                     <MaasCard
                       header={card.header}
                       content={card.content}
                       image={card.image}
                     />
-                  </Col>
+                  </div>
                 );
               })}
-            </Row>
+            </div>
           </div>
         </div>
         <div className="curveDown">
@@ -359,16 +350,12 @@ const MaaS: NextPage = () => {
                 maxHeight: 560,
                 background: "#fff",
                 borderRadius: 25,
-                boxSizing: "border-box"
+                boxSizing: "border-box",
               }}
             >
               <Col md={10} sm={24}>
                 <div className="text-center pt-5">
-                  <Image
-                    src={canva}
-                    alt="canva"
-                    width={300}
-                  />
+                  <Image src={canva} alt="canva" width={300} />
                 </div>
               </Col>
               <Col
@@ -380,7 +367,7 @@ const MaaS: NextPage = () => {
                   flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "flex-start",
-                  gap: "32px"
+                  gap: "32px",
                 }}
               >
                 <h2
@@ -391,7 +378,7 @@ const MaaS: NextPage = () => {
                     fontWeight: "bold",
                     textAlign: "left",
                     textTransform: "capitalize",
-                    letterSpacing: "0.5px"
+                    letterSpacing: "0.5px",
                   }}
                 >
                   Partnering With Audiosocket Has Been An Absolute Delight.
@@ -403,7 +390,7 @@ const MaaS: NextPage = () => {
                       fontSize: 16,
                       lineHeight: 1.5,
                       letterSpacing: "normal",
-                      marginBottom: "7%"
+                      marginBottom: "7%",
                     }}
                   >
                     The music provided by Audiosocket is undeniably some of the
@@ -421,7 +408,7 @@ const MaaS: NextPage = () => {
                       lineHeight: 1.5,
                       color: "#101828",
                       margin: 0,
-                      fontSize: 18
+                      fontSize: 18,
                     }}
                   >
                     Jared Ben
@@ -443,10 +430,7 @@ const MaaS: NextPage = () => {
           </div>
         </div>
       </section>
-      <section
-        id="pickYourMaas"
-        className="maasSection pick-maas-section"
-      >
+      <section id="pickYourMaas" className="maasSection pick-maas-section">
         <div className="heroContent" style={{ padding: 0 }}>
           <div
             className="maas-container"
@@ -458,7 +442,7 @@ const MaaS: NextPage = () => {
                 flexDirection: "column",
                 justifyContent: "center",
                 alignItems: "center",
-                width: "100%"
+                width: "100%",
               }}
             >
               <h2
@@ -470,7 +454,7 @@ const MaaS: NextPage = () => {
                   letterSpacing: -0.5,
                   color: "#fff",
                   marginBottom: 30,
-                  width: "90%"
+                  width: "90%",
                 }}
               >
                 Pick Your MaaS Plan Today And Start Building
@@ -483,7 +467,7 @@ const MaaS: NextPage = () => {
                   width: "100%",
                   color: "#fff",
                   textAlign: "center",
-                  fontSize: 18
+                  fontSize: 18,
                 }}
               >
                 Step into the future of music licensing and revolutionize your
@@ -497,7 +481,7 @@ const MaaS: NextPage = () => {
                   width: "100%",
                   color: "#fff",
                   textAlign: "center",
-                  fontSize: 18
+                  fontSize: 18,
                 }}
               >
                 our MaaS solutions. Explore how our cutting-edge platform can
@@ -511,7 +495,7 @@ const MaaS: NextPage = () => {
                   color: "#fff",
                   textAlign: "center",
                   fontSize: 18,
-                  marginBottom: 30
+                  marginBottom: 30,
                 }}
               >
                 musicality into your apps, games, worlds, and creator platforms.
@@ -524,7 +508,10 @@ const MaaS: NextPage = () => {
         </div>
       </section>
       <section className="faq-section-main">
-        <div className="faq-inner" style={{ padding: "120px", margin: "0 150px", background: "#282B2E" }}>
+        <div
+          className="faq-inner"
+          style={{ padding: "120px", margin: "0 150px", background: "#282B2E" }}
+        >
           <h1
             style={{
               textAlign: "center",
@@ -534,13 +521,12 @@ const MaaS: NextPage = () => {
               lineHeight: "1.3",
               fontWeight: "400",
               letterSpacing: "0vw",
-              textTransform: "capitalize"
+              textTransform: "capitalize",
             }}
           >
             Frequently Asked Questions
           </h1>
-          <div
-            className="accordion-area">
+          <div className="accordion-area">
             <div style={{ flex: 1 }}>
               {column1.map((item, index) => (
                 <AccordianItem
@@ -562,10 +548,7 @@ const MaaS: NextPage = () => {
           </div>
         </div>
       </section>
-      <section
-        className="maasSection contactus-maas"
-        id="contactUsMaas"
-      >
+      <section className="maasSection contactus-maas" id="contactUsMaas">
         <div className="heroContent" style={{ padding: 0 }}>
           <div
             className="maas-container"
@@ -579,7 +562,7 @@ const MaaS: NextPage = () => {
                     lineHeight: 1.3,
                     letterSpacing: "0.01rem",
                     color: "hsla(0, 0.00%, 100.00%, 1.00)",
-                    marginBottom: 15
+                    marginBottom: 15,
                   }}
                 >
                   How Can MaaS Amp Up Your Project?
@@ -589,7 +572,7 @@ const MaaS: NextPage = () => {
                     color: "hsla(0, 0.00%, 100.00%, 1.00)",
                     fontSize: 18,
                     lineHeight: 1.5,
-                    letterSpacing: "normal"
+                    letterSpacing: "normal",
                   }}
                 >
                   Tell us about your project and we&#39;ll tailor a solution
@@ -604,7 +587,8 @@ const MaaS: NextPage = () => {
                     type="success"
                   />
                 ) : (
-                  <MaasForm />
+                  // <MaasForm />
+                  <></>
                 )}
               </Col>
             </Row>
