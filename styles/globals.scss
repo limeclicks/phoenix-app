@@ -357,6 +357,100 @@ ol {
   }
 }
 
+// CANVA TESTIMONIAL SECTION RESPONSIVENESS removing row and col
+
+.canva-testimonial-section {
+  max-height: 784px;
+  background: #000;
+  padding-top: 60px;
+  // background-color: red;
+}
+
+.canva-testimonial-card {
+  display: flex;
+  flex-direction: row;
+  max-height: 560px;
+  background: #fff;
+  border-radius: 25px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    max-height: none;
+  }
+}
+
+.canva-image-col {
+  flex: 0 0 42%; // roughly equivalent to md={10} out of 24
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 0px 0px; // replaces pt-5 and text-center
+
+  img {
+    max-width: 300px;
+    height: auto;
+  }
+
+  @media (max-width: 768px) {
+    flex: 0 0 auto;
+    padding: 2rem;
+  }
+}
+
+.canva-content-col {
+  flex: 0 0 58%; // roughly equivalent to md={13} out of 24
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 64px;
+  gap: 32px;
+
+  h2 {
+    font-size: 36px;
+    line-height: 1.3;
+    color: #101828;
+    font-weight: bold;
+    text-align: left;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    flex: 0 0 auto;
+    padding: 32px;
+
+    h2 {
+      font-size: 28px;
+    }
+  }
+}
+
+.testimonial-text {
+  p {
+    color: #101828;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: normal;
+    // margin-bottom: 24px;
+  }
+
+  .author-name {
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+
+  .author-company {
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 0;
+  }
+}
+
 // SPEAKER SECTION RESPONSIVENESS removing row and col
 .artists-maas-container {
   width: 100%;
@@ -6115,6 +6209,122 @@ hr {
         &:hover {
           opacity: 0.9;
         }
+      }
+    }
+  }
+}
+
+/******************* Testimonial without bootstrap ******************/
+
+/******************* Testimonial (Ant Design Carousel) ******************/
+
+.testimonial {
+  background-color: $green-light;
+  padding-block: 60px;
+
+  .testimonialContainer {
+    max-width: 838px;
+    margin: 0 auto;
+    padding: 0 60px;
+    position: relative;
+
+    // Ant Design carousel overrides - scoped to this section only
+    .slick-slider {
+      .slick-list {
+        .slick-track {
+          .slick-slide {
+            > div {
+              display: flex;
+              justify-content: center;
+            }
+          }
+        }
+      }
+    }
+
+    // Fix carousel indicators to match original line/bar style
+    .slick-dots {
+      bottom: -13px;
+      margin-bottom: 0;
+
+      li {
+        width: 30px;
+        height: 3px;
+        margin: 0 5px;
+
+        button {
+          width: 30px;
+          height: 3px;
+          border-radius: 0;
+          background-color: $middleGrey;
+          padding: 0;
+
+          &::before {
+            display: none;
+          }
+        }
+
+        &.slick-active button {
+          background-color: $headerColor;
+          width: 30px;
+        }
+      }
+    }
+
+    // Slide content styling
+    .testimonialSlide {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .authorImg {
+      text-align: center;
+      width: 90px;
+      height: 90px;
+      border-radius: 90px;
+      margin: 0 auto;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .testimonialCaption {
+      padding-block: 30px 35px;
+
+      .testimonialQuote {
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.56;
+        letter-spacing: normal;
+        text-align: center;
+        color: $headerColor;
+        margin-bottom: 37px;
+      }
+    }
+
+    .authorStatus {
+      .authorName,
+      .authorRole {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: normal;
+        text-align: center;
+        color: $headerColor;
+        margin: 0;
+      }
+
+      .authorName {
+        font-weight: 700;
+        margin-bottom: 7px;
+        text-transform: capitalize;
       }
     }
   }

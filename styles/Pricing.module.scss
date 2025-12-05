@@ -101,6 +101,11 @@
       background-color: $green-light;
       text-align: center;
       line-height: 57px;
+
+      svg {
+        vertical-align: middle;
+      }
+
       &.personalPlanIcon {
         background-color: $textClr;
       }

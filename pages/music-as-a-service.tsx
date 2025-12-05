@@ -345,45 +345,18 @@ const MaaS: NextPage = () => {
             className="maas-container"
             style={{ maxWidth: 1280, padding: "112px 0px" }}
           >
-            <Row
-              style={{
-                maxHeight: 560,
-                background: "#fff",
-                borderRadius: 25,
-                boxSizing: "border-box",
-              }}
-            >
-              <Col md={10} sm={24}>
-                <div className="text-center pt-5">
-                  <Image src={canva} alt="canva" width={300} />
-                </div>
-              </Col>
-              <Col
-                md={13}
-                sm={24}
-                style={{
-                  display: "flex",
-                  padding: "64px",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "flex-start",
-                  gap: "32px",
-                }}
-              >
-                <h2
-                  style={{
-                    fontSize: 36,
-                    lineHeight: 1.3,
-                    color: "#101828",
-                    fontWeight: "bold",
-                    textAlign: "left",
-                    textTransform: "capitalize",
-                    letterSpacing: "0.5px",
-                  }}
-                >
+            <div className="canva-testimonial-card">
+              {/* Left Column - Image */}
+              <div className="canva-image-col">
+                <Image src={canva} alt="canva" width={300} />
+              </div>
+
+              {/* Right Column - Content */}
+              <div className="canva-content-col">
+                <h2>
                   Partnering With Audiosocket Has Been An Absolute Delight.
                 </h2>
-                <div>
+                <div className="">
                   <p
                     style={{
                       color: "#101828",
@@ -425,8 +398,8 @@ const MaaS: NextPage = () => {
                     Canva
                   </p>
                 </div>
-              </Col>
-            </Row>
+              </div>
+            </div>
           </div>
         </div>
       </section>

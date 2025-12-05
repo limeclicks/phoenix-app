@@ -541,68 +541,177 @@ const Pricing: NextPage = () => {
           )) && <Sponsers />}
 
         {option == "Personal" ? (
+          // <section className="testimonial">
+          //   <div className="testimonialContainer">
+          //     <Carousel autoplay autoplaySpeed={3000}>
+          //       <div>
+          //         <div className="authorImg">
+          //           <Image src={Rob} alt="Picture" className="" />
+          //         </div>
+          //         <p>
+          //           &quot;My preference is for moody ambient music and I find it
+          //           in spades on Audiosocket. Their similarity search also
+          //           solves a big issue in my workflow when I use temp tracks to
+          //           match a creative vision but then am unable to license those
+          //           specific temps. It&apos;s been a great help for me to
+          //           quickly find similar songs when these cases arise.&quot;
+          //         </p>
+          //         <div className="authorStatus">
+          //           <p className="authorName">Rob Ellis</p>
+          //           <p>
+          //             <span>Cinematographer and YouTube Creator</span>
+          //           </p>
+          //         </div>
+          //       </div>
+
+          //       <div>
+          //         <div className="authorImg">
+          //           <Image src={JJ} alt="Picture" className="" />
+          //         </div>
+          //         <p>
+          //           &quot;Audiosocket is the leader in music licensing with a
+          //           huge library of amazing assets that make it incredibly easy
+          //           to find high-quality music for all of your projects and with
+          //           their find similar feature, it&apos;s faster than ever
+          //           before to find music for your project. Highly
+          //           recommend!!&quot;
+          //         </p>
+          //         <div className="authorStatus">
+          //           <p className="authorName">JJ Englert</p>
+          //           <p>
+          //             <span>Jump Studios</span>
+          //           </p>
+          //         </div>
+          //       </div>
+
+          //       <div>
+          //         <div className="authorImg">
+          //           <Image src={Scott} alt="Picture" className="" />
+          //         </div>
+          //         <p>
+          //           &quot;Just wanted to let you know that the interface and
+          //           licensing platform are just awesome. Couldn&apos;t be more
+          //           intuitive and easy to use, and the stuff I&apos;m finding is
+          //           perfect for my needs. So this is just a note to say thanks
+          //           for building and maintaining a platform that works great for
+          //           people like me. I&apos;m also grateful to y&apos;all for
+          //           suggesting very cool tracks. I&apos;m sure I&apos;ll be
+          //           using more of them soon.&quot;
+          //         </p>
+          //         <div className="authorStatus">
+          //           <p className="authorName">Scott Aiges</p>
+          //           <p>
+          //             <span>Bird Photographer and Videographer</span>
+          //           </p>
+          //         </div>
+          //       </div>
+          //     </Carousel>
+          //   </div>
+          // </section>
+
           <section className="testimonial">
             <div className="testimonialContainer">
               <Carousel autoplay autoplaySpeed={3000}>
-                <div>
+                <div className="testimonialSlide">
                   <div className="authorImg">
-                    <Image src={Rob} alt="Picture" className="" />
+                    <Image src={Joel} alt="Picture" />
                   </div>
-                  <p>
-                    &quot;My preference is for moody ambient music and I find it
-                    in spades on Audiosocket. Their similarity search also
-                    solves a big issue in my workflow when I use temp tracks to
-                    match a creative vision but then am unable to license those
-                    specific temps. It&apos;s been a great help for me to
-                    quickly find similar songs when these cases arise.&quot;
-                  </p>
-                  <div className="authorStatus">
-                    <p className="authorName">Rob Ellis</p>
-                    <p>
-                      <span>Cinematographer and YouTube Creator</span>
+                  <div className="testimonialCaption">
+                    <p className="testimonialQuote">
+                      &quot;I have been playing around with your new Similarity
+                      Search and am excited to put it to work for us. We have
+                      licensed individual songs from you in the past and have
+                      consistently been impressed with the music content we are
+                      able to find on your site. So far, I am impressed with the
+                      collection of music your AI supplies. I have a hard time
+                      believing I could find some of these tracks by using
+                      keywords only to try and match the sound I&apos;m looking
+                      for.&quot;
                     </p>
+                    <div className="authorStatus">
+                      <p className="authorName">
+                        Joel Land - Threefold Video Production Agency
+                      </p>
+                      <p className="authorRole">Project Manager</p>
+                    </div>
                   </div>
                 </div>
 
-                <div>
+                <div className="testimonialSlide">
                   <div className="authorImg">
-                    <Image src={JJ} alt="Picture" className="" />
+                    <Image src={Peter} alt="Picture" />
                   </div>
-                  <p>
-                    &quot;Audiosocket is the leader in music licensing with a
-                    huge library of amazing assets that make it incredibly easy
-                    to find high-quality music for all of your projects and with
-                    their find similar feature, it&apos;s faster than ever
-                    before to find music for your project. Highly
-                    recommend!!&quot;
-                  </p>
-                  <div className="authorStatus">
-                    <p className="authorName">JJ Englert</p>
-                    <p>
-                      <span>Jump Studios</span>
+                  <div className="testimonialCaption">
+                    <p className="testimonialQuote">
+                      &quot;I&apos;ve spent some time on Audiosocket&apos;s
+                      website and am extremely impressed by the quality music
+                      that you provide. Having used several competitors, I
+                      definitely think that your offering is far superior.&quot;
                     </p>
+                    <div className="authorStatus">
+                      <p className="authorName">Peter Larson</p>
+                      <p className="authorRole">Ready Fire Digital</p>
+                    </div>
                   </div>
                 </div>
 
-                <div>
+                <div className="testimonialSlide">
                   <div className="authorImg">
-                    <Image src={Scott} alt="Picture" className="" />
+                    <Image src={Kent} alt="Picture" />
                   </div>
-                  <p>
-                    &quot;Just wanted to let you know that the interface and
-                    licensing platform are just awesome. Couldn&apos;t be more
-                    intuitive and easy to use, and the stuff I&apos;m finding is
-                    perfect for my needs. So this is just a note to say thanks
-                    for building and maintaining a platform that works great for
-                    people like me. I&apos;m also grateful to y&apos;all for
-                    suggesting very cool tracks. I&apos;m sure I&apos;ll be
-                    using more of them soon.&quot;
-                  </p>
-                  <div className="authorStatus">
-                    <p className="authorName">Scott Aiges</p>
-                    <p>
-                      <span>Bird Photographer and Videographer</span>
+                  <div className="testimonialCaption">
+                    <p className="testimonialQuote">
+                      &quot;Audiosocket has always been our secret weapon for
+                      the biggest variety of music genres. Audiosocket has
+                      styles of music we have never found anywhere else your new
+                      search feature using YouTube as a reference is really
+                      working! This is a big time saver, which you know I&apos;m
+                      obsessed with.&quot;
                     </p>
+                    <div className="authorStatus">
+                      <p className="authorName">Kent Rayhill - Ohana Films</p>
+                      <p className="authorRole">Wedding Videographer</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="testimonialSlide">
+                  <div className="authorImg">
+                    <Image src={Brenda} alt="Picture" />
+                  </div>
+                  <div className="testimonialCaption">
+                    <p className="testimonialQuote">
+                      &quot;WOW you folks have AMAZING music and the search
+                      function is really wonderful.&quot;
+                    </p>
+                    <div className="authorStatus">
+                      <p className="authorName">
+                        Brenda Hipsher - Calbrite / MAC Group
+                      </p>
+                      <p className="authorRole">
+                        VP Sales &amp; Marketing / Brand Manager
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="testimonialSlide">
+                  <div className="authorImg">
+                    <Image src={Zach} alt="Picture" />
+                  </div>
+                  <div className="testimonialCaption">
+                    <p className="testimonialQuote">
+                      &quot;I thought similarity search seemed a little
+                      gimmicky, but it has seriously proved to be a time-saving
+                      asset for me on multiple edits so far. It&apos;s kind of
+                      crazy how it works&quot;
+                    </p>
+                    <div className="authorStatus">
+                      <p className="authorName">
+                        Zach Wentz. Threefold Video Production Agency.
+                      </p>
+                      <p className="authorRole">Senior Editor</p>
+                    </div>
                   </div>
                 </div>
               </Carousel>
