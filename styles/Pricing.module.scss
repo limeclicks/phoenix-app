@@ -558,7 +558,7 @@
 
   /*********** Pricing *************/
   :global(.pricing) {
-    background-color: $grey;
+    // background-color: $grey;
     background-image: none;
     h2 {
       color: $headerColor;
@@ -570,67 +570,173 @@
     }
   }
 
-  /*************** FAQ Section **************/
+  // Ant Design Collapse overrides - outside nesting for global scope
+  /******************* FAQ Section (Ant Design Collapse) ******************/
+
   .faqSection {
-    background-color: $grey;
-    padding-block: 0px 70px;
+    padding: 60px 0;
+    background-color: $white;
+
     h3 {
-      font-size: 26px;
-      font-weight: 500;
-      line-height: 1.23;
-      letter-spacing: -0.65px;
+      font-size: 36px;
+      font-weight: 700;
       text-align: center;
+      color: $headerColor;
+      margin-bottom: 40px;
     }
-    :global(.accordion) {
-      margin-top: 32px;
-      :global(.card) {
-        padding: 20px 0 20px;
-        background-color: transparent;
-        border: 0;
-        border-bottom: 1px solid $headerColor;
+
+    .pricingContainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    // Use :global() to target Ant Design classes within CSS Module
+    :global {
+      .ant-collapse {
+        background: transparent;
+        border: none !important;
         border-radius: 0;
-        :global(.card-header) {
-          @include flexbox;
-          @include justify-content(space-between);
-          @include align-items(center);
-          background-color: transparent;
-          font-size: 24px;
-          line-height: 1;
-          letter-spacing: -0.6px;
-          text-align: left;
-          border: 0;
-          padding: 0;
-          cursor: default;
-          padding-right: 20px;
-          &:after {
-            content: "";
-            background: url(../images/chevronDown.svg) no-repeat right center;
-            background-size: 16px;
-            @include transition(all 0.2s ease-in-out);
-            display: inline-block;
-            width: 16px;
-            min-width: 16px;
-            height: 16px;
-          }
-          &:global(.rotateArrow) {
-            &:after {
-              transform: rotate(180deg);
-            }
-          }
+      }
+
+      .ant-collapse-item {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid $headerColor;
+        border-radius: 0 !important;
+
+        &:last-child {
+          border-radius: 0 !important;
         }
-        :global(.card-body) {
-          background-color: transparent;
-          font-size: 16px;
-          line-height: 1.5;
-          letter-spacing: -0.4px;
-          text-align: left;
-          padding: 0;
-          margin-top: 10px;
-          line-height: normal;
-        }
+      }
+
+      .ant-collapse-header {
+        background: transparent;
+        padding: 20px 0;
+        padding-right: 40px;
+        border: none;
+        border-radius: 0 !important;
+        align-items: center;
+      }
+
+      .ant-collapse-header-text {
+        font-size: 24px;
+        font-weight: 400;
+        color: $headerColor;
+        line-height: 1;
+        letter-spacing: -0.6px;
+      }
+
+      .ant-collapse-expand-icon {
+        position: absolute;
+        right: 0;
+        padding: 0;
+        margin: 0;
+      }
+
+      .ant-collapse-arrow,
+      .ant-collapse-expand-icon .anticon {
+        font-size: 16px;
+        color: $headerColor;
+      }
+
+      .ant-collapse-content {
+        background: transparent;
+        border: none;
+        border-top: none;
+      }
+
+      .ant-collapse-content-box {
+        padding: 0 0 20px 0;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.6;
+        color: $headerColor;
+        // background: red;
+        text-align: left;
+      }
+
+      .ant-collapse-content-box p {
+        margin: 0 0 10px 0;
+        color: $headerColor;
+      }
+
+      .ant-collapse-content-box a {
+        color: $headerColor;
+        text-decoration: underline;
+      }
+
+      .ant-collapse-item-active {
+        background: transparent;
+      }
+
+      .ant-collapse-item-active > .ant-collapse-header {
+        background: transparent;
       }
     }
   }
+
+  /*************** FAQ Section **************/
+  // .faqSection {
+  //   background-color: $grey;
+  //   padding-block: 0px 70px;
+  //   h3 {
+  //     font-size: 26px;
+  //     font-weight: 500;
+  //     line-height: 1.23;
+  //     letter-spacing: -0.65px;
+  //     text-align: center;
+  //   }
+  //   :global(.accordion) {
+  //     margin-top: 32px;
+  //     :global(.card) {
+  //       padding: 20px 0 20px;
+  //       background-color: transparent;
+  //       border: 0;
+  //       border-bottom: 1px solid $headerColor;
+  //       border-radius: 0;
+  //       :global(.card-header) {
+  //         @include flexbox;
+  //         @include justify-content(space-between);
+  //         @include align-items(center);
+  //         background-color: transparent;
+  //         font-size: 24px;
+  //         line-height: 1;
+  //         letter-spacing: -0.6px;
+  //         text-align: left;
+  //         border: 0;
+  //         padding: 0;
+  //         cursor: default;
+  //         padding-right: 20px;
+  //         &:after {
+  //           content: "";
+  //           background: url(../images/chevronDown.svg) no-repeat right center;
+  //           background-size: 16px;
+  //           @include transition(all 0.2s ease-in-out);
+  //           display: inline-block;
+  //           width: 16px;
+  //           min-width: 16px;
+  //           height: 16px;
+  //         }
+  //         &:global(.rotateArrow) {
+  //           &:after {
+  //             transform: rotate(180deg);
+  //           }
+  //         }
+  //       }
+  //       :global(.card-body) {
+  //         background-color: transparent;
+  //         font-size: 16px;
+  //         line-height: 1.5;
+  //         letter-spacing: -0.4px;
+  //         text-align: left;
+  //         padding: 0;
+  //         margin-top: 10px;
+  //         line-height: normal;
+  //       }
+  //     }
+  //   }
+  // }
 }
 
 @media #{$mid-point-tablet} {
