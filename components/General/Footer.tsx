@@ -16,14 +16,8 @@ const Footer = () => {
     <>
       <footer>
         <div className="fixed-container">
-          <div
-            // className="row"
-            className="footer-row"
-          >
-            <div
-              // className="footer-logo col-md-12 col-lg-3"
-              className="footer-col footer-col-logo footer-logo"
-            >
+          <div className="footer-row">
+            <div className="footer-col footer-col-logo footer-logo">
               {loading ? (
                 <InfinitySpin
                   // @ts-ignore
@@ -388,7 +382,7 @@ const Footer = () => {
                       <div className="roundedForm">
                         <input
                           type="text"
-                          className="circularInput invert "
+                          className="circularInput "
                           placeholder="Enter your email."
                         />
                         <Button
@@ -449,10 +443,7 @@ const Footer = () => {
                 </div>
               ) : null}
             </div>
-            <div
-              // className="copyRight col-xs-12 col-md-12 col-lg-12"
-              className="footer-col  copyRight"
-            >
+            <div className="footer-col copyRight">
               <span>
                 ©2021 Audiosocket. All Rights Reserved. Privacy Policy
               </span>

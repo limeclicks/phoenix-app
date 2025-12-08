@@ -976,7 +976,6 @@ textarea.form-control {
 
 /************** Header ***************/
 header {
-  background-color: $headerColor;
   z-index: 999 !important;
 
   .custom-nav {
@@ -1267,7 +1266,7 @@ footer {
           padding-left: 0px !important;
 
           li {
-            padding: 3px 0;
+            // padding: 1px 0;
 
             a {
               font-size: 18px;
@@ -1671,60 +1670,6 @@ footer {
     }
   }
 }
-
-/***************** TRENDING & VIRAL styling *********************/
-
-// .trendingSection {
-//   .trending-row {
-//     display: flex;
-//     flex-direction: row;
-//     flex-wrap: wrap;
-//     align-items: center;
-//     background-color: yellow;
-//   }
-
-//   .trending-col {
-//     width: 100%;
-
-//     @media (min-width: 992px) {
-//       width: 50%;
-//     }
-//   }
-
-//   .col-one {
-//     .textContent {
-//       padding-right: 30px;
-
-//       @media (max-width: 991px) {
-//         padding-right: 0;
-//         margin-bottom: 30px;
-//       }
-
-//       .btn {
-//         display: inline-block;
-//         max-width: 100%;
-//         white-space: normal;
-//         word-wrap: break-word;
-//         text-align: center;
-
-//         @media (max-width: 480px) {
-//           width: 100%;
-//           padding: 15px 20px;
-//           font-size: 16px;
-//         }
-//       }
-//     }
-//   }
-
-//   .col-two {
-//     .imgDiv {
-//       img {
-//         width: 50%;
-//         height: auto;
-//       }
-//     }
-//   }
-// }
 
 /***************** TRENDING & VIRAL styling *********************/
 
@@ -2137,7 +2082,7 @@ $breakpoint-xl: 1200px;
 /************* Footer Styles ************/
 footer {
   background-color: $headerColor; // dark background
-  padding: 60px 0 30px;
+  padding: 88px 0 35px;
 
   // Footer Grid
   .footer-row {
@@ -2311,10 +2256,17 @@ footer {
       display: flex;
       align-items: center;
       background-color: transparent;
-      border: 1px solid #979da2;
+      border: 2px solid #ccc1b7;
       border-radius: 30px;
       overflow: hidden;
       max-width: 280px;
+
+      // This triggers when input inside is focused
+      &:focus-within {
+        transition: all 0.3s ease-in-out;
+        border-color: $green-light;
+        box-shadow: 0 0 5px $green-light;
+      }
 
       .circularInput {
         flex: 1;
@@ -2335,16 +2287,33 @@ footer {
       }
 
       .circularBtn {
+        width: 36px;
+        height: 36px;
+        border-radius: 36px;
+        line-height: 36px;
+        // background-color: $green-light;
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
         background: transparent;
-        border: none;
-        padding: 12px 20px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        outline: none;
+        box-shadow: none;
+
+        svg {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+
+          path {
+            stroke: $white;
+          }
+        }
 
         &:hover {
-          background: rgba(255, 255, 255, 0.1);
+          opacity: 0.85;
+          background: transparent;
         }
       }
     }
@@ -3064,312 +3033,6 @@ hr {
     z-index: 1020 !important;
   }
 }
-
-/******************* Filter bar *****************/
-// .filterBar {
-//   position: relative;
-//   border-radius: 30px;
-//   // border-bottom-left-radius: 0;
-//   // border-bottom-right-radius: 0;
-//   // border-bottom: none;
-
-//   .toggle-icon {
-//     margin: 0 10px;
-//   }
-
-//   .dropdown {
-//     .dropdown-toggle {
-//       background-color: transparent;
-//       border-color: transparent;
-//       color: $middleGrey;
-//       padding: 13px 15px 11px;
-//       font-size: 16px;
-//       font-weight: 400;
-//       line-height: 1.19;
-//       letter-spacing: -0.4px;
-//       border-radius: 0;
-
-//       &:focus,
-//       &:active:focus {
-//         box-shadow: none;
-//       }
-
-//       &:after {
-//         content: "";
-//         background: url(../images/dropdownDown.svg) no-repeat center;
-//         background-size: 10px;
-//         width: 10px;
-//         height: 10px;
-//         border: 0;
-//         border: 0;
-//         vertical-align: middle;
-//         opacity: 0.4;
-//         transform: rotate(0deg);
-//         @include transition(all 0.1s ease-in-out);
-//       }
-//     }
-
-//     .dropdown-menu {
-//       // background-color: $darkGrey;
-//       // border-radius: 10px;
-//       // top: -5px !important;
-//       // border: 3px solid $white;
-//       // padding: 0;
-//       // overflow: hidden;
-//       // transform: translate(0px, 53px) !important;
-
-//       .filterWrapper {
-//         columns: 5;
-//         padding: 25px 15px 20px;
-//         overflow: hidden;
-//         // ::-webkit-scrollbar-track {
-//         //   -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
-//         //   border-radius: 10px;
-//         //   background-color: transparent;
-//         // }
-
-//         // ::-webkit-scrollbar {
-//         //   width: 6px;
-//         //   background-color: #3f4348;
-//         // }
-
-//         // ::-webkit-scrollbar-thumb {
-//         //   border-radius: 10px;
-//         //   -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
-//         //   background-color: #555;
-//         // }
-
-//         .filterSelf {
-//           @include flexbox;
-//           @include align-items(center);
-
-//           a {
-//             color: #000;
-
-//             &:hover {
-//               color: #313438;
-//             }
-//           }
-
-//           .dropdown-item {
-//             font-size: 14px;
-//             font-weight: 500;
-//             text-transform: capitalize;
-//             color: $white;
-//             line-height: 1;
-//             letter-spacing: -0.35px;
-//             color: $white;
-//             padding: 10px 15px;
-//             white-space: nowrap;
-//             @include transition(all 0.2s ease-in-out);
-
-//             span {
-//               font-size: 11px;
-//               font-weight: 500;
-//               line-height: 1;
-//               letter-spacing: -0.28px;
-//             }
-//           }
-
-//           .filterControl {
-//             min-width: 27px;
-//             width: 27px;
-//             height: 34px;
-//             @include flexbox;
-//             @include justify-content(center);
-//             @include align-items(center);
-//             background-color: $middleGrey;
-//             opacity: 0;
-//             visibility: hidden;
-//             cursor: pointer;
-//             @include transition(all 0.2s ease-in-out);
-//           }
-
-//           .discardFilter {
-//             margin-left: 1px;
-//           }
-
-//           &.activeFilter {
-//             .dropdown-item {
-//               background-color: $green-light;
-//               color: $darkGrey;
-//               pointer-events: none;
-//             }
-//           }
-
-//           &:hover,
-//           &.activeFilter {
-//             .dropdown-item {
-//               background-color: $green-light;
-//               color: $darkGrey;
-//             }
-
-//             .filterControl {
-//               opacity: 1;
-//               visibility: visible;
-
-//               &:hover {
-//                 opacity: 0.85;
-//               }
-//             }
-//           }
-//         }
-
-//         &.filterChildren,
-//         &.filterSibling {
-//           background-color: $middleGrey;
-
-//           .filterSelf {
-//             .dropdown-item {
-//               font-weight: 400;
-//             }
-//           }
-
-//           .filterControl {
-//             background-color: $darkGrey;
-//           }
-//         }
-
-//         &.filterChildren {
-//           display: grid;
-//           grid-template-columns: repeat(3, 33%);
-//           overflow-y: scroll;
-//           overflow-x: hidden;
-//           background-color: $middleGrey;
-//           max-height: 30vh;
-//           @include scrollbar;
-//         }
-//       }
-//     }
-
-//     &.active,
-//     &:active,
-//     &.show {
-//       .dropdown-toggle {
-//         // background-color: $darkGrey;
-//         // border-color: $darkGrey;
-//         color: $white;
-//         border: 3px solid $white;
-//         border-bottom: none;
-//         z-index: 2;
-//         border-top-left-radius: 5px;
-//         border-top-right-radius: 5px;
-//         margin-left: 0.16rem;
-
-//         &:after {
-//           content: "";
-//           transform: rotate(180deg);
-//           opacity: 1;
-//           // filter: invert(1);
-//         }
-//       }
-//     }
-
-//     &.miniEdition {
-//       .dropdown-menu {
-//         .filterWrapper {
-//           grid-template-columns: repeat(3, auto);
-//         }
-//       }
-//     }
-
-//     &.setting {
-//       .dropdown-menu {
-//         .settingFilterWrapper {
-//           padding: 25px 15px 20px;
-
-//           form {
-//             display: grid;
-//             grid-template-columns: repeat(2, auto);
-//             gap: 25px;
-
-//             .toogleSwitch {
-//               @include flexbox;
-//               @include align-items(center);
-
-//               label {
-//                 margin: 0 10px 0 0;
-//               }
-
-//               .switchText {
-//                 font-size: 14px;
-//                 margin-left: 5px;
-//                 font-weight: 400;
-//                 line-height: 1.29;
-//                 letter-spacing: -0.35px;
-//                 color: $white;
-//                 white-space: nowrap;
-//               }
-//             }
-//           }
-//         }
-//       }
-//     }
-
-//     &.noChild {
-//       &.show {
-//         .dropdown-toggle {
-//           background-color: transparent;
-//           border: 0;
-//           color: $middleGrey;
-
-//           &:after {
-//             content: none;
-//           }
-//         }
-//       }
-//     }
-
-//     &.durationTempo {
-//       .dropdown-menu {
-//         @include flexbox;
-
-//         h3 {
-//           font-size: 16px;
-//           font-weight: 500;
-//           line-height: normal;
-//           letter-spacing: -0.4px;
-//           color: $green-light;
-//           margin: 0 0 10px 15px;
-//           grid-column: span 2;
-//         }
-
-//         .durationBlock {
-//           display: block;
-//           padding: 30px;
-//           columns: initial;
-
-//           h3 {
-//             margin-left: 0;
-//           }
-
-//           .rangeSliderWrapper {
-//             padding-top: 15px;
-//             margin-bottom: 25px;
-//           }
-
-//           .filterSelf {
-//             width: 50%;
-//           }
-//         }
-
-//         .filterSibling {
-//           display: grid;
-//           grid-template-columns: repeat(2, auto);
-
-//           h3 {
-//             grid-column: span 2;
-//           }
-//         }
-//       }
-//     }
-//   }
-
-//   &.brandWall {
-//     padding: 0px;
-//     margin-bottom: 10px;
-//   }
-// }
 
 /******************* Filter bar - Exact Match to Original *****************/
 
@@ -5307,6 +4970,7 @@ hr {
       font-size: 24px;
       font-weight: 600;
       background-color: $pink-color;
+      color: #212529;
 
       &:hover {
         color: $white;
@@ -6331,106 +5995,6 @@ hr {
   }
 }
 
-/******************* Testimonial ******************/
-// .testimonial {
-//   background-color: $green-light;
-//   padding-block: 60px;
-
-//   .carousel {
-//     .carousel-indicators {
-//       margin-bottom: 0;
-//       bottom: -13px;
-
-//       li {
-//         width: 8px;
-//         height: 8px;
-//         border-radius: 8px;
-//         box-sizing: border-box;
-//         @include flexbox;
-//         gap: 20px;
-//         background-clip: border-box;
-//         border: none;
-//         background-color: $middleGrey;
-
-//         &.active {
-//           background-color: $headerColor;
-//         }
-//       }
-//     }
-
-//     .carousel-inner {
-//       max-width: 838px;
-//       margin: 0 auto;
-
-//       .carousel-item {
-//         .authorImg {
-//           text-align: center;
-//           width: 90px;
-//           height: 90px;
-//           border-radius: 90px;
-//           margin: 0 auto;
-//           overflow: hidden;
-
-//           img {
-//             object-fit: cover;
-//           }
-//         }
-
-//         .carousel-caption {
-//           position: static;
-//           inset: initial;
-//           padding-block: 30px 35px;
-
-//           & > p {
-//             font-size: 18px;
-//             font-weight: 400;
-//             line-height: 1.56;
-//             letter-spacing: normal;
-//             text-align: center;
-//             color: $headerColor;
-//             margin-bottom: 37px;
-//           }
-
-//           .authorStatus {
-//             p {
-//               font-size: 16px;
-//               font-weight: 400;
-//               line-height: 1.5;
-//               letter-spacing: normal;
-//               text-align: center;
-//               color: $headerColor;
-
-//               &.authorName {
-//                 font-weight: 700;
-//                 margin-bottom: 7px;
-//                 text-transform: capitalize;
-//               }
-//             }
-//           }
-//         }
-//       }
-//     }
-
-//     .carousel-control-next,
-//     .carousel-control-prev {
-//       width: auto;
-//       opacity: 1;
-//     }
-
-//     .carousel-control-prev-icon {
-//       background-image: url(../images/back.svg);
-//       background-size: 23px;
-//       width: 25px;
-//     }
-
-//     .carousel-control-next-icon {
-//       background-image: url(../images/forwardSlide.svg);
-//       background-size: 23px;
-//       width: 25px;
-//     }
-//   }
-// }
-
 /******************** Mood Slider ********************/
 .moodSlider {
   background-color: #313438;
@@ -7014,33 +6578,6 @@ input[type="file"]::file-selector-button {
 
     &.default {
       background-color: white;
-    }
-  }
-
-  .circularBtn {
-    width: 36px;
-    height: 36px;
-    border-radius: 36px;
-    line-height: 36px;
-    background-color: $green-light;
-    position: absolute;
-    top: 50%;
-    right: 16px;
-    transform: translateY(-50%);
-
-    svg {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-
-      path {
-        stroke: $white;
-      }
-    }
-
-    &:hover {
-      opacity: 0.85;
     }
   }
 
@@ -8880,7 +8417,7 @@ $playlist-gutter-y: 0;
   }
 
   .slickSlider {
-    padding-block: 60px;
+    // padding-block: 60px;
   }
 
   /************** Search page ****************/
@@ -10764,7 +10301,7 @@ $playlist-gutter-y: 0;
   right: 0;
   left: 0;
   z-index: 1030;
-  background-color: black; // Dark header background
+  background-color: #1a1c1d; // Dark header background
 }
 
 // Custom Nav
@@ -11655,126 +11192,6 @@ ul.pagination {
     margin: 0px;
   }
 }
-
-// .auto-suggest-drop-down {
-//   position: relative;
-//   margin-bottom: 20px;
-
-//   .suggestions {
-//     position: absolute;
-//     border: 1px solid $nav-link;
-//     box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
-//     width: 101%;
-//     margin-left: -10px;
-//     z-index: 10;
-//   }
-
-//   .suggestion-input {
-//     font-size: 16px;
-//     width: 100%;
-//     height: 35px;
-//     padding: 5px;
-//     border-radius: 10px;
-//     height: 60px;
-//     font-size: 16px;
-//     font-weight: 400;
-//     line-height: 1.19;
-//     letter-spacing: -0.4px;
-//     color: $charcoal-color;
-//     padding-inline: 20px 50px;
-//     padding-block: 10px 10px;
-//     border: 2px solid $charcoal-color;
-//     background-color: $white;
-//     z-index: 1;
-//     border-top-left-radius: 30px;
-//     border-bottom-left-radius: 30px;
-
-//     &::placeholder {
-//       color: $charcoal-color;
-//     }
-
-//     // &:focus {
-//     //   border: 1px solid $green-light !important;
-//     //   box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
-//     // }
-
-//     // &:focus-visible {
-//     //   border: 1px solid $green-light !important;
-//     //   box-shadow: 0 0 0 0.2rem rgb(193 215 46 / 25%);
-//     //   outline: none;
-//     // }
-//   }
-
-//   .suggestion-loader {
-//     position: absolute;
-//     top: 5px;
-//     right: 10px;
-//   }
-
-//   .row {
-//     margin: 0px;
-//     border-bottom: 1px solid $nav-link;
-//   }
-
-//   .filter-title {
-//     color: $middleGrey;
-//     background-color: $extraLightGrey;
-//     padding: 15px 0px;
-//     font-weight: 500;
-//     text-transform: capitalize;
-//     text-align: center;
-//   }
-
-//   .filter-suggestion {
-//     padding: 5px;
-//     background-color: $darkGrey;
-
-//     .filter-items {
-//       max-height: 100px;
-//       overflow-y: auto;
-//     }
-//   }
-
-//   .ant-btn-primary {
-//     position: relative;
-//     font-family: "apertura" !important;
-//     font-weight: 500;
-//     font-style: normal !important;
-//     font-size: 14px;
-//     color: $charcoal-color;
-//     height: 60px;
-//     border-radius: 30px;
-//     border: 2px solid $charcoal-color;
-//     background: $green-light;
-//     padding: 0px 20px;
-//     font-weight: 600;
-
-//     &:hover {
-//       color: $charcoal-color;
-//       background-color: $white !important;
-//     }
-//   }
-
-//   .txt-search-btn {
-//     margin-left: -15px;
-//     z-index: 2;
-//     width: 149px;
-//     border-top-right-radius: 30px;
-//     border-bottom-right-radius: 30px;
-//     background-color: #d5e354;
-//     border-top-left-radius: 0px;
-//     border-bottom-left-radius: 0px;
-//   }
-
-//   .upload-track-btn {
-//     width: 90%;
-//     margin-left: 10%;
-
-//     span {
-//       padding-right: 10px;
-//     }
-//   }
-// }
 
 /************* MUSIC and SFX SEARCH ************/
 

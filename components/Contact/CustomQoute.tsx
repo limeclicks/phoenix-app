@@ -1,4 +1,4 @@
-import { Alert } from 'antd';
+import { Alert } from "antd";
 import React from "react";
 import ContactForm from "./ContactForm";
 import { useSelector } from "react-redux";
@@ -12,13 +12,15 @@ const CustomQoute = () => {
       <h3 style={{ fontWeight: 600, marginBottom: 20, fontSize: 18 }}>
         Request Custom Quote
       </h3>
-      { done ?
-          <Alert
+      {done ? (
+        <Alert
           message="Successfully Request Sent!"
           description="Thank you for your inquiry, Our team will review it and get in touch to gather more information or provide a quote."
           type="success"
         />
-      : <ContactForm /> }
+      ) : (
+        <ContactForm />
+      )}
     </div>
   );
 };
