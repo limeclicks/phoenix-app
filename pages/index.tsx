@@ -402,7 +402,7 @@ const Home: NextPage = () => {
                     <option value="genre">Genres</option>
                     <option value="theme">Themes</option>
                   </select>
-                  <div className="circularBtn">
+                  {/* <div className="circularBtn">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="13.328"
@@ -445,7 +445,7 @@ const Home: NextPage = () => {
                         />
                       </g>
                     </svg>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </div>

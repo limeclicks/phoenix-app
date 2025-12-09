@@ -68,9 +68,34 @@ function Header() {
     }
   };
 
+  // const handleToggle = () => {
+  //   setIsNavCollapsed(!isNavCollapsed);
+  // };
+
   const handleToggle = () => {
-    setIsNavCollapsed(!isNavCollapsed);
+    const newState = !isNavCollapsed;
+    setIsNavCollapsed(newState);
+
+    // Prevent body scroll when menu is open
+    if (newState) {
+      document.body.classList.remove("nav-open");
+    } else {
+      document.body.classList.add("nav-open");
+    }
   };
+
+  // Clean up on unmount or route change
+  useEffect(() => {
+    return () => {
+      document.body.classList.remove("nav-open");
+    };
+  }, []);
+
+  // Close menu on route change
+  useEffect(() => {
+    setIsNavCollapsed(true);
+    document.body.classList.remove("nav-open");
+  }, [router.pathname]);
 
   const playlistRoutes = ["/curatedplaylist", "/myplaylists", "/creatorkit"];
   return (
@@ -126,7 +151,10 @@ function Header() {
             }`}
           >
             <div className="mr-auto"></div>
-            <div className="nav">
+            <div
+              className="nav"
+              // style={{ background: "red" }}
+            >
               {user === undefined ||
               (user.role !== "artist" && user.role !== "collaborator") ? (
                 <>
