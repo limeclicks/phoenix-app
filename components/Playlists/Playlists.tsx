@@ -329,7 +329,10 @@ const Playlists = () => {
             </section>
           )}
 
-          <section className="pb-5">
+          <section
+            className=""
+            // style={{ background: "yellow" }}
+          >
             <div className="generalContainer">
               <div className="fixed-container">
                 {router.query.subtype !== "my" && (
@@ -351,12 +354,23 @@ const Playlists = () => {
                 )}
                 <Row
                   gutter={[16, 32]}
-                  style={{ margin: "0px auto", paddingTop: 20 }}
+                  style={{
+                    margin: "0px auto",
+                    paddingTop: 20,
+                    // background: "red",
+                  }}
                 >
                   {viewType == "grid"
                     ? filterPlaylists.map((playlist) => {
                         return (
-                          <Col lg={6} md={8} sm={12} xs={12} key={playlist._id}>
+                          <Col
+                            lg={6}
+                            md={8}
+                            sm={12}
+                            xs={12}
+                            key={playlist._id}
+                            // style={{ background: "red" }}
+                          >
                             <Link
                               href={`/playlist/${router.query.subtype}/${playlist._id}`}
                               className="tileOverlay"

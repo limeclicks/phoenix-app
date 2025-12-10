@@ -127,7 +127,6 @@ ol {
 .fixed-container {
   max-width: 1280px;
   width: 100%;
-  // background-color: yellow;
   padding: 0 20px;
 }
 
@@ -1284,99 +1283,25 @@ textarea.form-control {
   }
 }
 
-/***************** TRENDING & VIRAL styling *********************/
-
-.trendingSection {
-  .trending-row {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-
-    // Mobile - column-reverse (image on top, text below)
-    @media (max-width: 991px) {
-      flex-direction: column-reverse;
-    }
-  }
-
-  .trending-col {
-    width: 100%;
-
-    @media (min-width: 992px) {
-      width: 50%;
-    }
-  }
-
-  .col-one {
-    .textContent {
-      padding-right: 30px;
-
-      @media (max-width: 991px) {
-        padding-right: 0;
-        margin-bottom: 30px;
-        order: 2; // Text appears second on mobile
-      }
-
-      .btn {
-        display: inline-block;
-        max-width: 100%;
-        white-space: normal;
-        word-wrap: break-word;
-        text-align: center;
-
-        @media (max-width: 480px) {
-          width: 100%;
-          padding: 15px 20px;
-          font-size: 16px;
-        }
-      }
-    }
-  }
-
-  .col-two {
-    @media (max-width: 991px) {
-      order: 1; // Image appears first on mobile
-      margin-bottom: 30px;
-    }
-
-    .trendingImg {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      img {
-        width: 100%;
-        max-width: 600px; // Adjust based on your design needs
-        height: auto;
-        display: block;
-
-        @media (max-width: 991px) {
-          max-width: 100%;
-        }
-      }
-    }
-  }
-}
-
-/***************** ARTIST HEARTBEAT styling *********************/
-
-/***************** Feature Artist *************/
+/***************** Feature Artist Section *************/
 .featureArtistSection {
   width: 100%;
 
+  // Container
   .featureArtistContainer {
     width: 100%;
     padding: 0;
     margin: 0;
   }
 
+  // Row - Flex layout
   .featureArtistRow {
     display: flex;
     flex-wrap: wrap;
     margin: 0;
   }
 
+  // Columns
   .featureArtistCol {
     padding: 0;
 
@@ -1391,6 +1316,7 @@ textarea.form-control {
     }
   }
 
+  // Image Container
   .imgDiv {
     position: relative;
     height: 100%;
@@ -1403,6 +1329,7 @@ textarea.form-control {
     }
   }
 
+  // Background Image Area
   .artists-area {
     background: url("../images/artist.jpeg");
     background-repeat: no-repeat;
@@ -1412,10 +1339,12 @@ textarea.form-control {
     min-height: 500px;
   }
 
+  // Mobile Image (hidden on desktop)
   .imgArtistMob {
     display: none;
   }
 
+  // Text Content Area
   .textContent {
     position: relative;
     background-color: #c1d72d;
@@ -1473,9 +1402,10 @@ textarea.form-control {
     }
   }
 
-  // Tablet & smaller (replaces $desktop-start media query)
-  // Tablet & smaller (replaces $desktop-start media query)
-  @media (max-width: 991px) {
+  // ==========================================
+  // RESPONSIVE - Tablet (max-width: 991px)
+  // ==========================================
+  @media #{$desktop-start} {
     .featureArtistCol {
       &.imgCol,
       &.textCol {
@@ -1491,7 +1421,7 @@ textarea.form-control {
     .imgDiv {
       width: 100%;
       height: 100%;
-      max-height: 500px; // Constrain the height
+      max-height: 500px;
       overflow: hidden;
 
       .imgArrows {
@@ -1503,9 +1433,9 @@ textarea.form-control {
       display: block;
       width: 100%;
       height: 100%;
-      max-height: 500px; // Match container
+      max-height: 500px;
       object-fit: cover;
-      object-position: center top; // Focus on faces/top of image
+      object-position: center top;
     }
 
     .textContent {
@@ -1517,7 +1447,7 @@ textarea.form-control {
 
       h1 {
         padding-top: 50px;
-        padding-right: 20px; // Add this - was missing
+        padding-right: 20px;
         font-size: 36px;
       }
 
@@ -1527,11 +1457,13 @@ textarea.form-control {
     }
   }
 
-  // Mobile - DON'T hide the image, just make it smaller
+  // ==========================================
+  // RESPONSIVE - Mobile (max-width: 576px)
+  // ==========================================
   @media (max-width: 576px) {
     .imgDiv {
       width: 100%;
-      max-height: 250px; // Remove max-height constraint
+      max-height: 250px;
     }
 
     .imgArtistMob {
@@ -1657,10 +1589,10 @@ $breakpoint-xl: 1200px;
 }
 
 // Default (xs) - Mobile first, starts at 100%
-[class*="col-"] {
-  flex: 0 0 100%;
-  max-width: 100%;
-}
+// [class*="col-"] {
+//   flex: 0 0 100%;
+//   max-width: 100%;
+// }
 
 // Extra Small (xs) - Default, no media query needed
 .col-xs-6 {
@@ -4495,72 +4427,6 @@ hr {
 }
 
 /************* Trending and Viral ************/
-// .trendingSection {
-//   position: relative;
-//   min-height: 550px;
-//   padding: 140px 0;
-//   background-color: #cac1b6;
-
-//   .curveUp {
-//     position: absolute;
-//     top: -80px;
-//     width: 100%;
-
-//     img {
-//       width: 100%;
-//     }
-//   }
-
-//   .textContent {
-//     h1 {
-//       font-size: 56px;
-//       font-weight: 600;
-//       color: $charcoal-color;
-//       line-height: 1;
-//     }
-
-//     span {
-//       display: inline-block;
-//       width: 70px;
-//       height: 18px;
-//       background-color: $pink-color;
-//       margin-top: 15px;
-//       margin-bottom: 30px;
-//     }
-
-//     p {
-//       font-size: 18px;
-//       margin-bottom: 30px;
-//     }
-
-//     a {
-//       border: 2px solid $charcoal-color;
-//       border-radius: 45px;
-//       padding: 16px 30px;
-//       font-size: 24px;
-//       font-weight: 600;
-//       background-color: $pink-color;
-
-//       &:hover {
-//         color: $white;
-//       }
-//     }
-//   }
-
-//   .imgDiv {
-//     padding-left: 105px;
-//     // background-color: red;
-
-//     img {
-//       width: 100%;
-//       height: 100%;
-//       border-radius: 15px;
-//       margin-top: 14px;
-//     }
-//   }
-// }
-
-/************* Trending and Viral ************/
 .trendingSection {
   position: relative;
   min-height: 550px;
@@ -4648,6 +4514,20 @@ hr {
       margin-top: 14px;
     }
   }
+
+  .btn {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+    text-align: center;
+
+    @media (max-width: 480px) {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 16px;
+    }
+  }
 }
 
 // Tablet and Mobile Responsive Styles
@@ -4687,90 +4567,7 @@ hr {
   .trendingSection {
     .textContent {
       a {
-        font-size: 16px;
-      }
-    }
-  }
-}
-
-/***************** Feature Artist *************/
-.featureArtistSection {
-  .artists-area {
-    background: url("../images/artist.jpeg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    height: 100%;
-  }
-
-  .imgArtistMob {
-    display: none;
-  }
-
-  .imgDiv {
-    position: relative;
-    height: 100%;
-
-    .imgArrows {
-      position: absolute;
-      right: 0px;
-      height: 100%;
-      width: 100px;
-    }
-  }
-
-  .textContent {
-    position: relative;
-    background-color: #c1d72d;
-    height: 100%;
-    height: 100%;
-    padding-left: 20px;
-    padding-bottom: 80px;
-
-    .imgFire {
-      position: absolute;
-      top: -65px;
-      right: 245px;
-      transform: rotate(11deg);
-      width: 225px;
-      height: 207px;
-    }
-
-    h1 {
-      font-size: 56px;
-      font-weight: 600;
-      color: $white;
-      line-height: 1;
-      padding-top: 165px;
-      padding-right: 175px;
-    }
-
-    span {
-      display: inline-block;
-      width: 70px;
-      height: 18px;
-      background-color: $blur-color;
-      margin-top: 5px;
-      margin-bottom: 30px;
-    }
-
-    p {
-      font-size: 18px;
-      margin-bottom: 30px;
-      padding-right: 275px;
-    }
-
-    a {
-      border: 2px solid $headerColor;
-      color: $headerColor;
-      border-radius: 25px;
-      padding: 10px 20px;
-      font-size: 20px;
-      font-weight: 600;
-      background-color: $blur-color;
-
-      &:hover {
-        color: $white;
+        font-size: 20px;
       }
     }
   }
@@ -5101,27 +4898,6 @@ hr {
           }
         }
       }
-
-      // &:hover {
-      //   .tab {
-      //     background-color: $hoverBG;
-
-      //     .tabImg {
-      //       svg {
-      //         path,
-      //         line {
-      //           stroke: $white;
-      //         }
-      //       }
-      //     }
-
-      //     .tabHeading {
-      //       h3 {
-      //         color: $white;
-      //       }
-      //     }
-      //   }
-      // }
 
       .tab.tabSelected {
         & + .tabsContent {
@@ -8009,41 +7785,6 @@ $playlist-gutter-y: 0;
     }
   }
 
-  .featureArtistSection {
-    .artists-area {
-      background: none;
-    }
-
-    .imgArtistMob {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .imgDiv {
-      .imgArrows {
-        display: none;
-      }
-    }
-
-    .textContent {
-      padding-bottom: 50px;
-
-      .imgFire {
-        display: none;
-      }
-
-      h1 {
-        padding-top: 50px;
-        font-size: 36px;
-      }
-
-      p {
-        padding-right: 20px;
-      }
-    }
-  }
-
   .pricing {
     .pricingPlans {
       .plan {
@@ -8302,33 +8043,6 @@ $playlist-gutter-y: 0;
   section {
     h2 {
       font-size: 32px;
-    }
-  }
-
-  .trendingSection {
-    .col-one {
-      order: 2;
-    }
-
-    .col-two {
-      order: 1;
-    }
-
-    .curveUp {
-      display: none;
-    }
-
-    h1 {
-      font-size: 36px !important;
-    }
-
-    .imgDiv {
-      padding-left: 0;
-      margin-bottom: 50px;
-
-      img {
-        margin-top: 0;
-      }
     }
   }
 
@@ -11116,10 +10830,6 @@ ul.pagination {
     .newThemeRadio {
       padding-left: 65px;
     }
-  }
-
-  .trendingSection .textContent a {
-    font-size: 16px;
   }
 
   .SolutionSection .audioItem .imgDiv {

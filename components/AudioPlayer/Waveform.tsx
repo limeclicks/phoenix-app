@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import WaveSurfer from "wavesurfer.js";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from '../../store'
+import { RootState } from "../../store";
 import { updateSeekTo } from "../../store/playerSlice";
 
 type WaveProps = {
-  trackId: number,
+  trackId: number;
   duration: number;
   time: number;
   track: string;
@@ -15,66 +15,66 @@ type WaveProps = {
 const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
   const containerRef = useRef<HTMLDivElement>();
   const dispatch = useDispatch();
-  const { id } = useSelector((state: RootState) => state.player)
+  const { id } = useSelector((state: RootState) => state.player);
   const [waveSurf, setWaveSurf] = useState<WaveSurfer | null>(null);
 
-  useEffect(() => {
-    const waveSurfer = WaveSurfer.create({
-      container: containerRef.current!,
-      progressColor: "#C1D72E",
-      cursorColor: "",
-      cursorWidth: 0,
-      barWidth: 1,
-      barRadius: 0,
-      responsive: true,
-      barHeight: 47,
-      height: 50,
-      barGap: 1,
-      normalize: true,
-      partialRender: true,
-    })
+  // useEffect(() => {
+  //   const waveSurfer = WaveSurfer.create({
+  //     container: containerRef.current!,
+  //     progressColor: "#C1D72E",
+  //     cursorColor: "",
+  //     cursorWidth: 0,
+  //     barWidth: 1,
+  //     barRadius: 0,
+  //     responsive: true,
+  //     barHeight: 47,
+  //     height: 50,
+  //     barGap: 1,
+  //     normalize: true,
+  //     partialRender: true,
+  //   })
 
-    const cloudFrontUrl = process.env.NEXT_PUBLIC_CLOUD_FRONT;
-    if (!cloudFrontUrl) {
-      console.error('NEXT_PUBLIC_CLOUD_FRONT is not defined');
-      return;
-    }
+  //   const cloudFrontUrl = process.env.NEXT_PUBLIC_CLOUD_FRONT;
+  //   if (!cloudFrontUrl) {
+  //     console.error('NEXT_PUBLIC_CLOUD_FRONT is not defined');
+  //     return;
+  //   }
 
-    fetch(`${cloudFrontUrl}/${peakData}`,
-      {
-        method: "get",
-        headers: {
-          "Access-Control-Allow-Origin": "*",
-        },
-      },
-    )
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("HTTP error " + response.status);
-        }
-        return response.json();
-      })
-      .then((peaks) => {
-        // load peaks into wavesurfer.js
-        waveSurfer.load(
-          "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
-          peaks,
-        );
-      })
-      .catch((e) => {
-        console.error("error", e);
-      });
+  //   fetch(`${cloudFrontUrl}/${peakData}`,
+  //     {
+  //       method: "get",
+  //       headers: {
+  //         "Access-Control-Allow-Origin": "*",
+  //       },
+  //     },
+  //   )
+  //     .then((response) => {
+  //       if (!response.ok) {
+  //         throw new Error("HTTP error " + response.status);
+  //       }
+  //       return response.json();
+  //     })
+  //     .then((peaks) => {
+  //       // load peaks into wavesurfer.js
+  //       waveSurfer.load(
+  //         "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
+  //         peaks,
+  //       );
+  //     })
+  //     .catch((e) => {
+  //       console.error("error", e);
+  //     });
 
-    setWaveSurf(waveSurfer);
+  //   setWaveSurf(waveSurfer);
 
-    return () => {
-      waveSurfer.destroy();
-    };
-  }, [track]);
+  //   return () => {
+  //     waveSurfer.destroy();
+  //   };
+  // }, [track]);
 
   useEffect(() => {
     if (waveSurf && duration && duration !== 0) {
-      const durationFloat = parseFloat(duration.toFixed(1))
+      const durationFloat = parseFloat(duration.toFixed(1));
       const progress = (time / durationFloat).toFixed(2);
       waveSurf.drawer!.progress(progress);
     }
@@ -88,10 +88,7 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
         }
       });
     }
-  }, [id])
-
-
-
+  }, [id]);
 
   return (
     <div
