@@ -1214,7 +1214,7 @@ textarea.form-control {
   }
 
   .react-select__control {
-    height: 60px;
+    height: 50px;
     border-radius: 30px;
     border: 2px solid #cccccc;
     background-color: white;
@@ -11558,6 +11558,264 @@ ul.pagination {
 
 .pointerCursor:hover {
   cursor: pointer;
+}
+
+// ************** Tracks Searching ************ //
+// =============================================================================
+// Search Page Layout - Matching Bootstrap Grid Exactly
+// =============================================================================
+
+// Bootstrap gutter variable
+$bs-gutter-x: 1.5rem;
+
+// -----------------------------------------------------------------------------
+// Tracks Header Row (Tracks count + Sort By)
+// -----------------------------------------------------------------------------
+.search-tracks-header {
+  --bs-gutter-x: #{$bs-gutter-x};
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1.5rem; // mt-4
+  margin-bottom: 25px;
+  margin-right: calc(-0.5 * var(--bs-gutter-x));
+  margin-left: calc(-0.5 * var(--bs-gutter-x));
+  align-items: center; // Align items vertically centered
+}
+
+// Tracks count column - col-lg-9 (75% at lg)
+.tracks-count-col {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+
+  // lg breakpoint (min-width: 992px)
+  @media (min-width: 992px) {
+    flex: 0 0 auto;
+    width: 75%; // col-lg-9 = 9/12 = 75%
+  }
+}
+
+// Sort By column - col-lg-3 (25% at lg)
+// This matches: div.featuringTrack.col-lg-3 > div.d-flex.align-items-center.justify-content-center
+.sort-by-col {
+  // flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+
+  // lg breakpoint (min-width: 992px)
+  @media (min-width: 992px) {
+    flex: 0 0 auto;
+    width: 25%; // col-lg-3 = 3/12 = 25%
+  }
+
+  // Target the inner wrapper (from SortBy component or direct child)
+  // Matches: d-flex align-items-center justify-content-center
+  > div,
+  > * {
+    display: flex;
+    align-items: center;
+    // justify-content: center;
+    // gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+
+    @media (min-width: 992px) {
+      flex-wrap: nowrap;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Title/Artist + Duration Header Row
+// -----------------------------------------------------------------------------
+.search-tracks-columns {
+  --bs-gutter-x: #{$bs-gutter-x};
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: calc(-0.5 * var(--bs-gutter-x));
+  margin-left: calc(-0.5 * var(--bs-gutter-x));
+}
+
+// Title/Artist column - col-lg-8, col-md-6, col-sm-4
+.title-artist-col {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+
+  // sm breakpoint (min-width: 576px)
+  @media (min-width: 576px) {
+    flex: 0 0 auto;
+    width: 33.333333%; // col-sm-4 = 4/12
+  }
+
+  // md breakpoint (min-width: 768px)
+  @media (min-width: 768px) {
+    flex: 0 0 auto;
+    width: 50%; // col-md-6 = 6/12
+  }
+
+  // lg breakpoint (min-width: 992px)
+  @media (min-width: 992px) {
+    flex: 0 0 auto;
+    width: 66.666667%; // col-lg-8 = 8/12
+  }
+}
+
+// Duration column - col-lg-4, col-md-6, col-sm-8
+.duration-col {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+
+  // sm breakpoint (min-width: 576px)
+  @media (min-width: 576px) {
+    flex: 0 0 auto;
+    width: 66.666667%; // col-sm-8 = 8/12
+  }
+
+  // md breakpoint (min-width: 768px)
+  @media (min-width: 768px) {
+    flex: 0 0 auto;
+    width: 50%; // col-md-6 = 6/12
+  }
+
+  // lg breakpoint (min-width: 992px)
+  @media (min-width: 992px) {
+    flex: 0 0 auto;
+    width: 33.333333%; // col-lg-4 = 4/12
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Pagination Row
+// -----------------------------------------------------------------------------
+.search-pagination-row {
+  --bs-gutter-x: #{$bs-gutter-x};
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: calc(-0.5 * var(--bs-gutter-x));
+  margin-left: calc(-0.5 * var(--bs-gutter-x));
+}
+
+// PerPage column - col-md-4
+.per-page-col {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+  display: flex;
+  justify-content: flex-end;
+
+  // md breakpoint (min-width: 768px)
+  @media (min-width: 768px) {
+    flex: 0 0 auto;
+    width: 33.333333%; // col-md-4 = 4/12
+  }
+}
+
+// Paginate column - col-md-6
+.paginate-col {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+
+  // md breakpoint (min-width: 768px)
+  @media (min-width: 768px) {
+    flex: 0 0 auto;
+    width: 50%; // col-md-6 = 6/12
+  }
+}
+
+// Per Page Component Styles
+.per-page-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .per-page-label {
+    margin-right: 5px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}
+
+// TrackInfo Popover Styles
+.poper {
+  .ant-popover-inner {
+    background-color: #333;
+    border-radius: 4px;
+    padding: 0;
+  }
+
+  .ant-popover-content {
+    max-width: 276px;
+  }
+
+  .ant-popover-arrow {
+    &::before {
+      background-color: #333;
+    }
+  }
+
+  // Hide the title if accidentally rendered
+  .ant-popover-title {
+    display: none;
+  }
+
+  .ant-popover-inner-content {
+    padding: 12px;
+    color: #fff;
+    font-size: 0.875rem;
+  }
+}
+
+.track-info-content {
+  min-width: 220px;
+  max-width: 260px;
+
+  .track-info-row {
+    display: flex;
+    margin-bottom: 8px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .track-info-label {
+    flex: 0 0 33.33%;
+    max-width: 33.33%;
+    color: #9c9d9f;
+    font-size: 0.875rem;
+  }
+
+  .track-info-value {
+    flex: 0 0 66.67%;
+    max-width: 66.67%;
+    color: #fff;
+    font-size: 0.875rem;
+    word-break: break-word;
+  }
 }
 
 // ************** Tracks ************ //
