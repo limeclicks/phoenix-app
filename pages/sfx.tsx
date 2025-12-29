@@ -82,6 +82,8 @@ const SFX: NextPage = () => {
     window.scrollTo(0, 0);
   };
 
+  console.log("tracks in sfx", tracks);
+
   return (
     <>
       <Head>
@@ -108,9 +110,11 @@ const SFX: NextPage = () => {
           <br />
           {!loading && tracks.length !== 0 && (
             <>
-              <Row style={{ marginBottom: "25px", marginTop: "1rem" }}>
+              {/* <Row style={{ marginBottom: "25px", marginTop: "1rem" }}>
                 <Col lg={9}>
-                  <h2 className="totalTracking">SFX <span className="grey-text">({tracksRecords})</span></h2>
+                  <h2 className="totalTracking">
+                    SFX <span className="grey-text">({tracksRecords})</span>
+                  </h2>
                 </Col>
                 <Col className="featuringTrack" lg={3}>
                   <SortBy />
@@ -136,7 +140,41 @@ const SFX: NextPage = () => {
                     <div className="sortingDuration">Duration</div>
                   </div>
                 </Col>
-              </Row>
+              </Row> */}
+
+              {/* same classes is used for sfx as used in music  */}
+              <div className="search-tracks-header">
+                <div className="tracks-count-col">
+                  <h2 className="totalTracking">
+                    SFX <span>({tracksRecords})</span>
+                  </h2>
+                </div>
+                <div className="sort-by-col featuringTrack">
+                  <SortBy />
+                </div>
+              </div>
+
+              <div
+                className="search-tracks-columns"
+                // style={{ background: "red" }}
+              >
+                <div className="title-artist-col">
+                  <div
+                    style={{ color: "#6e7377", paddingLeft: "25px" }}
+                    className="sortingHeading"
+                  >
+                    <div className="sortingArtistName">Title</div>
+                  </div>
+                </div>
+                <div className="duration-col">
+                  <div
+                    className="sortingHeadDuration"
+                    style={{ marginBottom: "5px", color: "#6e7377" }}
+                  >
+                    <div className="sortingDuration">Duration</div>
+                  </div>
+                </div>
+              </div>
             </>
           )}
           <div>

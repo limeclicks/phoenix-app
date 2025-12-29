@@ -90,7 +90,10 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
 
   return (
     <div
-      style={{ width: "100%" }}
+      style={{
+        width: "100%",
+        // backgroundColor: "red",
+      }}
       ref={containerRef as React.RefObject<HTMLDivElement>}
     />
   );

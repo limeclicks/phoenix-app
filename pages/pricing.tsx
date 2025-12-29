@@ -548,7 +548,7 @@ const Pricing: NextPage = () => {
                   <div className="authorImg">
                     <Image src={Rob} alt="Picture" className="" />
                   </div>
-                  <p>
+                  <p className="authorText">
                     &quot;My preference is for moody ambient music and I find it
                     in spades on Audiosocket. Their similarity search also
                     solves a big issue in my workflow when I use temp tracks to
@@ -558,7 +558,7 @@ const Pricing: NextPage = () => {
                   </p>
                   <div className="authorStatus">
                     <p className="authorName">Rob Ellis</p>
-                    <p>
+                    <p className="authorRole">
                       <span>Cinematographer and YouTube Creator</span>
                     </p>
                   </div>
@@ -568,7 +568,7 @@ const Pricing: NextPage = () => {
                   <div className="authorImg">
                     <Image src={JJ} alt="Picture" className="" />
                   </div>
-                  <p>
+                  <p className="authorText">
                     &quot;Audiosocket is the leader in music licensing with a
                     huge library of amazing assets that make it incredibly easy
                     to find high-quality music for all of your projects and with
@@ -578,7 +578,7 @@ const Pricing: NextPage = () => {
                   </p>
                   <div className="authorStatus">
                     <p className="authorName">JJ Englert</p>
-                    <p>
+                    <p className="authorRole">
                       <span>Jump Studios</span>
                     </p>
                   </div>
@@ -588,7 +588,7 @@ const Pricing: NextPage = () => {
                   <div className="authorImg">
                     <Image src={Scott} alt="Picture" className="" />
                   </div>
-                  <p>
+                  <p className="authorText">
                     &quot;Just wanted to let you know that the interface and
                     licensing platform are just awesome. Couldn&apos;t be more
                     intuitive and easy to use, and the stuff I&apos;m finding is
@@ -600,7 +600,7 @@ const Pricing: NextPage = () => {
                   </p>
                   <div className="authorStatus">
                     <p className="authorName">Scott Aiges</p>
-                    <p>
+                    <p className="authorRole">
                       <span>Bird Photographer and Videographer</span>
                     </p>
                   </div>
@@ -722,7 +722,7 @@ const Pricing: NextPage = () => {
             <section className="testimonial">
               <div className="testimonialContainer">
                 <Carousel autoplay autoplaySpeed={3000}>
-                  <div className="testimonialSlide">
+                  <div className="">
                     <div className="authorImg">
                       <Image src={Joel} alt="Picture" />
                     </div>
@@ -742,12 +742,12 @@ const Pricing: NextPage = () => {
                         <p className="authorName">
                           Joel Land - Threefold Video Production Agency
                         </p>
-                        <p className="">Project Manager</p>
+                        <p className="authorRole">Project Manager</p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="testimonialSlide">
+                  <div className="">
                     <div className="authorImg">
                       <Image src={Peter} alt="Picture" />
                     </div>
@@ -761,14 +761,14 @@ const Pricing: NextPage = () => {
                       </p>
                       <div className="authorStatus">
                         <p className="authorName">Peter Larson</p>
-                        <p className="">
+                        <p className="authorRole">
                           <span>Ready Fire Digital</span>
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="testimonialSlide">
+                  <div className="">
                     <div className="authorImg">
                       <Image src={Kent} alt="Picture" />
                     </div>
