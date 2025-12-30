@@ -36,6 +36,65 @@ import LeftPanelCommercial from "../components/Pricing/LeftPanelCommercial";
 import Comparison from "../components/Pricing/Comparison";
 import Plans from "../components/Pricing/Plans";
 
+// ============================================
+// CUSTOM ARROW COMPONENTS
+// ============================================
+// Add these arrow components (can be inside the file or as separate components)
+
+interface ArrowProps {
+  className?: string;
+  style?: React.CSSProperties;
+  onClick?: () => void;
+}
+
+const PrevArrow: React.FC<ArrowProps> = ({ onClick }) => (
+  <button
+    className="simple-arrow simple-arrow-prev"
+    onClick={onClick}
+    aria-label="Previous testimonial"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="12"
+      height="20"
+      viewBox="0 0 12 20"
+      fill="none"
+    >
+      <path
+        d="M10 18L2 10L10 2"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </button>
+);
+
+const NextArrow: React.FC<ArrowProps> = ({ onClick }) => (
+  <button
+    className="simple-arrow simple-arrow-next"
+    onClick={onClick}
+    aria-label="Next testimonial"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="12"
+      height="20"
+      viewBox="0 0 12 20"
+      fill="none"
+    >
+      <path
+        d="M2 2L10 10L2 18"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </button>
+);
+
 const Pricing: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { option, optionSelected, commercialOption } = useSelector(
@@ -543,7 +602,14 @@ const Pricing: NextPage = () => {
         {option == "Personal" ? (
           <section className="testimonial">
             <div className="testimonialContainer">
-              <Carousel autoplay autoplaySpeed={3000}>
+              <Carousel
+                autoplay
+                autoplaySpeed={3000}
+                arrows
+                prevArrow={<PrevArrow />}
+                nextArrow={<NextArrow />}
+                // dots={true}
+              >
                 <div>
                   <div className="authorImg">
                     <Image src={Rob} alt="Picture" className="" />
@@ -721,7 +787,13 @@ const Pricing: NextPage = () => {
 
             <section className="testimonial">
               <div className="testimonialContainer">
-                <Carousel autoplay autoplaySpeed={3000}>
+                <Carousel
+                  autoplay
+                  autoplaySpeed={3000}
+                  arrows
+                  prevArrow={<PrevArrow />}
+                  nextArrow={<NextArrow />}
+                >
                   <div className="">
                     <div className="authorImg">
                       <Image src={Joel} alt="Picture" />

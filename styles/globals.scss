@@ -770,7 +770,7 @@ ol {
   }
 
   .subs-dropdown {
-    padding: 5px 8px 0 8px;
+    // padding: 5px 8px 0 8px;
 
     & .dropdown-menu {
       background-color: $dropdown-bg;
@@ -2661,65 +2661,64 @@ hr {
 }
 
 /******************* Filter Buttons - Ant Design Override *****************/
-.filterBar {
-  .ant-btn.filter-btn,
-  button.filter-btn {
-    // Reset all Ant Design styles
-    all: unset;
-    box-sizing: border-box;
-    cursor: pointer;
+// .filterBar {
+//   .ant-btn.filter-btn,
+//   button.filter-btn {
+//     // Reset all Ant Design styles
+//     all: unset;
+//     box-sizing: border-box;
+//     cursor: pointer;
 
-    // Match original styling
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+//     // Match original styling
+//     display: inline-flex;
+//     align-items: center;
+//     gap: 5px;
 
-    background-color: transparent;
-    border: 3px solid transparent;
+//     background-color: transparent;
+//     border: 3px solid transparent;
 
-    padding: 13px 15px 11px;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.19;
-    letter-spacing: -0.4px;
-    text-transform: capitalize;
-    white-space: nowrap;
+//     padding: 13px 15px 11px;
+//     font-size: 16px;
+//     font-weight: 400;
+//     line-height: 1.19;
+//     letter-spacing: -0.4px;
+//     text-transform: capitalize;
+//     white-space: nowrap;
 
-    transition: all 0.2s ease-in-out;
+//     transition: all 0.2s ease-in-out;
 
-    // Chevron icon
-    svg {
-      font-size: 16px;
-      opacity: 0.5;
-      transition: transform 0.1s ease-in-out;
-    }
+//     // Chevron icon
+//     svg {
+//       font-size: 16px;
+//       opacity: 0.5;
+//       transition: transform 0.1s ease-in-out;
+//     }
 
-    // Hover state
-    &:hover {
-      color: $white;
-      background-color: #252324;
+//     // Hover state
+//     &:hover {
+//       color: $white;
+//       background-color: #252324;
+//       svg {
+//         opacity: 0.8;
+//       }
+//     }
 
-      svg {
-        opacity: 0.8;
-      }
-    }
+//     // Active/Open state - white border connecting to dropdown
+//     &.filter-active-btn {
+//       color: $white;
+//       border: 3px solid $white;
+//       border-bottom: 3px solid $darkGrey; // Same as background to hide bottom border
 
-    // Active/Open state - white border connecting to dropdown
-    &.filter-active-btn {
-      color: $white;
-      border: 3px solid $white;
-      border-bottom: 3px solid $darkGrey; // Same as background to hide bottom border
+//       position: relative;
+//       z-index: 2;
+//       margin-bottom: -2px; // Pull down to overlap with dropdown border
 
-      position: relative;
-      z-index: 2;
-      margin-bottom: -2px; // Pull down to overlap with dropdown border
-
-      svg {
-        opacity: 1;
-      }
-    }
-  }
-}
+//       svg {
+//         opacity: 1;
+//       }
+//     }
+//   }
+// }
 
 /******************* No Vocals Toggle *****************/
 .filterBar .to-be-vocal-or-not {
@@ -2747,6 +2746,7 @@ hr {
   flex-basis: 100%;
   // background-color: $darkGrey;
   // border: 3px solid $white;
+  // background-color: yellow;
   border-top: none;
   border-bottom-left-radius: 28px;
   border-bottom-right-radius: 28px;
@@ -5320,21 +5320,29 @@ hr {
 .testimonial {
   background-color: $green-light;
   padding-block: 60px;
+  // background-color: red;
+  position: relative;
 
   .testimonialContainer {
     max-width: 838px;
     margin: 0 auto;
     padding: 0 60px;
-    position: relative;
+    // position: relative;
 
-    // Ant Design carousel overrides
-    .slick-slider {
-      .slick-list {
-        .slick-track {
-          .slick-slide {
-            > div {
-              display: flex;
-              justify-content: center;
+    // CRITICAL: Make Ant Design wrappers static so arrows escape to .testimonial
+    .ant-carousel {
+      position: static;
+
+      .slick-slider {
+        position: static;
+
+        .slick-list {
+          .slick-track {
+            .slick-slide {
+              > div {
+                display: flex;
+                justify-content: center;
+              }
             }
           }
         }
@@ -5345,40 +5353,81 @@ hr {
     .slick-dots {
       bottom: -13px;
       margin-bottom: 0;
+      position: relative;
+      z-index: 20;
 
       li {
         width: 30px;
         height: 3px;
         margin: 0 5px;
+        cursor: pointer;
+        pointer-events: auto !important;
+        position: relative;
 
         button {
           width: 30px;
           height: 3px;
           border-radius: 0;
-          background-color: $middleGrey;
+          background-color: rgba(0, 0, 0, 0.3) !important; // Add !important
           padding: 0;
+          cursor: pointer;
+          pointer-events: auto !important;
+          border: none;
+          position: relative;
+          z-index: 2;
+          transition: none !important; // IMPORTANT: Remove any transition
 
           &::before {
             display: none;
           }
+
+          &:focus {
+            outline: none;
+            background-color: rgba(
+              0,
+              0,
+              0,
+              0.3
+            ) !important; // Keep same on focus
+          }
+
+          &:hover {
+            background-color: rgba(
+              0,
+              0,
+              0,
+              0.5
+            ) !important; // Slightly darker on hover
+          }
         }
 
+        // ACTIVE BAR - WHITE (with high specificity)
         &.slick-active button {
-          background-color: $headerColor;
+          background-color: #fff !important; // Add !important
           width: 30px;
+
+          &:focus {
+            background-color: #fff !important; // Keep white on focus
+          }
+
+          &:hover {
+            background-color: #fff !important; // Keep white on hover
+          }
+        }
+
+        // Increase touch/click target area
+        &::after {
+          content: "";
+          position: absolute;
+          top: -10px;
+          left: 0;
+          right: 0;
+          bottom: -10px;
+          z-index: 1;
+          background: transparent;
         }
       }
     }
-
-    // Slide content styling
-    // .testimonialSlide {
-    //   display: flex !important;
-    //   flex-direction: column;
-    //   align-items: center;
-    //   text-align: center;
-    //   background-color: red !important;
-    //   padding: 0 20px;
-    // }
 
     .authorText {
       font-size: 18px;
@@ -5411,7 +5460,7 @@ hr {
     }
 
     // Override Ant Design paragraph styles with high specificity
-     .testimonialCaption .testimonialQuote {
+    .testimonialCaption .testimonialQuote {
       font-size: 18px;
       font-weight: 400;
       line-height: 1.56;
@@ -5440,6 +5489,154 @@ hr {
         margin-top: 7px;
         text-transform: capitalize;
       }
+    }
+  }
+}
+// ============================================
+// CUSTOM ARROW STYLES - POSITIONED TO .testimonial
+// ============================================
+
+.simple-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, 0.4);
+  padding: 20px 5px;
+  // background-color: yellow;
+  line-height: 1;
+  transition: color 0.3s ease;
+  font-family: Arial, sans-serif;
+
+  &:hover {
+    color: rgba(0, 0, 0, 0.7);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  // Position at the edges of .testimonial section
+  &.simple-arrow-prev {
+    left: 0px; // Distance from left edge of screen/section
+  }
+
+  &.simple-arrow-next {
+    right: 0px; // Distance from right edge of screen/section
+  }
+}
+
+// ============================================
+// RESPONSIVE STYLES
+// ============================================
+
+@media (max-width: 1200px) {
+  .simple-arrow {
+    &.simple-arrow-prev {
+      left: 15px;
+    }
+
+    &.simple-arrow-next {
+      right: 15px;
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .testimonial {
+    .testimonialContainer {
+      padding: 40px 60px;
+    }
+  }
+
+  .simple-arrow {
+    font-size: 36px;
+    padding: 15px 10px;
+
+    &.simple-arrow-prev {
+      left: 10px;
+    }
+
+    &.simple-arrow-next {
+      right: 10px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial {
+    padding: 40px 0;
+
+    .testimonialContainer {
+      padding: 30px 50px;
+
+      .authorImg {
+        width: 100px;
+        height: 100px;
+      }
+
+      .authorText,
+      .testimonialQuote {
+        font-size: 16px;
+      }
+
+      .ant-carousel .slick-dots li button {
+        width: 25px;
+      }
+
+      .ant-carousel .slick-dots li.slick-active button {
+        width: 35px;
+      }
+    }
+  }
+
+  .simple-arrow {
+    font-size: 28px;
+    padding: 10px 5px;
+
+    &.simple-arrow-prev {
+      left: 5px;
+    }
+
+    &.simple-arrow-next {
+      right: 5px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonial {
+    .testimonialContainer {
+      padding: 25px 40px;
+
+      .authorImg {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+      }
+
+      .authorText,
+      .testimonialQuote {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  .simple-arrow {
+    font-size: 24px;
+
+    &.simple-arrow-prev {
+      left: 5px;
+    }
+
+    &.simple-arrow-next {
+      right: 5px;
     }
   }
 }
@@ -10115,17 +10312,17 @@ ul.pagination {
   border-radius: 0;
   text-transform: capitalize;
 
-  &:hover {
-    background-color: $charcoal-color;
-    border-color: $charcoal-color;
-    color: $white;
-  }
+  // &:hover {
+  //   background-color: $charcoal-color;
+  //   border-color: $charcoal-color;
+  //   color: $white;
+  // }
 
-  &:active {
-    background-color: $darkGrey !important;
-    border-color: $darkGrey !important;
-    color: #fff !important;
-  }
+  // &:active {
+  //   background-color: $darkGrey !important;
+  //   border-color: $darkGrey !important;
+  //   color: #fff !important;
+  // }
 }
 
 .filter-active-btn {
@@ -10150,9 +10347,16 @@ ul.pagination {
     padding: 5px;
     color: #fff;
     margin-bottom: 5px;
-
-    span {
+    background-color: $charcoal-color;
+    border: none;
+    .music-counters {
       color: $text-grey;
+    }
+  }
+
+  &:hover {
+    .filter-item {
+      background: transparent !important;
     }
   }
 }
@@ -10247,8 +10451,8 @@ ul.pagination {
   .filter-item {
     border-bottom: 2px solid $green-light;
     color: $green-light;
-    padding-left: 0;
-    padding-right: 0;
+    // padding-left: 0;
+    // padding-right: 0;
   }
 
   &.show .dropdown-toggle:after {

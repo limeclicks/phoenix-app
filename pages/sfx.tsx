@@ -201,11 +201,11 @@ const SFX: NextPage = () => {
             {!loading && tracks.length === 0 && <h2>No SFX&#39;s Found</h2>}
           </div>
           {totalRecords > 0 && (
-            <Row>
-              <Col md={4} className="d-flex pageColumn justify-content-end">
+            <div className="search-pagination-row">
+              <div className="per-page-col pageColumn">
                 <PerPage />
-              </Col>
-              <Col md={6} className="paginateColumn">
+              </div>
+              <div className="paginate-col paginateColumn">
                 <ReactPaginate
                   nextLabel="next"
                   previousLabel="prev"
@@ -217,8 +217,8 @@ const SFX: NextPage = () => {
                   containerClassName={"pagination"}
                   activeClassName={"active"}
                 />
-              </Col>
-            </Row>
+              </div>
+            </div>
           )}
         </div>
       </div>
