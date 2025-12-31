@@ -1,7 +1,8 @@
+@use "./variables-mixins.scss" as *;
+@use "./AudioPlayer.scss";
+@use "./Affiliate.scss";
+
 @import url("https://use.typekit.net/njq2ndz.css");
-@import "./variables-mixins.scss";
-@import "./AudioPlayer.scss";
-@import "./Affiliate.scss";
 
 /*************** Global Styling ************/
 * {

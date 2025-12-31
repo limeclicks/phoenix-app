@@ -137,8 +137,12 @@ const nextConfig = {
     NEXT_PUBLIC_APPSUMO_REDIRECT_URI: process.env.NEXT_PUBLIC_APPSUMO_REDIRECT_URI,
   },
 
+  // Allow cross-origin requests from lvh.me in development
+  allowedDevOrigins: ['lvh.me'],
+
   // setting below images for profile cdn image
   images: {
+    qualities: [100],
     remotePatterns: [
       {
         protocol: "https",

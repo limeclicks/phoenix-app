@@ -1,4 +1,4 @@
-@import "./variables-mixins.scss";
+@use "./variables-mixins.scss" as *;
 
 /************** Steps and Heading Component ***********/
 .signupHeading {

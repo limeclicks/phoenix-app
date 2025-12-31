@@ -1,4 +1,4 @@
-@import "./variables-mixins.scss";
+@use "./variables-mixins.scss" as *;
 
 .accountWrapper {
   padding-block: 50px;

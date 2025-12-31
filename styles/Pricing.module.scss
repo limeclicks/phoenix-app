@@ -1,5 +1,5 @@
 @import url("https://use.typekit.net/njq2ndz.css");
-@import "./variables-mixins.scss";
+@use "./variables-mixins.scss" as *;
 
 %pricingBoxShadow {
   border-radius: 20px;
