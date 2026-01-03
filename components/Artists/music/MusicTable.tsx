@@ -67,7 +67,7 @@ const MusicTable: React.FC = () => {
         <Space size="middle">
           <Button onClick={() => router.push(`/artists/tracks/${record._id}`)} icon={<EyeOutlined />}></Button>
           <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={() => handleUpdate(record._id)} icon={<EditOutlined />}></Button>
-          <Popconfirm
+          {/* <Popconfirm
             title="Delete this album"
             description="Are you sure to delete this album?"
             onConfirm={() => confirm(record._id)}
@@ -76,7 +76,7 @@ const MusicTable: React.FC = () => {
             cancelText="No"
           >
             <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} icon={<DeleteOutlined />}></Button>
-          </Popconfirm>
+          </Popconfirm> */}
         </Space>
       ),
     },
