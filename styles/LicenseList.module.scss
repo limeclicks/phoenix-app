@@ -1,0 +1,74 @@
+// LicenseList.module.scss
+
+// Form Section
+.licenseSearchForm {
+  margin-bottom: 20px;
+}
+
+.formColumn {
+  margin-bottom: 1rem; // mb-3 equivalent
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.textRight {
+  text-align: right;
+}
+
+.textCenter {
+  text-align: center;
+}
+
+.marginTop {
+  margin-top: 12px;
+}
+
+// Table Styles
+.licenseTableHead {
+  // Your existing table head styles
+}
+
+.licenseRow {
+  // Your existing row styles
+}
+
+// Pagination/Loader Section
+.paginationWrapper {
+  margin-top: 1rem; // mt-3 equivalent
+  text-align: center;
+}
+
+// Button Styles
+.clearButton {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.88);
+  color: #fff;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #fff;
+  }
+}
+
+.searchButton {
+  width: 100%;
+}
+
+// DatePicker Styles
+.datePicker {
+  width: 100%;
+  height: 38px;
+  border-color: rgba(0, 0, 0, 0.88);
+  border-radius: 40px;
+}
+
+// Link Styles
+.agreementLink {
+  color: #000;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
