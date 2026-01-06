@@ -11,8 +11,8 @@ const LicensePage: NextPage = () => {
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <h1>Licenses</h1>
-      <p>
+      <h1 style={{ marginBottom: "7px" }}>Licenses</h1>
+      <p style={{ marginBottom: "14px" }}>
         Please be sure to create a license each time you use a track, even if
         you use the same track multiple times. The license agreement is the
         document required by law to demonstrate proof of your right to use the

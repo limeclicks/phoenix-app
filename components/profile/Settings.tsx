@@ -75,8 +75,15 @@ const Settings = () => {
               <a className={userStyle.info}></a>
             </Tooltip>
           </Form.Item>
-          <Form.Item label="" valuePropName="checked" name="youtubeClearedContent">
-            <Switch checked={youtubeClearedContent} onChange={setYoutubeClearedContent} />
+          <Form.Item
+            label=""
+            valuePropName="checked"
+            name="youtubeClearedContent"
+          >
+            <Switch
+              checked={youtubeClearedContent}
+              onChange={setYoutubeClearedContent}
+            />
             <span className="profile-settings-switch-span">
               Show YouTube Cleared Content
             </span>
@@ -90,12 +97,12 @@ const Settings = () => {
               Receive marketing emails from Audiosocket
             </span>
           </Form.Item>
-          <div className="col-md-12 pt-3 text-center">
+          <div className="col-md-12 updateSettingsButton">
             <Form.Item>
               <Button
                 type="primary"
                 htmlType="submit"
-                className="btn btnMainLarge"
+                className=""
                 loading={loading}
                 style={{ color: "#1a1c1d" }}
               >

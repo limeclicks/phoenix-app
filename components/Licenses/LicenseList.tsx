@@ -116,7 +116,6 @@ const LicenseList = () => {
         form={form}
         layout="inline"
         onFinish={handleSearch}
-        // style={{ marginBottom: "20px" }}
         className={styles.licenseSearchForm}
       >
         <Row gutter={16}>

@@ -774,7 +774,8 @@ ol {
     // padding: 5px 8px 0 8px;
 
     & .dropdown-menu {
-      background-color: $dropdown-bg;
+      background-color: $dropdown-bg; 
+      
       border-radius: 5px;
       border-top-left-radius: 0;
       top: -0.4rem !important;
@@ -6139,6 +6140,109 @@ input[type="file"]::file-selector-button {
   }
 }
 
+/* Account dropdown button styling */
+.headerAccount.ant-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  // padding: 8px 16px;
+  padding: 10px 20px 8px 18px;
+  margin-left: 5px;
+  border: 2px solid #c1d72d;
+  border-radius: 25px;
+  background-color: #1a1c1d !important;
+  color: #c1d72d !important;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  height: 40px;
+}
+
+.headerAccount.ant-dropdown-trigger:hover {
+  background-color: transparent !important;
+  color: #c1d72d !important;
+}
+
+.headerAccount.ant-dropdown-trigger .anticon {
+  font-size: 14px;
+  margin-left: 4px;
+  // background-color: red;
+}
+
+/* Account Dropdown Menu - Dark Theme like Bootstrap */
+.account-dropdown-menu {
+  min-width: 9rem;
+}
+
+.account-dropdown-menu .ant-dropdown-menu {
+  background-color: #c1d72d;
+  border-radius: 8px;
+  padding: 8px 0;
+  min-width: 9rem;
+  max-height: none;
+  overflow: visible;
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Hide scrollbar */
+.account-dropdown-menu .ant-dropdown-menu::-webkit-scrollbar {
+  display: none;
+  width: 0;
+}
+
+.account-dropdown-menu .ant-dropdown-menu {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.account-dropdown-menu .ant-dropdown-menu-item {
+  color: #313430;
+  font-size: 14px;
+  padding: 8px 16px;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Remove any inner element padding that might interfere */
+.account-dropdown-menu .ant-dropdown-menu-item a,
+.account-dropdown-menu .ant-dropdown-menu-item span {
+  color: #313430;
+  text-decoration: none;
+  display: block;
+}
+
+/* Hover state - full width background */
+.account-dropdown-menu .ant-dropdown-menu-item:hover {
+  background-color: #1a1c1d;
+  border-radius: 0px;
+}
+
+.account-dropdown-menu .ant-dropdown-menu-item:hover a,
+.account-dropdown-menu .ant-dropdown-menu-item:hover span {
+  color: #ffffff;
+}
+
+/* Active state - full width background */
+.account-dropdown-menu .ant-dropdown-menu-item.active {
+  background-color: #1a1c1d;
+  border-radius: 0px;
+}
+
+.account-dropdown-menu .ant-dropdown-menu-item.active a,
+.account-dropdown-menu .ant-dropdown-menu-item.active span {
+  color: #ffffff;
+}
+
+/* Remove default Ant Design hover background color */
+.account-dropdown-menu .ant-dropdown-menu-item:hover,
+.account-dropdown-menu .ant-dropdown-menu-item-active {
+  background-color: #6e7377 !important;
+}
+
 .disabled {
   background-color: $textClr !important;
   pointer-events: none !important;
@@ -6160,6 +6264,7 @@ input[type="file"]::file-selector-button {
   padding: 10px 20px 8px 18px;
   font-size: 14px;
   line-height: 15px;
+  // background-color: red !important;
 }
 
 .btnSelectPlan {
@@ -9522,6 +9627,7 @@ $playlist-gutter-y: 0;
     .account-menu {
       .dropdown-menu {
         margin-top: 10px;
+        // background-color: red;
       }
     }
 
@@ -9981,13 +10087,45 @@ header {
   }
 
   // Cart Item
+  // .cartItem {
+  //   position: relative;
+
+  //   .cartBadge {
+  //     position: absolute;
+  //     top: 2px;
+  //     right: 0;
+  //   }
+  // }
+
   .cartItem {
     position: relative;
+    padding-right: 7px;
+    // background-color: red !important;
 
     .cartBadge {
+      min-width: 17px;
+      height: 17px;
+      display: inline-block;
+      padding: 3px 3px 3px 2px;
+      background: $green-light;
+      color: $headerColor;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+      line-height: 11px;
+      white-space: nowrap;
       position: absolute;
       top: 2px;
-      right: 0;
+      right: 0px;
+      @include transition(all 0.25s ease-in-out);
+      transform: scale(0.9);
+    }
+
+    &:hover {
+      .cartBadge {
+        transform: scale(1.1);
+      }
     }
   }
 
@@ -10122,6 +10260,7 @@ header {
 
     // Cart badge adjustment
     .cartItem {
+      padding-top: 10px;
       .cartBadge {
         top: -5px;
         right: -8px;
@@ -12139,6 +12278,13 @@ $bs-gutter-x: 1.5rem;
   display: inline-block;
   padding-left: 5px;
   padding-top: 2px;
+}
+
+/* styles.css */
+.updateSettingsButton {
+  padding-top: 12px !important;
+  width: 100%;
+  text-align: center !important;
 }
 
 .sticky-player-artist-name {
