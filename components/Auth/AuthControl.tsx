@@ -169,20 +169,25 @@ const AuthControl = ({ handleNavClose }) => {
         <>
           {user ? (
             <>
-              <Dropdown
-                menu={{ items: menuItems }}
-                trigger={["click"]}
-                className="headerAccount btn btnMainSmall account-menu"
-                overlayClassName="account-dropdown-menu"
-              >
-                {/* <a onClick={(e) => e.preventDefault()}>Account</a> */}
-                <a onClick={(e) => e.preventDefault()} className="">
-                  Account{" "}
-                  <DownOutlined
-                    style={{ fontSize: "10px", marginLeft: "4px" }}
-                  />
-                </a>
-              </Dropdown>
+              <div style={{ position: "relative", display: "inline-block" }}>
+                <Dropdown
+                  menu={{ items: menuItems }}
+                  trigger={["click"]}
+                  className="headerAccount btn btnMainSmall account-menu"
+                  overlayClassName="account-dropdown-menu"
+                  getPopupContainer={(triggerNode) =>
+                    triggerNode.parentElement || document.body
+                  }
+                >
+                  {/* <a onClick={(e) => e.preventDefault()}>Account</a> */}
+                  <a onClick={(e) => e.preventDefault()} className="">
+                    Account{" "}
+                    <DownOutlined
+                      style={{ fontSize: "10px", marginLeft: "4px" }}
+                    />
+                  </a>
+                </Dropdown>
+              </div>
               {user?.role !== "artist" && (
                 <div>
                   <Link href="/cart">

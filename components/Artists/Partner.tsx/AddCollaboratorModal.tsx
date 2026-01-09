@@ -5,13 +5,13 @@ import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../../store";
 import {
   addCollaborator,
-  updateCollaborator
+  updateCollaborator,
 } from "../../../store/services/artist";
 import ConditionallyRender from "../../General/ConditionallyRender";
 import {
   setShowCollaboratorModal,
   setShowPublisherModal,
-  setUpdateId
+  setUpdateId,
 } from "../../../store/artistSlice";
 import proOptions from "../../../utils/pro.json";
 
@@ -23,7 +23,7 @@ const AddCollaboratorModal = () => {
     showPublisherModal,
     loading,
     updateId,
-    resetFormTrigger
+    resetFormTrigger,
   } = useSelector((state: RootState) => state.artist);
   const dispatch = useDispatch();
 
@@ -62,7 +62,7 @@ const AddCollaboratorModal = () => {
         cpi: invite.cpi,
         otherType: collaborator.otherType,
         type: collaborator?.type,
-        email: collaborator.email
+        email: collaborator.email,
       });
     }
   }, [updateId]);
@@ -75,7 +75,7 @@ const AddCollaboratorModal = () => {
         artistId: user?._id,
         hasDifferentName: hasOtherName,
         shouldAgree,
-        canModify
+        canModify,
       };
 
       if (values.pro === "Other") {
@@ -89,7 +89,7 @@ const AddCollaboratorModal = () => {
       if (!!updateId) {
         const input = {
           id: updateId,
-          body: body
+          body: body,
         };
         // @ts-ignore
         dispatch(updateCollaborator(input));
@@ -118,7 +118,7 @@ const AddCollaboratorModal = () => {
   const types = [
     { label: "Writer", value: "writer" },
     { label: "Label", value: "label" },
-    { label: "Other", value: "other" }
+    { label: "Other", value: "other" },
   ];
 
   return (
@@ -163,8 +163,8 @@ const AddCollaboratorModal = () => {
             rules={[
               {
                 required: true,
-                message: "Entity Name is required"
-              }
+                message: "Entity Name is required",
+              },
             ]}
             hasFeedback
           >
@@ -173,17 +173,13 @@ const AddCollaboratorModal = () => {
         )}
         <Form.Item
           name="firstName"
-          label={
-            isPublisher ? "Publisher Contact First Name" : "First Name"
-          }
-          rules={
-            [
-              {
-                required: showCollaboratorModal,
-                message: "First name is required"
-              }
-            ]
-          }
+          label={isPublisher ? "Publisher Contact First Name" : "First Name"}
+          rules={[
+            {
+              required: showCollaboratorModal,
+              message: "First name is required",
+            },
+          ]}
           hasFeedback
         >
           <Input
@@ -194,17 +190,13 @@ const AddCollaboratorModal = () => {
         </Form.Item>
         <Form.Item
           name="lastName"
-          label={
-            isPublisher ? "Publisher Contact Last Name" : "Last Name"
-          }
-          rules={
-            [
-              {
-                required: showCollaboratorModal,
-                message: "Last name is required"
-              }
-            ]
-          }
+          label={isPublisher ? "Publisher Contact Last Name" : "Last Name"}
+          rules={[
+            {
+              required: showCollaboratorModal,
+              message: "Last name is required",
+            },
+          ]}
           hasFeedback
         >
           <Input
@@ -219,12 +211,12 @@ const AddCollaboratorModal = () => {
           rules={[
             {
               required: true,
-              message: "Email is required"
+              message: "Email is required",
             },
             {
               type: "email",
-              message: "E-mail is not valid"
-            }
+              message: "E-mail is not valid",
+            },
           ]}
           hasFeedback
         >
@@ -232,7 +224,7 @@ const AddCollaboratorModal = () => {
             placeholder="Email"
             onChange={(e) =>
               collaboratorForm.setFieldsValue({
-                email: e.target.value.toLowerCase()
+                email: e.target.value.toLowerCase(),
               })
             }
           />
@@ -244,13 +236,15 @@ const AddCollaboratorModal = () => {
           rules={[
             {
               required: true,
-              message: "PRO is required"
-            }
+              message: "PRO is required",
+            },
           ]}
           initialValue={"NS (no society)"}
           hasFeedback
         >
-          <Select options={proOptions} />
+          <div style={{ marginBottom: "10px" }}>
+            <Select options={proOptions} />
+          </div>
         </Form.Item>
         <ConditionallyRender condition={proField === "Other"}>
           <Form.Item
@@ -258,8 +252,8 @@ const AddCollaboratorModal = () => {
             rules={[
               {
                 required: true,
-                message: "PRO is required"
-              }
+                message: "PRO is required",
+              },
             ]}
             label="PRO"
             hasFeedback
@@ -286,7 +280,9 @@ const AddCollaboratorModal = () => {
                   if (!value || (value.length >= 9 && value.length <= 11)) {
                     return Promise.resolve();
                   }
-                  return Promise.reject(new Error("CAE/IPI must be between 9 and 11 digits"));
+                  return Promise.reject(
+                    new Error("CAE/IPI must be between 9 and 11 digits")
+                  );
                 },
               },
             ]}
@@ -301,8 +297,8 @@ const AddCollaboratorModal = () => {
             rules={[
               {
                 required: true,
-                message: "Type is required"
-              }
+                message: "Type is required",
+              },
             ]}
             initialValue={"writer"}
             hasFeedback
@@ -317,8 +313,8 @@ const AddCollaboratorModal = () => {
               rules={[
                 {
                   required: true,
-                  message: "Type is required"
-                }
+                  message: "Type is required",
+                },
               ]}
               label="Other"
               hasFeedback
@@ -351,15 +347,13 @@ const AddCollaboratorModal = () => {
             rules={[
               {
                 required: true,
-                message: "Name is required"
-              }
+                message: "Name is required",
+              },
             ]}
             label="Full Name"
             hasFeedback
           >
-            <Input
-              placeholder="Full name registered with your PRO. Ex: First Middle Last"
-            />
+            <Input placeholder="Full name registered with your PRO. Ex: First Middle Last" />
           </Form.Item>
         )}
         <Form.Item name="shouldAgree" valuePropName="checked">

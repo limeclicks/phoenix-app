@@ -334,7 +334,10 @@ const Playlists = () => {
             // style={{ background: "yellow" }}
           >
             <div className="generalContainer">
-              <div className="fixed-container">
+              <div
+                className="fixed-container"
+                style={{ background: "", marginBottom: "35px" }}
+              >
                 {router.query.subtype !== "my" && (
                   <div
                     style={{

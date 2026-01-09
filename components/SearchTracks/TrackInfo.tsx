@@ -144,7 +144,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
   const popoverContent = (
     <div className="track-info-content">
       <div className="track-info-row">
-        <span className="track-info-label">Track ID</span>
+        <span className="track-info-label">Track ID </span>
         <span className="track-info-value">{track.id}</span>
       </div>
       <div className="track-info-row">
@@ -200,6 +200,7 @@ const TrackInfo = ({ track }: ITrackProps) => {
       trigger="click"
       placement="top"
       // overlayClassName="poper"
+      classNames={{ root: "poper" }} //using classNames because overlayclassname is deprecated
       arrow={{ pointAtCenter: true }}
     >
       <a>

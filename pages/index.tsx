@@ -951,7 +951,11 @@ const Home: NextPage = () => {
                           or by the type of project you’re working on.
                         </p>
                         <div
-                          className="catalogBtn-block text-center mt-5"
+                          className="catalogBtn-block"
+                          style={{
+                            textAlign: "center",
+                            marginTop: "3rem",
+                          }}
                           onClick={handleSearchPlaylists}
                         >
                           <button className="btn btnMainLarge btn-green">

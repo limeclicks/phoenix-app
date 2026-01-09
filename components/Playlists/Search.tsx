@@ -4,7 +4,7 @@ import { Button, Form, Input } from "antd";
 const Search = ({ searchQuery, setSearchQuery, performSearch }) => {
   return (
     <Form
-      className="stickySearch"
+      className="stickySearch "
       style={{
         marginRight: 20,
       }}
@@ -12,6 +12,7 @@ const Search = ({ searchQuery, setSearchQuery, performSearch }) => {
     >
       <Input
         type="text"
+        className="playlist-search-input"
         placeholder="Search playlists by title"
         onChange={(e) => setSearchQuery(e.target.value)}
         value={searchQuery}
