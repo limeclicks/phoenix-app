@@ -27,7 +27,7 @@ import LeftPanelPersonal from "../components/Pricing/LeftPanelPersonal";
 import LeftPanelMaaS from "../components/Pricing/LeftPanelMaaS";
 import RightPanelPersonal from "../components/Pricing/RightPanelPersonal";
 import CustomQoute from "../components/Contact/CustomQoute";
-import { Carousel } from "antd";
+import { Breadcrumb, Carousel } from "antd";
 
 import Faq from "../components/Pricing/Faq";
 import Image from "next/image";
@@ -242,77 +242,108 @@ const Pricing: NextPage = () => {
           </div>
           {optionSelected && <Back onClick={handleBackClick} />}
 
-          {/* TODO: Replace react-bootstrap Breadcrumb with Ant Design Breadcrumb */}
           {optionSelected &&
             option == "Commercial" &&
             commercialOption != "Expanded Rights" &&
             commercialOption != "Over 50 Employees" && (
-              <div className="themeBreadcrumb inPricingWay mb-5">
-                {/* <Breadcrumb>
-                  <Breadcrumb.Item
-                    href="#"
-                    className={commercialOption == "Commercial" ? "active" : ""}
-                    onClick={() => dispatch(setCommercialOption("Commercial"))}
-                  >
-                    Commercial
-                  </Breadcrumb.Item>
-                  {(commercialOption == "Web Only" ||
-                    commercialOption == "Under 50 Employees") && (
-                    <Breadcrumb.Item
-                      href="#"
-                      className={commercialOption == "Web Only" ? "active" : ""}
-                      onClick={() => dispatch(setCommercialOption("Web Only"))}
-                    >
-                      Web Only
-                    </Breadcrumb.Item>
-                  )}
-                  {commercialOption == "Under 50 Employees" && (
-                    <Breadcrumb.Item
-                      className={
-                        commercialOption == "Under 50 Employees" ? "active" : ""
-                      }
-                    >
-                      Under 50 Employess
-                    </Breadcrumb.Item>
-                  )}
-                </Breadcrumb> */}
+              <div
+                className="themeBreadcrumb inPricingWay"
+                style={{ marginBottom: "3rem" }}
+              >
+                <Breadcrumb
+                  // separator=""
+                  items={[
+                    {
+                      key: "commercial",
+                      title: "Commercial",
+                      className: `breadcrumb-item ${
+                        commercialOption == "Commercial" ? "active" : ""
+                      }`,
+                      onClick: () =>
+                        dispatch(setCommercialOption("Commercial")),
+                    },
+                    ...(commercialOption == "Web Only" ||
+                    commercialOption == "Under 50 Employees"
+                      ? [
+                          {
+                            key: "webonly",
+                            title: "Web Only",
+                            className: `breadcrumb-item ${
+                              commercialOption == "Web Only" ? "active" : ""
+                            }`,
+                            onClick: () =>
+                              dispatch(setCommercialOption("Web Only")),
+                          },
+                        ]
+                      : []),
+                    ...(commercialOption == "Under 50 Employees"
+                      ? [
+                          {
+                            key: "under50",
+                            title: "Under 50 Employees",
+                            className: `breadcrumb-item ${
+                              commercialOption == "Under 50 Employees"
+                                ? "active"
+                                : ""
+                            }`,
+                          },
+                        ]
+                      : []),
+                  ]}
+                />
               </div>
             )}
 
-          {/* TODO: Replace react-bootstrap Breadcrumb with Ant Design Breadcrumb */}
           {optionSelected &&
             option == "MaaS" &&
             commercialOption != "Commercial Rights" &&
             commercialOption != "Medium / Large Business" && (
-              <div className="themeBreadcrumb inPricingWay mb-5">
-                {/* <Breadcrumb>
-                  <Breadcrumb.Item
-                    href="#"
-                    className={commercialOption == "MaaS" ? "active" : ""}
-                    onClick={() => dispatch(setCommercialOption("MaaS"))}
-                  >
-                    MaaS
-                  </Breadcrumb.Item>
-                  {(commercialOption == "Personal Rights" ||
-                    commercialOption == "Small Business") && (
-                    <Breadcrumb.Item
-                      href="#"
-                      className={commercialOption == "Personal Rights" ? "active" : ""}
-                      onClick={() => dispatch(setCommercialOption("Personal Rights"))}
-                    >
-                      Personal Rights
-                    </Breadcrumb.Item>
-                  )}
-                  {commercialOption == "Small Business" && (
-                    <Breadcrumb.Item
-                      className={
-                        commercialOption == "Small Business" ? "active" : ""
-                      }
-                    >
-                      Small Business
-                    </Breadcrumb.Item>
-                  )}
-                </Breadcrumb> */}
+              <div
+                className="themeBreadcrumb inPricingWay"
+                style={{ marginBottom: "3rem" }}
+              >
+                <Breadcrumb
+                  // separator=""
+                  items={[
+                    {
+                      key: "maas",
+                      title: "MaaS",
+                      className: `breadcrumb-item ${
+                        commercialOption == "MaaS" ? "active" : ""
+                      }`,
+                      onClick: () => dispatch(setCommercialOption("MaaS")),
+                    },
+                    ...(commercialOption == "Personal Rights" ||
+                    commercialOption == "Small Business"
+                      ? [
+                          {
+                            key: "personalrights",
+                            title: "Personal Rights",
+                            className: `breadcrumb-item ${
+                              commercialOption == "Personal Rights"
+                                ? "active"
+                                : ""
+                            }`,
+                            onClick: () =>
+                              dispatch(setCommercialOption("Personal Rights")),
+                          },
+                        ]
+                      : []),
+                    ...(commercialOption == "Small Business"
+                      ? [
+                          {
+                            key: "smallbusiness",
+                            title: "Small Business",
+                            className: `breadcrumb-item ${
+                              commercialOption == "Small Business"
+                                ? "active"
+                                : ""
+                            }`,
+                          },
+                        ]
+                      : []),
+                  ]}
+                />
               </div>
             )}
 
@@ -678,113 +709,6 @@ const Pricing: NextPage = () => {
           ["Under 50 Employees", "Small Business"].includes(
             commercialOption
           ) && (
-            // <section className="testimonial">
-            //   <div className="testimonialContainer">
-            //     <Carousel autoplay autoplaySpeed={3000}>
-            //       <div>
-            //         <div className="authorImg">
-            //           <Image src={Joel} alt="Picture" className="" />
-            //         </div>
-            //         <p>
-            //           &quot;I have been playing around with your new Similarity
-            //           Search and am excited to put it to work for us. We have
-            //           licensed individual songs from you in the past and have
-            //           consistently been impressed with the music content we are
-            //           able to find on your site. So far, I am impressed with the
-            //           collection of music your AI supplies. I have a hard time
-            //           believing I could find some of these tracks by using
-            //           keywords only to try and match the sound I&apos;m looking
-            //           for.&quot;
-            //         </p>
-            //         <div className="authorStatus">
-            //           <p className="authorName">
-            //             Joel Land - Threefold Video Production Agency
-            //           </p>
-            //           <p>
-            //             <span>Project Manager</span>
-            //           </p>
-            //         </div>
-            //       </div>
-
-            //       <div>
-            //         <div className="authorImg">
-            //           <Image src={Peter} alt="Picture" className="" />
-            //         </div>
-            //         <p>
-            //           &quot;I&apos;ve spent some time on Audiosocket&apos;s
-            //           website and am extremely impressed by the quality music
-            //           that you provide. Having used several competitors, I
-            //           definitely think that your offering is far superior.&quot;
-            //         </p>
-            //         <div className="authorStatus">
-            //           <p className="authorName">Peter Larson</p>
-            //           <p>
-            //             <span>Ready Fire Digital</span>
-            //           </p>
-            //         </div>
-            //       </div>
-
-            //       <div>
-            //         <div className="authorImg">
-            //           <Image src={Kent} alt="Picture" className="" />
-            //         </div>
-            //         <p>
-            //           &quot;Audiosocket has always been our secret weapon for
-            //           the biggest variety of music genres. Audiosocket has
-            //           styles of music we have never found anywhere else your new
-            //           search feature using YouTube as a reference is really
-            //           working! This is a big time saver, which you know I&apos;m
-            //           obsessed with.&quot;
-            //         </p>
-            //         <div className="authorStatus">
-            //           <p className="authorName">Kent Rayhill - Ohana Films</p>
-            //           <p>
-            //             <span>Wedding Videographer</span>
-            //           </p>
-            //         </div>
-            //       </div>
-
-            //       <div>
-            //         <div className="authorImg">
-            //           <Image src={Brenda} alt="Picture" className="" />
-            //         </div>
-            //         <p>
-            //           &quot;WOW you folks have AMAZING music and the search
-            //           function is really wonderful.&quot;
-            //         </p>
-            //         <div className="authorStatus">
-            //           <p className="authorName">
-            //             Brenda Hipsher - Calbrite / MAC Group
-            //           </p>
-            //           <p>
-            //             <span>VP Sales & Marketing / Brand Manager</span>
-            //           </p>
-            //         </div>
-            //       </div>
-
-            //       <div>
-            //         <div className="authorImg">
-            //           <Image src={Zach} alt="Picture" className="" />
-            //         </div>
-            //         <p>
-            //           &quot;I thought similarity search seemed a little
-            //           gimmicky, but it has seriously proved to be a time-saving
-            //           asset for me on multiple edits so far. It&apos;s kind of
-            //           crazy how it works&quot;
-            //         </p>
-            //         <div className="authorStatus">
-            //           <p className="authorName">
-            //             Zach Wentz. Threefold Video Production Agency.
-            //           </p>
-            //           <p>
-            //             <span>Senior Editor</span>
-            //           </p>
-            //         </div>
-            //       </div>
-            //     </Carousel>
-            //   </div>
-            // </section>
-
             <section className="testimonial">
               <div className="testimonialContainer">
                 <Carousel

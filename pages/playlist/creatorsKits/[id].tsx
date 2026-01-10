@@ -1,7 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import Image from "next/image";
-import { Button } from "antd";
+import { Breadcrumb, Button } from "antd";
 import playlist from "../../../styles/playlist.module.scss";
 import image1 from "../../../images/image (1).jpeg";
 
@@ -16,15 +16,20 @@ const Details: NextPage = () => {
       </Head>
       <div className={playlist.creatorKits}>
         <section className={playlist.playlistBanner}>
-          {/* TODO: Replace react-bootstrap Breadcrumb with Ant Design Breadcrumb */}
           <div className="themeBreadcrumb">
             <div className="fixed-container">
-              {/* <Breadcrumb>
-                <Breadcrumb.Item href="/playlist/creatorKits">
-                  Creator Kits
-                </Breadcrumb.Item>
-                <Breadcrumb.Item active> </Breadcrumb.Item>
-              </Breadcrumb> */}
+              <Breadcrumb
+                items={[
+                  {
+                    key: "creatorKits",
+                    title: <a href="/playlist/creatorKits">Creator Kits</a>,
+                  },
+                  {
+                    key: "current",
+                    title: " ", // Empty space for active item (matching original)
+                  },
+                ]}
+              />
             </div>
           </div>
 
