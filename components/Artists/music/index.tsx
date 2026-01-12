@@ -1,4 +1,4 @@
-import { Button, Divider } from 'antd';
+import { Button, Divider, Space } from 'antd';
 import React, { useEffect } from 'react';
 import AlertBox from '../../General/AlertBox';
 import PartnerStyles from '../../../styles/Parner.module.scss';
@@ -11,6 +11,7 @@ import { RootState } from '../../../store';
 import { isEmpty } from 'lodash';
 import { setNotification } from '../../../store/notificationSlice';
 import { useRouter } from 'next/router';
+import { UploadOutlined } from '@ant-design/icons';
 
 
 const Music = () => {
@@ -66,9 +67,18 @@ const Music = () => {
       <div className='mb-5'>
         <div className={PartnerStyles.header}>
           <h1>Albums</h1>
-          <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openMusicAlbumModal} type='primary'>
-            Create an album
-          </Button>
+          <Space>
+            <Button
+              disabled={collaborator ? !collaborator?.invite?.canModify : false}
+              onClick={() => router.push('/artists/music/bulk-uploader')}
+              icon={<UploadOutlined />}
+            >
+              Bulk Upload
+            </Button>
+            <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openMusicAlbumModal} type='primary'>
+              Create an album
+            </Button>
+          </Space>
         </div>
         <Divider />
         <div>

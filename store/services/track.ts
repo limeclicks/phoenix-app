@@ -123,6 +123,29 @@ export const getTracksSignedUrl = async (filename: string) => {
   return baseAxios.post(`/users/tracks/signed_url`, { filename: filename });
 };
 
+export interface LabelTrackItem {
+  title: string;
+  wavFile: string;
+}
+
+export const bulkCreateLabelTracks = async (tracks: LabelTrackItem[]) => {
+  return baseAxios.post(`/users/label/bulk/tracks/upload`, { tracks }, {
+    responseType: 'blob',
+  });
+};
+
+export const submitLabelMetadataFile = async (file: File) => {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  return baseAxios.post(`/users/label/bulk/tracks/update`, formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    responseType: 'blob', // To handle both JSON and CSV responses
+  });
+};
+
 export const saveTrackAsync = createAsyncThunk(
   "tracks/saveTrackAsync",
   async (track: SaveTrackPayload, thunkAPI) => {
