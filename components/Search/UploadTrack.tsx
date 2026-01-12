@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Image from 'next/image';
+import Image from "next/image";
 import { Alert, Button, Upload, Modal } from "antd";
 import { RcFile, UploadProps } from "antd/es/upload";
 import { cloneDeep, findIndex } from "lodash";
@@ -77,14 +77,10 @@ const UploadTrack = () => {
             className="upload-track-search upload-track-width"
             loading={loading}
             onClick={showModal}
-            style={{ background: '#d5e354' }}
+            style={{ background: "#d5e354" }}
           >
             Upload Track
-            <Image
-              src={UploadIcon}
-              width={32}
-              alt="upload"
-            />
+            <Image src={UploadIcon} width={32} alt="upload" />
           </Button>
           <Modal
             title="Load A Track To Find Similar Songs"
@@ -93,7 +89,9 @@ const UploadTrack = () => {
             onCancel={handleCancel}
             footer={null}
           >
-            <p className="modalBodytext">Upload MP3, maximum file size allowed 15MB.</p>
+            <p className="modalBodytext">
+              Upload MP3, maximum file size allowed 15MB.
+            </p>
             <div className="text-center">
               <Upload
                 accept=".mp3"
@@ -106,13 +104,18 @@ const UploadTrack = () => {
                   type="primary"
                   className="upload-track-btn"
                   loading={loading}
-                  style={{ background: '#d5e354' }}
+                  style={{ background: "#d5e354" }}
                 >
                   Upload Track
                 </Button>
               </Upload>
               {uploadError !== "" && (
-                <Alert className="mt-4" message={uploadError} type="error" showIcon />
+                <Alert
+                  className="mt-4"
+                  message={uploadError}
+                  type="error"
+                  showIcon
+                />
               )}
             </div>
           </Modal>
@@ -123,14 +126,10 @@ const UploadTrack = () => {
           className="upload-track-search"
           loading={loading}
           onClick={() => dispatch(setStatus("in"))}
-          style={{ background: '#d5e354' }}
+          style={{ background: "#d5e354" }}
         >
-            Upload Track
-            <Image
-              src={UploadIcon}
-              width={32}
-              alt="upload"
-            />
+          Upload Track
+          <Image src={UploadIcon} width={32} alt="upload" />
         </Button>
       )}
     </>

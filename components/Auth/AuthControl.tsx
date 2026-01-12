@@ -175,9 +175,10 @@ const AuthControl = ({ handleNavClose }) => {
                   trigger={["click"]}
                   className="headerAccount btn btnMainSmall account-menu"
                   overlayClassName="account-dropdown-menu"
-                  getPopupContainer={(triggerNode) =>
-                    triggerNode.parentElement || document.body
-                  }
+                  // placement="bottomRight"
+                  // getPopupContainer={(triggerNode) =>
+                  //   triggerNode.parentElement || document.body
+                  // }
                 >
                   {/* <a onClick={(e) => e.preventDefault()}>Account</a> */}
                   <a onClick={(e) => e.preventDefault()} className="">
