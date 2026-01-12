@@ -137,6 +137,7 @@ interface IUser {
   vendorId?: string;
   profileCount?: number;
   planType?: string;
+  isLabel?: boolean;
 }
 
 interface IAuth {

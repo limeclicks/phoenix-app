@@ -68,13 +68,16 @@ const Music = () => {
         <div className={PartnerStyles.header}>
           <h1>Albums</h1>
           <Space>
-            <Button
-              disabled={collaborator ? !collaborator?.invite?.canModify : false}
-              onClick={() => router.push('/artists/music/bulk-uploader')}
-              icon={<UploadOutlined />}
-            >
-              Bulk Upload
-            </Button>
+            {user?.isLabel && (
+              <Button
+                type="primary"
+                disabled={collaborator ? !collaborator?.invite?.canModify : false}
+                onClick={() => router.push('/artists/music/bulk-uploader')}
+                icon={<UploadOutlined />}
+              >
+                Bulk Upload
+              </Button>
+            )}
             <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openMusicAlbumModal} type='primary'>
               Create an album
             </Button>

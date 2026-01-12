@@ -510,15 +510,16 @@ const BulkWavUploader: React.FC = () => {
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Space>
-          <Button onClick={() => router.push("/artists/music")}>
+          <Button shape="round" onClick={() => router.push("/artists/music")}>
             Back to Music
           </Button>
-          <Button onClick={() => setCurrentStep(1)}>
+          <Button shape="round" onClick={() => setCurrentStep(1)}>
             Skip to Metadata Upload
           </Button>
         </Space>
         <Button
           type="primary"
+          shape="round"
           onClick={handleSubmitTracks}
           loading={submitting}
           disabled={uploadedCount === 0 || submitting || uploadingCount > 0}
@@ -600,11 +601,12 @@ const BulkWavUploader: React.FC = () => {
       <Divider />
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Button onClick={() => setCurrentStep(0)}>
+        <Button shape="round" onClick={() => setCurrentStep(0)}>
           Back to Track Upload
         </Button>
         <Button
           type="primary"
+          shape="round"
           onClick={handleSubmitExcel}
           loading={submittingExcel}
           disabled={!excelFile || submittingExcel}
@@ -622,10 +624,10 @@ const BulkWavUploader: React.FC = () => {
       title="Bulk Upload Complete!"
       subTitle="Your tracks have been submitted successfully. They will be processed and added to your catalog."
       extra={[
-        <Button type="primary" key="music" onClick={() => router.push("/artists/music")}>
+        <Button type="primary" shape="round" key="music" onClick={() => router.push("/artists/music")}>
           Go to Music
         </Button>,
-        <Button key="again" onClick={handleStartOver}>
+        <Button shape="round" key="again" onClick={handleStartOver}>
           Upload More Tracks
         </Button>,
       ]}
