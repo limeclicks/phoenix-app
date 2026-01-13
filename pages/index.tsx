@@ -348,22 +348,13 @@ const Home: NextPage = () => {
                 {/* <Link legacyBehavior href="/playlist/creatorKits">
                   <a className="btn btnMainOutline">Creator Kits</a>
                 </Link> */}
-                <Link
-                  href="/playlists/list/mood"
-                  className="btn btnMainOutline"
-                >
+                <Link href="/playlists/list/mood" className="btnMainOutline">
                   Moods
                 </Link>
-                <Link
-                  href="/playlists/list/genres"
-                  className="btn btnMainOutline"
-                >
+                <Link href="/playlists/list/genres" className="btnMainOutline">
                   Genres
                 </Link>
-                <Link
-                  href="/playlists/list/themes"
-                  className="btn btnMainOutline"
-                >
+                <Link href="/playlists/list/themes" className="btnMainOutline">
                   Themes
                 </Link>
               </div>

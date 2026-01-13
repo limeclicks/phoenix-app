@@ -31,7 +31,7 @@ const AuthPopUp = (props: any) => {
           {store && store.internal ? null : (
             <Button
               type="primary"
-              className="headerAccount btn btnMainSmall sign-up-btn"
+              className="headerAccount btnMainSmall sign-up-btn"
               style={{ marginLeft: "10px" }}
               onClick={() => dispatch(setStatus("up"))}
             >
