@@ -287,7 +287,7 @@ const ProfileInfo = ({ activeTab }) => {
         dispatch(
           setNotification({
             message: "Please contact support!",
-            description: "Currently we can not save artist data, kinldy contact support.",
+            description: "Currently we can not save artist data, kindly contact support( artists@audiosocket.com ).",
             type: "error",
           })
         );
