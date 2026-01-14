@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { InfinitySpin } from "react-loader-spinner";
-import { Dropdown, Menu } from "antd";
+import { Dropdown } from "antd";
 import type { MenuProps } from "antd";
 import { useSelector, useDispatch } from "react-redux";
 import { useRouter } from "next/router";
@@ -13,7 +13,6 @@ import { localStoreGet } from "../../store/services/baseAxios";
 import { setCartItems } from "../../store/cartSlice";
 import Link from "next/link";
 import { setStatus } from "../../store/authSlice";
-import { DownOutlined } from "@ant-design/icons";
 
 const AuthControl = ({ handleNavClose }) => {
   const router = useRouter();
@@ -21,7 +20,6 @@ const AuthControl = ({ handleNavClose }) => {
   const { loading, user } = useSelector((state: RootState) => state.auth);
   const { items } = useSelector((state: RootState) => state.cart);
   const { store } = useSelector((state: RootState) => state.stores);
-  const { isPortal } = useSelector((state: RootState) => state.stores);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -60,7 +58,7 @@ const AuthControl = ({ handleNavClose }) => {
           }}
         >
           <span>
-            {user?.role === "collaborator" ? "Manage Artist's" : "Profile"}{" "}
+            {user?.role === "collaborator" ? "Manage Artist's" : "Profile"}
           </span>
         </Link>
       ),
@@ -74,12 +72,7 @@ const AuthControl = ({ handleNavClose }) => {
           {
             key: "licenses",
             label: (
-              <Link
-                href="/user/licenses"
-                onClick={() => {
-                  handleNavClose();
-                }}
-              >
+              <Link href="/user/licenses" onClick={() => handleNavClose()}>
                 <span>Licenses</span>
               </Link>
             ),
@@ -91,12 +84,7 @@ const AuthControl = ({ handleNavClose }) => {
           {
             key: "downloads",
             label: (
-              <Link
-                href="/user/downloads"
-                onClick={() => {
-                  handleNavClose();
-                }}
-              >
+              <Link href="/user/downloads" onClick={() => handleNavClose()}>
                 <span>Downloads</span>
               </Link>
             ),
@@ -108,12 +96,7 @@ const AuthControl = ({ handleNavClose }) => {
           {
             key: "playlists",
             label: (
-              <Link
-                href="/playlists/list/my"
-                onClick={() => {
-                  handleNavClose();
-                }}
-              >
+              <Link href="/playlists/list/my" onClick={() => handleNavClose()}>
                 <span>Playlists</span>
               </Link>
             ),
@@ -125,12 +108,7 @@ const AuthControl = ({ handleNavClose }) => {
           {
             key: "favorites",
             label: (
-              <Link
-                href="/user/favorites"
-                onClick={() => {
-                  handleNavClose();
-                }}
-              >
+              <Link href="/user/favorites" onClick={() => handleNavClose()}>
                 <span>Favorites</span>
               </Link>
             ),
@@ -169,24 +147,21 @@ const AuthControl = ({ handleNavClose }) => {
         <>
           {user ? (
             <>
-              <div style={{ position: "relative", display: "inline-block" }}>
+              <div className="nav-item">
                 <Dropdown
                   menu={{ items: menuItems }}
                   trigger={["click"]}
-                  className="headerAccount btnMainSmall account-menu"
+                  className="headerAccount "
                   overlayClassName="account-dropdown-menu"
-                  // placement="bottomRight"
                   getPopupContainer={(triggerNode) =>
                     triggerNode.parentElement || document.body
                   }
+                  // getPopupContainer={() => document.body}
                 >
-                  {/* <a onClick={(e) => e.preventDefault()}>Account</a> */}
-                  <a onClick={(e) => e.preventDefault()} className="">
-                    Account{" "}
-                    <DownOutlined
-                      style={{ fontSize: "10px", marginLeft: "4px" }}
-                    />
-                  </a>
+                  <button type="button" className="account-btn">
+                    <span>Account</span>
+                    <span className="dropdown-arrow"></span>
+                  </button>
                 </Dropdown>
               </div>
               {user?.role !== "artist" && (
@@ -198,13 +173,7 @@ const AuthControl = ({ handleNavClose }) => {
                           ? " active"
                           : ""
                       }`}
-                      onClick={() => {
-                        handleNavClose();
-                      }}
-                      style={{
-                        cursor: "pointer",
-                        paddingLeft: "16px",
-                      }}
+                      onClick={() => handleNavClose()}
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -302,15 +271,7 @@ const AuthControl = ({ handleNavClose }) => {
                         </g>
                       </svg>
                       {items.length > 0 && (
-                        <span
-                          className="cartBadge"
-                          style={{
-                            marginTop: "-8px",
-                            marginLeft: "-2px",
-                          }}
-                        >
-                          {items.length}
-                        </span>
+                        <span className="cartBadge">{items.length}</span>
                       )}
                     </div>
                   </Link>
@@ -318,9 +279,7 @@ const AuthControl = ({ handleNavClose }) => {
               )}
             </>
           ) : (
-            <>
-              <AuthPopUp />
-            </>
+            <AuthPopUp />
           )}
         </>
       )}

@@ -493,7 +493,9 @@ const Home: NextPage = () => {
                 </h1>
                 <span></span>
                 {isSyncHit ? (
-                  <p>
+                  <p
+                  // style={{ marginBottom: "14px" }}
+                  >
                     Our artists have millions of streams across TikTok, Spotify,
                     and YouTube. The SyncHits catalog is packed with catchy
                     hooks, emotional builds, and viral energy—no generic stock
@@ -501,7 +503,9 @@ const Home: NextPage = () => {
                     creator-ready.
                   </p>
                 ) : (
-                  <p>
+                  <p
+                  // style={{ marginBottom: "14px" }}
+                  >
                     Our artists boast millions of streams across TikTok,
                     Spotify, and YouTube, capturing the pulse of today&#39;s
                     trends. This isn&#39;t stock music—our catalog is an emotive
