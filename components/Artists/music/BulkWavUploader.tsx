@@ -229,7 +229,7 @@ const BulkWavUploader: React.FC = () => {
     try {
       const tracks = uploadedFiles.map((f) => ({
         title: getFileNameWithoutExtension(f.name),
-        wavFile: f.uploadedUrl!,
+        wavFile: f.uploadedUrl!.replace("https://s3.amazonaws.com/", ""),
       }));
 
       const response = await bulkCreateLabelTracks(tracks);
