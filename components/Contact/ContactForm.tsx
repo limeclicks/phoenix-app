@@ -25,20 +25,28 @@ const ContactForm: React.FC = () => {
   };
 
   const useTypes = [
-    { label: "Large Business", value: "Large Business" },
-    { label: "Schools", value: "Schools" },
+    { label: "Advertising/Commercials", value: "Advertising/Commercials" },
     { label: "Church", value: "Church" },
-    { label: "Non-Profit", value: "Non-Profit" },
-    { label: "TV or Digital Media", value: "TV or Digital Media" },
+    { label: "Corporate/Internal Use", value: "Corporate/Internal Use" },
+    { label: "E-learning/Online Courses", value: "E-learning/Online Courses" },
+    { label: "Events/Live Streaming", value: "Events/Live Streaming" },
     { label: "Film Production Company", value: "Film Production Company" },
-    {
-      label: "Other",
-      value: "Other",
-    },
+    { label: "Games", value: "Games" },
+    { label: "Mobile Apps", value: "Mobile Apps" },
+    { label: "Non-Profit", value: "Non-Profit" },
+    { label: "Podcasts", value: "Podcasts" },
+    { label: "Radio/Broadcasting", value: "Radio/Broadcasting" },
+    { label: "Schools", value: "Schools" },
+    { label: "Social Platforms", value: "Social Platforms" },
+    { label: "Streaming Services", value: "Streaming Services" },
+    { label: "TV or Digital Media", value: "TV or Digital Media" },
+    { label: "Web Applications", value: "Web Applications" },
+    { label: "YouTube/Content Creators", value: "YouTube/Content Creators" },
+    { label: "Other", value: "Other" },
   ];
 
   return (
-    <Form name="contact" layout="inline" onFinish={onFinish} onFinishFailed={ () => setLoading(false) } autoComplete="off">
+    <Form name="contact" layout="inline" onFinish={onFinish} onFinishFailed={() => setLoading(false)} autoComplete="off">
       <Row gutter={12} className="mb-3">
         <Col span={24}>
           <Form.Item
@@ -46,7 +54,7 @@ const ContactForm: React.FC = () => {
             rules={[
               {
                 required: true,
-                message: "Please enter your name!",
+                message: "Please enter your name",
               },
             ]}
             hasFeedback
@@ -63,11 +71,11 @@ const ContactForm: React.FC = () => {
             rules={[
               {
                 type: "email",
-                message: "The input is not valid E-mail!",
+                message: "The input is not valid E-mail",
               },
               {
                 required: true,
-                message: "Please enter E-mail!",
+                message: "Please enter E-mail",
               },
             ]}
             hasFeedback
@@ -86,7 +94,16 @@ const ContactForm: React.FC = () => {
       </Row>
       <Row gutter={12} className="mb-3">
         <Col span={24}>
-          <Form.Item name="typeOfUse" className="type-of-content-select">
+          <Form.Item
+            name="typeOfUse"
+            className="type-of-content-select"
+            rules={[
+              {
+                required: true,
+                message: "Please select a type of use",
+              },
+            ]}
+          >
             <Select
               placeholder="Type of Use"
               allowClear
@@ -113,9 +130,51 @@ const ContactForm: React.FC = () => {
 
       <Row gutter={12} className="mb-3">
         <Col span={24}>
+          <Form.Item
+            name="territory"
+            rules={[
+              {
+                required: true,
+                message: "Please enter territory",
+              },
+            ]}
+            hasFeedback
+          >
+            <Input placeholder="Territory (e.g., Global, USA only, etc.)" />
+          </Form.Item>
+        </Col>
+      </Row>
+
+      <Row gutter={12} className="mb-3">
+        <Col span={24}>
+          <Form.Item
+            name="term"
+            rules={[
+              {
+                required: true,
+                message: "Please enter term",
+              },
+            ]}
+            hasFeedback
+          >
+            <Input placeholder="Term (e.g., perpetual, 1 month, 1 year etc.)" />
+          </Form.Item>
+        </Col>
+      </Row>
+
+      <Row gutter={12} className="mb-3">
+        <Col span={24}>
+          <Form.Item name="songTitle">
+            <Input placeholder="Have you selected a song? Song Title(s)" />
+          </Form.Item>
+        </Col>
+      </Row>
+
+      <Row gutter={12} className="mb-3">
+        <Col span={24}>
           <Form.Item name="addtionalInfo">
             {/* @ts-ignore */}
-            <Input.TextArea rows={4} placeholder="Additional Information" />
+            <Input.TextArea rows={4} placeholder="Additional Information (If there’s anything else we should know about your project or how you plan to use the music, please include it here.)" />
           </Form.Item>
         </Col>
       </Row>
@@ -141,17 +200,17 @@ const ContactForm: React.FC = () => {
               type="primary"
               htmlType="submit"
               loading={loading}
-              onClick={() => setLoading(true) }
+              onClick={() => setLoading(true)}
               disabled={!isRecaptchaVerified}
             >
               <span>
                 <span className="pe-2">Request Quote</span>
                 <span>
                   <Image
-                  src={handIcon}
-                  alt="handIcon"
-                  width={20}
-                    />
+                    src={handIcon}
+                    alt="handIcon"
+                    width={20}
+                  />
                 </span>
               </span>
             </Button>
