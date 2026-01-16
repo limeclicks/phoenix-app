@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
@@ -27,12 +27,37 @@ function Header() {
   const [isNavCollapsed, setIsNavCollapsed] = useState(true);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
+  // Ref for dropdown to detect outside clicks
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!loading && !store) {
       dispatch(setLoadingStatus(true));
       dispatch(fetchStore(window.location.hostname));
     }
   }, []);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // Close dropdown on route change
+  useEffect(() => {
+    setIsDropdownOpen(false);
+  }, [router.pathname]);
 
   useEffect(() => {
     if (
@@ -55,11 +80,10 @@ function Header() {
     }
   }, [user]);
 
-  const RefreshTo = (path) => {
+  const RefreshTo = (path: string) => {
     search.query = [];
     search.sort = { featured: -1, createdAt: -1 };
     dispatch(updateQuery(search));
-    // Don't use router.push here for SPA behavior - let Next.js Link handle it
   };
 
   const handleNavClose = () => {
@@ -68,15 +92,10 @@ function Header() {
     }
   };
 
-  // const handleToggle = () => {
-  //   setIsNavCollapsed(!isNavCollapsed);
-  // };
-
   const handleToggle = () => {
     const newState = !isNavCollapsed;
     setIsNavCollapsed(newState);
 
-    // Prevent body scroll when menu is open
     if (newState) {
       document.body.classList.remove("nav-open");
     } else {
@@ -84,20 +103,33 @@ function Header() {
     }
   };
 
-  // Clean up on unmount or route change
+  // Handle dropdown toggle
+  const handleDropdownToggle = () => {
+    setIsDropdownOpen((prev) => !prev);
+  };
+
   useEffect(() => {
     return () => {
       document.body.classList.remove("nav-open");
     };
   }, []);
 
-  // Close menu on route change
   useEffect(() => {
     setIsNavCollapsed(true);
     document.body.classList.remove("nav-open");
   }, [router.pathname]);
 
-  const playlistRoutes = ["/curatedplaylist", "/myplaylists", "/creatorkit"];
+  const playlistRoutes = [
+    "/curatedplaylist",
+    "/myplaylists",
+    "/creatorkit",
+    "/playlists",
+  ];
+
+  const isPlaylistActive = playlistRoutes.some((route) =>
+    router.pathname.toLowerCase().includes(route)
+  );
+
   return (
     <header className="fixed-top">
       <div className="fixed-container">
@@ -144,6 +176,7 @@ function Header() {
           >
             <span className="navbar-toggler-icon"></span>
           </button>
+
           <div
             id="responsive-navbar-nav"
             className={`responsive-navbar-nav navbar-collapse ${
@@ -151,10 +184,7 @@ function Header() {
             }`}
           >
             <div className="mr-auto"></div>
-            <div
-              className="nav"
-              // style={{ background: "red" }}
-            >
+            <div className="nav">
               {user === undefined ||
               (user.role !== "artist" && user.role !== "collaborator") ? (
                 <>
@@ -167,6 +197,7 @@ function Header() {
                   >
                     <span className="navbar-toggler-icon"></span>
                   </button>
+
                   <Link
                     href="/search"
                     onClick={(e) => {
@@ -182,6 +213,7 @@ function Header() {
                   >
                     Music
                   </Link>
+
                   <Link
                     href="/sfx"
                     onClick={(e) => {
@@ -195,26 +227,26 @@ function Header() {
                   >
                     SFX
                   </Link>
+
+                  {/* Playlist Dropdown */}
                   <div
-                    className={
-                      playlistRoutes.some((route) =>
-                        router.pathname.toLowerCase().includes(route)
-                      )
-                        ? "menuDrop active nav-dropdown"
-                        : "menuDrop nav-dropdown"
-                    }
-                    onMouseEnter={() => setIsDropdownOpen(true)}
-                    onMouseLeave={() => setIsDropdownOpen(false)}
+                    ref={dropdownRef}
+                    className={`menuDrop ${isPlaylistActive ? "active" : ""} ${
+                      isDropdownOpen ? "show" : ""
+                    }`}
                   >
                     <button
-                      className="nav-link dropdown-toggle"
+                      className={`nav-link dropdown-toggle ${
+                        isPlaylistActive ? "active" : ""
+                      }`}
                       type="button"
-                      id="collasible-nav-dropdown"
+                      // id="collasible-nav-dropdown"
                       aria-expanded={isDropdownOpen}
-                      onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                      onClick={handleDropdownToggle}
                     >
                       Playlists
                     </button>
+
                     <div
                       className={`dropdown-menu ${
                         isDropdownOpen ? "show" : ""
@@ -255,31 +287,18 @@ function Header() {
                         </Link>
                       ) : (
                         <div
-                          className={`dropdown-item ${
-                            router.pathname.toLowerCase() ===
-                            "/playlists/list/my"
-                              ? "active"
-                              : ""
-                          }`}
+                          className="dropdown-item"
                           onClick={() => {
                             dispatch(setStatus("in"));
+                            setIsDropdownOpen(false);
                           }}
                         >
                           <span>My Playlists</span>
                         </div>
                       )}
-
-                      {/* <div className="dropdown-item" href='/playlist/creatorKits'>
-                        <span>Creator Kits</span>
-                      </div>
-                      {/* {isLoggedIn &&
-                        <div className="dropdown-item" href="/playlist/myPlaylists" className={router.pathname.toLowerCase().includes("/myplaylists") && "active"}>
-                          <span>My Playlists</span>
-                        </div>
-                      } */}
                     </div>
                   </div>
-                  {/* {store?.primary && ( */}
+
                   <Link
                     href="/pricing"
                     onClick={() => {
@@ -293,7 +312,6 @@ function Header() {
                   >
                     Pricing
                   </Link>
-                  {/* )} */}
                 </>
               ) : (
                 <></>

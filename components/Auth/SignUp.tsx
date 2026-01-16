@@ -50,9 +50,9 @@ const SignUp = ({ changeForm, onClose }: IProps) => {
     console.log("Failed:", errorInfo);
   };
 
-  // const onRecaptchaChange = (value: string | null) => {
-  //   setIsRecaptchaVerified(!!value);
-  // };
+  const onRecaptchaChange = (value: string | null) => {
+    setIsRecaptchaVerified(!!value);
+  };
 
   return (
     <>
@@ -211,7 +211,7 @@ const SignUp = ({ changeForm, onClose }: IProps) => {
                         />
                       </Row>
                     )}
-                    {/* <Row gutter={12} className="mt-2 mb-0">
+                    <Row gutter={12} className="mt-2 mb-0">
                       <Col span={24}>
                         <Form.Item>
                           <ReCAPTCHA
@@ -221,7 +221,7 @@ const SignUp = ({ changeForm, onClose }: IProps) => {
                           />
                         </Form.Item>
                       </Col>
-                    </Row> */}
+                    </Row>
 
                     <Row gutter={12}>
                       <Col span={24}>

@@ -37,17 +37,18 @@ const Edit: NextPage = () => {
           </div>
           <div className="boxWithShadow">
             <div className="boxHeading">Whitelist Youtube Channels</div>
-            {
-              user?.youtubeWhiteListing ?
-                <Channels /> : <div style={{ textAlign: 'center' }} >
-                  <Button
-                    className="btn btnMainLarge"
-                    onClick={() => dispatch(setDrawerStatus(true))}
-                  >
-                    Purchase Subscription
-                  </Button>
-                </div>
-            }
+            {user?.youtubeWhiteListing ? (
+              <Channels />
+            ) : (
+              <div style={{ textAlign: "center" }}>
+                <Button
+                  className="btn btnMainLarge"
+                  onClick={() => dispatch(setDrawerStatus(true))}
+                >
+                  Purchase Subscription
+                </Button>
+              </div>
+            )}
           </div>
           <div className="boxWithShadow">
             <div className="boxHeading">WhiteList Others</div>
@@ -55,15 +56,13 @@ const Edit: NextPage = () => {
           </div>
         </div>
         <div className="boxColumn">
-          {(store && store.primary) && (
+          {store && store.primary && (
             <div className="boxWithShadow">
               <div className="boxHeading">Subscription</div>
               <Subscription />
             </div>
           )}
-          {
-            user?.appSumoSubStatus ? <AppSumoSubsInfo /> : <></>
-          }
+          {user?.appSumoSubStatus ? <AppSumoSubsInfo /> : <></>}
           <div className="boxWithShadow">
             <div className="boxHeading">Settings</div>
             <Settings />
@@ -73,7 +72,7 @@ const Edit: NextPage = () => {
             <Security />
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

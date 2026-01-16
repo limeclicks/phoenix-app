@@ -22,7 +22,16 @@ const Favorites = () => {
 
   return (
     <>
-      <h2>Favorites ({favorites.length})</h2>
+      <h2
+        style={{
+          marginBottom: "7px",
+          fontWeight: "500",
+          lineHeight: "1.2",
+          fontSize: "28px",
+        }}
+      >
+        Favorites ({favorites.length})
+      </h2>
       {!loading && favorites.length !== 0 && (
         <>
           <Row>
@@ -66,7 +75,19 @@ const Favorites = () => {
             })}
           </div>
         )}
-        {!loading && favorites.length === 0 && <h2>No Tracks Found</h2>}
+        {!loading && favorites.length === 0 && (
+          <h4
+            style={{
+              marginBottom: "7px",
+              fontWeight: "500",
+              lineHeight: "1.2",
+              textAlign: "center",
+              fontSize: "28px",
+            }}
+          >
+            No Tracks Found
+          </h4>
+        )}
       </div>
     </>
   );

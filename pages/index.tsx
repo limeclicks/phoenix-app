@@ -348,22 +348,13 @@ const Home: NextPage = () => {
                 {/* <Link legacyBehavior href="/playlist/creatorKits">
                   <a className="btn btnMainOutline">Creator Kits</a>
                 </Link> */}
-                <Link
-                  href="/playlists/list/mood"
-                  className="btn btnMainOutline"
-                >
+                <Link href="/playlists/list/mood" className="btnMainOutline">
                   Moods
                 </Link>
-                <Link
-                  href="/playlists/list/genres"
-                  className="btn btnMainOutline"
-                >
+                <Link href="/playlists/list/genres" className="btnMainOutline">
                   Genres
                 </Link>
-                <Link
-                  href="/playlists/list/themes"
-                  className="btn btnMainOutline"
-                >
+                <Link href="/playlists/list/themes" className="btnMainOutline">
                   Themes
                 </Link>
               </div>
@@ -502,7 +493,9 @@ const Home: NextPage = () => {
                 </h1>
                 <span></span>
                 {isSyncHit ? (
-                  <p>
+                  <p
+                  // style={{ marginBottom: "14px" }}
+                  >
                     Our artists have millions of streams across TikTok, Spotify,
                     and YouTube. The SyncHits catalog is packed with catchy
                     hooks, emotional builds, and viral energy—no generic stock
@@ -510,7 +503,9 @@ const Home: NextPage = () => {
                     creator-ready.
                   </p>
                 ) : (
-                  <p>
+                  <p
+                  // style={{ marginBottom: "14px" }}
+                  >
                     Our artists boast millions of streams across TikTok,
                     Spotify, and YouTube, capturing the pulse of today&#39;s
                     trends. This isn&#39;t stock music—our catalog is an emotive
@@ -951,7 +946,11 @@ const Home: NextPage = () => {
                           or by the type of project you’re working on.
                         </p>
                         <div
-                          className="catalogBtn-block text-center mt-5"
+                          className="catalogBtn-block"
+                          style={{
+                            textAlign: "center",
+                            marginTop: "3rem",
+                          }}
                           onClick={handleSearchPlaylists}
                         >
                           <button className="btn btnMainLarge btn-green">

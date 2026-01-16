@@ -26,11 +26,11 @@ const Plans = () => {
                   href={{
                     pathname: "pricing",
                     query: {
-                      type: "personal"
-                    }
+                      type: "personal",
+                    },
                   }}
                 >
-                  <a className="btn btnMainLarge">Learn More</a>
+                  <a className="btn ">Learn More</a>
                 </Link>
               </div>
             </div>
@@ -58,8 +58,8 @@ const Plans = () => {
                   href={{
                     pathname: "pricing",
                     query: {
-                      type: "commercial"
-                    }
+                      type: "commercial",
+                    },
                   }}
                 >
                   <a className="btn btnMainLarge">Learn More</a>
@@ -87,15 +87,11 @@ const Plans = () => {
                   href={{
                     pathname: "pricing",
                     query: {
-                      type: "MaaS"
-                    }
+                      type: "MaaS",
+                    },
                   }}
                 >
-                  <a
-                    className="btn btnMainLarge"
-                  >
-                    Learn More
-                  </a>
+                  <a className="btn btnMainLarge">Learn More</a>
                 </Link>
               </div>
             </div>
@@ -120,8 +116,8 @@ const Plans = () => {
                   href={{
                     pathname: "pricing",
                     query: {
-                      type: "enterprise"
-                    }
+                      type: "enterprise",
+                    },
                   }}
                 >
                   <a className="btn btnMainLarge">Request a Custom Quote</a>

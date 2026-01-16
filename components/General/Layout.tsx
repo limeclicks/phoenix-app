@@ -6,9 +6,9 @@ import Notification from "./Notification";
 import ProfileMenu from "../ProfileMenu";
 import user from "../../styles/User.module.scss";
 import CheckoutDrawer from "../Checkout/CheckoutDrawer";
-import Header from './Header';
-import Footer from './Footer';
-import NavigationLoader from './NavigationLoader';
+import Header from "./Header";
+import Footer from "./Footer";
+import NavigationLoader from "./NavigationLoader";
 import dynamic from "next/dynamic";
 import { setIsPortal } from "../../store/storesSlice";
 import { setNavigating } from "../../store/navigationSlice";
@@ -29,7 +29,11 @@ const Layout = ({ children }) => {
     if (typeof window !== "undefined") {
       const hostname = window.location.hostname;
       const domainParts = hostname.split(".");
-      if (domainParts.length > 2 && ((domainParts[0].toLowerCase() === 'portal') || (domainParts[0].toLowerCase() === 'artists'))) {
+      if (
+        domainParts.length > 2 &&
+        (domainParts[0].toLowerCase() === "portal" ||
+          domainParts[0].toLowerCase() === "artists")
+      ) {
         dispatch(setIsPortal(true));
       }
     }
@@ -51,14 +55,14 @@ const Layout = ({ children }) => {
     // Ensure navigation state is reset on initial load
     dispatch(setNavigating(false));
 
-    router.events.on('routeChangeStart', handleRouteChangeStart);
-    router.events.on('routeChangeComplete', handleRouteChangeComplete);
-    router.events.on('routeChangeError', handleRouteChangeError);
+    router.events.on("routeChangeStart", handleRouteChangeStart);
+    router.events.on("routeChangeComplete", handleRouteChangeComplete);
+    router.events.on("routeChangeError", handleRouteChangeError);
 
     return () => {
-      router.events.off('routeChangeStart', handleRouteChangeStart);
-      router.events.off('routeChangeComplete', handleRouteChangeComplete);
-      router.events.off('routeChangeError', handleRouteChangeError);
+      router.events.off("routeChangeStart", handleRouteChangeStart);
+      router.events.off("routeChangeComplete", handleRouteChangeComplete);
+      router.events.off("routeChangeError", handleRouteChangeError);
     };
   }, [router, dispatch]);
 

@@ -51,11 +51,11 @@ svg {
   overflow: visible;
 }
 
-.btn {
-  &:focus {
-    box-shadow: none;
-  }
-}
+// .btn {
+//   &:focus {
+//     box-shadow: none;
+//   }
+// }
 
 .ant-btn-error {
   background-color: #ff4d4f !important;
@@ -104,8 +104,8 @@ ol {
 
 .filterBar .dropdown .dropdown-toggle:after {
   content: "";
-  background: url(/_next/static/media/dropdownDown.4527c3c8.svg) no-repeat
-    center;
+  // background: url(/_next/static/media/dropdownDown.4527c3c8.svg) no-repeat
+  //   center;
   background-size: 12px;
   width: 12px;
   height: 12px;
@@ -775,6 +775,7 @@ ol {
 
     & .dropdown-menu {
       background-color: $dropdown-bg;
+
       border-radius: 5px;
       border-top-left-radius: 0;
       top: -0.4rem !important;
@@ -852,10 +853,32 @@ textarea.form-control {
   }
 }
 
-/************** Breadcrumbs **************/
+// ============================================================
+// BASE BREADCRUMB (shared resets only)
+// ============================================================
 .themeBreadcrumb {
+  // Minimal shared styles - just resets
+  .ant-breadcrumb {
+    margin: 0;
+
+    ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+}
+
+// ============================================================
+// 1. DEFAULT / PLAYLIST BREADCRUMB (Dark background style)
+// ============================================================
+// Used on: Playlist pages, Curated Playlist pages
+// Structure: Dark grey background, green text, simple arrow
+// ============================================================
+.themeBreadcrumb:not(.inPricingWay) {
   background-color: $darkGrey;
 
+  // Native nav/ol structure support
   nav {
     .breadcrumb {
       background-color: transparent;
@@ -863,6 +886,9 @@ textarea.form-control {
       padding-inline: 0;
       padding-block: 20.5px;
       margin-bottom: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
 
       .breadcrumb-item {
         color: $green-light;
@@ -873,12 +899,18 @@ textarea.form-control {
 
         a {
           color: inherit;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
         }
 
         &.active {
           color: $textClr;
         }
 
+        // Arrow separator for items after first
         &:nth-child(n + 2) {
           @include flexbox;
           @include align-items(center);
@@ -898,20 +930,98 @@ textarea.form-control {
     }
   }
 
-  &.inPricingWay {
-    background: none;
-    display: block;
-    text-align: center;
+  // Ant Design Breadcrumb support for default/playlist
+  .ant-breadcrumb {
+    background-color: transparent;
+    border-radius: 0;
+    padding-inline: 0;
+    padding-block: 20.5px;
 
-    nav {
-      display: inline-block;
-      background-color: #f0f2f4;
-      border-radius: 29px;
-      overflow: hidden;
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
     }
+
+    li {
+      display: flex;
+      align-items: center;
+      color: $green-light;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.19;
+      letter-spacing: -0.4px;
+
+      // Arrow separator for items after first
+      &:nth-child(n + 2) {
+        &:before {
+          content: "";
+          background: url(../images/breadcrumbsRight.svg) no-repeat center;
+          background-size: 7px;
+          width: 7px;
+          height: 13px;
+          display: inline-block;
+          vertical-align: middle;
+          margin-inline: 20px;
+        }
+      }
+    }
+
+    .ant-breadcrumb-link,
+    a {
+      color: $green-light;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.19;
+      letter-spacing: -0.4px;
+      text-decoration: none;
+      cursor: pointer;
+
+      &:hover {
+        color: $green-light;
+        text-decoration: underline;
+      }
+    }
+
+    // Last item (active/current page)
+    li:last-child {
+      .ant-breadcrumb-link,
+      span {
+        color: $textClr;
+      }
+    }
+
+    // Hide default Ant separator (we use :before pseudo-element)
+    .ant-breadcrumb-separator {
+      display: none;
+    }
+  }
+}
+
+// ============================================================
+// 2. PRICING BREADCRUMB (Pill/stepper style)
+// ============================================================
+// Used on: Pricing page for Commercial and MaaS flows
+// Structure: Light grey pill, horizontal layout, pagination arrows
+// ============================================================
+.themeBreadcrumb.inPricingWay {
+  background: none;
+  display: block;
+  text-align: center;
+
+  // Native nav support
+  nav {
+    display: inline-block;
+    background-color: #f0f2f4;
+    border-radius: 29px;
+    overflow: hidden;
 
     .breadcrumb {
       padding: 0 20px;
+      margin: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
 
       .breadcrumb-item {
         height: 47px;
@@ -942,6 +1052,221 @@ textarea.form-control {
             left: 0;
           }
         }
+      }
+    }
+  }
+
+  // Ant Design Breadcrumb support for pricing
+  .ant-breadcrumb {
+    display: inline-flex;
+    background-color: #f0f2f4;
+    border-radius: 29px;
+    overflow: hidden;
+    padding: 0;
+
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      height: 47px;
+      padding: 0;
+      color: $headerColor;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 47px;
+      letter-spacing: -0.45px;
+      cursor: pointer;
+
+      // Arrow separator for items after first
+      &:nth-child(n + 2) {
+        position: relative;
+        padding-left: 16px;
+
+        &:before {
+          content: "";
+          background: url(../images/paginationArrow.svg) center center no-repeat;
+          background-size: cover;
+          width: 16px;
+          height: 47px;
+          position: absolute;
+          left: 0;
+          top: 0;
+          display: block;
+        }
+      }
+    }
+
+    .ant-breadcrumb-link,
+    .breadcrumb-item {
+      height: 47px;
+      color: $headerColor;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 47px;
+      letter-spacing: -0.45px;
+      cursor: pointer;
+      padding-inline: 20px 25px;
+      white-space: nowrap;
+
+      &.active {
+        font-weight: 600;
+        color: $headerColor;
+      }
+
+      &:hover {
+        color: $headerColor;
+      }
+    }
+
+    // Hide default Ant separator
+    .ant-breadcrumb-separator {
+      display: none;
+    }
+  }
+}
+
+// ============================================================
+// 3. PRICING BREADCRUMB - MOBILE RESPONSIVE
+// ============================================================
+@media only screen and (max-width: 576px) {
+  .themeBreadcrumb.inPricingWay {
+    // Native nav - stack vertically
+    nav {
+      display: block;
+      background-color: transparent;
+      border-radius: 0;
+      overflow: visible;
+
+      .breadcrumb {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        background-color: transparent;
+
+        .breadcrumb-item {
+          background-color: #f0f2f4;
+          flex: 1 1 100%;
+          width: 100%;
+          height: auto;
+          padding: 21px 20px 23px;
+          text-align: left;
+          line-height: normal;
+          border-bottom: 1px solid #dcdfe2;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          &:nth-child(n + 2) {
+            padding-inline: 20px;
+
+            &:before {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+
+    // Ant Design Breadcrumb - Stack vertically on mobile
+    .ant-breadcrumb {
+      display: flex;
+      flex-direction: column;
+      background-color: transparent;
+      border-radius: 0;
+      overflow: visible;
+      padding: 0;
+      width: 100%;
+
+      ol {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      li {
+        background-color: #f0f2f4;
+        flex: 1 1 100%;
+        width: 100%;
+        height: auto;
+        padding: 21px 20px 23px !important;
+        text-align: left;
+        line-height: normal;
+        border-bottom: 1px solid #dcdfe2;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        // Hide arrows on mobile
+        &:nth-child(n + 2) {
+          padding-left: 20px !important;
+
+          &:before {
+            display: none !important;
+          }
+        }
+      }
+
+      .ant-breadcrumb-link,
+      .breadcrumb-item {
+        height: auto;
+        padding: 0 !important;
+        line-height: normal;
+        font-size: 18px;
+        white-space: normal;
+        text-align: left;
+
+        &.active {
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+// ============================================================
+// 4. PLAYLIST BREADCRUMB - MOBILE RESPONSIVE (if needed)
+// ============================================================
+@media only screen and (max-width: 576px) {
+  .themeBreadcrumb:not(.inPricingWay) {
+    nav {
+      .breadcrumb {
+        padding-block: 15px;
+
+        .breadcrumb-item {
+          font-size: 14px;
+
+          &:nth-child(n + 2) {
+            &:before {
+              padding-inline: 10px;
+            }
+          }
+        }
+      }
+    }
+
+    .ant-breadcrumb {
+      padding-block: 15px;
+
+      li {
+        font-size: 14px;
+
+        &:nth-child(n + 2) {
+          &:before {
+            margin-inline: 10px;
+          }
+        }
+      }
+
+      .ant-breadcrumb-link,
+      a {
+        font-size: 14px;
       }
     }
   }
@@ -1125,20 +1450,20 @@ textarea.form-control {
     justify-content: space-between;
   }
 
-  .btn-full-width {
-    width: 100%;
-    padding: 0.5rem 1rem;
-    background: $green-light;
-  }
+  // .btn-full-width {
+  //   width: 100%;
+  //   padding: 0.5rem 1rem;
+  //   background: $green-light;
+  // }
 
-  .btn {
-    line-height: 1.2;
+  // .btn {
+  //   line-height: 1.2;
 
-    img {
-      width: 1.25rem;
-      float: left;
-    }
-  }
+  //   img {
+  //     width: 1.25rem;
+  //     float: left;
+  //   }
+  // }
 
   a {
     color: hsl(0deg, 0%, 10%);
@@ -2307,7 +2632,6 @@ footer {
 
 .stickySearch {
   position: relative;
-
   .form-control {
     color: $white !important;
     border: 2px solid $white;
@@ -2383,6 +2707,25 @@ footer {
       left: 30px;
       transform: translateY(-50%);
     }
+  }
+}
+
+// Playlist Search Input - specific styling
+.playlist-search-input.ant-input {
+  color: #000000 !important;
+  border: 2px solid #000000;
+  background-color: white;
+  border-radius: 25px;
+  height: 50px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.19;
+  letter-spacing: -0.4px;
+  padding-inline: 20px 118px;
+  padding-block: 10px 10px;
+
+  &::placeholder {
+    color: #000000;
   }
 }
 
@@ -3150,10 +3493,10 @@ hr {
     }
   }
 
-  .btn {
-    padding-inline: 18px;
-    font-size: 16px;
-  }
+  // .btn {
+  //   padding-inline: 18px;
+  //   font-size: 16px;
+  // }
 }
 
 /****************** Tag bar *****************/
@@ -4487,7 +4830,7 @@ hr {
 
     p {
       font-size: 18px;
-      margin-bottom: 30px;
+      margin-bottom: 44px;
     }
 
     a {
@@ -4516,19 +4859,19 @@ hr {
     }
   }
 
-  .btn {
-    display: inline-block;
-    max-width: 100%;
-    white-space: normal;
-    word-wrap: break-word;
-    text-align: center;
+  // .btn {
+  //   display: inline-block;
+  //   max-width: 100%;
+  //   white-space: normal;
+  //   word-wrap: break-word;
+  //   text-align: center;
 
-    @media (max-width: 480px) {
-      width: 100%;
-      padding: 15px 20px;
-      font-size: 16px;
-    }
-  }
+  //   @media (max-width: 480px) {
+  //     width: 100%;
+  //     padding: 15px 20px;
+  //     font-size: 16px;
+  //   }
+  // }
 }
 
 // Tablet and Mobile Responsive Styles
@@ -4817,6 +5160,7 @@ hr {
                 font-size: 18px;
                 background-color: $green-light !important;
                 height: auto;
+                cursor: pointer;
               }
             }
           }
@@ -5012,17 +5356,14 @@ hr {
         color: $white;
         margin-bottom: 25px;
         margin-top: 20px;
-        // display: -webkit-box;
-        // -webkit-line-clamp: 4;
-        // -webkit-box-orient: vertical;
-        // overflow: hidden;
       }
 
       .PlanBtnContainer {
         text-align: center;
+        display: flex;
+        // width: 285px;
 
         .btn {
-          border: 2px solid $headerColor;
           color: $headerColor;
           border-radius: 25px;
           padding: 13px 20px;
@@ -5127,6 +5468,7 @@ hr {
       .PlanBtnContainer {
         .btn {
           width: 285px;
+          margin: 0 auto;
         }
       }
     }
@@ -5282,6 +5624,7 @@ hr {
 
         p {
           font-size: 16px;
+          margin-bottom: 14px;
         }
       }
 
@@ -5297,13 +5640,13 @@ hr {
 
       .btn {
         display: inline-block;
-        background-color: $pink-color;
-        border: 2px solid $headerColor;
-        color: $headerColor;
-        border-radius: 25px;
-        padding: 10px 20px;
-        font-size: 18px;
-        font-weight: 600;
+        // background-color: $pink-color;
+        // border: 2px solid $headerColor;
+        // color: $headerColor;
+        // border-radius: 25px;
+        // padding: 10px 20px;
+        // font-size: 18px;
+        // font-weight: 600;
         text-decoration: none;
         margin-top: auto;
 
@@ -6129,6 +6472,7 @@ input[type="file"]::file-selector-button {
   white-space: nowrap;
   line-height: 20px;
   border-color: transparent;
+  cursor: pointer;
   @include transition(all 0.3s ease-in-out);
 
   &:hover,
@@ -6160,6 +6504,7 @@ input[type="file"]::file-selector-button {
   padding: 10px 20px 8px 18px;
   font-size: 14px;
   line-height: 15px;
+  // background-color: red !important;
 }
 
 .btnSelectPlan {
@@ -8744,11 +9089,11 @@ $playlist-gutter-y: 0;
       font-size: 14px;
     }
 
-    .btn {
-      position: unset;
-      margin-top: 12px;
-      border-radius: 40px;
-    }
+    // .btn {
+    //   position: unset;
+    //   margin-top: 12px;
+    //   border-radius: 40px;
+    // }
   }
 
   .newThemeRadio {
@@ -9232,18 +9577,18 @@ $playlist-gutter-y: 0;
     }
   }
 
-  .stickyPlayermobile {
-    .stickyMiniPlayerInner {
-      .waveWithDuration,
-      .volumeBarWrapper,
-      .btn {
-        display: none;
-      }
+  // .stickyPlayermobile {
+  //   .stickyMiniPlayerInner {
+  //     .waveWithDuration,
+  //     .volumeBarWrapper,
+  //     .btn {
+  //       display: none;
+  //     }
 
-      grid-template-columns: 80% auto;
-      justify-content: start;
-    }
-  }
+  //     grid-template-columns: 80% auto;
+  //     justify-content: start;
+  //   }
+  // }
 }
 
 @media #{$phone-portrait} {
@@ -9522,6 +9867,7 @@ $playlist-gutter-y: 0;
     .account-menu {
       .dropdown-menu {
         margin-top: 10px;
+        // background-color: red;
       }
     }
 
@@ -9844,6 +10190,7 @@ header {
     list-style: none;
     margin: 0;
     padding: 0;
+    gap: 5px;
   }
 
   // ========================================
@@ -9874,13 +10221,24 @@ header {
   }
 
   // ========================================
-  // DROPDOWN (Playlists)
+  // DROPDOWN (Playlists) - Click Only
   // ========================================
-  .nav-dropdown {
+  .menuDrop {
     position: relative;
+    margin-left: 12px;
 
-    &.active .dropdown-toggle {
+    // When dropdown is active (on playlist pages)
+    &.active > .dropdown-toggle {
       color: $green-light;
+    }
+
+    // When dropdown is open
+    &.show > .dropdown-toggle {
+      color: $green-light;
+
+      &::after {
+        transform: rotate(180deg);
+      }
     }
   }
 
@@ -9895,21 +10253,29 @@ header {
     cursor: pointer;
     font-size: 16px;
     font-weight: 400;
+    letter-spacing: -0.32px;
     transition: color 0.15s ease-in-out;
-
     &::after {
       content: "";
       display: inline-block;
-      width: 0;
-      height: 0;
-      margin-left: 0.3em;
-      border-top: 0.3em solid;
-      border-right: 0.3em solid transparent;
-      border-left: 0.3em solid transparent;
-      transition: transform 0.2s;
+      width: 12px;
+      height: 12px;
+      margin-left: 7px;
+      background: url("../images/dropdownDown.svg") no-repeat center;
+
+      background-size: 12px;
+      border: none; // Remove the CSS triangle
+      vertical-align: middle;
+      transition: all 0.15s ease-in-out;
+      transform: rotate(0deg);
+      filter: brightness(0) invert(1);
     }
 
     &:hover {
+      color: $green-light;
+    }
+
+    &.active {
       color: $green-light;
     }
   }
@@ -9920,31 +10286,28 @@ header {
     top: 100%;
     left: 0;
     z-index: 1000;
-    min-width: 10rem;
+    min-width: 9rem;
     padding: 0.5rem 0;
     margin: 0;
-    background-color: $dropdown-bg;
+    background-color: #313438;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 0.5rem;
     box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
     list-style: none;
 
+    // Show dropdown when .show class is present
     &.show {
       display: block;
     }
   }
 
-  // Desktop hover to show dropdown
-  .menuDrop:hover .dropdown-menu {
-    display: block;
-  }
-
   .dropdown-item {
     display: block;
-    padding: 0.5rem 1rem;
+    padding-inline: 7px;
+    padding-block: 5px;
     color: $nav-link-color;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     cursor: pointer;
     transition: all 0.15s ease-in-out;
 
@@ -9955,13 +10318,147 @@ header {
     &:hover,
     &:focus {
       color: #fff;
-      background-color: rgba(255, 255, 255, 0.1);
+      background-color: $green-light !important;
     }
 
     &.active {
       color: $green-light;
       background-color: rgba($green-light, 0.1);
     }
+  }
+  // ========================================
+  // ACCOUNT DROPDOWN (AuthControl)
+  // ========================================
+
+  // Account Button
+  .headerAccount.ant-dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px 8px 18px;
+    margin-left: 5px;
+    border: 2px solid $green-light;
+    border-radius: 25px;
+    background-color: $header-bg !important;
+    color: $green-light !important;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    height: 40px;
+
+    &:hover {
+      background-color: transparent !important;
+      color: $green-light !important;
+    }
+
+    .dropdown-arrow {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-left: 6px;
+      background: url("../images/dropdownDown.svg") no-repeat center;
+      background-size: 10px;
+      filter: brightness(0) saturate(100%) invert(83%) sepia(44%)
+        saturate(1021%) hue-rotate(22deg) brightness(97%) contrast(87%);
+      transition: transform 0.15s ease-in-out;
+
+      // Hide default Ant Design icon content
+      svg {
+        display: none;
+      }
+    }
+  }
+
+  // Arrow rotation when dropdown is open - FIXED SELECTOR
+  .headerAccount.ant-dropdown-open .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+
+  // Account Dropdown Menu
+  .account-dropdown-menu {
+    min-width: 9rem;
+
+    &.ant-dropdown {
+      position: absolute !important;
+    }
+
+    // Menu container - DARK theme like original
+    .ant-dropdown-menu {
+      background-color: #c1d72d;
+      border-radius: 12px;
+      padding: 12px 0px;
+      min-width: 9rem;
+      max-height: none;
+      overflow: visible;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+      border: none;
+
+      // Hide scrollbar
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+        width: 0;
+      }
+    }
+
+    // Menu Items
+    .ant-dropdown-menu-item {
+      color: $nav-link-color;
+      font-size: 13px !important;
+      padding: 7px 12px;
+      margin: 0;
+      border-radius: 0 !important;
+      transition: all 0.2s ease-in-out;
+      background-color: transparent;
+
+      a,
+      span {
+        color: inherit;
+        text-decoration: none;
+        display: block;
+      }
+    }
+
+    // Hover state - white text, no background change
+    .ant-dropdown-menu-item:hover,
+    .ant-dropdown-menu-item.active {
+      background-color: #3c3e3f !important;
+
+      a,
+      span {
+        color: #fff !important;
+      }
+    }
+
+    // Active state - green text with subtle background
+    .ant-dropdown-menu-item.active {
+      background-color: black !important;
+
+      a,
+      span {
+        color: #fff !important;
+      }
+    }
+
+    // Active + Hover - keep green
+    .ant-dropdown-menu-item.active:hover {
+      background-color: #3c3e3f !important;
+
+      a,
+      span {
+        color: #fff !important;
+      }
+    }
+  }
+
+  // Cart spacing fix
+  .cartItem {
+    margin-left: 16px;
   }
 
   // ========================================
@@ -9981,13 +10478,45 @@ header {
   }
 
   // Cart Item
+  // .cartItem {
+  //   position: relative;
+
+  //   .cartBadge {
+  //     position: absolute;
+  //     top: 2px;
+  //     right: 0;
+  //   }
+  // }
+
   .cartItem {
     position: relative;
+    padding-right: 7px;
+    // background-color: red !important;
 
     .cartBadge {
+      min-width: 17px;
+      height: 17px;
+      display: inline-block;
+      padding: 3px 3px 3px 2px;
+      background: $green-light;
+      color: $headerColor;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+      line-height: 11px;
+      white-space: nowrap;
       position: absolute;
       top: 2px;
-      right: 0;
+      right: 0px;
+      @include transition(all 0.25s ease-in-out);
+      transform: scale(0.9);
+    }
+
+    &:hover {
+      .cartBadge {
+        transform: scale(1.1);
+      }
     }
   }
 
@@ -10041,13 +10570,15 @@ header {
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      overflow-y: auto;
+      // overflow-y: auto;
+      overflow: visible; // Changed from overflow-y: auto
       opacity: 0;
       transition: opacity 0.3s cubic-bezier(0.55, 0.085, 0.68, 0.53);
 
       &.show {
         display: flex;
         opacity: 1;
+        overflow-y: auto;
       }
     }
 
@@ -10062,6 +10593,8 @@ header {
       align-items: center;
       width: 100%;
       gap: 0.5rem;
+
+      overflow: visible !important;
     }
 
     // Nav links larger on mobile
@@ -10088,40 +10621,55 @@ header {
         height: 1.75em;
       }
     }
-
-    // Dropdown adjustments
-    .dropdown-toggle {
-      font-size: 1.25rem;
-      padding: 0.75rem 1rem;
-      justify-content: center;
-    }
-
+    // Mobile dropdown menu - MATCHES ORIGINAL BOOTSTRAP
     .dropdown-menu {
       position: static;
-      background: transparent;
+      width: auto;
+      min-width: 5rem;
+      background-color: #313438;
+      border-radius: 12px;
+      // padding: 12px;
+      padding-block: 12px;
+      margin-top: 0;
       border: none;
       box-shadow: none;
       text-align: center;
-      padding: 0.25rem 0;
+      transform: translateY(10px);
     }
 
+    // Mobile dropdown items
     .dropdown-item {
-      font-size: 1rem;
-      color: rgba(255, 255, 255, 0.7);
+      font-size: 13px;
+      color: $nav-link-color;
+      // padding: 0.5rem 1rem;
+      padding-inline: 7px;
+      padding-block: 5px;
+      border-radius: 8px;
+
+      span {
+        color: inherit;
+      }
 
       &:hover,
       &:focus {
-        background: transparent;
+        background-color: $green-light !important;
+        color: #fff;
       }
-    }
 
-    .menuDrop {
-      text-align: center;
-      margin-left: 0 !important;
+      &.active {
+        color: $green-light;
+        background-color: transparent;
+      }
+
+      // Spacing between items
+      & + .dropdown-item {
+        margin-top: 4px;
+      }
     }
 
     // Cart badge adjustment
     .cartItem {
+      padding-top: 10px;
       .cartBadge {
         top: -5px;
         right: -8px;
@@ -10897,6 +11445,7 @@ ul.pagination {
     border: 2px solid $charcoal-color;
     background: $green-light;
     padding: 0px 20px;
+    gap: 0px;
 
     &:hover {
       color: $charcoal-color !important;
@@ -11427,7 +11976,7 @@ ul.pagination {
 }
 
 .ant-drawer {
-  z-index: 1000 !important;
+  z-index: 1050 !important;
 
   .minTrackRow {
     background-color: $white;
@@ -11737,6 +12286,25 @@ ul.pagination {
   }
 }
 
+// cart table spacing
+.cartTable {
+  margin-top: 24px;
+}
+.cartInputHeading {
+  margin-bottom: 14px;
+}
+.switchButtonSpacing {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+.checkoutButton {
+  width: 100%;
+}
+.licenseTermsHeading {
+  margin-top: 4px;
+  text-align: center;
+}
+
 .playButtonIcon {
   margin-top: 18px;
   margin-left: 10px;
@@ -12009,6 +12577,7 @@ $bs-gutter-x: 1.5rem;
 .track-info-content {
   min-width: 220px;
   max-width: 260px;
+  background-color: #333333;
 
   .track-info-row {
     display: flex;
@@ -12120,6 +12689,13 @@ $bs-gutter-x: 1.5rem;
   display: inline-block;
   padding-left: 5px;
   padding-top: 2px;
+}
+
+/* styles.css */
+.updateSettingsButton {
+  padding-top: 12px !important;
+  width: 100%;
+  text-align: center !important;
 }
 
 .sticky-player-artist-name {
