@@ -328,10 +328,12 @@ const Home: NextPage = () => {
             <Image src={cocacola} alt="Cocacola" className="heroBrand" />
           </div>
 
-          <div className="testimonialContainer">
+          <div
+          // className="testimonialContainer"
+          >
             <div className="moodContent">
               <div className="moodText">
-                <h2>Curated Playlists</h2>4
+                <h2>Curated Playlists</h2>
                 {isSyncHit ? (
                   <p>
                     Explore our most popular playlists to find ready-to-use

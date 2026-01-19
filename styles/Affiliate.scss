@@ -55,6 +55,7 @@
     font-size: 18px;
     line-height: 1.5;
     color: $white;
+    margin-bottom: 14px;
   }
 }
 
@@ -79,11 +80,17 @@
 
   h4 {
     color: $green-light;
+    margin-bottom: 0.5rem;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.2;
   }
 
   ul {
     color: $green-light;
     list-style-type: inherit;
+    padding-left: 2rem;
+    margin-bottom: 1rem;
 
     li {
       font-size: 18px;
@@ -273,7 +280,11 @@
 
   .content-section {
     position: relative;
-    background: linear-gradient(180deg, rgba(59, 94, 224, 1) 0%, rgba(132, 255, 255, 1) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(59, 94, 224, 1) 0%,
+      rgba(132, 255, 255, 1) 100%
+    );
     color: #fff;
     border-radius: 20px;
 
