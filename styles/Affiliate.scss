@@ -17,24 +17,6 @@
   }
 }
 
-.pink-outline {
-  display: inline-block;
-  width: 70px;
-  height: 18px;
-  background-color: #de308f;
-  margin-top: 15px;
-  margin-bottom: 30px;
-}
-
-.blue-outline {
-  display: inline-block;
-  width: 70px;
-  height: 18px;
-  background-color: #3b5ee0;
-  margin-top: 5px;
-  margin-bottom: 30px;
-}
-
 .content-center {
   text-align: center;
   height: 100%;
@@ -72,6 +54,7 @@
   }
 }
 
+// ===== PARTNER SECTION =====
 .partner-section {
   position: relative;
   padding: 8em 0;
@@ -97,12 +80,70 @@
     }
   }
 
+  // ===== Custom Grid - Bootstrap Replacement =====
+  .row {
+    @include flexbox;
+    flex-wrap: wrap;
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+  }
+
+  // Base column styles
+  .col-md-12,
+  .col-lg-8 {
+    position: relative;
+    width: 100%;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  // Medium screens and up (768px+) - Full width
+  .col-md-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  // Large screens (992px+) - 8/12 columns = 66.67%
+  @media (min-width: 992px) {
+    .col-lg-8 {
+      flex: 0 0 66.66666667%;
+      max-width: 66.66666667%;
+    }
+  }
+
+  // ===== Image Area =====
   .img-area {
     position: absolute;
     bottom: 0;
     right: 0;
   }
+
+  // ===== Responsive - Tablet =====
+  @media #{$mid-point-tablet} {
+    .img-area {
+      display: none;
+    }
+
+    .col-lg-8 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
 }
+
+// ===== PINK OUTLINE (used in partner section) =====
+.pink-outline {
+  display: inline-block;
+  width: 70px;
+  height: 18px;
+  background-color: #de308f;
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+// =============================================
+// INFLUENCE SECTION
+// =============================================
 
 .influence-section {
   .textContent {
@@ -110,6 +151,7 @@
     background-color: $green-light;
     height: 100%;
     padding: 7rem 2rem;
+    // background-color: red;
 
     .join-now .btn {
       background-color: $white;
@@ -121,7 +163,7 @@
     background: url("../images/affiliate/influence-img.jpg");
     background-repeat: no-repeat;
     background-size: cover;
-    background-position: center;
+    background-position: 50%;
     height: 100%;
   }
 
@@ -136,6 +178,7 @@
       font-size: 18px;
       padding-right: 7rem;
       color: $clr-black;
+      line-height: 1.6;
 
       span {
         color: $white;
@@ -154,7 +197,70 @@
       width: 100px;
     }
   }
+
+  // ===== Bootstrap Grid Replacement (scoped to influence-section) =====
+  .container-fluid {
+    width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .row {
+    @include flexbox;
+    flex-wrap: wrap;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .col-lg-6 {
+    position: relative;
+    width: 100%;
+
+    // Large screens (992px+) - 6/12 columns = 50%
+    @media (min-width: 992px) {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+  }
+
+  // ===== Responsive - Tablet =====
+  @media #{$mid-point-tablet} {
+    ul li {
+      padding-right: 0;
+    }
+
+    .col-lg-6 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    // Stack vertically on tablet
+    .row {
+      flex-direction: column;
+    }
+
+    .artists-area {
+      display: none;
+    }
+  }
 }
+
+// ===== BLUE OUTLINE (used in Influence section) =====
+
+.blue-outline {
+  display: inline-block;
+  width: 70px;
+  height: 18px;
+  background-color: #3b5ee0;
+  margin-top: 5px;
+  margin-bottom: 30px;
+}
+
+// =============================================
+// PUBLISHER SECTION
+// =============================================
 
 .publisher-section {
   border-bottom: 4px solid white;
@@ -188,6 +294,7 @@
       font-size: 18px;
       padding-right: 7rem;
       color: $white;
+      line-height: 1.6;
 
       span {
         color: $green-light;
@@ -206,7 +313,70 @@
       width: 100px;
     }
   }
+
+  // ===== Bootstrap Grid Replacement (scoped to publisher-section) =====
+  .container-fluid {
+    width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .row {
+    @include flexbox;
+    flex-wrap: wrap;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .col-lg-6 {
+    position: relative;
+    width: 100%;
+
+    // Large screens (992px+) - 6/12 columns = 50%
+    @media (min-width: 992px) {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+  }
+
+  // p-0 utility class (padding: 0)
+  .p-0 {
+    padding: 0 !important;
+  }
+
+  // ===== Responsive - Tablet =====
+  @media #{$mid-point-tablet} {
+    .textContent {
+      padding: 7rem 2rem;
+    }
+
+    ul li {
+      padding-right: 0;
+    }
+
+    .col-lg-6 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    // Stack vertically on tablet
+    .row {
+      flex-direction: column;
+    }
+
+    // Image area gets fixed height on mobile
+    .imgDiv,
+    .artists-area {
+      display: none;
+    }
+  }
 }
+
+// =============================================
+// ACCORDION SECTION
+// =============================================
 
 .accordion-section {
   padding: 3rem;
@@ -217,12 +387,94 @@
     border-radius: 4px;
 
     h1 {
-      font-size: 54px;
+      font-size: 54px !important;
       font-weight: 500;
       color: $white;
+      line-height: 1.2;
     }
   }
 
+  // ===== Ant Design Collapse Styling =====
+  .ant-collapse {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .ant-collapse-item {
+    background-color: #313031;
+    border: none !important;
+    margin-bottom: 0.5rem;
+    border-radius: 4px !important;
+    overflow: hidden;
+
+    &:last-child {
+      border-radius: 4px !important;
+    }
+  }
+
+  .ant-collapse-header {
+    background-color: #313031;
+    color: #fff !important;
+    font-weight: 600;
+    border: none;
+    padding: 2rem !important;
+    box-shadow: none;
+    font-size: 20px;
+    @include flexbox;
+    @include align-items(center);
+    flex-direction: row-reverse;
+
+    &:hover {
+      color: #fff !important;
+    }
+
+    .ant-collapse-header-text {
+      color: #fff;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    .ant-collapse-expand-icon {
+      color: #fff;
+      padding-inline-end: 0 !important;
+      margin-inline-start: auto !important;
+
+      svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        transition: transform 0.2s ease-in-out;
+        transform: rotate(270deg);
+      }
+    }
+  }
+
+  .ant-collapse-item-active {
+    .ant-collapse-header {
+      background-color: #313031;
+      color: #fff !important;
+    }
+
+    .ant-collapse-expand-icon svg {
+      transform: rotate(270deg);
+    }
+  }
+
+  .ant-collapse-content {
+    background-color: #313031;
+    border-top: none !important;
+    color: #fff;
+
+    .ant-collapse-content-box {
+      padding: 0 2rem 2rem 2rem;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #fff;
+      padding-right: 8rem;
+    }
+  }
+
+  // Legacy Bootstrap accordion classes (keep for compatibility)
   .accordion-item {
     background-color: #313031;
     border: none;
@@ -278,6 +530,7 @@
     margin: 1rem auto;
   }
 
+  // Accordion-specific content-section (overrides global styles)
   .content-section {
     position: relative;
     background: linear-gradient(
@@ -318,6 +571,92 @@
       padding: 18.2rem 2rem 0.2rem 2rem;
       color: $white;
       position: relative;
+    }
+  }
+
+  // ===== Bootstrap Grid Replacement (scoped to accordion-section) =====
+  .container-fluid {
+    width: 100%;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .row {
+    @include flexbox;
+    flex-wrap: wrap;
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+    @include align-items(stretch); // Equal height columns
+  }
+
+  // Base column styles
+  .col-md-12,
+  .col-lg-4,
+  .col-lg-8 {
+    position: relative;
+    width: 100%;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  // Medium screens (768px+) - Full width
+  @media (min-width: 768px) {
+    .col-md-12 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+
+  // Large screens (992px+)
+  @media (min-width: 992px) {
+    // col-lg-4 = 4/12 columns = 33.33%
+    .col-lg-4 {
+      flex: 0 0 33.33333333%;
+      max-width: 33.33333333%;
+    }
+
+    // col-lg-8 = 8/12 columns = 66.67%
+    .col-lg-8 {
+      flex: 0 0 66.66666667%;
+      max-width: 66.66666667%;
+    }
+  }
+
+  // ===== Responsive - Tablet =====
+  @media #{$mid-point-tablet} {
+    .content-section {
+      .image-wrapper {
+        position: static;
+      }
+
+      .text-content {
+        padding-top: 1rem;
+      }
+    }
+
+    .about-accordion {
+      padding: 3rem 0 0 0;
+
+      h1 {
+        font-size: 36px;
+      }
+    }
+
+    .ant-collapse-content .ant-collapse-content-box {
+      padding-right: 2rem;
+    }
+
+    .col-lg-4,
+    .col-lg-8 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    // Stack vertically on tablet
+    .row {
+      flex-direction: column;
     }
   }
 }

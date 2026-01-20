@@ -42,17 +42,12 @@ const Affiliate: NextPage = () => {
             <div className="row">
               <div className="col-md-12 col-lg-8">
                 <div className="textContent">
-                  <h1>Why Partner with Audiosocket?</h1>
+                  <h1 style={{ marginBottom: "7px" }}>
+                    Why Partner with Audiosocket?
+                  </h1>
                   <span className="pink-outline"></span>
-                  <div
-                    // className="mb-5"
-                    style={{ marginBottom: "3rem" }}
-                  >
-                    <h4
-                    // style={{ marginBottom: "7px" }}
-                    >
-                      Empower Creators
-                    </h4>
+                  <div style={{ marginBottom: "3rem" }}>
+                    <h4>Empower Creators</h4>
                     <p>
                       Help your audience create unforgettable content by sharing
                       access to Audiosocket&rsquo;s high-quality, royalty-free
@@ -60,16 +55,10 @@ const Affiliate: NextPage = () => {
                       emotional resonance and elevate storytelling.
                     </p>
 
-                    <h4
-                      // className="pt-3"
-                      style={{ paddingTop: "1rem" }}
-                    >
+                    <h4 style={{ paddingTop: "1rem" }}>
                       Unlock Earning Potential
                     </h4>
-                    <p
-                      // className="mb-1"
-                      style={{ marginBottom: "0.25rem" }}
-                    >
+                    <p style={{ marginBottom: "0.25rem" }}>
                       Earn recurring commissions for up to 1 year on every
                       subscriber you refer:
                     </p>
@@ -85,22 +74,14 @@ const Affiliate: NextPage = () => {
                       </li>
                     </ul>
 
-                    <h4
-                      // className="pt-3"
-                      style={{ paddingTop: "1rem" }}
-                    >
-                      Exclusive Resources
-                    </h4>
+                    <h4 style={{ paddingTop: "1rem" }}>Exclusive Resources</h4>
                     <p>
                       Gain access to tailored promo codes, marketing materials,
                       and support to maximize your impact and streamline your
                       efforts.
                     </p>
 
-                    <h4
-                      // className="pt-3"
-                      style={{ paddingTop: "1rem" }}
-                    >
+                    <h4 style={{ paddingTop: "1rem" }}>
                       Transparent and Reliable Payouts
                     </h4>
                     <p>
@@ -147,16 +128,16 @@ const Affiliate: NextPage = () => {
               </div>
               <div className="col-lg-6 p-0">
                 <div className="textContent">
-                  <h1>For Influencers</h1>
+                  <h1 style={{ marginBottom: "7px" }}>For Influencers</h1>
                   <span className="blue-outline"></span>
-                  <div className="pb-3">
-                    <p className="mb-1">
+                  <div style={{ paddingBottom: "1rem" }}>
+                    <p style={{ marginBottom: "0.25rem" }}>
                       Are you a content creator, YouTuber, podcaster, or social
                       media influencer?
                     </p>
                     <p>The Audiosocket Affiliate Program empowers you to:</p>
 
-                    <ul>
+                    <ul style={{ marginBottom: "14px", paddingLeft: "28px" }}>
                       <li>
                         <span>Inspire Your Followers: </span>Share world-class
                         soundtracks that enhance their creative projects.
@@ -172,9 +153,11 @@ const Affiliate: NextPage = () => {
                       </li>
                     </ul>
 
-                    <p className="mt-4 mb-0">Content Ideas:</p>
+                    <p style={{ marginTop: "1.5rem", marginBottom: "0rem" }}>
+                      Content Ideas:
+                    </p>
 
-                    <ul>
+                    <ul style={{ marginBottom: "28px", paddingLeft: "28px" }}>
                       <li>
                         Create tutorials or reviews showcasing
                         Audiosocket&rsquo;s library.
@@ -209,15 +192,15 @@ const Affiliate: NextPage = () => {
             <div className="row">
               <div className="col-lg-6 p-0 blue-bg">
                 <div className="textContent">
-                  <h1>For Publishers</h1>
-                  <div className="pt-5 pb-3">
-                    <p className="mb-1">
+                  <h1 style={{ marginBottom: "7px" }}>For Publishers</h1>
+                  <div style={{ paddingTop: "3rem", paddingBottom: "1rem" }}>
+                    <p style={{ marginBottom: "0.25rem" }}>
                       Do you manage a blog, website, or online platform? The
                       Audiosocket Affiliate
                     </p>
-                    <p>Program helps you:</p>
+                    <p style={{ marginBottom: "14px" }}>Program helps you:</p>
 
-                    <ul>
+                    <ul style={{ marginBottom: "14px", paddingLeft: "28px" }}>
                       <li>
                         <span>Drive Engagement: </span>Use banners, widgets, and
                         links to promote Audiosocket effortlessly.
@@ -233,9 +216,11 @@ const Affiliate: NextPage = () => {
                       </li>
                     </ul>
 
-                    <p className="mt-4 mb-0">Content Ideas:</p>
+                    <p style={{ marginTop: "1.5rem", marginBottom: "0rem" }}>
+                      Content Ideas:
+                    </p>
 
-                    <ul>
+                    <ul style={{ marginBottom: "28px", paddingLeft: "28px" }}>
                       <li>
                         Write blog posts about the transformative power of music
                         in creative projects.
@@ -311,7 +296,12 @@ const Affiliate: NextPage = () => {
 
             <div className="col-md-12 col-lg-8">
               <div className="about-accordion">
-                <h1 className="mb-5">Amplify Artists, Create Impact</h1>
+                <h1
+                  // className="mb-5"
+                  style={{ marginBottom: "3rem" }}
+                >
+                  Amplify Artists, Create Impact
+                </h1>
 
                 <Collapse
                   items={[
@@ -367,7 +357,7 @@ const Affiliate: NextPage = () => {
       <section className="content-section bluebg-section signup-section">
         <div className="content-center">
           <div className="fixed-container">
-            <h1>Join Us to Empower Creators</h1>
+            <h1 style={{ marginBottom: "7px" }}>Join Us to Empower Creators</h1>
             <p>Sign up for the Audiosocket Affiliate Program today!</p>
             <div className="join-now">
               <Link
