@@ -38,7 +38,7 @@ const ThankYou: NextPage = () => {
             </p>
             <p>
               You will soon receive an email with next steps and instructions to
-              sign up into our Artist Agreement. Within, you&#39;ll have the
+              instructions to log into our Artist Portal. Within, you&#39;ll have the
               opportunity to enter your details and, of course, upload your songs.
             </p>
             <p>
@@ -75,13 +75,6 @@ const ThankYou: NextPage = () => {
           </>
         )}
 
-        <Button
-          type="primary"
-          size="large"
-          onClick={() => (window.location.href = "https://portal.audiosocket.com/")}
-        >
-          Back to Audiosocket
-        </Button>
       </div>
     </>
   );

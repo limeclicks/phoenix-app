@@ -1,16 +1,18 @@
-import { Button, Divider } from "antd";
-import React, { useEffect } from "react";
-import AlertBox from "../../General/AlertBox";
-import PartnerStyles from "../../../styles/Parner.module.scss";
-import { useDispatch } from "react-redux";
-import { setShowAddMusicModal } from "../../../store/artistSlice";
-import MusicTable from "./MusicTable";
-import AddMusicAlbumModal from "./AddMusicAlbumModal";
-import { useSelector } from "react-redux";
-import { RootState } from "../../../store";
-import { isEmpty } from "lodash";
-import { setNotification } from "../../../store/notificationSlice";
-import { useRouter } from "next/router";
+import { Button, Divider, Space } from 'antd';
+import React, { useEffect } from 'react';
+import AlertBox from '../../General/AlertBox';
+import PartnerStyles from '../../../styles/Parner.module.scss';
+import { useDispatch } from 'react-redux';
+import { setShowAddMusicModal } from '../../../store/artistSlice';
+import MusicTable from './MusicTable';
+import AddMusicAlbumModal from './AddMusicAlbumModal';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../../store';
+import { isEmpty } from 'lodash';
+import { setNotification } from '../../../store/notificationSlice';
+import { useRouter } from 'next/router';
+import { UploadOutlined } from '@ant-design/icons';
+
 
 const Music = () => {
   const dispatch = useDispatch();
@@ -114,6 +116,21 @@ const Music = () => {
           >
             Create an album
           </Button>
+          <Space>
+            {user?.isLabel && (
+              <Button
+                type="primary"
+                disabled={collaborator ? !collaborator?.invite?.canModify : false}
+                onClick={() => router.push('/artists/music/bulk-uploader')}
+                icon={<UploadOutlined />}
+              >
+                Bulk Upload
+              </Button>
+            )}
+            <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openMusicAlbumModal} type='primary'>
+              Create an album
+            </Button>
+          </Space>
         </div>
         <Divider />
         <div>

@@ -486,7 +486,7 @@ const Pricing: NextPage = () => {
               "Commercial Rights",
               "Medium / Large Business",
             ].includes(commercialOption) && (
-              <div className={pricingStyles.enterprisePricing}>
+              <div className={`${pricingStyles.enterprisePricing} contact-us-form`}>
                 <div className={pricingStyles.pricingLeftSec}>
                   <div className={pricingStyles.headingWithIcon}>
                     <span className={pricingStyles.headingIcon}>

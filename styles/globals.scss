@@ -8057,6 +8057,19 @@ $playlist-gutter-y: 0;
     resize: none;
   }
 
+  .ant-input::placeholder,
+  .ant-select-selection-placeholder,
+  textarea::placeholder {
+    color: #4a4a4a !important;
+  }
+
+  .ant-form-item .ant-input::placeholder,
+  .ant-form-item textarea.ant-input::placeholder,
+  input.ant-input::placeholder {
+    color: #4a4a4a !important;
+    opacity: 1 !important;
+  }
+
   .ant-select-selector {
     border: none !important;
   }

@@ -195,7 +195,7 @@ const MaaS: NextPage = () => {
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <section id="home" className="maasSection maas-banner-section">
+      {/* <section id="home" className="maasSection maas-banner-section">
         <div className="heroContent">
           <div className="maas-container">
             <h1>High-Quality Music For Creators & Developers.</h1>
@@ -207,9 +207,14 @@ const MaaS: NextPage = () => {
             </button>
           </div>
         </div>
-      </section>
-
-      <section id="about" className="maasSection mass-ease-section">
+      </section> */}
+      <section
+        id="about"
+        className="maasSection mass-ease-section"
+      >
+        <h1 style={{ textAlign: 'center', color: 'white', paddingBottom: '30px', fontSize: '46px' }} >
+          High-Quality Music For Creators & Developers.
+        </h1>
         <div className="heroContent">
           <div className="maas-container">
             <div className="maas-ease-layout">

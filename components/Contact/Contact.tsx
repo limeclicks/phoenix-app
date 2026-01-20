@@ -11,7 +11,7 @@ const Contact = () => {
   };
   return (
     <div
-      className="container"
+      className="container contact-us-form"
       style={{ maxWidth: 934, padding: "60px 20px 90px 20px" }}
     >
       <div className="text-center">
