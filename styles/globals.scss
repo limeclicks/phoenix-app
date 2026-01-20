@@ -1914,12 +1914,6 @@ $breakpoint-xl: 1200px;
   }
 }
 
-// Default (xs) - Mobile first, starts at 100%
-// [class*="col-"] {
-//   flex: 0 0 100%;
-//   max-width: 100%;
-// }
-
 // Extra Small (xs) - Default, no media query needed
 .col-xs-6 {
   flex: 0 0 100%;
