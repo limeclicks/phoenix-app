@@ -46,7 +46,7 @@ const ContactForm: React.FC = () => {
   ];
 
   return (
-    <Form name="contact" layout="inline" onFinish={onFinish} onFinishFailed={() => setLoading(false)} autoComplete="off">
+    <Form name="contact" layout="inline" onFinish={onFinish} onFinishFailed={() => setLoading(false)} autoComplete="off" style={{ marginTop: '20px' }} >
       <Row gutter={12} className="mb-3">
         <Col span={24}>
           <Form.Item
@@ -145,6 +145,7 @@ const ContactForm: React.FC = () => {
         </Col>
       </Row>
 
+
       <Row gutter={12} className="mb-3">
         <Col span={24}>
           <Form.Item
@@ -157,14 +158,17 @@ const ContactForm: React.FC = () => {
             ]}
             hasFeedback
           >
-            <Input placeholder="Term (e.g., perpetual, 1 month, 1 year etc.)" />
+            <Input placeholder="Term (e.g., perpetual, 1 month, 1 year etc.)" className="end-client-input" />
           </Form.Item>
         </Col>
       </Row>
 
       <Row gutter={12} className="mb-3">
         <Col span={24}>
-          <Form.Item name="songTitle">
+          <Form.Item
+            name="songTitle"
+            hasFeedback
+          >
             <Input placeholder="Have you selected a song? Song Title(s)" />
           </Form.Item>
         </Col>

@@ -9,7 +9,7 @@ const CustomQoute = () => {
 
   return (
     <div style={{ padding: "60px 20px 30px 0px" }}>
-      <h3 style={{ fontWeight: 600, marginBottom: 20, fontSize: 18 }}>
+      <h3 style={{ fontWeight: 600, marginBottom: 0, fontSize: 18 }}>
         Music License Request Form
       </h3>
       {done ?
