@@ -22,8 +22,13 @@ const Success: NextPage = () => {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <div
-        className="text-center p-5"
-        style={{ maxWidth: 850, margin: "0 auto" }}
+        // className="text-center p-5"
+        style={{
+          maxWidth: 850,
+          margin: "0 auto",
+          textAlign: "center",
+          padding: "3rem",
+        }}
       >
         {" "}
         <h2 style={{ fontWeight: 400, fontSize: 36, marginBottom: 40 }}>

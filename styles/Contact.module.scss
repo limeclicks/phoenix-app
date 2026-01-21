@@ -1,3 +1,109 @@
 .enterpriseBody p {
   margin: 21px 0;
 }
+
+// =============================================
+// CONTACT PAGE STYLES
+// =============================================
+
+.contactPage {
+  max-width: 934px;
+  padding: 60px 20px 90px 20px;
+  margin-left: auto;
+  margin-right: auto;
+
+  // ===== Header Section =====
+  .headerSection {
+    text-align: center;
+    margin-bottom: 1.5rem;
+
+    .title {
+      font-weight: 400;
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: inherit;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+  }
+
+  // ===== Content Section =====
+  .contentSection {
+    margin-top: 1.5rem;
+  }
+
+  // ===== Enterprise Column =====
+  .enterpriseColumn {
+    padding: 20px !important;
+    // background-color: yellow;
+  }
+
+  .enterpriseHeader {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    .enterpriseIcon {
+      font-size: 40px;
+      color: #c0d72d;
+      flex-shrink: 0;
+      // padding-right: 10px;
+      margin-right: 10px;
+      // background-color: red;
+    }
+
+    .enterpriseTitle {
+      font-weight: 400;
+      margin-bottom: 7px;
+      font-size: 24px;
+      padding-left: 10px;
+    }
+  }
+
+  .enterpriseBody {
+    p {
+      margin-bottom: 1rem;
+      line-height: 1.6;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // ===== Form Column =====
+  .formColumn {
+    padding: 10px !important;
+  }
+}
+
+// ===== Responsive Styles =====
+@media (max-width: 768px) {
+  .contactPage {
+    padding: 40px 16px 60px 16px;
+
+    .headerSection {
+      .title {
+        font-size: 24.76px;
+      }
+
+      .subtitle {
+        font-size: 18px;
+      }
+    }
+
+    .enterpriseColumn {
+      padding: 16px 0;
+    }
+
+    .formColumn {
+      padding: 16px 0;
+    }
+  }
+}

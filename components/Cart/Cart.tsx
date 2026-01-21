@@ -105,7 +105,9 @@ const Cart = ({}) => {
       <div className="trackListingBlock">
         <h1 className="listingPageHeading">Checkout</h1>
         <div className="trackListingHeading">
-          <h2>Items in Cart ({items.length})</h2>
+          <h2 style={{ marginBottom: "7px" }}>
+            Items in Cart ({items.length})
+          </h2>
         </div>
         <Row className="cart-table-header">
           <Col lg={8} md={8} sm={10}>
@@ -114,13 +116,25 @@ const Cart = ({}) => {
           <Col lg={6} md={6} sm={6}>
             Working Title
           </Col>
-          <Col lg={4} md={6} sm={6} className="text-center">
+          <Col
+            lg={4}
+            md={6}
+            sm={6}
+            // className="text-center"
+            style={{ textAlign: "center" }}
+          >
             License Type
           </Col>
           {user && user.appSumoSubStatus ? (
             <></>
           ) : (
-            <Col lg={3} md={4} sm={2} className="text-center">
+            <Col
+              lg={3}
+              md={4}
+              sm={2}
+              // className="text-center"
+              style={{ textAlign: "center" }}
+            >
               Price
             </Col>
           )}
@@ -132,7 +146,11 @@ const Cart = ({}) => {
               <Col span={8}>
                 <TrackPlay music={item.track} />
               </Col>
-              <Col span={6} className="pt-3">
+              <Col
+                span={6}
+                // className="pt-3"
+                style={{ paddingTop: "1rem" }}
+              >
                 <Input
                   placeholder="Enter work title…"
                   disabled={workingTitleSwtich}
@@ -140,17 +158,29 @@ const Cart = ({}) => {
                   value={item.workingTitle}
                 />
               </Col>
-              <Col span={4} className="pt-4 text-center">
+              <Col
+                span={4}
+                // className="pt-4 text-center"
+                style={{ textAlign: "center", paddingTop: "1.5rem" }}
+              >
                 {item.license.name}
               </Col>
               {user && user.appSumoSubStatus ? (
                 <></>
               ) : (
-                <Col span={3} className="pt-4 text-center">
+                <Col
+                  span={3}
+                  // className="pt-4 text-center"
+                  style={{ textAlign: "center", paddingTop: "1.5rem" }}
+                >
                   ${item.license.price}
                 </Col>
               )}
-              <Col span={2} className="pt-4" style={{ textAlign: "center" }}>
+              <Col
+                span={2}
+                // className="pt-4"
+                style={{ textAlign: "center", paddingTop: "1.5rem" }}
+              >
                 <TrackInfo track={item.track} />
                 <Popconfirm
                   placement="top"

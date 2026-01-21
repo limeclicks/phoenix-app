@@ -208,11 +208,15 @@ const MaaS: NextPage = () => {
           </div>
         </div>
       </section> */}
-      <section
-        id="about"
-        className="maasSection mass-ease-section"
-      >
-        <h1 style={{ textAlign: 'center', color: 'white', paddingBottom: '30px', fontSize: '46px' }} >
+      <section id="about" className="maasSection mass-ease-section">
+        <h1
+          style={{
+            textAlign: "center",
+            color: "white",
+            paddingBottom: "30px",
+            fontSize: "46px",
+          }}
+        >
           High-Quality Music For Creators & Developers.
         </h1>
         <div className="heroContent">
@@ -565,8 +569,8 @@ const MaaS: NextPage = () => {
                     type="success"
                   />
                 ) : (
-                  // <MaasForm />
-                  <></>
+                  <MaasForm />
+                  // <></>
                 )}
               </Col>
             </Row>

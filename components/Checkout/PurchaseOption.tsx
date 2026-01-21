@@ -10,7 +10,10 @@ import {
 import { useDispatch } from "react-redux";
 import { RootState } from "../../store";
 import { useSelector } from "react-redux";
-import { getCheckOutLink, getCheckOutUpdateLink } from "../../store/services/payments";
+import {
+  getCheckOutLink,
+  getCheckOutUpdateLink,
+} from "../../store/services/payments";
 
 const options = [
   { label: "Annually", value: "annually", disabled: false },
@@ -35,7 +38,7 @@ const PurchaseOption = ({ type }) => {
   };
 
   const checkOutStripe = async (priceId) => {
-    if( user && user.stripeSubscriptionStatus == "active") {
+    if (user && user.stripeSubscriptionStatus == "active") {
       dispatch(setIsLoading(true));
       const resp = await getCheckOutUpdateLink(priceId);
       dispatch(setIsLoading(false));
@@ -51,28 +54,40 @@ const PurchaseOption = ({ type }) => {
   return (
     <div>
       <Spin spinning={isLoading}>
-        <Card
-        >
-          <h5 className="unlimited-songs text-center">
+        <Card>
+          <h5
+            className="unlimited-songs 
+          text-center"
+            style={{ textAlign: "center" }}
+          >
             Unlimited Songs
           </h5>
           <p
-            className="text-center"
+            // className="text-center"
             style={{
               fontSize: 24,
               fontWeight: 600,
               color: "#999999",
+              textAlign: "center",
             }}
           >
             Subscription
           </p>
           <p
-            className="text-center"
-            style={{ fontSize: 16, color: "#000000", fontWeight: 500 }}
+            // className="text-center"
+            style={{
+              fontSize: 16,
+              color: "#000000",
+              fontWeight: 500,
+              textAlign: "center",
+            }}
           >
             Billing Frequency
           </p>
-          <div className="text-center options-buttons">
+          <div
+            className="text-center options-buttons"
+            style={{ textAlign: "center" }}
+          >
             <div className="toggleButton">
               <input
                 id="toggle-on"
@@ -121,8 +136,14 @@ const PurchaseOption = ({ type }) => {
                     }}
                   />
                   <p
-                    className="text-center"
-                    style={{ fontSize: 16, fontWeight: 500, margin: 0, color: "#000000" }}
+                    // className="text-center"
+                    style={{
+                      fontSize: 16,
+                      fontWeight: 500,
+                      margin: 0,
+                      color: "#000000",
+                      textAlign: "center",
+                    }}
                   >
                     {plan != "annually"
                       ? null
@@ -135,7 +156,13 @@ const PurchaseOption = ({ type }) => {
           {plan == "annually" ? (
             <p
               className="text-center mt-4"
-              style={{ fontSize: 16, fontWeight: 500 , color: "#000000", margin: 0}}
+              style={{
+                fontSize: 16,
+                fontWeight: 500,
+                color: "#000000",
+                margin: 0,
+                textAlign: "center",
+              }}
             >
               {" "}
               *Monthly rates when billed annually

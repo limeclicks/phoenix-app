@@ -115,7 +115,7 @@ const Affiliate: NextPage = () => {
         <div className="content-section">
           <div className="container-fluid">
             <div className="row">
-              <div className="col-lg-6 p-0">
+              <div className="col-lg-6 ">
                 <div className="imgDiv">
                   <div className="artists-area">
                     <Image
@@ -126,12 +126,12 @@ const Affiliate: NextPage = () => {
                   </div>
                 </div>
               </div>
-              <div className="col-lg-6 p-0">
+              <div className="col-lg-6 ">
                 <div className="textContent">
                   <h1 style={{ marginBottom: "7px" }}>For Influencers</h1>
                   <span className="blue-outline"></span>
-                  <div style={{ paddingBottom: "1rem" }}>
-                    <p style={{ marginBottom: "0.25rem" }}>
+                  <div className="mainContent">
+                    <p className="mb-1">
                       Are you a content creator, YouTuber, podcaster, or social
                       media influencer?
                     </p>
@@ -153,11 +153,11 @@ const Affiliate: NextPage = () => {
                       </li>
                     </ul>
 
-                    <p style={{ marginTop: "1.5rem", marginBottom: "0rem" }}>
+                    <p className="contentIdeas" style={{ marginTop: "1.5rem" }}>
                       Content Ideas:
                     </p>
 
-                    <ul style={{ marginBottom: "28px", paddingLeft: "28px" }}>
+                    <ul style={{ marginBottom: "14px", paddingLeft: "28px" }}>
                       <li>
                         Create tutorials or reviews showcasing
                         Audiosocket&rsquo;s library.
@@ -190,7 +190,7 @@ const Affiliate: NextPage = () => {
         <div className="content-section">
           <div className="container-fluid">
             <div className="row">
-              <div className="col-lg-6 p-0 blue-bg">
+              <div className="col-lg-6 blue-bg">
                 <div className="textContent">
                   <h1 style={{ marginBottom: "7px" }}>For Publishers</h1>
                   <div style={{ paddingTop: "3rem", paddingBottom: "1rem" }}>
@@ -245,7 +245,7 @@ const Affiliate: NextPage = () => {
                 </div>
               </div>
 
-              <div className="col-lg-6 p-0">
+              <div className="col-lg-6 ">
                 <div className="imgDiv">
                   <div className="artists-area">
                     <Image
@@ -296,14 +296,12 @@ const Affiliate: NextPage = () => {
 
             <div className="col-md-12 col-lg-8">
               <div className="about-accordion">
-                <h1
-                  // className="mb-5"
-                  style={{ marginBottom: "3rem" }}
-                >
+                <h1 style={{ marginBottom: "3rem" }}>
                   Amplify Artists, Create Impact
                 </h1>
 
                 <Collapse
+                  accordion
                   items={[
                     {
                       key: "0",

@@ -122,7 +122,12 @@ const Downloads = ({}) => {
                 <Th>Working Title</Th>
                 <Th>License</Th>
                 <Th>Download Date</Th>
-                <Th className="text-center">Actions</Th>
+                <Th
+                  // className="text-center"
+                  style={{ textAlign: "center" }}
+                >
+                  Actions
+                </Th>
               </Tr>
             </Thead>
             <Tbody>
@@ -173,7 +178,10 @@ const Downloads = ({}) => {
                       </Button>
                     </Td>
                     <Td>{dayjs(download.createdAt).format("MMM Do, YYYY")}</Td>
-                    <Td className="text-center">
+                    <Td
+                      // className="text-center"
+                      style={{ textAlign: "center" }}
+                    >
                       <Popconfirm
                         placement="topLeft"
                         title="Are you sure to delete ?"

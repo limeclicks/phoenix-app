@@ -5,10 +5,10 @@
     background-color: $green-light;
     color: $clr-black;
     border-radius: 14px;
-    padding: 12px 30px;
+    padding: 15px 31px !important;
     font-size: 20px;
     font-weight: 600;
-    height: auto;
+    height: auto !important;
     color: $headerColor;
 
     &:focus {
@@ -29,15 +29,16 @@
     font-size: 54px;
     font-weight: 500;
     letter-spacing: normal;
+    line-height: 1.2;
     color: $white;
   }
 
   p {
     width: 100%;
     font-size: 18px;
-    line-height: 1.5;
+    line-height: 1.5 !important;
     color: $white;
-    margin-bottom: 14px;
+    margin-bottom: 14px !important;
   }
 }
 
@@ -60,6 +61,7 @@
   padding: 8em 0;
   background: url("../images/charcoal-bg.jpg");
   background-position: center;
+  vertical-align: middle;
 
   h4 {
     color: $green-light;
@@ -118,6 +120,10 @@
     right: 0;
   }
 
+  img {
+    vertical-align: middle;
+  }
+
   // ===== Responsive - Tablet =====
   @media #{$mid-point-tablet} {
     .img-area {
@@ -151,7 +157,14 @@
     background-color: $green-light;
     height: 100%;
     padding: 7rem 2rem;
-    // background-color: red;
+
+    .mainContent {
+      padding-bottom: 28px;
+    }
+
+    .contentIdeas {
+      margin-bottom: 14px !important;
+    }
 
     .join-now .btn {
       background-color: $white;
@@ -171,6 +184,10 @@
     color: $clr-black;
   }
 
+  .mb-1 {
+    margin-bottom: 3.5px !important;
+  }
+
   ul {
     list-style-type: inherit;
 
@@ -178,7 +195,7 @@
       font-size: 18px;
       padding-right: 7rem;
       color: $clr-black;
-      line-height: 1.6;
+      line-height: 1.5;
 
       span {
         color: $white;
@@ -339,11 +356,6 @@
       flex: 0 0 50%;
       max-width: 50%;
     }
-  }
-
-  // p-0 utility class (padding: 0)
-  .p-0 {
-    padding: 0 !important;
   }
 
   // ===== Responsive - Tablet =====
