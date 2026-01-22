@@ -2057,7 +2057,7 @@ footer {
   // Footer Links Section
   .footer-links {
     &.socialSection {
-      max-width: 260px;
+      max-width: 315px;
       width: 100%;
     }
   }
@@ -2084,12 +2084,13 @@ footer {
         margin: 0;
 
         li {
-          margin-bottom: 8px;
+          // margin-bottom: 8px;
+          padding: 3px 0px;
 
           a {
             font-size: 18px;
             font-weight: 400;
-            line-height: 1.28;
+            line-height: 1.38;
             letter-spacing: -0.45px;
             color: $white;
             text-decoration: none;
@@ -2163,12 +2164,17 @@ footer {
       }
 
       .circularInput {
-        flex: 1;
+        // flex: 1;
+        width: 100%;
         background: transparent;
         border: 2px solid #ccc1b7;
-        border-radius: 25px;
+        // border-radius: 25px;
         height: 55px;
-        padding: 12px 20px;
+        // padding: 12px 20px;
+
+        // height: 44px;
+        border-radius: 29px;
+        padding: 14px 44px 14px 22px;
         padding-left: 12px;
         color: #ccc1b7;
         font-size: 14px;
@@ -2212,6 +2218,7 @@ footer {
 
         &:hover {
           opacity: 0.85;
+          background: transparent;
         }
       }
     }
@@ -6463,7 +6470,7 @@ input[type="file"]::file-selector-button {
   min-width: 120px;
   background-color: $green-light !important;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 500 !important;
   color: $headerColor;
   white-space: nowrap;
   line-height: 20px;
@@ -6552,7 +6559,7 @@ input[type="file"]::file-selector-button {
     letter-spacing: -0.4px;
     color: $textClr;
     position: relative;
-    background-color: $white;
+    // background-color: red !important;
     color: $textClr;
 
     &.invert {
@@ -6574,6 +6581,38 @@ input[type="file"]::file-selector-button {
 
     & + .circularBtn {
       background-color: white;
+    }
+  }
+
+  .circularBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 36px;
+    line-height: 36px;
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    cursor: pointer;
+
+    svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      path {
+        stroke: #ccc1b7;
+      }
+    }
+
+    &:hover {
+      opacity: 0.85;
+      background: transparent;
     }
   }
 }
