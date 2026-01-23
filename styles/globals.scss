@@ -10283,6 +10283,7 @@ header {
     // When dropdown is open
     &.show > .dropdown-toggle {
       color: $green-light;
+      background-color: yellow !important;
 
       &::after {
         transform: rotate(180deg);
@@ -12107,8 +12108,45 @@ ul.pagination {
   }
 
   .dropdown {
-    button {
-      padding-left: 8px !important;
+    // button {
+    //   padding-left: 8px !important;
+    //   background-color: red !important;
+    // }
+  }
+  .dropdown-toggle {
+    background-color: transparent;
+    border-color: transparent;
+    color: #6e7377 !important;
+    // padding: 13px 15px 11px;
+    padding-left: 8px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.19;
+    letter-spacing: -0.4px;
+    border-radius: 0;
+    display: inline-block; // Add this to ensure the span has dimensions
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      // margin-left: 7px;
+      background: url("../images/dropdownDown.svg") no-repeat center;
+      background-size: 10px;
+      border: none;
+      vertical-align: middle;
+      transition: all 0.15s ease-in-out;
+      transform: rotate(0deg);
+    }
+
+    &:hover {
+      color: $green-light;
+    }
+
+    &.active {
+      color: $green-light;
     }
   }
 }

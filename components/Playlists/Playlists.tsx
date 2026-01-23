@@ -159,7 +159,7 @@ const Playlists = () => {
                 </Row>
               </div>
             ) : (
-              <h1 style={{ margin: "0px", paddingTop: "40px" }}>
+              <h1 style={{ margin: "0px", paddingTop: "0px" }}>
                 Curated Playlists
               </h1>
             )}
@@ -206,7 +206,10 @@ const Playlists = () => {
                         }}
                       >
                         <a onClick={(e) => e.preventDefault()}>
-                          <span className="dropdown-toggle"></span>
+                          <span
+                            style={{ backgroundColor: "" }}
+                            className="dropdown-toggle"
+                          ></span>
                         </a>
                       </Dropdown>
                       <Link
