@@ -114,7 +114,7 @@ const Filters = () => {
           );
         })} */}
 
-        <div className="filter-buttons-wrapper">
+        <div className="">
           {filters.map((filter) => {
             return (
               <Button

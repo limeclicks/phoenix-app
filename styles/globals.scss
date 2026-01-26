@@ -3008,64 +3008,64 @@ hr {
 }
 
 /******************* Filter Buttons - Ant Design Override *****************/
-// .filterBar {
-//   .ant-btn.filter-btn,
-//   button.filter-btn {
-//     // Reset all Ant Design styles
-//     all: unset;
-//     box-sizing: border-box;
-//     cursor: pointer;
+.filterBar {
+  .ant-btn.filter-btn,
+  button.filter-btn {
+    // Reset all Ant Design styles
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
 
-//     // Match original styling
-//     display: inline-flex;
-//     align-items: center;
-//     gap: 5px;
+    // Match original styling
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
 
-//     background-color: transparent;
-//     border: 3px solid transparent;
+    background-color: transparent;
+    // border: 3px solid transparent;
 
-//     padding: 13px 15px 11px;
-//     font-size: 16px;
-//     font-weight: 400;
-//     line-height: 1.19;
-//     letter-spacing: -0.4px;
-//     text-transform: capitalize;
-//     white-space: nowrap;
+    padding: 13px 15px 11px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.19;
+    letter-spacing: -0.4px;
+    text-transform: capitalize;
+    white-space: nowrap;
 
-//     transition: all 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out;
 
-//     // Chevron icon
-//     svg {
-//       font-size: 16px;
-//       opacity: 0.5;
-//       transition: transform 0.1s ease-in-out;
-//     }
+    // Chevron icon
+    svg {
+      font-size: 16px;
+      opacity: 0.5;
+      transition: transform 0.1s ease-in-out;
+    }
 
-//     // Hover state
-//     &:hover {
-//       color: $white;
-//       background-color: #252324;
-//       svg {
-//         opacity: 0.8;
-//       }
-//     }
+    // Hover state
+    &:hover {
+      color: $white;
+      background-color: #252324;
+      svg {
+        opacity: 0.8;
+      }
+    }
 
-//     // Active/Open state - white border connecting to dropdown
-//     &.filter-active-btn {
-//       color: $white;
-//       border: 3px solid $white;
-//       border-bottom: 3px solid $darkGrey; // Same as background to hide bottom border
+    // Active/Open state - white border connecting to dropdown
+    // &.filter-active-btn {
+    //   color: $white;
+    //   border: 3px solid $white;
+    //   border-bottom: 3px solid $darkGrey; // Same as background to hide bottom border
 
-//       position: relative;
-//       z-index: 2;
-//       margin-bottom: -2px; // Pull down to overlap with dropdown border
+    //   position: relative;
+    //   z-index: 2;
+    //   margin-bottom: -2px; // Pull down to overlap with dropdown border
 
-//       svg {
-//         opacity: 1;
-//       }
-//     }
-//   }
-// }
+    //   svg {
+    //     opacity: 1;
+    //   }
+    // }
+  }
+}
 
 /******************* No Vocals Toggle *****************/
 .filterBar .to-be-vocal-or-not {
@@ -10283,7 +10283,6 @@ header {
     // When dropdown is open
     &.show > .dropdown-toggle {
       color: $green-light;
-      background-color: yellow !important;
 
       &::after {
         transform: rotate(180deg);
@@ -10898,31 +10897,6 @@ ul.pagination {
   margin-bottom: 1rem !important;
 }
 
-.filter-btn {
-  background-color: transparent;
-  border-color: transparent;
-  color: $charcoal-color;
-  padding: 13px 15px 11px;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.19;
-  letter-spacing: -0.4px;
-  border-radius: 0;
-  text-transform: capitalize;
-
-  // &:hover {
-  //   background-color: $charcoal-color;
-  //   border-color: $charcoal-color;
-  //   color: $white;
-  // }
-
-  // &:active {
-  //   background-color: $darkGrey !important;
-  //   border-color: $darkGrey !important;
-  //   color: #fff !important;
-  // }
-}
-
 .filter-active-btn {
   background-color: $charcoal-color !important;
   border-color: $charcoal-color !important;
@@ -10941,14 +10915,20 @@ ul.pagination {
   border-bottom-right-radius: 28px;
 
   .filter-item {
-    font-size: 14px;
-    padding: 5px;
+    font-size: 14px !important;
+    padding: 5px !important;
     color: #fff;
-    margin-bottom: 5px;
+    margin-bottom: 5px !important;
     background-color: $charcoal-color;
+    // background-color: red !important;
+
     border: none;
     .music-counters {
       color: $text-grey;
+    }
+
+    &:hover {
+      color: $green-light !important;
     }
   }
 
@@ -10956,6 +10936,20 @@ ul.pagination {
     .filter-item {
       background: transparent !important;
     }
+  }
+}
+
+.filter-item-active {
+  .filter-item {
+    border-bottom: 2px solid $green-light !important;
+    color: $green-light !important;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  &.show .dropdown-toggle:after {
+    filter: invert(89%) sepia(24%) saturate(1367%) hue-rotate(12deg)
+      brightness(95%) contrast(84%) !important;
   }
 }
 
@@ -11000,16 +10994,99 @@ ul.pagination {
   color: $white;
 }
 
+/* FilterList Component Styles */
+/* All classes are component-specific, no global Ant Design overrides */
+
 .subs-dropdown {
-  .dropdown-toggle-split {
-    padding: 0px 3px !important;
-    height: 27px !important;
-    margin-top: 1px !important;
+  display: inline-block;
+  position: relative;
+
+  /* Dropdown toggle arrow */
+  .filter-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0px 3px;
+    height: 27px;
+    margin-top: 1px;
+    cursor: pointer;
+    vertical-align: middle;
+
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: url("../images/dropdownDown.svg") no-repeat center;
+      background-size: 10px;
+      border: none;
+      vertical-align: middle;
+      transition: transform 0.15s ease-in-out;
+      transform: rotate(0deg);
+    }
+
+    /* Rotate arrow when open */
+    &.open::after {
+      transform: rotate(180deg);
+    }
   }
 
+  /* Dropdown menu */
+  .filter-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    min-width: 160px;
+    max-height: 180px;
+    overflow-y: auto;
+    background-color: $middleGrey;
+    border-radius: 4px;
+    // padding: 0.5rem 0;
+    margin-top: 2px;
+  }
+
+  /* Dropdown item */
+  .filter-dropdown-item {
+    color: $white;
+    background-color: #555555;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    display: block;
+
+    &:hover {
+      color: $green-light;
+      background-color: rgba(193, 215, 46, 0.1);
+    }
+
+    // &:active {
+    //   color: $green-light;
+    // }
+
+    /* Count text */
+    .filter-count {
+      color: $text-grey;
+      font-size: 12px;
+    }
+  }
+
+  /* Sub-item active state */
+  .sub-item-active {
+    span {
+      color: $green-light !important;
+      border-bottom: 2px solid $green-light !important;
+    }
+  }
+
+  /* Hover state for entire dropdown container */
   &:hover {
-    .dropdown-toggle-split {
+    .filter-dropdown-toggle {
       background: $charcoal-color;
+
+      &::after {
+        filter: invert(89%) sepia(24%) saturate(1367%) hue-rotate(12deg)
+          brightness(95%) contrast(84%);
+      }
     }
 
     .filter-item {
@@ -11017,43 +11094,26 @@ ul.pagination {
     }
   }
 
-  [aria-expanded="true"] {
-    background: $dropdown-bg !important;
-  }
-
-  .dropdown-menu {
-    background-color: $middleGrey;
-    max-height: 180px;
-    overflow-y: auto !important;
-
-    .dropdown-item {
-      color: $white;
-      background-color: $dropdown-bg;
-      padding: 0.2rem 0;
-
-      &:active {
-        color: $green-light;
-      }
-    }
-
-    .sub-item-active {
-      span {
-        color: $green-light;
-        border-bottom: 2px solid $green-light;
-      }
+  /* When dropdown is open */
+  &.show {
+    .filter-dropdown-toggle::after {
+      transform: rotate(180deg);
+      filter: invert(89%) sepia(24%) saturate(1367%) hue-rotate(12deg)
+        brightness(95%) contrast(84%);
     }
   }
 }
 
+/* Filter item active state */
 .filter-item-active {
   .filter-item {
-    border-bottom: 2px solid $green-light;
-    color: $green-light;
-    // padding-left: 0;
-    // padding-right: 0;
+    border-bottom: 2px solid $green-light !important;
+    color: $green-light !important;
+    padding-left: 0;
+    padding-right: 0;
   }
 
-  &.show .dropdown-toggle:after {
+  .filter-dropdown-toggle::after {
     filter: invert(89%) sepia(24%) saturate(1367%) hue-rotate(12deg)
       brightness(95%) contrast(84%) !important;
   }
@@ -12147,6 +12207,11 @@ ul.pagination {
 
     &.active {
       color: $green-light;
+    }
+
+    // Add this for the open state
+    &.open::after {
+      transform: rotate(180deg);
     }
   }
 }

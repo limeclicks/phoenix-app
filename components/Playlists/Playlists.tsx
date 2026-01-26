@@ -33,6 +33,8 @@ const Playlists = () => {
   const [themesItems, setThemesItems] = useState([]);
   const [viewType, setViewType] = useState("list");
   const [searchQuery, setSearchQuery] = useState("");
+  // Add state to track which dropdown is open
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const responsive = [
     { width: 1, itemsToShow: 1 },
@@ -194,6 +196,11 @@ const Playlists = () => {
                         Moods
                       </Link>
                       <Dropdown
+                        open={openDropdown === "mood"}
+                        onOpenChange={(open) =>
+                          setOpenDropdown(open ? "mood" : null)
+                        }
+                        trigger={["click"]}
                         menu={{
                           items: moodItems.map((playlist) => ({
                             key: `mood${playlist._id}`,
@@ -208,7 +215,10 @@ const Playlists = () => {
                         <a onClick={(e) => e.preventDefault()}>
                           <span
                             style={{ backgroundColor: "" }}
-                            className="dropdown-toggle"
+                            // className="dropdown-toggle"
+                            className={`dropdown-toggle ${
+                              openDropdown === "mood" ? "open" : ""
+                            }`}
                           ></span>
                         </a>
                       </Dropdown>
@@ -219,6 +229,11 @@ const Playlists = () => {
                         Genres
                       </Link>
                       <Dropdown
+                        open={openDropdown === "genre"}
+                        onOpenChange={(open) =>
+                          setOpenDropdown(open ? "genre" : null)
+                        }
+                        trigger={["click"]}
                         menu={{
                           items: genresItems.map((playlist) => ({
                             key: `genre${playlist._id}`,
@@ -231,7 +246,12 @@ const Playlists = () => {
                         }}
                       >
                         <a onClick={(e) => e.preventDefault()}>
-                          <span className="dropdown-toggle"></span>
+                          <span
+                            // className="dropdown-toggle"
+                            className={`dropdown-toggle ${
+                              openDropdown === "genre" ? "open" : ""
+                            }`}
+                          ></span>
                         </a>
                       </Dropdown>
                       <Link
@@ -241,6 +261,12 @@ const Playlists = () => {
                         Themes
                       </Link>
                       <Dropdown
+                        open={openDropdown === "theme"}
+                        onOpenChange={(open) =>
+                          setOpenDropdown(open ? "theme" : null)
+                        }
+                        trigger={["click"]}
+                        // onOpenChange={handleDropdownOpenChange("theme")}
                         menu={{
                           items: themesItems.map((playlist) => ({
                             key: `theme${playlist._id}`,
@@ -253,7 +279,12 @@ const Playlists = () => {
                         }}
                       >
                         <a onClick={(e) => e.preventDefault()}>
-                          <span className="dropdown-toggle"></span>
+                          <span
+                            // className="dropdown-toggle"
+                            className={`dropdown-toggle ${
+                              openDropdown === "theme" ? "open" : ""
+                            }`}
+                          ></span>
                         </a>
                       </Dropdown>
                     </div>
