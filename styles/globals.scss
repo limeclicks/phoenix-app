@@ -1723,6 +1723,7 @@ textarea.form-control {
       background-color: $blur-color;
       text-decoration: none;
       display: inline-block;
+      height: 54px;
 
       &:hover {
         color: $white;
@@ -5160,7 +5161,7 @@ hr {
                 border-radius: 25px;
                 padding: 12px 20px;
                 margin-top: 20px;
-                font-size: 18px;
+                font-size: 18px !important;
                 background-color: $green-light !important;
                 height: auto;
                 cursor: pointer;
@@ -6147,14 +6148,13 @@ hr {
     .btn {
       border: 2px solid $green-light;
       color: $green-light;
-      border-radius: 25px;
+      border-radius: 29px;
       padding: 16px 30px;
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 600 !important;
       height: auto;
       color: $headerColor;
-      border: 2px solid #252324;
-
+      // border: 2px solid #252324;
       &:hover {
         color: $white;
       }
@@ -6474,7 +6474,8 @@ input[type="file"]::file-selector-button {
   color: $headerColor;
   white-space: nowrap;
   line-height: 20px;
-  border-color: transparent;
+  border: none;
+
   cursor: pointer;
   @include transition(all 0.3s ease-in-out);
 
@@ -7615,6 +7616,7 @@ $playlist-gutter-y: 0;
     ol {
       list-style: auto;
       font-size: 16px;
+      padding-left: 2rem;
     }
 
     .info-bottom {
@@ -7741,7 +7743,7 @@ $playlist-gutter-y: 0;
     .ant-select-selector {
       border: none;
       padding-top: 6px !important;
-      background: $white !important;
+      // background: $white !important;
     }
 
     .ant-select-selection-placeholder {
@@ -7849,7 +7851,6 @@ $playlist-gutter-y: 0;
         align-items: baseline;
         border-bottom: 2px solid #cccccc;
         margin-bottom: 10px;
-        // background-color: yellow;
 
         & h5 {
           font-weight: 600 !important;
@@ -8005,27 +8006,14 @@ $playlist-gutter-y: 0;
       }
     }
   }
+  .ant-form-item {
+    margin-bottom: 4px;
+    margin-top: 7px;
+  }
 
   .upload-feature {
-    position: relative;
-    height: 190px;
-
-    .anticon-eye {
-      padding-bottom: 10px;
-    }
-
-    .ant-form-item-control-input {
-      min-height: 100% !important;
-    }
-
-    .ant-upload-list-picture-card {
-      margin-left: 15px;
-    }
-
-    & .ant-upload-select {
-      position: absolute;
-      top: 6px;
-      left: 0;
+    .ant-upload.ant-upload-select {
+      margin-left: 12px !important;
     }
   }
 }
@@ -12440,6 +12428,9 @@ ul.pagination {
 // cart table spacing
 .cartTable {
   margin-top: 24px;
+  .ant-btn-primary {
+    border-radius: 8px;
+  }
 }
 .cartInputHeading {
   margin-bottom: 14px;

@@ -247,7 +247,7 @@ const Cart = ({}) => {
                 )}
               </Button>
               <p className="licenseTermsHeading">
-                By clicking checkout, you agree to your <a>license terms</a>.
+                By clicking checkout, you agree to your license terms.
               </p>
             </Card>
           </Col>

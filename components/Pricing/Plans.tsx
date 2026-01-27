@@ -30,7 +30,7 @@ const Plans = () => {
                     },
                   }}
                 >
-                  <a className="btn ">Learn More</a>
+                  <a className="btn">Learn More</a>
                 </Link>
               </div>
             </div>
@@ -62,7 +62,7 @@ const Plans = () => {
                     },
                   }}
                 >
-                  <a className="btn btnMainLarge">Learn More</a>
+                  <a className="btn">Learn More</a>
                 </Link>
               </div>
             </div>
@@ -91,7 +91,7 @@ const Plans = () => {
                     },
                   }}
                 >
-                  <a className="btn btnMainLarge">Learn More</a>
+                  <a className="btn ">Learn More</a>
                 </Link>
               </div>
             </div>
@@ -120,7 +120,7 @@ const Plans = () => {
                     },
                   }}
                 >
-                  <a className="btn btnMainLarge">Request a Custom Quote</a>
+                  <a className="btn">Request a Custom Quote</a>
                 </Link>
               </div>
             </div>
