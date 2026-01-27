@@ -97,6 +97,19 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
 
   const isCollaborator = collaborator?.role === "collaborator";
 
+  useEffect(() => {
+    if (isCollaborator && router.pathname.includes("/artists/payment")) {
+      dispatch(
+        setNotification({
+          message: "Access denied!",
+          description: "Collaborators do not have access to Payment Info.",
+          type: "error",
+        })
+      );
+      router.push("/artists/music");
+    }
+  }, [isCollaborator, router.pathname]);
+
   const items = [
     { label: "Agreement", path: "/artists/agreement" },
     { label: "Contact Info", path: "/artists/contact" },
