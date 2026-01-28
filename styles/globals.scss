@@ -1277,7 +1277,6 @@ textarea.form-control {
 /************** Tooltip **************/
 .tooltip {
   pointer-events: none;
-
   .arrow {
     display: none;
   }
@@ -2182,7 +2181,9 @@ footer {
         transition: all 0.3s ease-in-out;
 
         &::placeholder {
-          color: #979da2;
+          // color: #979da2;
+          color: #565751;
+          font-size: 16px !important;
         }
 
         &:focus {
@@ -3075,9 +3076,16 @@ hr {
   align-items: center;
   gap: 8px;
   padding: 0 15px;
-  color: $middleGrey;
   font-size: 14px;
   font-weight: 400;
+
+  position: absolute;
+  right: 30px;
+  top: 12px;
+
+  .form-switch {
+    margin: 0px;
+  }
 
   .ant-switch {
     background-color: rgba($middleGrey, 0.4);
@@ -10371,15 +10379,16 @@ header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 20px 8px 18px;
-    margin-left: 5px;
+    // padding: 10px 20px 8px 18px;
+    padding: 8px 16px;
+    margin-left: 10px;
     border: 2px solid $green-light;
     border-radius: 25px;
     background-color: $header-bg !important;
     color: $green-light !important;
     font-size: 16px;
     font-weight: 600;
-    line-height: 15px;
+    line-height: normal;
     text-decoration: none;
     cursor: pointer;
     transition: all 0.3s ease-in-out;
@@ -11399,19 +11408,6 @@ ul.pagination {
   border-radius: 5rem;
 }
 
-.to-be-vocal-or-not {
-  // display: flex;
-  // justify-content: end;
-  // margin: 10px;
-  position: absolute;
-  right: 30px;
-  top: 12px;
-
-  .form-switch {
-    margin: 0px;
-  }
-}
-
 /************* MUSIC and SFX SEARCH ************/
 
 .auto-suggest-drop-down {
@@ -11577,7 +11573,7 @@ ul.pagination {
     }
 
     span {
-      padding-right: 10px;
+      // padding-right: 10px;
     }
   }
 }
@@ -12690,12 +12686,10 @@ $bs-gutter-x: 1.5rem;
 .poper {
   .ant-popover-inner {
     background-color: #333;
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 0;
-  }
-
-  .ant-popover-content {
-    max-width: 276px;
+    max-width: 327px;
+    height: auto;
   }
 
   .ant-popover-arrow {
@@ -12703,7 +12697,6 @@ $bs-gutter-x: 1.5rem;
       background-color: #333;
     }
   }
-
   // Hide the title if accidentally rendered
   .ant-popover-title {
     display: none;
@@ -12717,8 +12710,6 @@ $bs-gutter-x: 1.5rem;
 }
 
 .track-info-content {
-  min-width: 220px;
-  max-width: 260px;
   background-color: #333333;
 
   .track-info-row {
@@ -12735,6 +12726,8 @@ $bs-gutter-x: 1.5rem;
     max-width: 33.33%;
     color: #9c9d9f;
     font-size: 0.875rem;
+    padding: 0px 0px 0px 10px;
+    font-weight: 500;
   }
 
   .track-info-value {
@@ -12743,6 +12736,7 @@ $bs-gutter-x: 1.5rem;
     color: #fff;
     font-size: 0.875rem;
     word-break: break-word;
+    padding: 0px 10px 0px 0px;
   }
 }
 
