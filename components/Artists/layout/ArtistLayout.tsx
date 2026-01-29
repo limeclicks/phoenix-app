@@ -95,13 +95,30 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     }
   }, [user, profiler.loading]);
 
+  const isCollaborator = collaborator?.role === "collaborator";
+
+  useEffect(() => {
+    if (isCollaborator && router.pathname.includes("/artists/payment")) {
+      dispatch(
+        setNotification({
+          message: "Access denied!",
+          description: "Collaborators do not have access to Payment Info.",
+          type: "error",
+        })
+      );
+      router.push("/artists/music");
+    }
+  }, [isCollaborator, router.pathname]);
+
   const items = [
     { label: "Agreement", path: "/artists/agreement" },
     { label: "Contact Info", path: "/artists/contact" },
     { label: "Artist", path: "/artists/profiles" },
     { label: "Writers & Publishers", path: "/artists/partner" },
     { label: "Music", path: "/artists/music" },
-    { label: "Payment Info", path: "/artists/payment" },
+    ...(!isCollaborator
+      ? [{ label: "Payment Info", path: "/artists/payment" }]
+      : []),
     {
       label: "Security",
       path: "/artists/security",
@@ -120,18 +137,9 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
 
   const selectedKeys = useMemo(() => {
     const pathname = router.pathname;
-
-    if (pathname.includes("/artists/agreement")) return ["0"];
-    if (pathname.includes("/artists/contact")) return ["1"];
-    if (pathname.includes("/artists/profiles")) return ["2"];
-    if (pathname.includes("/artists/partner")) return ["3"];
-    if (pathname.includes("/artists/music")) return ["4"];
-    if (pathname.includes("/artists/payment")) return ["5"];
-    if (pathname.includes("/artists/security")) return ["6"];
-    if (pathname.includes("/artists/faqs")) return ["7"];
-
-    return [];
-  }, [router.pathname]);
+    const match = items.find((item) => pathname.includes(item.path));
+    return match ? [match.key] : [];
+  }, [router.pathname, items]);
 
   const handleSwitchArtist = () => {
     // @ts-ignore
