@@ -52,7 +52,7 @@ const AddCollaboratorModal = () => {
       setCurrentCollaborator(collaborator);
       collaboratorForm.setFieldsValue({
         pro: proIsOther.length > 0 ? invite.pro : "Other",
-        pro_name: proIsOther.length > 0 ? proIsOther[0].value : "",
+        proName: proIsOther.length > 0 ? proIsOther[0].value : "",
         firstName: collaborator.firstName,
         lastName: collaborator.lastName,
         canModify: invite.canModify,
@@ -79,7 +79,7 @@ const AddCollaboratorModal = () => {
       };
 
       if (values.pro === "Other") {
-        body.pro = values.pro_name;
+        body.pro = values.proName;
       }
 
       if (!isPublisher && values.type !== "other") {
@@ -248,7 +248,7 @@ const AddCollaboratorModal = () => {
         </Form.Item>
         <ConditionallyRender condition={proField === "Other"}>
           <Form.Item
-            name="pro_name"
+            name="proName"
             rules={[
               {
                 required: true,
