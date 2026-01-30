@@ -13005,7 +13005,7 @@ $bs-gutter-x: 1.5rem;
 
 @media #{$tablet-below} {
   .download-pdf-button {
-    width: 100%;
+    max-width: 100%;
   }
 }
 

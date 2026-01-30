@@ -218,6 +218,7 @@ const SignUp = ({ changeForm, onClose }: IProps) => {
                             ref={recaptchaRef}
                             sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
                             onChange={onRecaptchaChange}
+                            size="compact" // Just add this one prop
                           />
                         </Form.Item>
                       </Col>

@@ -107,7 +107,7 @@ const Music = () => {
         style={{ marginBottom: "3rem" }}
       >
         <div className={PartnerStyles.header}>
-          <h1>Albums</h1>
+          <h1 style={{ marginBottom: "14px" }}>Albums</h1>
           <Button
             disabled={collaborator ? !collaborator?.invite?.canModify : false}
             onClick={openMusicAlbumModal}
@@ -128,13 +128,13 @@ const Music = () => {
                 Bulk Upload
               </Button>
             )}
-            <Button
+            {/* <Button
               disabled={collaborator ? !collaborator?.invite?.canModify : false}
               onClick={openMusicAlbumModal}
               type="primary"
             >
               Create an album
-            </Button>
+            </Button> */}
           </Space>
         </div>
         <Divider />

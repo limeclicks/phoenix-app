@@ -189,7 +189,14 @@ const ArtistLayout = ({ children, page = "agreement", step = 0 }) => {
     >
       <Layout style={{ paddingBottom: 0 }}>
         {isMobileView ? (
-          <div className="mt-4 px-2">
+          <div
+            // className="mt-4 px-2"
+            style={{
+              marginTop: "1.5rem",
+              paddingLeft: "0.5rem",
+              paddingRight: "0.5rem",
+            }}
+          >
             <Select
               defaultValue={redirects[0]}
               value={router.pathname}

@@ -32,7 +32,20 @@ const EditProfile = () => {
 
   console.log("testing profile", profile.profiles);
 
-  if (profile.loading) return <div>Loading...</div>;
+  if (profile.loading)
+    return (
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "start",
+          height: "100%",
+          fontSize: "16px",
+        }}
+      >
+        Loading...
+      </div>
+    );
   if (profile.error) return <div>Error: {profile.error}</div>;
 
   return (
