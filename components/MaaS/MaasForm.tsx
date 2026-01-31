@@ -15,6 +15,7 @@ import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../store";
 import { createCustomQuote } from "../../store/services/contact";
 import { ArrowRightOutlined } from "@ant-design/icons";
+import styles from "../../styles/Signup.module.scss";
 
 const MaasForm = () => {
   const [form] = Form.useForm();
@@ -137,11 +138,18 @@ const MaasForm = () => {
         <Row gutter={12} className="mt-2 mb-0" style={{ marginTop: "0.5rem" }}>
           <Col span={24}>
             <Form.Item>
-              <ReCAPTCHA
+              {/* <ReCAPTCHA
                 ref={recaptchaRef}
                 sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
                 onChange={onRecaptchaChange}
-              />
+              /> */}
+              <div className={styles.recaptchaWrapper}>
+                <ReCAPTCHA
+                  ref={recaptchaRef}
+                  sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
+                  onChange={onRecaptchaChange}
+                />
+              </div>
             </Form.Item>
           </Col>
         </Row>
