@@ -107,10 +107,10 @@ const ArtistList: React.FC = () => {
                           : onSelectArtist(event, item._id);
                       }}
                     >
-                      {`${item.firstName} ${item.lastName}`}
+                      {item.displayName}
                     </Link>
                   ) : (
-                    `${item.firstName} ${item.lastName}`
+                    item.displayName
                   )
                 }
                 description={
