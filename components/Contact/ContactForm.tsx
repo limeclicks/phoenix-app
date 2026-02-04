@@ -7,6 +7,7 @@ import { AppDispatch } from "../../store";
 import { createCustomQuote } from "../../store/services/contact";
 import Image from "next/image";
 import handIcon from "../../images/redesign/hand-icon.svg";
+import styles from "../../styles/Signup.module.scss";
 
 const ContactForm: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -235,11 +236,19 @@ const ContactForm: React.FC = () => {
       >
         <Col span={24}>
           <Form.Item>
-            <ReCAPTCHA
+            {/* <ReCAPTCHA
               ref={recaptchaRef}
               sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
               onChange={onRecaptchaChange}
-            />
+            /> */}
+
+            <div className={styles.recaptchaWrapper}>
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
+                onChange={onRecaptchaChange}
+              />
+            </div>
           </Form.Item>
         </Col>
       </Row>

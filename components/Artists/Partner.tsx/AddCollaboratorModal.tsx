@@ -242,9 +242,9 @@ const AddCollaboratorModal = () => {
           initialValue={"NS (no society)"}
           hasFeedback
         >
-          <div style={{ marginBottom: "10px" }}>
-            <Select options={proOptions} />
-          </div>
+          {/* <div style={{ marginBottom: "10px" }}> */}
+          <Select options={proOptions} style={{ marginBottom: "10px" }} />
+          {/* </div> */}
         </Form.Item>
         <ConditionallyRender condition={proField === "Other"}>
           <Form.Item

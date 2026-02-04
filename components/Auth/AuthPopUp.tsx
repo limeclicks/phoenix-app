@@ -49,6 +49,7 @@ const AuthPopUp = (props: any) => {
         footer={null}
         closable={true}
         maskClosable={false}
+        zIndex={1060}
       >
         {/* @ts-ignore */}
         {status === "up" && (

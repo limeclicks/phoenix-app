@@ -81,7 +81,11 @@ const SignUp = ({ changeForm, onClose }: IProps) => {
                     onFinishFailed={onFinishFailed}
                     autoComplete="off"
                   >
-                    <Row gutter={12} className="">
+                    <Row
+                      gutter={12}
+                      className=""
+                      style={{ marginBottom: "1rem" }}
+                    >
                       <Col span={12}>
                         <Form.Item
                           name="firstName"
@@ -113,7 +117,11 @@ const SignUp = ({ changeForm, onClose }: IProps) => {
                       </Col>
                     </Row>
 
-                    <Row gutter={12} className="">
+                    <Row
+                      gutter={12}
+                      className=""
+                      style={{ marginBottom: "1rem" }}
+                    >
                       <Col span={24}>
                         <Form.Item
                           name="email"
@@ -132,7 +140,11 @@ const SignUp = ({ changeForm, onClose }: IProps) => {
                       </Col>
                     </Row>
 
-                    <Row gutter={12} className="">
+                    <Row
+                      gutter={12}
+                      className=""
+                      style={{ marginBottom: "1rem" }}
+                    >
                       <Col span={12}>
                         <Form.Item
                           name="password"
@@ -201,7 +213,11 @@ const SignUp = ({ changeForm, onClose }: IProps) => {
                     </Form.Item>
 
                     {error !== "" && (
-                      <Row gutter={12} className="mt-2">
+                      <Row
+                        gutter={12}
+                        //  className="mt-2"
+                        style={{ marginTop: "0.5rem" }}
+                      >
                         <Col span={24}></Col>
                         <Alert
                           message={error}
@@ -211,14 +227,20 @@ const SignUp = ({ changeForm, onClose }: IProps) => {
                         />
                       </Row>
                     )}
-                    <Row gutter={12} className="mt-2 mb-0">
+                    <Row
+                      gutter={12}
+                      // className="mt-2 mb-0"
+                      style={{ marginTop: "0.5rem", marginBottom: "0rem" }}
+                    >
                       <Col span={24}>
                         <Form.Item>
-                          <ReCAPTCHA
-                            ref={recaptchaRef}
-                            sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
-                            onChange={onRecaptchaChange}
-                          />
+                          <div className={signup.recaptchaWrapper}>
+                            <ReCAPTCHA
+                              ref={recaptchaRef}
+                              sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
+                              onChange={onRecaptchaChange}
+                            />
+                          </div>
                         </Form.Item>
                       </Col>
                     </Row>

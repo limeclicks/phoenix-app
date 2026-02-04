@@ -89,7 +89,7 @@ const UploadTrack = () => {
             onCancel={handleCancel}
             footer={null}
           >
-            <p className="modalBodytext">
+            <p className="modalBodytext" style={{ marginBottom: "14px" }}>
               Upload MP3, maximum file size allowed 15MB.
             </p>
             <div className="text-center">
@@ -111,7 +111,8 @@ const UploadTrack = () => {
               </Upload>
               {uploadError !== "" && (
                 <Alert
-                  className="mt-4"
+                  // className="mt-4"
+                  style={{ marginTop: "1.5rem" }}
                   message={uploadError}
                   type="error"
                   showIcon

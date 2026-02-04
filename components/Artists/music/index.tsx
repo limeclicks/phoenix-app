@@ -1,18 +1,17 @@
-import { Button, Divider, Space } from 'antd';
-import React, { useEffect } from 'react';
-import AlertBox from '../../General/AlertBox';
-import PartnerStyles from '../../../styles/Parner.module.scss';
-import { useDispatch } from 'react-redux';
-import { setShowAddMusicModal } from '../../../store/artistSlice';
-import MusicTable from './MusicTable';
-import AddMusicAlbumModal from './AddMusicAlbumModal';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../../store';
-import { isEmpty } from 'lodash';
-import { setNotification } from '../../../store/notificationSlice';
-import { useRouter } from 'next/router';
-import { UploadOutlined } from '@ant-design/icons';
-
+import { Button, Divider, Space } from "antd";
+import React, { useEffect } from "react";
+import AlertBox from "../../General/AlertBox";
+import PartnerStyles from "../../../styles/Parner.module.scss";
+import { useDispatch } from "react-redux";
+import { setShowAddMusicModal } from "../../../store/artistSlice";
+import MusicTable from "./MusicTable";
+import AddMusicAlbumModal from "./AddMusicAlbumModal";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../store";
+import { isEmpty } from "lodash";
+import { setNotification } from "../../../store/notificationSlice";
+import { useRouter } from "next/router";
+import { UploadOutlined } from "@ant-design/icons";
 
 const Music = () => {
   const dispatch = useDispatch();
@@ -108,7 +107,7 @@ const Music = () => {
         style={{ marginBottom: "3rem" }}
       >
         <div className={PartnerStyles.header}>
-          <h1>Albums</h1>
+          <h1 style={{ marginBottom: "14px" }}>Albums</h1>
           <Button
             disabled={collaborator ? !collaborator?.invite?.canModify : false}
             onClick={openMusicAlbumModal}
@@ -120,16 +119,22 @@ const Music = () => {
             {user?.isLabel && (
               <Button
                 type="primary"
-                disabled={collaborator ? !collaborator?.invite?.canModify : false}
-                onClick={() => router.push('/artists/music/bulk-uploader')}
+                disabled={
+                  collaborator ? !collaborator?.invite?.canModify : false
+                }
+                onClick={() => router.push("/artists/music/bulk-uploader")}
                 icon={<UploadOutlined />}
               >
                 Bulk Upload
               </Button>
             )}
-            <Button disabled={collaborator ? !collaborator?.invite?.canModify : false} onClick={openMusicAlbumModal} type='primary'>
+            {/* <Button
+              disabled={collaborator ? !collaborator?.invite?.canModify : false}
+              onClick={openMusicAlbumModal}
+              type="primary"
+            >
               Create an album
-            </Button>
+            </Button> */}
           </Space>
         </div>
         <Divider />

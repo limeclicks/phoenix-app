@@ -36,8 +36,20 @@ const Partner = () => {
         // className="mt-4 mb-5"
         style={{ marginTop: "1.5rem", marginBottom: "3rem" }}
       >
+        {/* font-weight: 400;
+      margin-bottom: 7px;
+      font-size: 24px;
+      padding-left: 10px; */}
         <AlertBox>
-          <h3>Partners in crime</h3>
+          <h3
+            style={{
+              marginBottom: "7px",
+              fontSize: "24px",
+              fontWeight: "400",
+            }}
+          >
+            Partners in crime
+          </h3>
           <p>
             Who&apos;s a collaborator? Anyone who&apos;s associated with this
             your artist(s). Your fellow band members, co-writers, a record label

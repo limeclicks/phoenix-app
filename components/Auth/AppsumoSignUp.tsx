@@ -174,11 +174,19 @@ const AppsumoSignUp = () => {
         )}
 
         <Form.Item>
-          <ReCAPTCHA
+          {/* <ReCAPTCHA
             ref={recaptchaRef}
             sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
             onChange={onRecaptchaChange}
-          />
+          /> */}
+
+          <div className={styles.recaptchaWrapper}>
+            <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
+              onChange={onRecaptchaChange}
+            />
+          </div>
         </Form.Item>
 
         <Form.Item>
