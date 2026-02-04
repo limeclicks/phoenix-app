@@ -1774,7 +1774,7 @@ textarea.form-control {
       }
 
       h1 {
-        padding-top: 50px;
+        padding-top: 20px;
         padding-right: 20px;
         font-size: 36px;
       }
@@ -1803,8 +1803,8 @@ textarea.form-control {
       padding: 40px 20px;
 
       h1 {
-        font-size: 28px;
-        padding-right: 20px;
+        font-size: 36px;
+        padding-right: 160px;
       }
 
       p {
@@ -5984,8 +5984,8 @@ hr {
 
       .authorText,
       .testimonialQuote {
-        font-size: 14px;
-        line-height: 1.6;
+        font-size: 14px !important;
+        // line-height: 1.6;
       }
     }
   }
@@ -10046,9 +10046,10 @@ $playlist-gutter-y: 0;
     margin: 0 auto; // CENTER the container
 
     .form-control {
-      height: 45px !important;
+      // height: 45px !important;
       font-size: 14px;
-      padding: 10px 20px !important;
+      // padding: 10px 20px !important;
+      padding: 10px !important;
       border-radius: 25px !important;
       width: 100%;
     }
@@ -10058,9 +10059,10 @@ $playlist-gutter-y: 0;
       top: auto !important;
       right: auto !important;
       height: 45px !important;
-      font-size: 14px;
+      // height: 55px !important;
+      font-size: 16px;
       padding: 8px 16px;
-      width: 100%;
+      // width: 100% !important;
       border-radius: 25px !important;
     }
   }

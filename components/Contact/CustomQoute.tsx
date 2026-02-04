@@ -12,13 +12,15 @@ const CustomQoute = () => {
       <h3 style={{ fontWeight: 600, marginBottom: 0, fontSize: 18 }}>
         Music License Request Form
       </h3>
-      {done ?
+      {done ? (
         <Alert
           message="Successfully Request Sent!"
           description="Thank you for your inquiry, Our team will review it and get in touch to gather more information or provide a quote."
           type="success"
         />
-        : <ContactForm />}
+      ) : (
+        <ContactForm />
+      )}
     </div>
   );
 };

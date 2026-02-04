@@ -548,7 +548,7 @@ const Home: NextPage = () => {
             </div>
             <div className="featureArtistCol textCol">
               <div className="textContent">
-                <h1>
+                <h1 style={{ marginBottom: "7px" }}>
                   {isSyncHit
                     ? "Creators First. Always."
                     : "Artists are the heartbeat of Audiosocket."}
