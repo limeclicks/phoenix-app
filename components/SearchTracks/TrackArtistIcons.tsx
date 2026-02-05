@@ -22,7 +22,7 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
   const trackData = track as any;
 
   const getWriters = () => {
-    const writers = [];
+    const writers: { name: string; percentage: string; pro: string; ipi: string }[] = [];
     for (let i = 1; i <= 10; i++) {
       const name = trackData[`writer_${i}_name`];
       if (name) {
@@ -38,7 +38,7 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
   };
 
   const getPublishers = () => {
-    const publishers = [];
+    const publishers: { name: string; percentage: string; pro: string; ipi: string }[] = [];
     for (let i = 1; i <= 10; i++) {
       const name = trackData[`publisher_${i}_name`];
       if (name) {
