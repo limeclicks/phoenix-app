@@ -49,6 +49,7 @@ export interface ITrack {
   isSFX?: boolean;
   musicalKey?: string;
   processed?: string;
+  processingError?: string;
   draft?: Boolean;
   status?: string;
   collections?: Array<string>;

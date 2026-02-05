@@ -45,7 +45,11 @@ const Track = ({ music, showMoveBtn = false }: ITrackProps) => {
               <TrackPlay music={music} showMoveBtn={showMoveBtn} />
             </Col>
             <Col className="trackingWave" lg={6} md={3} sm={12} xs={12}>
-              {!music.processed ? (
+              {music.processingError ? (
+                <span className="processing-error-message">
+                  Please re-upload the track. If it still doesn&apos;t work, please contact support at <a href="mailto:artists@audiosocket.com">artists@audiosocket.com</a>
+                </span>
+              ) : !music.processed ? (
                 <span>Processing....</span>
               ) : (
                 <Waveform
