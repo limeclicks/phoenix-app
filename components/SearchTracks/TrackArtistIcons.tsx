@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { ITrack } from "../../store/tracksSlice";
 import Submit from "../Artists/music/Submit";
 import Remove from "../Artists/music/Remove";
-import { Alert, Popover, Tag, Modal, Descriptions } from "antd";
+import { Alert, Tag, Modal, Descriptions } from "antd";
 import { FaInfoCircle } from "react-icons/fa";
 import EditTrackModal from "../Artists/music/EditTrackModal";
 
@@ -71,12 +71,17 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
                 onClick={() => setIsModalOpen(true)}
                 title="Track Details"
               />
+              {track.classified ? (
+                <Tag
+                  style={{ marginLeft: 8 }}
+                  color={track.published ? 'green' : 'red'}
+                >
+                  {track.published ? 'Published' : 'Unpublished'}
+                </Tag>
+              ) : null}
             </div>
           ) : (
             <>
-              <Popover content="Track is submitted." title="Status">
-                <FaInfoCircle size={20} />
-              </Popover>
               <FaInfoCircle
                 size={20}
                 style={{ cursor: 'pointer', marginLeft: 8 }}
@@ -111,6 +116,9 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
         width={600}
       >
         <Descriptions bordered column={1} size="small">
+          <Descriptions.Item label="Status">
+            {track.draft ? 'Draft' : 'Submitted'}
+          </Descriptions.Item>
           <Descriptions.Item label="BPM">{trackData.bpm || '-'}</Descriptions.Item>
           <Descriptions.Item label="Tempo">{trackData.tempo || '-'}</Descriptions.Item>
           <Descriptions.Item label="Duration">
