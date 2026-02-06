@@ -4753,6 +4753,39 @@ hr {
       width: 530px;
       display: inline-block;
     }
+
+    // This search bar is from hero content to make it responsive on small screen
+    @media #{$phone-landscape} {
+      .stickySearch:not(.discountCode) {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px;
+        align-items: center; // For centering
+        // background-color: red; // Test to confirm it's working
+        margin: 0 auto; // CENTER the container
+
+        .form-control {
+          // height: 45px !important;
+          font-size: 14px;
+          // padding: 10px 20px !important;
+          padding: 10px !important;
+          border-radius: 25px !important;
+          width: 100%;
+        }
+
+        .stickyBtn {
+          position: relative !important;
+          top: auto !important;
+          right: auto !important;
+          height: 45px !important;
+          // height: 55px !important;
+          font-size: 16px;
+          padding: 8px 16px;
+          // width: 100% !important;
+          border-radius: 25px !important;
+        }
+      }
+    }
   }
 }
 
@@ -5836,7 +5869,7 @@ hr {
     .authorStatus {
       .authorName,
       .authorRole {
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 400;
         line-height: 1.5;
         letter-spacing: normal;
@@ -5848,7 +5881,7 @@ hr {
       .authorName {
         font-weight: 700;
         margin-bottom: 7px;
-        margin-top: 7px;
+        // margin-top: 7px;
         text-transform: capitalize;
       }
     }
@@ -5984,7 +6017,7 @@ hr {
 
       .authorText,
       .testimonialQuote {
-        font-size: 14px !important;
+        font-size: 15px !important;
         // line-height: 1.6;
       }
     }
@@ -7089,6 +7122,14 @@ input[type="number"]::-webkit-outer-spin-button {
     border-top-left-radius: 0px;
     border-bottom-left-radius: 0px;
   }
+
+  @media #{$phone-landscape} {
+    .stickyBtn {
+      position: absolute !important;
+      top: 0 !important;
+      right: 0 !important;
+    }
+  }
 }
 
 // --------------------------------------------
@@ -7299,6 +7340,7 @@ $playlist-gutter-y: 0;
       font-weight: 400;
       text-transform: uppercase;
       margin-bottom: 20px;
+      font-size: 35px;
     }
 
     p {
@@ -7306,6 +7348,17 @@ $playlist-gutter-y: 0;
       font-weight: 400;
       line-height: 1.28;
       letter-spacing: -0.45px;
+    }
+
+    @media #{$tab-landscape} {
+      h1 {
+        font-size: 30px;
+      }
+    }
+    @media #{$phone-portrait} {
+      h1 {
+        font-size: 24px;
+      }
     }
   }
 
@@ -10032,39 +10085,6 @@ $playlist-gutter-y: 0;
 
   .custom-drawer .ant-upload-list-item-done {
     border: none !important;
-  }
-}
-
-// This should be at ROOT level - not inside any other class
-@media only screen and (max-width: 768px) {
-  .stickySearch:not(.discountCode) {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px;
-    align-items: center; // For centering
-    // background-color: red; // Test to confirm it's working
-    margin: 0 auto; // CENTER the container
-
-    .form-control {
-      // height: 45px !important;
-      font-size: 14px;
-      // padding: 10px 20px !important;
-      padding: 10px !important;
-      border-radius: 25px !important;
-      width: 100%;
-    }
-
-    .stickyBtn {
-      position: relative !important;
-      top: auto !important;
-      right: auto !important;
-      height: 45px !important;
-      // height: 55px !important;
-      font-size: 16px;
-      padding: 8px 16px;
-      // width: 100% !important;
-      border-radius: 25px !important;
-    }
   }
 }
 

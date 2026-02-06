@@ -128,7 +128,9 @@ const Playlists = () => {
         <div className="fixed-container">
           <div className="testimonialContainer curatedPlaylistGlobal">
             {router.query.subtype === "my" ? (
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <div
+              // style={{ display: "flex", justifyContent: "space-between" }}
+              >
                 <Row>
                   <Col xs={24} md={24} lg={10}>
                     <div>

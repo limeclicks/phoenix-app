@@ -29,7 +29,10 @@ const About: NextPage = () => {
           name="description"
           content="Audiosocket is a music licensing company working in partnership with our clients to deliver on their vision while helping artists monetize their work. Meet our passionate and dedicated team."
         />
-        <meta name="keywords" content="music licensing company, about audiosocket" />
+        <meta
+          name="keywords"
+          content="music licensing company, about audiosocket"
+        />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -38,17 +41,20 @@ const About: NextPage = () => {
         <div className="fixed-container">
           <div className="aboutUsHead">
             <h1>About Us</h1>
-            <p>
-              Audiosocket makes finding and licensing great music simple. We are a collective of
-              musicians and creative professionals who work in partnership with our clients to deliver
-              on their vision while helping artists monetize their work. Our soulful, energetic, and
-              committed team understands the critical role music plays in bringing media to life.
+            <p style={{ marginBottom: "14px" }}>
+              Audiosocket makes finding and licensing great music simple. We are
+              a collective of musicians and creative professionals who work in
+              partnership with our clients to deliver on their vision while
+              helping artists monetize their work. Our soulful, energetic, and
+              committed team understands the critical role music plays in
+              bringing media to life.
             </p>
-            <p>
-              With in-house music supervisors and composers available, Audiosocket has the resources to
-              cover any need your project calls for, whether it’s a snippet of a song or a full soundtrack.
-              That’s how we established a reputation in the industry for exceptional music, outstanding
-              service, and solid execution.
+            <p style={{ marginBottom: "14px" }}>
+              With in-house music supervisors and composers available,
+              Audiosocket has the resources to cover any need your project calls
+              for, whether it’s a snippet of a song or a full soundtrack. That’s
+              how we established a reputation in the industry for exceptional
+              music, outstanding service, and solid execution.
             </p>
           </div>
 
@@ -56,7 +62,11 @@ const About: NextPage = () => {
             {/* Directors (Top Row): Jenn, Bryan, Shauna, Muaaz, Ashley */}
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={jenn} alt="Jenn Anderson-Miller" className="staffItemImg" />
+                <Image
+                  src={jenn}
+                  alt="Jenn Anderson-Miller"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Jenn Anderson-Miller</p>
@@ -66,7 +76,11 @@ const About: NextPage = () => {
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={bryan} alt="Bryan Osuszek" className="staffItemImg" />
+                <Image
+                  src={bryan}
+                  alt="Bryan Osuszek"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Bryan Osuszek</p>
@@ -76,7 +90,11 @@ const About: NextPage = () => {
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={shauna} alt="Shauna Heckathorn" className="staffItemImg" />
+                <Image
+                  src={shauna}
+                  alt="Shauna Heckathorn"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Shauna Heckathorn</p>
@@ -96,7 +114,11 @@ const About: NextPage = () => {
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={ashley} alt="Ashley Burghardt" className="staffItemImg" />
+                <Image
+                  src={ashley}
+                  alt="Ashley Burghardt"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Ashley Burghardt</p>
@@ -107,7 +129,11 @@ const About: NextPage = () => {
             {/* Department Managers (Middle Row): Vanessa, Craig, Justin, Lindsey, Sophie */}
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={vanessa} alt="Vanessa Rogeiro" className="staffItemImg" />
+                <Image
+                  src={vanessa}
+                  alt="Vanessa Rogeiro"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Vanessa Rogeiro</p>
@@ -117,7 +143,11 @@ const About: NextPage = () => {
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={craig} alt="Craig Thorpe" className="staffItemImg" />
+                <Image
+                  src={craig}
+                  alt="Craig Thorpe"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Craig Thorpe</p>
@@ -127,7 +157,11 @@ const About: NextPage = () => {
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={JM} alt="Justin Marcellus" className="staffItemImg" />
+                <Image
+                  src={JM}
+                  alt="Justin Marcellus"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Justin Marcellus</p>
@@ -137,7 +171,11 @@ const About: NextPage = () => {
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={lindsey} alt="Lindsey Znosko" className="staffItemImg" />
+                <Image
+                  src={lindsey}
+                  alt="Lindsey Znosko"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Lindsey Znosko</p>
@@ -147,7 +185,11 @@ const About: NextPage = () => {
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={sophie} alt="Sophie Ashdown Coady" className="staffItemImg" />
+                <Image
+                  src={sophie}
+                  alt="Sophie Ashdown Coady"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Sophie Ashdown</p>
@@ -168,27 +210,43 @@ const About: NextPage = () => {
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={aiden} alt="Aiden Shufman" className="staffItemImg" />
+                <Image
+                  src={aiden}
+                  alt="Aiden Shufman"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Aiden Shufman</p>
-                <p className="designation">Marketing &amp; Creative Assistant</p>
+                <p className="designation">
+                  Marketing &amp; Creative Assistant
+                </p>
               </div>
             </div>
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={grace} alt="Grace Bergeron" className="staffItemImg" />
+                <Image
+                  src={grace}
+                  alt="Grace Bergeron"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Grace Bergeron</p>
-                <p className="designation">Artist &amp; Catalog Administrator</p>
+                <p className="designation">
+                  Artist &amp; Catalog Administrator
+                </p>
               </div>
             </div>
 
             <div className="staffItem">
               <div className="staffImg">
-                <Image src={dylan} alt="Dylan Hundley" className="staffItemImg" />
+                <Image
+                  src={dylan}
+                  alt="Dylan Hundley"
+                  className="staffItemImg"
+                />
               </div>
               <div className="staffBio">
                 <p className="name">Dylan Hundley</p>
@@ -230,7 +288,6 @@ const About: NextPage = () => {
                 <p className="designation">Lead Producer</p>
               </div>
             </div>
-
           </div>
         </div>
       </div>
