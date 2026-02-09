@@ -157,7 +157,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
     () =>
       user?.collaborators
         ?.filter((c: any) => c?.collaborator?.type !== "publisher")
-        .filter((c: any) => !(c?.invite?.shouldAgree === true && c?.invite?.status === "pending"))
+        .filter((c: any) => !(c?.invite?.shouldAgree === true && (c?.invite?.status === "pending" || c?.invite?.status === "sent")))
         .map((c: any) => ({
           label: c?.collaborator.firstName + " " + c?.collaborator.lastName,
           value: c?.collaborator._id,
@@ -196,7 +196,7 @@ const AddTrackModal = ({ albumId, showUploader = true }) => {
           ) {
             return false;
           }
-          if (c?.invite?.shouldAgree === true && c?.invite?.status === "pending") return false;
+          if (c?.invite?.shouldAgree === true && (c?.invite?.status === "pending" || c?.invite?.status === "sent")) return false;
           return true;
         })
         .map((c: any) => ({
