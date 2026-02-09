@@ -105,7 +105,7 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
           <Alert
             className='track-processing-error'
             style={{ textAlign: "center", flex: 1 }}
-            message={<>Please re-upload the track. If it still doesn't work, please contact support at <a href="mailto:artists@audiosocket.com">artists@audiosocket.com</a></>}
+            message={<>Please re-upload the track. If it still doesn&apos;t work, please contact support at <a href="mailto:artists@audiosocket.com">artists@audiosocket.com</a></>}
             type="error"
           />
         </div>
