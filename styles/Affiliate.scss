@@ -1,15 +1,99 @@
 @use "./variables-mixins.scss" as *;
 
+// =============================================
+// UTILITY CLASSES (replace inline styles)
+// =============================================
+
+.mb-sm {
+  margin-bottom: 7px;
+}
+.mb-quarter {
+  margin-bottom: 0.25rem;
+}
+.mb-14 {
+  margin-bottom: 14px;
+}
+.mb-28 {
+  margin-bottom: 28px;
+}
+.mb-0 {
+  margin-bottom: 0 !important;
+}
+.mb-3rem {
+  margin-bottom: 3rem;
+}
+.pt-1rem {
+  padding-top: 1rem;
+}
+.mt-1half {
+  margin-top: 1.5rem;
+}
+
+// =============================================
+// SHARED GRID MIXIN (eliminates repeated grid definitions)
+// =============================================
+
+@mixin section-container-fluid {
+  .container-fluid {
+    width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .row {
+    @include flexbox;
+    flex-wrap: wrap;
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+@mixin two-col-grid {
+  .col-lg-6 {
+    position: relative;
+    width: 100%;
+
+    @media (min-width: 992px) {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+  }
+}
+
+@mixin tablet-stack {
+  @media #{$mid-point-tablet} {
+    .col-lg-6 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    .row {
+      flex-direction: column;
+    }
+  }
+}
+
+// Shared list style for influence + publisher sections
+.content-list {
+  margin-bottom: 14px;
+  padding-left: 28px;
+}
+
+// =============================================
+// SHARED COMPONENTS
+// =============================================
+
 .join-now {
   .btn {
     background-color: $green-light;
-    color: $clr-black;
+    color: $headerColor;
     border-radius: 14px;
     padding: 15px 31px !important;
     font-size: 20px;
     font-weight: 600;
     height: auto !important;
-    color: $headerColor;
 
     &:focus {
       color: $white;
@@ -42,6 +126,10 @@
   }
 }
 
+// =============================================
+// HERO / BLUE BG SECTIONS
+// =============================================
+
 .bluebg-section {
   background: url("../images/blue-bg.jpg");
   background-position: center;
@@ -52,10 +140,14 @@
 
   p {
     padding: 2rem 4rem;
+    margin-bottom: 28px !important;
   }
 }
 
-// ===== PARTNER SECTION =====
+// =============================================
+// PARTNER SECTION
+// =============================================
+
 .partner-section {
   position: relative;
   padding: 8em 0;
@@ -82,7 +174,6 @@
     }
   }
 
-  // ===== Custom Grid - Bootstrap Replacement =====
   .row {
     @include flexbox;
     flex-wrap: wrap;
@@ -90,7 +181,6 @@
     margin-left: -0.75rem;
   }
 
-  // Base column styles
   .col-md-12,
   .col-lg-8 {
     position: relative;
@@ -99,13 +189,11 @@
     padding-left: 0.75rem;
   }
 
-  // Medium screens and up (768px+) - Full width
   .col-md-12 {
     flex: 0 0 100%;
     max-width: 100%;
   }
 
-  // Large screens (992px+) - 8/12 columns = 66.67%
   @media (min-width: 992px) {
     .col-lg-8 {
       flex: 0 0 66.66666667%;
@@ -113,7 +201,6 @@
     }
   }
 
-  // ===== Image Area =====
   .img-area {
     position: absolute;
     bottom: 0;
@@ -124,7 +211,6 @@
     vertical-align: middle;
   }
 
-  // ===== Responsive - Tablet =====
   @media #{$mid-point-tablet} {
     .img-area {
       display: none;
@@ -135,9 +221,14 @@
       max-width: 100%;
     }
   }
+
+  @media #{$phone-portrait} {
+    h4 {
+      font-size: 19.14px;
+    }
+  }
 }
 
-// ===== PINK OUTLINE (used in partner section) =====
 .pink-outline {
   display: inline-block;
   width: 70px;
@@ -152,6 +243,10 @@
 // =============================================
 
 .influence-section {
+  @include section-container-fluid;
+  @include two-col-grid;
+  @include tablet-stack;
+
   .textContent {
     position: relative;
     background-color: $green-light;
@@ -209,53 +304,15 @@
 
     .imgArrows {
       position: absolute;
-      right: 0px;
+      right: 0;
       height: 100%;
       width: 100px;
     }
   }
 
-  // ===== Bootstrap Grid Replacement (scoped to influence-section) =====
-  .container-fluid {
-    width: 100%;
-    padding-right: 0;
-    padding-left: 0;
-    margin-right: auto;
-    margin-left: auto;
-  }
-
-  .row {
-    @include flexbox;
-    flex-wrap: wrap;
-    margin-right: 0;
-    margin-left: 0;
-  }
-
-  .col-lg-6 {
-    position: relative;
-    width: 100%;
-
-    // Large screens (992px+) - 6/12 columns = 50%
-    @media (min-width: 992px) {
-      flex: 0 0 50%;
-      max-width: 50%;
-    }
-  }
-
-  // ===== Responsive - Tablet =====
   @media #{$mid-point-tablet} {
     ul li {
       padding-right: 0;
-    }
-
-    .col-lg-6 {
-      flex: 0 0 100%;
-      max-width: 100%;
-    }
-
-    // Stack vertically on tablet
-    .row {
-      flex-direction: column;
     }
 
     .artists-area {
@@ -263,8 +320,6 @@
     }
   }
 }
-
-// ===== BLUE OUTLINE (used in Influence section) =====
 
 .blue-outline {
   display: inline-block;
@@ -282,6 +337,10 @@
 .publisher-section {
   border-bottom: 4px solid white;
 
+  @include section-container-fluid;
+  @include two-col-grid;
+  @include tablet-stack;
+
   .blue-bg {
     background: url("../images/blue-bg.jpg");
     background-position: center;
@@ -290,6 +349,11 @@
   .textContent {
     height: 100%;
     padding: 7rem 4rem;
+  }
+
+  .publisher-content {
+    padding-top: 3rem;
+    padding-bottom: 1rem;
   }
 
   .artists-area {
@@ -325,40 +389,12 @@
 
     .imgArrows {
       position: absolute;
-      right: 0px;
+      right: 0;
       height: 100%;
       width: 100px;
     }
   }
 
-  // ===== Bootstrap Grid Replacement (scoped to publisher-section) =====
-  .container-fluid {
-    width: 100%;
-    padding-right: 0;
-    padding-left: 0;
-    margin-right: auto;
-    margin-left: auto;
-  }
-
-  .row {
-    @include flexbox;
-    flex-wrap: wrap;
-    margin-right: 0;
-    margin-left: 0;
-  }
-
-  .col-lg-6 {
-    position: relative;
-    width: 100%;
-
-    // Large screens (992px+) - 6/12 columns = 50%
-    @media (min-width: 992px) {
-      flex: 0 0 50%;
-      max-width: 50%;
-    }
-  }
-
-  // ===== Responsive - Tablet =====
   @media #{$mid-point-tablet} {
     .textContent {
       padding: 7rem 2rem;
@@ -368,17 +404,6 @@
       padding-right: 0;
     }
 
-    .col-lg-6 {
-      flex: 0 0 100%;
-      max-width: 100%;
-    }
-
-    // Stack vertically on tablet
-    .row {
-      flex-direction: column;
-    }
-
-    // Image area gets fixed height on mobile
     .imgDiv,
     .artists-area {
       display: none;
@@ -451,24 +476,8 @@
       color: #fff;
       padding-inline-end: 0 !important;
       margin-inline-start: auto !important;
-
-      svg {
-        width: 1.5rem;
-        height: 1.5rem;
-        transition: transform 0.2s ease-in-out;
-        transform: rotate(270deg);
-      }
-    }
-  }
-
-  .ant-collapse-item-active {
-    .ant-collapse-header {
-      background-color: #313031;
-      color: #fff !important;
-    }
-
-    .ant-collapse-expand-icon svg {
-      transform: rotate(270deg);
+      display: flex;
+      align-items: center;
     }
   }
 
@@ -486,63 +495,11 @@
     }
   }
 
-  // Legacy Bootstrap accordion classes (keep for compatibility)
-  .accordion-item {
-    background-color: #313031;
-    border: none;
-    margin-bottom: 0.5rem;
-    border-radius: 4px;
-  }
-
-  .accordion-header .accordion-button {
-    background-color: #313031;
-    color: #fff;
-    font-weight: 600;
-    border: none;
-    padding: 2rem;
-    box-shadow: none;
-    font-size: 20px;
-  }
-
-  .accordion-button:focus {
-    box-shadow: none;
-  }
-
-  .accordion-button:not(.collapsed) {
-    background-color: #313031;
-    color: #fff !important;
-  }
-
-  .accordion-body {
-    background-color: #313031;
-    color: #fff;
-    border-top: none;
-    padding: 2rem;
-    padding-top: 0;
-    font-size: 16px;
-    line-height: 1.2;
-    padding-right: 8rem;
-  }
-
-  .accordion-button::after {
-    content: "";
-    margin-left: auto;
-    background-image: url("data:image/svg+xml,%3Csvg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-size: 2rem !important;
-    transition: transform 0.2s ease-in-out;
-  }
-
-  .accordion-button:not(.collapsed)::after {
-    transform: rotate(-180deg) !important;
-  }
-
+  // ===== About Card =====
   .about-container {
     margin: 1rem auto;
   }
 
-  // Accordion-specific content-section (overrides global styles)
   .content-section {
     position: relative;
     background: linear-gradient(
@@ -586,7 +543,7 @@
     }
   }
 
-  // ===== Bootstrap Grid Replacement (scoped to accordion-section) =====
+  // ===== Grid (accordion-section specific: has gutters) =====
   .container-fluid {
     width: 100%;
     padding-right: 0.75rem;
@@ -600,10 +557,9 @@
     flex-wrap: wrap;
     margin-right: -0.75rem;
     margin-left: -0.75rem;
-    @include align-items(stretch); // Equal height columns
+    @include align-items(stretch);
   }
 
-  // Base column styles
   .col-md-12,
   .col-lg-4,
   .col-lg-8 {
@@ -613,7 +569,6 @@
     padding-left: 0.75rem;
   }
 
-  // Medium screens (768px+) - Full width
   @media (min-width: 768px) {
     .col-md-12 {
       flex: 0 0 100%;
@@ -621,22 +576,19 @@
     }
   }
 
-  // Large screens (992px+)
   @media (min-width: 992px) {
-    // col-lg-4 = 4/12 columns = 33.33%
     .col-lg-4 {
       flex: 0 0 33.33333333%;
       max-width: 33.33333333%;
     }
 
-    // col-lg-8 = 8/12 columns = 66.67%
     .col-lg-8 {
       flex: 0 0 66.66666667%;
       max-width: 66.66666667%;
     }
   }
 
-  // ===== Responsive - Tablet =====
+  // ===== Responsive =====
   @media #{$mid-point-tablet} {
     .content-section {
       .image-wrapper {
@@ -666,12 +618,15 @@
       max-width: 100%;
     }
 
-    // Stack vertically on tablet
     .row {
       flex-direction: column;
     }
   }
 }
+
+// =============================================
+// SIGNUP SECTION
+// =============================================
 
 .signup-section {
   padding: 4rem 0;
@@ -679,41 +634,5 @@
   p {
     font-size: 34px;
     padding: 1rem 0;
-  }
-}
-
-@media #{$mid-point-tablet} {
-  .img-area {
-    display: none;
-  }
-
-  .influence-section ul li {
-    padding-right: 0;
-  }
-
-  .publisher-section {
-    .textContent {
-      padding: 7rem 2rem;
-    }
-
-    ul li {
-      padding-right: 0;
-    }
-  }
-
-  .accordion-section {
-    .content-section {
-      .image-wrapper {
-        position: static;
-      }
-
-      .text-content {
-        padding-top: 1rem;
-      }
-    }
-
-    .about-accordion {
-      padding: 3rem 0 0 0;
-    }
   }
 }
