@@ -83,6 +83,13 @@ export default function Document() {
           }}
         />
 
+        {/* Termly Cookie Consent */}
+        <script
+          type="text/javascript"
+          src="https://app.termly.io/resource-blocker/f9191998-728d-40a8-aa89-2ff98b936c26?autoBlock=on"
+          async
+        />
+
       </Head>
       <body>
         <Main />
