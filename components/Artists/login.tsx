@@ -29,7 +29,7 @@ const LogIn = ({ changeForm }: IProps) => {
       if (roles.includes(user.role)) {
         router.push('/artists/agreement');
       } else if (window.location.href.includes('portal')) {
-        router.push(window.location.href);
+        router.push('https://portal.audiosocket.com/artists/profiles');
       } else {
         router.push(`https://${process.env.ownStoreUrl}`);
       }
