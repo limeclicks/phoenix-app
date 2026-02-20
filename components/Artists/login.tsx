@@ -28,6 +28,8 @@ const LogIn = ({ changeForm }: IProps) => {
       const roles: string[] = ['artist', 'collaborator'];
       if (roles.includes(user.role)) {
         router.push('/artists/agreement');
+      } else if (window.location.href.includes('portal')) {
+        router.push(window.location.href);
       } else {
         router.push(`https://${process.env.ownStoreUrl}`);
       }
