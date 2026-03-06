@@ -14,7 +14,6 @@ module.exports = {
       min_uptime: '10s',
       kill_timeout: 5000,
       listen_timeout: 10000,
-      wait_ready: true,
       autorestart: true,
       watch: false,
       env: {
