@@ -7,7 +7,7 @@ set -e
 SERVERS=("87.99.132.59" "185.218.125.180" "207.244.250.194")
 USER="ubuntu"
 APP_DIR="/var/www/phoenix-app/current"
-BRANCH="${1:-staging}"
+BRANCH="${1:-main}"
 ECOSYSTEM="ecosystem.production.config.js"
 
 # Cloudflare Cache Purge (scoped token — cache purge only)
