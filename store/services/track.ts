@@ -88,7 +88,7 @@ export const evaluateVanityUrl = () => {
   if (window.location.hostname.includes("dln")) {
     return ["dln"];
   }
-  if (window.location.hostname.includes("background")) {
+  if (window.location.hostname.includes("background") || window.location.hostname.includes("bgm")) {
     return ["background"];
   }
   if (window.location.hostname.includes("asxmusic")) {
