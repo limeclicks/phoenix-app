@@ -1,6 +1,6 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
+import { Tooltip } from "antd";
 import AuthRequired from "../Auth/AuthRequired";
 import { AppDispatch, RootState } from "../../store";
 import { updateItems, setDrawerStatus } from "../../store/playListSlice";
@@ -24,9 +24,7 @@ const AddToPlaylist = ({ track }: any) => {
 
   return (
     <AuthRequired action={updatePlayList}>
-      <OverlayTrigger
-        overlay={<Tooltip>{exists < 0 ? "Add" : "Remove"} to Playlist</Tooltip>}
-      >
+      <Tooltip title={`${exists < 0 ? "Add" : "Remove"} to Playlist`}>
         <a>
           {exists < 0 ? (
             <svg
@@ -210,7 +208,7 @@ const AddToPlaylist = ({ track }: any) => {
             </svg>
           )}
         </a>
-      </OverlayTrigger>
+      </Tooltip>
     </AuthRequired>
   );
 };

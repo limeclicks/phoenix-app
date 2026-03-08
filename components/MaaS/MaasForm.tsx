@@ -7,14 +7,15 @@ import {
   Input,
   Radio,
   Row,
-  Select
+  Select,
 } from "antd";
 import React, { useState, useRef } from "react";
-import ReCAPTCHA from 'react-google-recaptcha';
+import ReCAPTCHA from "react-google-recaptcha";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../store";
 import { createCustomQuote } from "../../store/services/contact";
 import { ArrowRightOutlined } from "@ant-design/icons";
+import styles from "../../styles/Signup.module.scss";
 
 const MaasForm = () => {
   const [form] = Form.useForm();
@@ -24,7 +25,7 @@ const MaasForm = () => {
   const [isRecaptchaVerified, setIsRecaptchaVerified] = useState(false);
 
   const onFinish = (values: any) => {
-    if(values.botField) {
+    if (values.botField) {
       console.log("Bot Detected!");
       return;
     }
@@ -39,7 +40,16 @@ const MaasForm = () => {
 
   return (
     <Card className="maas-form-card">
-      <h3 style={{ fontWeight: 400, marginBottom: 30 }}>Request MaaS Access</h3>
+      <h3
+        style={{
+          fontWeight: 400,
+          marginBottom: 30,
+          fontSize: "24.5px",
+          lineHeight: "1.2",
+        }}
+      >
+        Request MaaS Access
+      </h3>
       <Form
         name="massContact"
         layout="inline"
@@ -47,15 +57,19 @@ const MaasForm = () => {
         onFinishFailed={() => setLoading(false)}
         autoComplete="off"
       >
-        <Row gutter={12} className="mb-3">
+        <Row
+          gutter={12}
+          // className="mb-3"
+          style={{ marginBottom: "1rem" }}
+        >
           <Col span={24}>
             <Form.Item
               name="name"
               rules={[
                 {
                   required: true,
-                  message: "Please enter your name!"
-                }
+                  message: "Please enter your name!",
+                },
               ]}
               hasFeedback
             >
@@ -64,19 +78,23 @@ const MaasForm = () => {
           </Col>
         </Row>
 
-        <Row gutter={12} className="mb-3">
+        <Row
+          gutter={12}
+          // className="mb-3"
+          style={{ marginBottom: "1rem" }}
+        >
           <Col span={24}>
             <Form.Item
               name="email"
               rules={[
                 {
                   type: "email",
-                  message: "The input is not valid E-mail!"
+                  message: "The input is not valid E-mail!",
                 },
                 {
                   required: true,
-                  message: "Please enter E-mail!"
-                }
+                  message: "Please enter E-mail!",
+                },
               ]}
               hasFeedback
             >
@@ -85,7 +103,11 @@ const MaasForm = () => {
           </Col>
         </Row>
 
-        <Row gutter={12} className="mb-3">
+        <Row
+          gutter={12}
+          // className="mb-3"
+          style={{ marginBottom: "1rem" }}
+        >
           <Col span={24}>
             <Form.Item name="phone" hasFeedback>
               <Input placeholder="Phone Number" />
@@ -93,7 +115,11 @@ const MaasForm = () => {
           </Col>
         </Row>
 
-        <Row gutter={12} className="mb-3">
+        <Row
+          gutter={12}
+          // className="mb-3"
+          style={{ marginBottom: "1rem" }}
+        >
           <Col span={24}>
             <Form.Item name="addtionalInfo">
               {/* @ts-ignore */}
@@ -109,19 +135,26 @@ const MaasForm = () => {
           <Input />
         </Form.Item>
 
-        <Row gutter={12} className="mt-2 mb-0">
+        <Row gutter={12} className="mt-2 mb-0" style={{ marginTop: "0.5rem" }}>
           <Col span={24}>
             <Form.Item>
-              <ReCAPTCHA
+              {/* <ReCAPTCHA
                 ref={recaptchaRef}
-                sitekey={process.env.googleRecaptcha}
+                sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
                 onChange={onRecaptchaChange}
-              />
+              /> */}
+              <div className={styles.recaptchaWrapper}>
+                <ReCAPTCHA
+                  ref={recaptchaRef}
+                  sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
+                  onChange={onRecaptchaChange}
+                />
+              </div>
             </Form.Item>
           </Col>
         </Row>
 
-        <Row gutter={12} className="text-center mb-3">
+        <Row gutter={12} style={{ textAlign: "center", marginBottom: "1rem" }}>
           <Col span={6}></Col>
           <Col span={12}>
             <Form.Item>

@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { Modal } from "react-bootstrap"
 import { Alert, Row, Col, Button, Form, Input } from 'antd'
 import login from "../../styles/Login.module.scss"
 import { AppDispatch, RootState } from '../../store'
@@ -31,7 +30,7 @@ const LogIn = ({ changeForm }: IProps) => {
       } else if (window.location.href.includes('portal')) {
         router.push('https://portal.audiosocket.com/artists/profiles');
       } else {
-        router.push(`https://${process.env.ownStoreUrl}`);
+        router.push(`https://${process.env.NEXT_PUBLIC_OWN_STORE_URL}`);
       }
     }
   }, [user])
@@ -66,17 +65,17 @@ const LogIn = ({ changeForm }: IProps) => {
   return (
     <>
       {status === 'forget' ?
-        <Modal.Body>
+        <>
           <div className={login.loginWrapper}>
             <div className={login.loginHeading}>
               <div className={login.formwrapper}>
-                <Modal.Header style={{ marginBottom: "25px" }}>
+                <div className={login.formHeader} style={{ marginBottom: "25px" }}>
                   <Image
                     src={logo}
                     alt="LOGO"
                     className="logo-icon"
                   />
-                </Modal.Header>
+                </div>
                 <div className={login.useEmail}>
                   <div className={login.wrapper}>
                     <Form
@@ -141,15 +140,15 @@ const LogIn = ({ changeForm }: IProps) => {
               </div>
             </div>
           </div>
-        </Modal.Body>
+        </>
         :
-        <Modal.Body>
+        <>
           <div className={login.loginWrapper}>
             <div className={login.loginHeading}>
 
               <div className={login.formwrapper}>
-                <Modal.Header style={{ marginBottom: "25px" }} >
-                </Modal.Header>
+                <div className={login.formHeader} style={{ marginBottom: "25px" }} >
+                </div>
                 <div className={login.useEmail}>
                   <div className={login.wrapper}>
                     <h3>Welcome to the Audiosocket Artist Portal!</h3>
@@ -248,7 +247,7 @@ const LogIn = ({ changeForm }: IProps) => {
             </div>
           </div>
 
-        </Modal.Body>
+        </>
 
       }
     </>

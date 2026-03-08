@@ -1,4 +1,4 @@
-@import './variables-mixins.scss';
+@use "./variables-mixins.scss" as *;
 
 /************** Steps and Heading Component ***********/
 .signupHeading {
@@ -66,7 +66,7 @@
       }
 
       &:after {
-        content: '';
+        content: "";
         background: url(../images/rightChevron.svg) no-repeat right center;
         background-size: 8px;
         display: inline-block;
@@ -107,7 +107,7 @@
     height: 1px;
     background-color: #dcdfe2;
     position: absolute;
-    content: '';
+    content: "";
     left: 0;
     transform: translateY(-50%);
     top: 50%;
@@ -120,17 +120,38 @@
   width: 100%;
   margin: 0 auto;
   padding: 36px 15px 70px;
+  z-index: 1060; // Higher than Bootstrap offcanvas (1045)
 
   [class*="loginSeprator"] {
     border-left: 1px solid $border-clr;
   }
 
   .formwrapper {
-    padding: 24px 27px 20px 30px;
-    border-radius: 30px;
-    box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.16);
-    border: solid 1px #979da2;
+    // padding: 24px 27px 20px 30px;
+    // border-radius: 30px;
+    // box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.16);
+    // border: solid 1px #979da2;
     background-color: white;
+
+    // Add close button styles
+    .closeBtn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+      line-height: 1;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+
+      &:hover {
+        color: #333;
+      }
+    }
   }
 
   h2 {
@@ -190,7 +211,7 @@
           @include align-items(center);
 
           .icon {
-            background: url('../images/iconFacebook.svg') no-repeat center;
+            background: url("../images/iconFacebook.svg") no-repeat center;
             height: 20px;
             width: 20px;
           }
@@ -201,7 +222,7 @@
           color: $white;
 
           .icon {
-            background: url('../images/iconFacebookhover.svg') no-repeat center;
+            background: url("../images/iconFacebookhover.svg") no-repeat center;
           }
         }
       }
@@ -223,24 +244,22 @@
           @include align-items(center);
 
           .icon {
-            background: url('../images/iconGoogle.svg') no-repeat center;
+            background: url("../images/iconGoogle.svg") no-repeat center;
             height: 20px;
             width: 20px;
           }
         }
 
         &:hover {
-          background-color: #DB4437;
-          border-color: #DB4437;
+          background-color: #db4437;
+          border-color: #db4437;
           color: $white;
         }
       }
 
       .apple {
         border: 1px solid $headerColor;
-        ;
         color: $headerColor;
-        ;
         background-color: transparent;
         text-align: left;
         border-radius: 100px;
@@ -252,7 +271,7 @@
           @include align-items(center);
 
           .icon {
-            background: url('../images/apple-logo-black.svg') no-repeat center;
+            background: url("../images/apple-logo-black.svg") no-repeat center;
             height: 20px;
             width: 20px;
             background-size: contain;
@@ -264,7 +283,7 @@
           color: $white;
 
           .icon {
-            background: url('../images/apple-logo-hover.svg') no-repeat center;
+            background: url("../images/apple-logo-hover.svg") no-repeat center;
             background-size: contain;
           }
         }
@@ -276,6 +295,31 @@
     .wrapper {
       width: 100%;
       margin: 0 auto;
+      padding-top: 20px;
+
+      // Use :global() to target Ant Design classes
+      :global {
+        .ant-row {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          width: 100%;
+        }
+
+        .ant-col-12 {
+          flex: 0 0 50% !important;
+          max-width: 50% !important;
+        }
+
+        .ant-col-24 {
+          flex: 0 0 100% !important;
+          max-width: 100% !important;
+        }
+
+        .ant-form-item {
+          width: 100%;
+          margin-bottom: 16px;
+        }
+      }
 
       .fieldControl {
         margin-bottom: 20px;
@@ -300,6 +344,22 @@
           }
         }
       }
+
+      .ant-row {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .ant-col-12 {
+        flex: 0 0 50%;
+        max-width: 50%;
+      }
+
+      .ant-col-24 {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
     }
 
     .fieldControl {
@@ -319,13 +379,15 @@
     .submit {
       color: $headerColor;
       border-radius: 100px;
+      background-color: red;
       border: 0;
       @include flexbox;
       @include justify-content(center);
       @include align-items(center);
       margin: 6px auto 20px auto;
       width: auto;
-      background: url('../images/icon-right-arrow.svg') no-repeat 104px 18px $clr-green-bright;
+      background: url("../images/icon-right-arrow.svg") no-repeat 104px 18px
+        $clr-green-bright;
       padding: 0 45px 0 30px;
 
       &:hover {
@@ -353,222 +415,235 @@
   }
 }
 
+.recaptchaWrapper {
+  transform: scale(0.85);
+  transform-origin: left top;
+
+  @media screen and (min-width: 480px) {
+    transform: scale(0.95);
+  }
+
+  @media screen and (min-width: 640px) {
+    transform: scale(1);
+  }
+}
+
 /************************ Signup Step 2 & 3 *************************/
-.signupHeaderWrapper {
-  max-width: 520px;
-  width: 100%;
-  margin: 0 auto;
-}
+// .signupHeaderWrapper {
+//   max-width: 520px;
+//   width: 100%;
+//   margin: 0 auto;
+// }
 
-.stepWrapper {
-  .signUpInner {
-    padding: 36px 0 30px;
-  }
-  :global(.form-group) {
-    margin-bottom: 20px;
-  }
-  &.stepTwoWrapper {
-    :global(.billingFrequency) {
-      text-align: center;
-      margin-bottom: 23px;
-      span {
-        font-size: 16px;
-        font-weight: 400;
-        line-height: 1.19;
-        letter-spacing: -0.4px;
-        display: block;
-        text-align: center;
-        margin-bottom: 12px;
-      }
-      em {
-        font-size: 13px;
-        font-weight: 400;
-        line-height: 1.23;
-        letter-spacing: -0.33px;
-        display: block;
-      }
-    }
+// .stepWrapper {
+//   .signUpInner {
+//     padding: 36px 0 30px;
+//   }
+//   :global(.form-group) {
+//     margin-bottom: 20px;
+//   }
+//   &.stepTwoWrapper {
+//     :global(.billingFrequency) {
+//       text-align: center;
+//       margin-bottom: 23px;
+//       span {
+//         font-size: 16px;
+//         font-weight: 400;
+//         line-height: 1.19;
+//         letter-spacing: -0.4px;
+//         display: block;
+//         text-align: center;
+//         margin-bottom: 12px;
+//       }
+//       em {
+//         font-size: 13px;
+//         font-weight: 400;
+//         line-height: 1.23;
+//         letter-spacing: -0.33px;
+//         display: block;
+//       }
+//     }
 
-    .plansHeading {
-      font-size: 22px;
-      font-weight: 500;
-      line-height: 1.23;
-      text-align: center;
-      margin-bottom: 0;
-      text-transform: capitalize;
-    }
+//     .plansHeading {
+//       font-size: 22px;
+//       font-weight: 500;
+//       line-height: 1.23;
+//       text-align: center;
+//       margin-bottom: 0;
+//       text-transform: capitalize;
+//     }
 
-    .planWrapper {
-      @include flexbox;
-      @include justify-content(flex-start);
-      flex-wrap: wrap;
-      gap: 48px;
+//     .planWrapper {
+//       @include flexbox;
+//       @include justify-content(flex-start);
+//       flex-wrap: wrap;
+//       gap: 48px;
 
-      :global(.boxWithOutShadow) {
-        @include flex(1);
-      }
-    }
+//       :global(.boxWithOutShadow) {
+//         @include flex(1);
+//       }
+//     }
 
-    .fullWidthPlans {
-      flex: 1 1 100%;
-      text-align: center;
-      margin-block: 10px;
+//     .fullWidthPlans {
+//       flex: 1 1 100%;
+//       text-align: center;
+//       margin-block: 10px;
 
-      h2 {
-        margin-bottom: 20px;
-      }
+//       h2 {
+//         margin-bottom: 20px;
+//       }
 
-      .plansContent {
-        max-width: 800px;
-        width: 100%;
-        margin: 0 auto;
+//       .plansContent {
+//         max-width: 800px;
+//         width: 100%;
+//         margin: 0 auto;
 
-        p {
-          font-size: 16px;
-          font-weight: 400;
-          line-height: 1.25;
-          letter-spacing: -0.4px;
-          margin-bottom: 20px;
-        }
-      }
+//         p {
+//           font-size: 16px;
+//           font-weight: 400;
+//           line-height: 1.25;
+//           letter-spacing: -0.4px;
+//           margin-bottom: 20px;
+//         }
+//       }
 
-      .plansBtnWrapper {
-        padding-top: 10px;
-      }
-    }
+//       .plansBtnWrapper {
+//         padding-top: 10px;
+//       }
+//     }
 
-    .planFeatures {
-      max-width: 325px;
-      width: 100%;
-      margin: 20px auto 30px;
+//     .planFeatures {
+//       max-width: 325px;
+//       width: 100%;
+//       margin: 20px auto 30px;
 
-      li {
-        @include flexbox;
-        @include justify-content(flex-start);
-        @include align-items(baseline);
-        padding-block: 6px;
+//       li {
+//         @include flexbox;
+//         @include justify-content(flex-start);
+//         @include align-items(baseline);
+//         padding-block: 6px;
 
-        span {
-          font-size: 14px;
-          font-weight: normal;
-          font-stretch: normal;
-          font-style: normal;
-          line-height: 1.29;
-          letter-spacing: -0.35px;
-          text-align: left;
-          @include flex(1);
-        }
+//         span {
+//           font-size: 14px;
+//           font-weight: normal;
+//           font-stretch: normal;
+//           font-style: normal;
+//           line-height: 1.29;
+//           letter-spacing: -0.35px;
+//           text-align: left;
+//           @include flex(1);
+//         }
 
-        &:before {
-          content: '';
-          background: url(../images/tick.svg) no-repeat center;
-          display: inline-block;
-          background-size: 13px;
-          width: 30px;
-          height: 15px;
-          transform: translateY(2px);
-        }
+//         &:before {
+//           content: "";
+//           background: url(../images/tick.svg) no-repeat center;
+//           display: inline-block;
+//           background-size: 13px;
+//           width: 30px;
+//           height: 15px;
+//           transform: translateY(2px);
+//         }
 
-        &.notAvailable {
-          span {
-            color: $textClr;
-          }
+//         &.notAvailable {
+//           span {
+//             color: $textClr;
+//           }
 
-          &:before {
-            content: '';
-            background: url(../images/featureCross.svg) no-repeat center;
-            display: inline-block;
-            background-size: 12px;
-            width: 30px;
-            height: 15px;
-            transform: translateY(2px);
-          }
-        }
-      }
-    }
+//           &:before {
+//             content: "";
+//             background: url(../images/featureCross.svg) no-repeat center;
+//             display: inline-block;
+//             background-size: 12px;
+//             width: 30px;
+//             height: 15px;
+//             transform: translateY(2px);
+//           }
+//         }
+//       }
+//     }
 
-    .plansBtnWrapper {
-      text-align: center;
-      @include flexbox;
-      @include justify-content(center);
-      @include align-items(center);
-      gap: 30px;
+//     .plansBtnWrapper {
+//       text-align: center;
+//       @include flexbox;
+//       @include justify-content(center);
+//       @include align-items(center);
+//       gap: 30px;
 
-      a {
-        font-weight: 400;
+//       a {
+//         font-weight: 400;
 
-        .btnCategory {
-          margin-right: 13px;
-        }
-      }
-    }
-  }
-  &.stepThreeWrapper {
-    .signUpInner { 
-      padding-block: 36px 60px;
-    }
-    .stepHeading {
-      text-align: center;
-      margin-block: 30px 20px;
-      font-size: 22px;
-      font-weight: 400;
-      line-height: 1.23;
-      letter-spacing: -0.55px;
-      text-transform: capitalize;
-    }
-    .signupBodyWrapper {
-      max-width: 567px;
-      width: 100%;
-      margin: 0 auto;
-      :global(.boxWithShadow) {
-        :global(.boxHeading) {
-          @include flexbox;
-          @include justify-content(space-between);
-          @include align-items(center);
-        }
-      }
-    }
-    .payWithPaypal {
-      @include flexbox;
-      @include justify-content(space-between);
-      @include align-items(center);
-      padding-bottom: 20px;
-      border-bottom: 1px solid $nav-link;
-      margin-bottom: 20px;
-      span {
-        flex: 1 1 50%;
-        font-size: 22px;
-        font-weight: 400;
-        line-height: 1.23;
-        letter-spacing: -0.55px;
-      }
-      a {
-        flex: 1 1 50%;
-        @include flexbox;
-        @include justify-content(center);
-        @include align-items(center);
-        background-color: $nav-link;
-      }
-    }
-    .discountCoupon {
-      label {
-        font-size: 16px;
-        font-weight: 400;
-        line-height: 1.19;
-        letter-spacing: -0.4px;
-        margin-bottom: 20px;
-      }
-    }
-    .btnWrapper {
-      text-align: center;
-      padding-top: 30px;
-      a {
-        padding-inline: 55px;
-        text-transform: capitalize;
-      }
-    }
-  }
-}
+//         .btnCategory {
+//           margin-right: 13px;
+//         }
+//       }
+//     }
+//   }
+//   &.stepThreeWrapper {
+//     .signUpInner {
+//       padding-block: 36px 60px;
+//     }
+//     .stepHeading {
+//       text-align: center;
+//       margin-block: 30px 20px;
+//       font-size: 22px;
+//       font-weight: 400;
+//       line-height: 1.23;
+//       letter-spacing: -0.55px;
+//       text-transform: capitalize;
+//     }
+//     .signupBodyWrapper {
+//       max-width: 567px;
+//       width: 100%;
+//       margin: 0 auto;
+//       :global(.boxWithShadow) {
+//         :global(.boxHeading) {
+//           @include flexbox;
+//           @include justify-content(space-between);
+//           @include align-items(center);
+//         }
+//       }
+//     }
+//     .payWithPaypal {
+//       @include flexbox;
+//       @include justify-content(space-between);
+//       @include align-items(center);
+//       padding-bottom: 20px;
+//       border-bottom: 1px solid $nav-link;
+//       margin-bottom: 20px;
+//       span {
+//         flex: 1 1 50%;
+//         font-size: 22px;
+//         font-weight: 400;
+//         line-height: 1.23;
+//         letter-spacing: -0.55px;
+//       }
+//       a {
+//         flex: 1 1 50%;
+//         @include flexbox;
+//         @include justify-content(center);
+//         @include align-items(center);
+//         background-color: $nav-link;
+//       }
+//     }
+//     .discountCoupon {
+//       label {
+//         font-size: 16px;
+//         font-weight: 400;
+//         line-height: 1.19;
+//         letter-spacing: -0.4px;
+//         margin-bottom: 20px;
+//       }
+//     }
+//     .btnWrapper {
+//       text-align: center;
+//       padding-top: 30px;
+//       a {
+//         padding-inline: 55px;
+//         text-transform: capitalize;
+//       }
+//     }
+//   }
+// }
 
 :global(.offcanvas) {
   :global(.offcanvas-body) {
@@ -592,17 +667,17 @@
 
 @media #{$phone-portrait} {
   .signUpInner {
-      :global(.pricingwrapperGlobal) {
-        :global(.pricingContentGlobal) {
+    :global(.pricingwrapperGlobal) {
+      :global(.pricingContentGlobal) {
         padding-inline: 20px;
       }
     }
   }
-  
+
   .signupWrapper {
     .formwrapper {
       padding-inline: 15px;
-    } 
+    }
   }
   .steps {
     ul {
@@ -617,7 +692,7 @@
         font-weight: 600;
         text-align: left;
         &:after {
-          content: none
+          content: none;
         }
       }
     }

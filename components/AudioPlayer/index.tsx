@@ -100,7 +100,7 @@ const Audio = () => {
           <div className={`${styles.player} ${hide ? styles.hide : ""}`}>
             <AudioPlayer
               autoPlay={false}
-              src={`${process.env.cloudFront}/${track}`}
+              src={`${process.env.NEXT_PUBLIC_CLOUD_FRONT}/${track}`}
               // @ts-ignore
               ref={player}
               layout="horizontal-reverse"

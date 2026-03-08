@@ -1,12 +1,13 @@
 import React, { useState, useRef } from "react";
-import ReCAPTCHA from 'react-google-recaptcha';
+import ReCAPTCHA from "react-google-recaptcha";
 import { Button, Checkbox, Col, Form, Input, Row, Select } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../store";
 import { createCustomQuote } from "../../store/services/contact";
 import Image from "next/image";
-import handIcon from "../../images/redesign/hand-icon.svg"
+import handIcon from "../../images/redesign/hand-icon.svg";
+import styles from "../../styles/Signup.module.scss";
 
 const ContactForm: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -46,8 +47,19 @@ const ContactForm: React.FC = () => {
   ];
 
   return (
-    <Form name="contact" layout="inline" onFinish={onFinish} onFinishFailed={() => setLoading(false)} autoComplete="off" style={{ marginTop: '20px' }} >
-      <Row gutter={12} className="mb-3">
+    <Form
+      name="contact"
+      layout="inline"
+      onFinish={onFinish}
+      onFinishFailed={() => setLoading(false)}
+      autoComplete="off"
+      style={{ marginTop: "20px" }}
+    >
+      <Row
+        gutter={12}
+        // className="mb-3"
+        style={{ marginBottom: "1rem" }}
+      >
         <Col span={24}>
           <Form.Item
             name="name"
@@ -64,7 +76,11 @@ const ContactForm: React.FC = () => {
         </Col>
       </Row>
 
-      <Row gutter={12} className="mb-3">
+      <Row
+        gutter={12}
+        // className="mb-3"
+        style={{ marginBottom: "1rem" }}
+      >
         <Col span={24}>
           <Form.Item
             name="email"
@@ -85,14 +101,22 @@ const ContactForm: React.FC = () => {
         </Col>
       </Row>
 
-      <Row gutter={12} className="mb-3">
+      <Row
+        gutter={12}
+        // className="mb-3"
+        style={{ marginBottom: "1rem" }}
+      >
         <Col span={24}>
           <Form.Item name="phone" hasFeedback>
             <Input placeholder="Phone Number" />
           </Form.Item>
         </Col>
       </Row>
-      <Row gutter={12} className="mb-3">
+      <Row
+        gutter={12}
+        // className="mb-3"
+        style={{ marginBottom: "1rem" }}
+      >
         <Col span={24}>
           <Form.Item
             name="typeOfUse"
@@ -120,7 +144,11 @@ const ContactForm: React.FC = () => {
           </Form.Item>
         </Col>
       </Row>
-      <Row gutter={12} className="mb-3">
+      <Row
+        gutter={12}
+        // className="mb-3"
+        style={{ marginBottom: "1rem" }}
+      >
         <Col span={24}>
           <Form.Item name="endClient">
             <Input placeholder="End Client" className="end-client-input" />
@@ -128,7 +156,11 @@ const ContactForm: React.FC = () => {
         </Col>
       </Row>
 
-      <Row gutter={12} className="mb-3">
+      <Row
+        gutter={12}
+        // className="mb-3"
+        style={{ marginBottom: "1rem" }}
+      >
         <Col span={24}>
           <Form.Item
             name="territory"
@@ -145,8 +177,11 @@ const ContactForm: React.FC = () => {
         </Col>
       </Row>
 
-
-      <Row gutter={12} className="mb-3">
+      <Row
+        gutter={12}
+        // className="mb-3"
+        style={{ marginBottom: "1rem" }}
+      >
         <Col span={24}>
           <Form.Item
             name="term"
@@ -158,44 +193,71 @@ const ContactForm: React.FC = () => {
             ]}
             hasFeedback
           >
-            <Input placeholder="Term (e.g., perpetual, 1 month, 1 year etc.)" className="end-client-input" />
-          </Form.Item>
-        </Col>
-      </Row>
-
-      <Row gutter={12} className="mb-3">
-        <Col span={24}>
-          <Form.Item
-            name="songTitle"
-            hasFeedback
-          >
-            <Input placeholder="Have you selected a song? Song Title(s)" />
-          </Form.Item>
-        </Col>
-      </Row>
-
-      <Row gutter={12} className="mb-3">
-        <Col span={24}>
-          <Form.Item name="addtionalInfo">
-            {/* @ts-ignore */}
-            <Input.TextArea rows={4} placeholder="Additional Information (If there’s anything else we should know about your project or how you plan to use the music, please include it here.)" />
-          </Form.Item>
-        </Col>
-      </Row>
-
-      <Row gutter={12} className="mt-2 mb-3">
-        <Col span={24}>
-          <Form.Item>
-            <ReCAPTCHA
-              ref={recaptchaRef}
-              sitekey={process.env.googleRecaptcha}
-              onChange={onRecaptchaChange}
+            <Input
+              placeholder="Term (e.g., perpetual, 1 month, 1 year etc.)"
+              className="end-client-input"
             />
           </Form.Item>
         </Col>
       </Row>
 
-      <Row gutter={12} className="text-center mb-3 mt-3">
+      <Row
+        gutter={12}
+        // className="mb-3"
+        style={{ marginBottom: "1rem" }}
+      >
+        <Col span={24}>
+          <Form.Item name="songTitle" hasFeedback>
+            <Input placeholder="Have you selected a song? Song Title(s)" />
+          </Form.Item>
+        </Col>
+      </Row>
+
+      <Row
+        gutter={12}
+        // className="mb-3"
+        style={{ marginBottom: "1rem" }}
+      >
+        <Col span={24}>
+          <Form.Item name="addtionalInfo">
+            {/* @ts-ignore */}
+            <Input.TextArea
+              rows={4}
+              placeholder="Additional Information (If there’s anything else we should know about your project or how you plan to use the music, please include it here.)"
+            />
+          </Form.Item>
+        </Col>
+      </Row>
+
+      <Row
+        gutter={12}
+        // className="mt-2 mb-3"
+        style={{ marginTop: "0.5rem", marginBottom: "1rem" }}
+      >
+        <Col span={24}>
+          <Form.Item>
+            {/* <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
+              onChange={onRecaptchaChange}
+            /> */}
+
+            <div className={styles.recaptchaWrapper}>
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
+                onChange={onRecaptchaChange}
+              />
+            </div>
+          </Form.Item>
+        </Col>
+      </Row>
+
+      <Row
+        gutter={12}
+        // className="text-center mb-3 mt-3"
+        style={{ marginTop: "1rem", marginBottom: "1rem", textAlign: "center" }}
+      >
         <Col span={6}></Col>
         <Col span={24}>
           <Form.Item className="request-quote-item">
@@ -208,13 +270,14 @@ const ContactForm: React.FC = () => {
               disabled={!isRecaptchaVerified}
             >
               <span>
-                <span className="pe-2">Request Quote</span>
+                <span
+                  // className="pe-2"
+                  style={{ paddingRight: "0.5rem" }}
+                >
+                  Request Quote
+                </span>
                 <span>
-                  <Image
-                    src={handIcon}
-                    alt="handIcon"
-                    width={20}
-                  />
+                  <Image src={handIcon} alt="handIcon" width={20} />
                 </span>
               </span>
             </Button>

@@ -32,14 +32,29 @@ const Partner = () => {
 
   return (
     <div className={PartnerStyles.partner}>
-      <div className="mt-4 mb-5">
+      <div
+        // className="mt-4 mb-5"
+        style={{ marginTop: "1.5rem", marginBottom: "3rem" }}
+      >
+        {/* font-weight: 400;
+      margin-bottom: 7px;
+      font-size: 24px;
+      padding-left: 10px; */}
         <AlertBox>
-          <h3>Partners in crime</h3>
+          <h3
+            style={{
+              marginBottom: "7px",
+              fontSize: "24px",
+              fontWeight: "400",
+            }}
+          >
+            Partners in crime
+          </h3>
           <p>
             Who&apos;s a collaborator? Anyone who&apos;s associated with this
-            your artist(s). Your fellow band members, co-writers, a record label rep, or even your
-            manager. Collaborators with an IPI number and PRO can be attached to
-            track uploads as writers.
+            your artist(s). Your fellow band members, co-writers, a record label
+            rep, or even your manager. Collaborators with an IPI number and PRO
+            can be attached to track uploads as writers.
           </p>
           <p>
             All of your co-writers must be invited under the Collaborators
@@ -58,7 +73,10 @@ const Partner = () => {
         </AlertBox>
       </div>
 
-      <div className="mb-5">
+      <div
+        // className="mb-5"
+        style={{ marginBottom: "3rem" }}
+      >
         <div className={PartnerStyles.header}>
           <h1>Writers</h1>
           <Button
@@ -76,7 +94,10 @@ const Partner = () => {
       </div>
       {user?.agreementType?.toLowerCase() === "exclusive" ? null : (
         <>
-          <div className="mb-5">
+          <div
+            // className="mb-5"
+            style={{ marginBottom: "3rem" }}
+          >
             <div className={PartnerStyles.header}>
               <h1>Publishers</h1>
               <Button

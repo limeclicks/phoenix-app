@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import Image from 'next/image';
+import Image from "next/image";
 import { capitalize, cloneDeep, findIndex, isEmpty } from "lodash";
 import CloseIcon from "../../images/redesign/close-icon.svg";
 import { RootState } from "../../store";
@@ -29,7 +29,7 @@ const CurrentSearch = () => {
     if (isEmpty(search.query)) {
       search.sort = {
         featured: -1,
-        createdAt: -1
+        createdAt: -1,
       };
     }
 
@@ -42,7 +42,7 @@ const CurrentSearch = () => {
     search.query = [];
     search.sort = {
       featured: -1,
-      createdAt: -1
+      createdAt: -1,
     };
     // @ts-ignore
     dispatch(updateQuery(search));
@@ -67,11 +67,7 @@ const CurrentSearch = () => {
                       ? `${capitalize(filterItem.parent)} : ${filterItem.key}`
                       : filterItem.key}
                     <span className="pill-badge-close">
-                      <Image
-                        src={CloseIcon}
-                        width={20}
-                        alt="close"
-                      />
+                      <Image src={CloseIcon} width={20} alt="close" />
                     </span>
                   </span>
                 </h6>

@@ -91,9 +91,9 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
               {track.classified ? (
                 <Tag
                   style={{ marginLeft: 8 }}
-                  color={track.published ? 'green' : 'red'}
+                  color={track.published ? "green" : "red"}
                 >
-                  {track.published ? 'Published' : 'Unpublished'}
+                  {track.published ? "Published" : "Unpublished"}
                 </Tag>
               ) : null}
             </>
@@ -111,7 +111,7 @@ const TrackArtistIcons = ({ track }: ITrackProps) => {
         </div>
       ) : (
         <Alert
-          className='track-being-processed'
+          className="track-being-processed"
           style={{ textAlign: "center" }}
           message="Track is processing"
           type="info"

@@ -24,94 +24,98 @@ const Security: FC<ISecurityProps> = ({ disabled }) => {
 
   return (
     <div className="security-form-area">
-        <Form
-          form={form}
-          name="Profile Security"
-          autoComplete="off"
-          layout="vertical"
-          onFinish={onFinish}
-          onFinishFailed={onFinishFailed}
-          disabled={disabled}
-          style={{ width: "100%", maxWidth: '600px' }}
+      <Form
+        form={form}
+        name="Profile Security"
+        autoComplete="off"
+        layout="vertical"
+        onFinish={onFinish}
+        onFinishFailed={onFinishFailed}
+        disabled={disabled}
+        style={{ width: "100%", maxWidth: "600px" }}
+      >
+        <Row
+          gutter={12}
+          // className="mb-3"
+          style={{ marginBottom: "1rem" }}
         >
-          <Row gutter={12} className="mb-3">
-            <Col span={24}>
-              <Form.Item
-                name="original"
-                label="Current Password"
-                rules={[
-                  {
-                    required: true,
-                    message: "Please input your current password!",
+          <Col span={24}>
+            <Form.Item
+              name="original"
+              label="Current Password"
+              rules={[
+                {
+                  required: true,
+                  message: "Please input your current password!",
+                },
+                {
+                  min: 8,
+                  message: "Must be minimum 8 characters.",
+                },
+              ]}
+              hasFeedback
+            >
+              <Input.Password placeholder="Password" />
+            </Form.Item>
+          </Col>
+          <Col span={24}>
+            <Form.Item
+              name="password"
+              label="New Password"
+              rules={[
+                {
+                  required: true,
+                  message: "Please input your new password!",
+                },
+                {
+                  min: 8,
+                  message: "Must be minimum 8 characters.",
+                },
+              ]}
+              hasFeedback
+            >
+              <Input.Password placeholder="Password" />
+            </Form.Item>
+          </Col>
+          <Col span={24}>
+            <Form.Item
+              name="confirm"
+              label="Confirm New Password"
+              dependencies={["password"]}
+              hasFeedback
+              rules={[
+                {
+                  required: true,
+                  message: "Please confirm your new password!",
+                },
+                ({ getFieldValue }) => ({
+                  validator(_, value) {
+                    if (!value || getFieldValue("password") === value) {
+                      return Promise.resolve();
+                    }
+                    return Promise.reject(new Error("password do not match!"));
                   },
-                  {
-                    min: 8,
-                    message: "Must be minimum 8 characters.",
-                  },
-                ]}
-                hasFeedback
+                }),
+              ]}
+            >
+              <Input.Password placeholder="Confirm password" />
+            </Form.Item>
+          </Col>
+          <Col span={24}>
+            <Form.Item>
+              <Button
+                type="primary"
+                htmlType="submit"
+                loading={loading}
+                disabled={loading || disabled}
+                block
               >
-                <Input.Password placeholder="Password" />
-              </Form.Item>
-            </Col>
-            <Col span={24}>
-              <Form.Item
-                name="password"
-                label="New Password"
-                rules={[
-                  {
-                    required: true,
-                    message: "Please input your new password!",
-                  },
-                  {
-                    min: 8,
-                    message: "Must be minimum 8 characters.",
-                  },
-                ]}
-                hasFeedback
-              >
-                <Input.Password placeholder="Password" />
-              </Form.Item>
-            </Col>
-            <Col span={24}>
-              <Form.Item
-                name="confirm"
-                label="Confirm New Password"
-                dependencies={["password"]}
-                hasFeedback
-                rules={[
-                  {
-                    required: true,
-                    message: "Please confirm your new password!",
-                  },
-                  ({ getFieldValue }) => ({
-                    validator(_, value) {
-                      if (!value || getFieldValue("password") === value) {
-                        return Promise.resolve();
-                      }
-                      return Promise.reject(new Error("password do not match!"));
-                    },
-                  }),
-                ]}
-              >
-                <Input.Password placeholder="Confirm password" />
-              </Form.Item>
-            </Col>
-            <Col span={24}>
-              <Form.Item>
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  loading={loading}
-                  disabled={loading || disabled}
-                  block
-                >
-                  Update Password
-                </Button>
-              </Form.Item>
-            </Col>
-          </Row>
-        </Form>
+                Update Password
+              </Button>
+            </Form.Item>
+          </Col>
+        </Row>
+      </Form>
     </div>
   );
 };

@@ -60,7 +60,7 @@ const Details: NextPage = () => {
             </title>
             <meta name="description" content={track.lyrics} />
             <meta name="keywords" content={track.keywords} />
-            {window.location.hostname !== process.env.ownStoreUrl && (
+            {window.location.hostname !== process.env.NEXT_PUBLIC_OWN_STORE_URL && (
               <meta name="robots" content="noindex" />
             )}
           </>

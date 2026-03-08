@@ -51,39 +51,47 @@ const CheckoutDrawer = () => {
   const options = [
     {
       heading: "Personal",
-      description: "Unlimited music for creating and publishing videos on your personal channels.",
-      optionIcon: <Image
-      src={personal}
-      alt="personal"
-      width={30}
-      style={{
-        marginBottom: 10
-      }}
-    />
+      description:
+        "Unlimited music for creating and publishing videos on your personal channels.",
+      optionIcon: (
+        <Image
+          src={personal}
+          alt="personal"
+          width={30}
+          style={{
+            marginBottom: 10,
+          }}
+        />
+      ),
     },
     {
       heading: "Commercial",
       description: "Unlimited music for businesses or freelancers.",
-      optionIcon: <Image
-      src={commercial}
-      alt="commercial"
-      width={30}
-      style={{
-        marginBottom: 10
-      }}
-    />
+      optionIcon: (
+        <Image
+          src={commercial}
+          alt="commercial"
+          width={30}
+          style={{
+            marginBottom: 10,
+          }}
+        />
+      ),
     },
     {
       heading: "MaaS",
-      description: "Integrate music within your app, metaverse, game, or website.",
-      optionIcon: <Image
-      src={maas}
-      alt="maas"
-      width={30}
-      style={{
-        marginBottom: 10
-      }}
-    />
+      description:
+        "Integrate music within your app, metaverse, game, or website.",
+      optionIcon: (
+        <Image
+          src={maas}
+          alt="maas"
+          width={30}
+          style={{
+            marginBottom: 10,
+          }}
+        />
+      ),
     },
   ];
   const header = (
@@ -109,14 +117,18 @@ const CheckoutDrawer = () => {
       width={isMobile ? "100%" : "520px"}
     >
       <div style={{ margin: "0px 20px 10px 20px" }}>
-        <h2>Choose Your Plan: </h2>
+        <h2
+          style={{
+            marginBottom: "0.5rem",
+            lineHeight: "1.2",
+          }}
+        >
+          Choose Your Plan:{" "}
+        </h2>
 
         {!optionSelected && (
           <div>
-            <p>
-              {" "}
-              What type of content are you creating?
-            </p>
+            <p> What type of content are you creating?</p>
 
             {options?.map((option) => {
               return (

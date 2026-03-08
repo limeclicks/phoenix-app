@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Col, Row } from "react-bootstrap";
+import { Col, Row } from "antd";
 import prosIcon from "../../images/redesign/pros-icon.svg"
 import closeIcon from "../../images/redesign/close-red-icon.svg"
 
@@ -20,7 +20,7 @@ const ProsCons = () => {
   return (
     <>
       <Row style={{ margin: 0, marginTop: 20, padding: 0, width: "100%" }}>
-        <Col md={12}>
+        <Col md={12} xs={24}>
           <p style={{ fontSize: 14, fontWeight: 600 }}>
             {" "}
             What it&#39;s good for{" "}
@@ -29,8 +29,9 @@ const ProsCons = () => {
             <Row
               style={{ fontSize: 14, marginBottom: 10, padding: 0, width: "100%" }}
               key={`pro-${pro}`}
+              gutter={8}
             >
-              <Col xs={1}>
+              <Col span={2}>
                 <span>
                   <Image
                     src={prosIcon}
@@ -39,11 +40,11 @@ const ProsCons = () => {
                   />
                 </span>
               </Col>
-              <Col xs={11}>{pro}</Col>
+              <Col span={22}>{pro}</Col>
             </Row>
           ))}
         </Col>
-        <Col md={12} className="mt-3">
+        <Col md={12} xs={24} className="mt-3">
           {" "}
           <p style={{ fontSize: 14, fontWeight: 600 }}>
             {" "}
@@ -53,8 +54,9 @@ const ProsCons = () => {
             <Row
               style={{ fontSize: 14, marginBottom: 10, padding: 0 }}
               key={`con-${con}`}
+              gutter={8}
             >
-              <Col xs={1}>
+              <Col span={2}>
                 <span>
                   <Image
                     src={closeIcon}
@@ -63,7 +65,7 @@ const ProsCons = () => {
                   />
                 </span>
               </Col>
-              <Col xs={11}>{con}</Col>
+              <Col span={22}>{con}</Col>
             </Row>
           ))}
         </Col>

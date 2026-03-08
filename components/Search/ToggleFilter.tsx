@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import Form from 'react-bootstrap/Form'
+import { Switch } from 'antd'
 import { cloneDeep, findIndex, pull } from 'lodash'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../store'
@@ -47,12 +47,11 @@ const ToggleFilter = ({ label, filter }: IToggleFilter) => {
   return (
     <>
       {label}
-      <Form.Check
-        type="switch"
+      <Switch
         id="vocal-switch"
         className="form-switch-md"
         // @ts-ignore
-        onChange={(e) => onSwitch(e)}
+        onChange={(checked) => onSwitch({ target: { checked } })}
         checked={checked}
       />
     </>

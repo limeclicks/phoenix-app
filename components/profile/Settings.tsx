@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Form, Switch, Button } from "antd";
+import { Form, Switch, Button, Tooltip } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import OverlayTrigger from "react-bootstrap/OverlayTrigger";
-import Tooltip from "react-bootstrap/Tooltip";
 import userStyle from "../../styles/User.module.scss";
 import { setLoadingStatus } from "../../store/authSlice";
 import { updateProfile } from "../../store/services/auth";
@@ -40,7 +38,7 @@ const Settings = () => {
   const needCheckoutDrawer = () => {
     return (
       user?.stripeSubscriptionStatus != "active" &&
-      window.location.hostname === process.env.ownStoreUrl
+      window.location.hostname === process.env.NEXT_PUBLIC_OWN_STORE_URL
     );
   };
 
@@ -73,32 +71,25 @@ const Settings = () => {
             <span className="profile-settings-switch-span">
               YouTube whitelisting Enabled
             </span>
-            <OverlayTrigger
-              overlay={
-                <Tooltip>
-                  If you&#39;re monetizing your YouTube channel, please add your
-                  YouTube URL to the Profile Info, enable this whitelisting
-                  toggle and click Update Settings.
-                </Tooltip>
-              }
-            >
+            <Tooltip title="If you're monetizing your YouTube channel, please add your YouTube URL to the Profile Info, enable this whitelisting toggle and click Update Settings.">
               <a className={userStyle.info}></a>
-            </OverlayTrigger>
+            </Tooltip>
           </Form.Item>
-          <Form.Item label="" valuePropName="checked" name="youtubeClearedContent">
-            <Switch checked={youtubeClearedContent} onChange={setYoutubeClearedContent} />
+          <Form.Item
+            label=""
+            valuePropName="checked"
+            name="youtubeClearedContent"
+          >
+            <Switch
+              checked={youtubeClearedContent}
+              onChange={setYoutubeClearedContent}
+            />
             <span className="profile-settings-switch-span">
               Show YouTube Cleared Content
             </span>
-            <OverlayTrigger
-              overlay={
-                <Tooltip>
-                  Enable this option to view music that has been pre-cleared for use on YouTube. This helps you find tracks that are ready to use in your YouTube videos.
-                </Tooltip>
-              }
-            >
+            <Tooltip title="Enable this option to view music that has been pre-cleared for use on YouTube. This helps you find tracks that are ready to use in your YouTube videos.">
               <a className={userStyle.info}></a>
-            </OverlayTrigger>
+            </Tooltip>
           </Form.Item>
           <Form.Item label="" valuePropName="checked" name="marketingEmail">
             <Switch checked={marketingEmail} onChange={setMarketingEmail} />
@@ -106,12 +97,12 @@ const Settings = () => {
               Receive marketing emails from Audiosocket
             </span>
           </Form.Item>
-          <div className="col-md-12 pt-3 text-center">
+          <div className="col-md-12 updateSettingsButton">
             <Form.Item>
               <Button
                 type="primary"
                 htmlType="submit"
-                className="btn btnMainLarge"
+                className=""
                 loading={loading}
                 style={{ color: "#1a1c1d" }}
               >

@@ -1,13 +1,12 @@
 import { useRouter } from "next/router";
 import React, { MouseEventHandler, useState } from "react";
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
+import { Form, Button, Input } from "antd";
 
 const LinkSearch = ({
   placeholder = "Enter a keyword, YouTube link, or Spotify song link…",
   genre,
   vocal,
-  filtersAndKeyswords = false
+  filtersAndKeyswords = false,
 }) => {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState("");
@@ -42,7 +41,7 @@ const LinkSearch = ({
           value: genre.toLowerCase(),
           type: "genres",
           count: 625,
-          __v: 0
+          __v: 0,
         });
       }
       if (vocal != "") {
@@ -54,7 +53,7 @@ const LinkSearch = ({
           type: "vocals",
           count: 147,
           meta: [],
-          __v: 0
+          __v: 0,
         });
       }
     }
@@ -70,21 +69,22 @@ const LinkSearch = ({
   return (
     <Form
       className="stickySearch searchFormMain"
-      onSubmit={(e) => {
-        e.preventDefault();
+      onFinish={(e) => {
+        handleSearch(e);
       }}
     >
-      <Form.Control
+      <Input
         type="text"
         placeholder={placeholder}
         value={searchValue}
+        className="form-control" // Add this line
         onChange={(e) => {
           setSearchValue(e.target.value);
         }}
       />
       <Button
-        variant="default"
-        type="submit"
+        type="primary"
+        htmlType="submit"
         className="btnMainLarge stickyBtn"
         onClick={(e) => handleSearch(e)}
       >

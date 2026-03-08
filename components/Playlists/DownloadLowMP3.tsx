@@ -35,7 +35,7 @@ const DownloadLowMP3 = () => {
         urls = resp.data.paths;
       } else {
         urls = current.trackItems.map((track) => {
-          return `${process.env.cloudFront}/${track.opusFile}`;
+          return `${process.env.NEXT_PUBLIC_CLOUD_FRONT}/${track.opusFile}`;
         });
       }
 

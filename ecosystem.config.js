@@ -4,46 +4,21 @@ module.exports = {
   apps: [
     {
       name: 'phoenix-app',
-      script: 'npm',
-      args: 'start',
-      instances: 2,
+      script: 'node_modules/next/dist/bin/next',
+      args: 'start -p 6500',
+      instances: 'max',
       exec_mode: 'cluster',
+      max_memory_restart: '512M',
+      exp_backoff_restart_delay: 100,
+      max_restarts: 15,
+      min_uptime: '10s',
+      kill_timeout: 5000,
+      listen_timeout: 10000,
+      autorestart: true,
+      watch: false,
       env: {
         NODE_ENV: 'production',
-        NODE_VERSION: '20.19.5',
-        PORT: 6500,
       },
     },
   ],
-
-  deploy: {
-    staging: {
-      user: 'ubuntu',
-      host: '185.217.126.238',
-      ref: 'origin/staging',
-      repo: process.env.GITHUB_URL,
-      path: '/home/ubuntu/phoenix-app',
-      'post-deploy':
-        'source ~/.nvm/nvm.sh && nvm use 20 && npm install && npm run build && pm2 reload ecosystem.config.js --env production',
-      env: {
-        NODE_ENV: 'production',
-        PORT: 6500,
-        NODE_VERSION: '20.19.5',
-      },
-    },
-    production: {
-      user: 'ubuntu',
-      host: 'your-production-host',
-      ref: 'origin/main',
-      repo: process.env.GITHUB_URL,
-      path: '/home/ubuntu/phoenix-app-prod',
-      'post-deploy':
-        'source ~/.nvm/nvm.sh && nvm use 20 && npm install && npm run build && pm2 reload ecosystem.config.js --env production',
-      env: {
-        NODE_ENV: 'production',
-        PORT: 3000,
-        NODE_VERSION: '20.19.5',
-      },
-    }
-  }
 };

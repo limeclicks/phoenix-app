@@ -5,7 +5,6 @@ import { AppDispatch, RootState } from "../../store";
 import { setLoadingStatus } from "../../store/authSlice";
 import { updateProfile } from "../../store/services/auth";
 import userStyle from "../../styles/User.module.scss";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
 
 const ProfileForm = () => {
   const dispatch = useDispatch<AppDispatch>();

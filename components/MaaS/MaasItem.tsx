@@ -1,8 +1,7 @@
+import Image from "next/image";
+import React from "react";
 
-import Image from 'next/image';
-import React from 'react'
-
-const MaasItem = ({icon, header, content}) => {
+const MaasItem = ({ icon, header, content }) => {
   return (
     <div className="maas-item">
       <div className="maas-icon-outline">
@@ -16,6 +15,7 @@ const MaasItem = ({icon, header, content}) => {
           color: "#101828",
           marginTop: 24,
           padding: "0px 50px",
+          fontWeight: 500,
         }}
       >
         {header}
@@ -36,6 +36,6 @@ const MaasItem = ({icon, header, content}) => {
       </p>
     </div>
   );
-}
+};
 
-export default MaasItem
+export default MaasItem;

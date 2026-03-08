@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { capitalize, isEmpty } from "lodash";
 import { Button, Spin, Row, Col } from "antd";
 import userStyles from "../../styles/User.module.scss";
-import moment from "moment";
+import dayjs from "dayjs";
 import { useRouter } from "next/router";
 import baseAxios from "../../store/services/baseAxios";
 import { useDispatch, useSelector } from "react-redux";
@@ -77,7 +77,7 @@ const Subscription = () => {
             <div className={userStyles.subscriptionPeriod}>
               <span className={userStyles.subscriptionLabel}>Valid Uptil</span>
               <span className={userStyles.subscriptionFromTo}>
-                {moment(user?.stripeValidity).format("YYYY-MM-DD")}
+                {dayjs(user?.stripeValidity).format("YYYY-MM-DD")}
               </span>
             </div>
             <div className={userStyles.subscriptionPeriod}>
@@ -92,7 +92,7 @@ const Subscription = () => {
                   Canceled At
                 </span>
                 <span className={userStyles.subscriptionFromTo}>
-                  {moment(user?.cancelSubDate).format("YYYY-MM-DD")}
+                  {dayjs(user?.cancelSubDate).format("YYYY-MM-DD")}
                 </span>
               </div>
             )}

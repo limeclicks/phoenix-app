@@ -13,7 +13,7 @@ import { AppDispatch, RootState } from "../../store";
 import { setCurrentPage, setLoadingStatus } from "../../store/downloadSlice";
 import { InfinitySpin } from "react-loader-spinner";
 import { cloneDeep, find } from "lodash";
-import moment from "moment";
+import dayjs from "dayjs";
 import ReactPaginate from "react-paginate";
 import TrackPlay from "../SearchTracks/TrackPlay";
 import {
@@ -22,7 +22,7 @@ import {
 } from "../../store/downloadSlice";
 import LicenseTrack from "./LicenseTrack";
 
-const Downloads = ({ }) => {
+const Downloads = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
   const { user } = useSelector((state: RootState) => state.auth);
   const licenses = useSelector((state: RootState) => state.licenses);
@@ -45,7 +45,7 @@ const Downloads = ({ }) => {
   useEffect(() => {
     if (licenses.downloadLicense && licenses.downloadLicense.items.length > 0) {
       let tempWorkingTitles = cloneDeep(workingTitles);
-      tempWorkingTitles[licenses.downloadLicense.items[0].trackInfo.id] = '';
+      tempWorkingTitles[licenses.downloadLicense.items[0].trackInfo.id] = "";
       setWorkingTitles(tempWorkingTitles);
     }
   }, [licenses.downloadLicense]);
@@ -82,7 +82,16 @@ const Downloads = ({ }) => {
 
   return (
     <>
-      <h2>Downloads</h2>
+      <h2
+        style={{
+          marginBottom: "7px",
+          fontWeight: "500",
+          lineHeight: "1.2",
+          fontSize: "28px",
+        }}
+      >
+        Downloads
+      </h2>
       {loading && (
         <Row gutter={12}>
           <Col lg={6} md={8} sm={12} xs={24}>
@@ -113,7 +122,12 @@ const Downloads = ({ }) => {
                 <Th>Working Title</Th>
                 <Th>License</Th>
                 <Th>Download Date</Th>
-                <Th className="text-center">Actions</Th>
+                <Th
+                  // className="text-center"
+                  style={{ textAlign: "center" }}
+                >
+                  Actions
+                </Th>
               </Tr>
             </Thead>
             <Tbody>
@@ -163,8 +177,11 @@ const Downloads = ({ }) => {
                         License Track
                       </Button>
                     </Td>
-                    <Td>{moment(download.createdAt).format("MMM Do, YYYY")}</Td>
-                    <Td className="text-center">
+                    <Td>{dayjs(download.createdAt).format("MMM Do, YYYY")}</Td>
+                    <Td
+                      // className="text-center"
+                      style={{ textAlign: "center" }}
+                    >
                       <Popconfirm
                         placement="topLeft"
                         title="Are you sure to delete ?"
@@ -187,7 +204,10 @@ const Downloads = ({ }) => {
               })}
             </Tbody>
           </Table>
-          <div className="mt-3 text-center">
+          <div
+            style={{ marginTop: "12px", textAlign: "center" }}
+            // className="mt-3 text-center"
+          >
             {loading ? (
               <InfinitySpin width="200" color="#C1D72E" />
             ) : (
@@ -209,7 +229,17 @@ const Downloads = ({ }) => {
       ) : (
         <>
           {!loading && (
-            <h4 className="text-center">No Downloads Avaliable! </h4>
+            <h4
+              style={{
+                marginBottom: "7px",
+                fontWeight: "500",
+                lineHeight: "1.2",
+                textAlign: "center",
+                fontSize: "21px",
+              }}
+            >
+              No Downloads Avaliable!{" "}
+            </h4>
           )}
         </>
       )}

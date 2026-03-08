@@ -22,14 +22,18 @@ const AppsumoSignUp = () => {
     if (user) {
       dispatch(
         setNotification({
-          message: 'Already Logged In!',
-          description: 'You are already logged in.',
-          type: 'warning',
+          message: "Already Logged In!",
+          description: "You are already logged in.",
+          type: "warning",
         })
       );
-      router.push('/search?query=[]&sort={"featured":-1,"createdAt":-1}', undefined, { shallow: true });
+      router.push(
+        '/search?query=[]&sort={"featured":-1,"createdAt":-1}',
+        undefined,
+        { shallow: true }
+      );
     }
-  }, [user])
+  }, [user]);
 
   if (!router.isReady) {
     return null;
@@ -55,13 +59,17 @@ const AppsumoSignUp = () => {
     dispatch(signUp(payload) as any).then(() => {
       dispatch(
         setNotification({
-          message: 'Congratulations!',
-          description: 'You have successfully activated appsumo subscription.',
-          type: 'success',
+          message: "Congratulations!",
+          description: "You have successfully activated appsumo subscription.",
+          type: "success",
         })
       );
 
-      router.push('/search?query=[]&sort={"featured":-1,"createdAt":-1}', undefined, { shallow: true });
+      router.push(
+        '/search?query=[]&sort={"featured":-1,"createdAt":-1}',
+        undefined,
+        { shallow: true }
+      );
     });
   };
 
@@ -75,7 +83,12 @@ const AppsumoSignUp = () => {
 
   return (
     <div className={`appsumo-redemption ${styles.signupWrapper}`}>
-      <h2 className="mb-4">Create Account</h2>
+      <h2
+        // className="mb-4"
+        style={{ marginBottom: "1.5rem" }}
+      >
+        Create Account
+      </h2>
       <Form
         name="appsumo-signup"
         layout="vertical"
@@ -161,11 +174,19 @@ const AppsumoSignUp = () => {
         )}
 
         <Form.Item>
-          <ReCAPTCHA
+          {/* <ReCAPTCHA
             ref={recaptchaRef}
-            sitekey={process.env.googleRecaptcha}
+            sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
             onChange={onRecaptchaChange}
-          />
+          /> */}
+
+          <div className={styles.recaptchaWrapper}>
+            <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
+              onChange={onRecaptchaChange}
+            />
+          </div>
         </Form.Item>
 
         <Form.Item>
@@ -181,9 +202,12 @@ const AppsumoSignUp = () => {
         </Form.Item>
       </Form>
 
-      <p className="mt-2 text-center text-sm">
-        By creating an account you agree to {" "}
-        <Link href="/termsconditions">Terms of Use</Link> and {" "}
+      <p
+        // className="mt-2 text-center text-sm"
+        style={{ marginTop: "0.5rem", textAlign: "center", fontSize: "14px" }}
+      >
+        By creating an account you agree to{" "}
+        <Link href="/termsconditions">Terms of Use</Link> and{" "}
         <Link href="/privacypolicy">Privacy Policy</Link>.
       </p>
     </div>

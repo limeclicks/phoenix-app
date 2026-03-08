@@ -1,7 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { Row, Col } from "react-bootstrap";
+import { Row, Col } from "antd";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import dynamic from "next/dynamic";
@@ -82,6 +82,8 @@ const SFX: NextPage = () => {
     window.scrollTo(0, 0);
   };
 
+  console.log("tracks in sfx", tracks);
+
   return (
     <>
       <Head>
@@ -108,9 +110,11 @@ const SFX: NextPage = () => {
           <br />
           {!loading && tracks.length !== 0 && (
             <>
-              <Row style={{ marginBottom: "25px", marginTop: "1rem" }}>
+              {/* <Row style={{ marginBottom: "25px", marginTop: "1rem" }}>
                 <Col lg={9}>
-                  <h2 className="totalTracking">SFX <span className="grey-text">({tracksRecords})</span></h2>
+                  <h2 className="totalTracking">
+                    SFX <span className="grey-text">({tracksRecords})</span>
+                  </h2>
                 </Col>
                 <Col className="featuringTrack" lg={3}>
                   <SortBy />
@@ -136,7 +140,41 @@ const SFX: NextPage = () => {
                     <div className="sortingDuration">Duration</div>
                   </div>
                 </Col>
-              </Row>
+              </Row> */}
+
+              {/* same classes is used for sfx as used in music  */}
+              <div className="search-tracks-header">
+                <div className="tracks-count-col">
+                  <h2 className="totalTracking">
+                    SFX <span>({tracksRecords})</span>
+                  </h2>
+                </div>
+                <div className="sort-by-col featuringTrack">
+                  <SortBy />
+                </div>
+              </div>
+
+              <div
+                className="search-tracks-columns"
+                // style={{ background: "red" }}
+              >
+                <div className="title-artist-col">
+                  <div
+                    style={{ color: "#6e7377", paddingLeft: "25px" }}
+                    className="sortingHeading"
+                  >
+                    <div className="sortingArtistName">Title</div>
+                  </div>
+                </div>
+                <div className="duration-col">
+                  <div
+                    className="sortingHeadDuration"
+                    style={{ marginBottom: "5px", color: "#6e7377" }}
+                  >
+                    <div className="sortingDuration">Duration</div>
+                  </div>
+                </div>
+              </div>
             </>
           )}
           <div>
@@ -163,11 +201,11 @@ const SFX: NextPage = () => {
             {!loading && tracks.length === 0 && <h2>No SFX&#39;s Found</h2>}
           </div>
           {totalRecords > 0 && (
-            <Row>
-              <Col md={4} className="d-flex pageColumn justify-content-end">
+            <div className="search-pagination-row">
+              <div className="per-page-col pageColumn">
                 <PerPage />
-              </Col>
-              <Col md={6} className="paginateColumn">
+              </div>
+              <div className="paginate-col paginateColumn">
                 <ReactPaginate
                   nextLabel="next"
                   previousLabel="prev"
@@ -179,8 +217,8 @@ const SFX: NextPage = () => {
                   containerClassName={"pagination"}
                   activeClassName={"active"}
                 />
-              </Col>
-            </Row>
+              </div>
+            </div>
           )}
         </div>
       </div>

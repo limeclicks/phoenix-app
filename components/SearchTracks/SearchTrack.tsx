@@ -1,7 +1,7 @@
 import React from "react";
 
 import Select from "react-select";
-import { Form, Button } from "react-bootstrap";
+import { Form, Button } from "antd";
 
 const SearchTrack = () => {
   const options = [
@@ -50,8 +50,8 @@ const SearchTrack = () => {
           <Select placeholder='Search Keywords' isClearable options={options} />
 
           <Button
-            variant='default'
-            type='submit'
+            type='primary'
+            htmlType='submit'
             className='btnMainLarge stickyBtn searchBtn '>
             Search
           </Button>

@@ -1,4 +1,7 @@
 import "../styles/globals.scss";
+
+import "../styles/modalOverrides.scss";
+
 import type { AppProps } from "next/app";
 import { Provider } from "react-redux";
 import { ConfigProvider } from "antd";

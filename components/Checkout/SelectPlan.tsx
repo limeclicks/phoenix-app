@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Col, Row } from "react-bootstrap";
+import { Col, Row } from "antd";
 import Image from "next/image";
 import priceIcon from "../../images/redesign/price-plan-icon.svg"
 
@@ -24,8 +24,8 @@ const SelectPlan = ({ price, name, value, isAnnual, onClick }) => {
       className="price-plan-main"
     >
       <Row>
-        <Col xs={12}>
-          <div className="price-wrap-inner d-flex justify-content-between align-items-baseline">
+        <Col span={24}>
+          <div className="price-wrap-inner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
             <h4>{name}<p>Plan</p></h4>
             <div>
               <Image

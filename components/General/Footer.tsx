@@ -1,5 +1,4 @@
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
+import { Form, Button, Input } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "../../images/logoAudiosocket.svg";
@@ -17,8 +16,8 @@ const Footer = () => {
     <>
       <footer>
         <div className="fixed-container">
-          <div className="row">
-            <div className="footer-logo col-md-12 col-lg-3">
+          <div className="footer-row">
+            <div className="footer-col footer-col-logo footer-logo">
               {loading ? (
                 <InfinitySpin
                   // @ts-ignore
@@ -54,7 +53,10 @@ const Footer = () => {
                 </>
               )}
             </div>
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links">
+            <div
+              // className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links"
+              className="footer-col footer-col-links footer-links"
+            >
               <div className="footerListPack">
                 <span className="footer-heading">Music</span>
                 <div className="footer-list">
@@ -113,7 +115,10 @@ const Footer = () => {
                 </div>
               ) : null}
             </div>
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links">
+            <div
+              // className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links"
+              className="footer-col footer-col-links footer-links"
+            >
               <div className="footerListPack">
                 <span className="footer-heading">Company</span>
                 <div className="footer-list">
@@ -182,7 +187,10 @@ const Footer = () => {
                 </div>
               ) : null}
             </div>
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links socialSection">
+            <div
+              // className="col-xs-12 col-sm-6 col-md-4 col-lg-3 footer-links socialSection"
+              className="footer-col footer-col-social footer-links socialSection"
+            >
               <div className="footerListPack">
                 <span className="footer-heading">Connect with us.</span>
                 <div className="footer-list">
@@ -372,14 +380,14 @@ const Footer = () => {
                   <div className="footer-list">
                     <Form className="footerForm">
                       <div className="roundedForm">
-                        <Form.Control
+                        <input
                           type="text"
-                          className="circularInput invert"
+                          className="circularInput "
                           placeholder="Enter your email."
                         />
                         <Button
-                          variant="default"
-                          type="submit"
+                          type="primary"
+                          htmlType="submit"
                           className="circularBtn"
                         >
                           <svg
@@ -435,7 +443,7 @@ const Footer = () => {
                 </div>
               ) : null}
             </div>
-            <div className="copyRight col-xs-12 col-md-12 col-lg-12">
+            <div className="footer-col copyRight">
               <span>
                 ©2021 Audiosocket. All Rights Reserved. Privacy Policy
               </span>

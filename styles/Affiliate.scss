@@ -1,36 +1,104 @@
+@use "./variables-mixins.scss" as *;
+
+// =============================================
+// UTILITY CLASSES (replace inline styles)
+// =============================================
+
+.mb-sm {
+  margin-bottom: 7px;
+}
+.mb-quarter {
+  margin-bottom: 0.25rem;
+}
+.mb-14 {
+  margin-bottom: 14px;
+}
+.mb-28 {
+  margin-bottom: 28px;
+}
+.mb-0 {
+  margin-bottom: 0 !important;
+}
+.mb-3rem {
+  margin-bottom: 3rem;
+}
+.pt-1rem {
+  padding-top: 1rem;
+}
+.mt-1half {
+  margin-top: 1.5rem;
+}
+
+// =============================================
+// SHARED GRID MIXIN (eliminates repeated grid definitions)
+// =============================================
+
+@mixin section-container-fluid {
+  .container-fluid {
+    width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .row {
+    @include flexbox;
+    flex-wrap: wrap;
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+@mixin two-col-grid {
+  .col-lg-6 {
+    position: relative;
+    width: 100%;
+
+    @media (min-width: 992px) {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+  }
+}
+
+@mixin tablet-stack {
+  @media #{$mid-point-tablet} {
+    .col-lg-6 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    .row {
+      flex-direction: column;
+    }
+  }
+}
+
+// Shared list style for influence + publisher sections
+.content-list {
+  margin-bottom: 14px;
+  padding-left: 28px;
+}
+
+// =============================================
+// SHARED COMPONENTS
+// =============================================
+
 .join-now {
   .btn {
     background-color: $green-light;
-    color: $clr-black;
+    color: $headerColor;
     border-radius: 14px;
-    padding: 12px 30px;
+    padding: 15px 31px !important;
     font-size: 20px;
     font-weight: 600;
-    height: auto;
-    color: $headerColor;
+    height: auto !important;
 
     &:focus {
       color: $white;
     }
   }
-}
-
-.pink-outline {
-  display: inline-block;
-  width: 70px;
-  height: 18px;
-  background-color: #de308f;
-  margin-top: 15px;
-  margin-bottom: 30px;
-}
-
-.blue-outline {
-  display: inline-block;
-  width: 70px;
-  height: 18px;
-  background-color: #3b5ee0;
-  margin-top: 5px;
-  margin-bottom: 30px;
 }
 
 .content-center {
@@ -45,16 +113,22 @@
     font-size: 54px;
     font-weight: 500;
     letter-spacing: normal;
+    line-height: 1.2;
     color: $white;
   }
 
   p {
     width: 100%;
     font-size: 18px;
-    line-height: 1.5;
+    line-height: 1.5 !important;
     color: $white;
+    margin-bottom: 14px !important;
   }
 }
+
+// =============================================
+// HERO / BLUE BG SECTIONS
+// =============================================
 
 .bluebg-section {
   background: url("../images/blue-bg.jpg");
@@ -66,25 +140,64 @@
 
   p {
     padding: 2rem 4rem;
+    margin-bottom: 28px !important;
   }
 }
+
+// =============================================
+// PARTNER SECTION
+// =============================================
 
 .partner-section {
   position: relative;
   padding: 8em 0;
   background: url("../images/charcoal-bg.jpg");
   background-position: center;
+  vertical-align: middle;
 
   h4 {
     color: $green-light;
+    margin-bottom: 0.5rem;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.2;
   }
 
   ul {
     color: $green-light;
     list-style-type: inherit;
+    padding-left: 2rem;
+    margin-bottom: 1rem;
 
     li {
       font-size: 18px;
+    }
+  }
+
+  .row {
+    @include flexbox;
+    flex-wrap: wrap;
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+  }
+
+  .col-md-12,
+  .col-lg-8 {
+    position: relative;
+    width: 100%;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .col-md-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  @media (min-width: 992px) {
+    .col-lg-8 {
+      flex: 0 0 66.66666667%;
+      max-width: 66.66666667%;
     }
   }
 
@@ -93,14 +206,60 @@
     bottom: 0;
     right: 0;
   }
+
+  img {
+    vertical-align: middle;
+  }
+
+  @media #{$mid-point-tablet} {
+    .img-area {
+      display: none;
+    }
+
+    .col-lg-8 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+
+  @media #{$phone-portrait} {
+    h4 {
+      font-size: 19.14px;
+    }
+  }
 }
 
+.pink-outline {
+  display: inline-block;
+  width: 70px;
+  height: 18px;
+  background-color: #de308f;
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+// =============================================
+// INFLUENCE SECTION
+// =============================================
+
 .influence-section {
+  @include section-container-fluid;
+  @include two-col-grid;
+  @include tablet-stack;
+
   .textContent {
     position: relative;
     background-color: $green-light;
     height: 100%;
     padding: 7rem 2rem;
+
+    .mainContent {
+      padding-bottom: 28px;
+    }
+
+    .contentIdeas {
+      margin-bottom: 14px !important;
+    }
 
     .join-now .btn {
       background-color: $white;
@@ -112,12 +271,16 @@
     background: url("../images/affiliate/influence-img.jpg");
     background-repeat: no-repeat;
     background-size: cover;
-    background-position: center;
+    background-position: 50%;
     height: 100%;
   }
 
   p {
     color: $clr-black;
+  }
+
+  .mb-1 {
+    margin-bottom: 3.5px !important;
   }
 
   ul {
@@ -127,6 +290,7 @@
       font-size: 18px;
       padding-right: 7rem;
       color: $clr-black;
+      line-height: 1.5;
 
       span {
         color: $white;
@@ -140,15 +304,42 @@
 
     .imgArrows {
       position: absolute;
-      right: 0px;
+      right: 0;
       height: 100%;
       width: 100px;
     }
   }
+
+  @media #{$mid-point-tablet} {
+    ul li {
+      padding-right: 0;
+    }
+
+    .artists-area {
+      display: none;
+    }
+  }
 }
+
+.blue-outline {
+  display: inline-block;
+  width: 70px;
+  height: 18px;
+  background-color: #3b5ee0;
+  margin-top: 5px;
+  margin-bottom: 30px;
+}
+
+// =============================================
+// PUBLISHER SECTION
+// =============================================
 
 .publisher-section {
   border-bottom: 4px solid white;
+
+  @include section-container-fluid;
+  @include two-col-grid;
+  @include tablet-stack;
 
   .blue-bg {
     background: url("../images/blue-bg.jpg");
@@ -158,6 +349,11 @@
   .textContent {
     height: 100%;
     padding: 7rem 4rem;
+  }
+
+  .publisher-content {
+    padding-top: 3rem;
+    padding-bottom: 1rem;
   }
 
   .artists-area {
@@ -179,6 +375,7 @@
       font-size: 18px;
       padding-right: 7rem;
       color: $white;
+      line-height: 1.6;
 
       span {
         color: $green-light;
@@ -192,12 +389,31 @@
 
     .imgArrows {
       position: absolute;
-      right: 0px;
+      right: 0;
       height: 100%;
       width: 100px;
     }
   }
+
+  @media #{$mid-point-tablet} {
+    .textContent {
+      padding: 7rem 2rem;
+    }
+
+    ul li {
+      padding-right: 0;
+    }
+
+    .imgDiv,
+    .artists-area {
+      display: none;
+    }
+  }
 }
+
+// =============================================
+// ACCORDION SECTION
+// =============================================
 
 .accordion-section {
   padding: 3rem;
@@ -208,70 +424,89 @@
     border-radius: 4px;
 
     h1 {
-      font-size: 54px;
+      font-size: 54px !important;
       font-weight: 500;
       color: $white;
+      line-height: 1.2;
     }
   }
 
-  .accordion-item {
-    background-color: #313031;
+  // ===== Ant Design Collapse Styling =====
+  .ant-collapse {
+    background-color: transparent;
     border: none;
+    border-radius: 0;
+  }
+
+  .ant-collapse-item {
+    background-color: #313031;
+    border: none !important;
     margin-bottom: 0.5rem;
-    border-radius: 4px;
+    border-radius: 4px !important;
+    overflow: hidden;
+
+    &:last-child {
+      border-radius: 4px !important;
+    }
   }
 
-  .accordion-header .accordion-button {
-    background-color: #313031;
-    color: #fff;
-    font-weight: 600;
-    border: none;
-    padding: 2rem;
-    box-shadow: none;
-    font-size: 20px;
-  }
-
-  .accordion-button:focus {
-    box-shadow: none;
-  }
-
-  .accordion-button:not(.collapsed) {
+  .ant-collapse-header {
     background-color: #313031;
     color: #fff !important;
+    font-weight: 600;
+    border: none;
+    padding: 2rem !important;
+    box-shadow: none;
+    font-size: 20px;
+    @include flexbox;
+    @include align-items(center);
+    flex-direction: row-reverse;
+
+    &:hover {
+      color: #fff !important;
+    }
+
+    .ant-collapse-header-text {
+      color: #fff;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    .ant-collapse-expand-icon {
+      color: #fff;
+      padding-inline-end: 0 !important;
+      margin-inline-start: auto !important;
+      display: flex;
+      align-items: center;
+    }
   }
 
-  .accordion-body {
+  .ant-collapse-content {
     background-color: #313031;
+    border-top: none !important;
     color: #fff;
-    border-top: none;
-    padding: 2rem;
-    padding-top: 0;
-    font-size: 16px;
-    line-height: 1.2;
-    padding-right: 8rem;
+
+    .ant-collapse-content-box {
+      padding: 0 2rem 2rem 2rem;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #fff;
+      padding-right: 8rem;
+    }
   }
 
-  .accordion-button::after {
-    content: "";
-    margin-left: auto;
-    background-image: url("data:image/svg+xml,%3Csvg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-size: 2rem !important;
-    transition: transform 0.2s ease-in-out;
-  }
-
-  .accordion-button:not(.collapsed)::after {
-    transform: rotate(-180deg) !important;
-  }
-
+  // ===== About Card =====
   .about-container {
     margin: 1rem auto;
   }
 
   .content-section {
     position: relative;
-    background: linear-gradient(180deg, rgba(59, 94, 224, 1) 0%, rgba(132, 255, 255, 1) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(59, 94, 224, 1) 0%,
+      rgba(132, 255, 255, 1) 100%
+    );
     color: #fff;
     border-radius: 20px;
 
@@ -307,37 +542,54 @@
       position: relative;
     }
   }
-}
 
-.signup-section {
-  padding: 4rem 0;
-
-  p {
-    font-size: 34px;
-    padding: 1rem 0;
-  }
-}
-
-@media #{$mid-point-tablet} {
-  .img-area {
-    display: none;
+  // ===== Grid (accordion-section specific: has gutters) =====
+  .container-fluid {
+    width: 100%;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+    margin-right: auto;
+    margin-left: auto;
   }
 
-  .influence-section ul li {
-    padding-right: 0;
+  .row {
+    @include flexbox;
+    flex-wrap: wrap;
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+    @include align-items(stretch);
   }
 
-  .publisher-section {
-    .textContent {
-      padding: 7rem 2rem;
+  .col-md-12,
+  .col-lg-4,
+  .col-lg-8 {
+    position: relative;
+    width: 100%;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .col-md-12 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .col-lg-4 {
+      flex: 0 0 33.33333333%;
+      max-width: 33.33333333%;
     }
 
-    ul li {
-      padding-right: 0;
+    .col-lg-8 {
+      flex: 0 0 66.66666667%;
+      max-width: 66.66666667%;
     }
   }
 
-  .accordion-section {
+  // ===== Responsive =====
+  @media #{$mid-point-tablet} {
     .content-section {
       .image-wrapper {
         position: static;
@@ -350,6 +602,37 @@
 
     .about-accordion {
       padding: 3rem 0 0 0;
+
+      h1 {
+        font-size: 36px;
+      }
     }
+
+    .ant-collapse-content .ant-collapse-content-box {
+      padding-right: 2rem;
+    }
+
+    .col-lg-4,
+    .col-lg-8 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    .row {
+      flex-direction: column;
+    }
+  }
+}
+
+// =============================================
+// SIGNUP SECTION
+// =============================================
+
+.signup-section {
+  padding: 4rem 0;
+
+  p {
+    font-size: 34px;
+    padding: 1rem 0;
   }
 }

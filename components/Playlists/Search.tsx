@@ -1,25 +1,26 @@
 import React from "react";
-import { Button, Form } from "react-bootstrap";
+import { Button, Form, Input } from "antd";
 
 const Search = ({ searchQuery, setSearchQuery, performSearch }) => {
   return (
     <Form
-      className="stickySearch"
+      className="stickySearch "
       style={{
         marginRight: 20,
       }}
-      onSubmit={performSearch}
+      onFinish={performSearch}
     >
-      <Form.Control
+      <Input
         type="text"
+        className="playlist-search-input"
         placeholder="Search playlists by title"
         onChange={(e) => setSearchQuery(e.target.value)}
         value={searchQuery}
       />
       <Button
-        variant="default"
+        type="primary"
         className="btnMainLarge stickyBtn"
-        type="submit"
+        htmlType="submit"
       >
         Search
       </Button>

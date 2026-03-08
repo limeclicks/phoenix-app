@@ -1,0 +1,41 @@
+/* Modal overrides for Auth popup */
+.my-modal .ant-modal-content {
+  // background: yellow;
+  // box-shadow: none;
+  padding: 0;
+  // padding: 32px 27px 31.5px 30px;
+  border-radius: 30px;
+  box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.16);
+  border: solid 1px #979da2;
+  position: relative;
+  top: 40px;
+  max-width: 597px;
+  margin: 0 auto;
+}
+
+.my-modal .ant-modal-body {
+  padding: 0;
+  // padding: 32px 27px 31.5px 30px;
+  // border-radius: 30px;
+}
+
+/* Hide the default close button */
+.my-modal .ant-modal-close {
+  display: none;
+}
+
+.mb-3 {
+  margin-bottom: 1rem !important;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem !important;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+
+.text-center {
+  text-align: center;
+}

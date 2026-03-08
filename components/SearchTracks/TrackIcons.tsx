@@ -1,6 +1,5 @@
 import React from "react";
-import { Dropdown, Tooltip, Row, Col } from "react-bootstrap";
-import OverlayTrigger from "react-bootstrap/OverlayTrigger";
+import { Dropdown, Tooltip } from "antd";
 import { ITrack } from "../../store/tracksSlice";
 import AddToFavorites from "./AddToFavorites";
 import TrackInfo from "./TrackInfo";
@@ -28,12 +27,18 @@ const TrackIcons = ({ track }: ITrackProps) => {
         <AddToFavorites id={track.id} />
         {!isSFX && <TrackInfo track={track} />}
         <AddToCart track={track} />
-        <Dropdown>
-          <OverlayTrigger overlay={<Tooltip>More</Tooltip>}>
-            <Dropdown.Toggle
-              variant=""
-              id="dropdown-autoclose-true dropdown-button-drop-up"
-            >
+        <Dropdown
+          menu={{
+            items: [
+              {
+                key: 'share',
+                label: <ShareTrack title={`Share ${track.title}`} id={track.id} />
+              }
+            ]
+          }}
+        >
+          <Tooltip title="More">
+            <a onClick={(e) => e.preventDefault()}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="22"
@@ -87,14 +92,12 @@ const TrackIcons = ({ track }: ITrackProps) => {
                   />
                 </g>
               </svg>
-            </Dropdown.Toggle>
-          </OverlayTrigger>
-          <Dropdown.Menu>
-            <Dropdown.Item>
-              <ShareTrack title={`Share ${track.title}`} id={track.id} />
-            </Dropdown.Item>
+            </a>
+          </Tooltip>
+        </Dropdown>
 
-            {/* <Dropdown.Item>
+            {/* Commented out Follow/Unfollow Artist feature
+            <Dropdown.Item>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="15.432"
@@ -211,8 +214,6 @@ const TrackIcons = ({ track }: ITrackProps) => {
               </svg>
               <span>Follow Artist</span>
             </Dropdown.Item> */}
-          </Dropdown.Menu>
-        </Dropdown>
       </div>
     </>
   );

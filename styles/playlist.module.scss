@@ -1,4 +1,4 @@
-@import "./variables-mixins.scss";
+@use "./variables-mixins.scss" as *;
 
 .playlistWrapper {
   background-color: $headerColor;
@@ -178,7 +178,7 @@
     width: 100%;
     padding: 0 20px;
     margin: 0 auto 30px;
-    
+
     .playlistCard {
       display: inline-flex;
       gap: 30px;

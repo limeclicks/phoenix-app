@@ -1,7 +1,5 @@
-import { notification } from "antd";
+import { notification, Modal, Tooltip } from "antd";
 import React from "react";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
-import { Report } from "notiflix/build/notiflix-report-aio";
 import { ITrack } from "../../store/tracksSlice";
 import AuthRequired from "../Auth/AuthRequired";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,14 +19,15 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
 
   const openPopup = () => {
     if (store?.name === 'synchits' && !track.collections?.includes('synchits')) {
-      Report.failure(
-        "Oops!",
-        "This track is not available for download. <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
-        "Close",
-        {
-          plainText: false,
-        }
-      );
+      Modal.error({
+        title: "Oops!",
+        content: (
+          <div>
+            This track is not available for download. <a href='mailto:storefront@audiosocket.com' style={{color: '#000', fontWeight: 'bold'}} >storefront@audiosocket.com</a>. <br/> Thank you!
+          </div>
+        ),
+        okText: "Close",
+      });
       return true;
     }
     // store?.primary && !(user.stripeSubscriptionStatus === 'active')
@@ -44,14 +43,15 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
 
     } else {
       if (store && !store.primary) {
-        Report.failure(
-          "Oops!",
-          "It doesn't look like you have permission to download tracks. To download, you need to have an active subscription or a professional account. If you have one and still cannot download, please contact <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
-          "Close",
-          {
-            plainText: false,
-          }
-        );
+        Modal.error({
+          title: "Oops!",
+          content: (
+            <div>
+              It doesn&apos;t look like you have permission to download tracks. To download, you need to have an active subscription or a professional account. If you have one and still cannot download, please contact <a href='mailto:storefront@audiosocket.com' style={{color: '#000', fontWeight: 'bold'}} >storefront@audiosocket.com</a>. <br/> Thank you!
+            </div>
+          ),
+          okText: "Close",
+        });
       } else {
         dispatch(setCurrentTrack(track));
         dispatch(setDrawerStatus(true));
@@ -62,7 +62,7 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
   return (
     <AuthRequired action={openPopup}>
       {contextHolder}
-      <OverlayTrigger overlay={<Tooltip>Download Track</Tooltip>}>
+      <Tooltip title="Download Track">
         <a>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -106,7 +106,7 @@ const DownloadIcon = ({ track }: { track: ITrack }) => {
             </g>
           </svg>
         </a>
-      </OverlayTrigger>
+      </Tooltip>
     </AuthRequired>
   );
 };

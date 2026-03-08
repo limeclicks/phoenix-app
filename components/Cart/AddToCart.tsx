@@ -1,8 +1,6 @@
-import { Modal, Radio, Button } from "antd";
+import { Modal, Radio, Button, Row, Col, Tooltip } from "antd";
 import { cloneDeep, find, findIndex, isEmpty } from "lodash";
-import { Report } from "notiflix/build/notiflix-report-aio";
 import React, { useEffect, useState } from "react";
-import { Row, Col, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState, store } from "../../store";
 import { setStatus } from "../../store/authSlice";
@@ -52,14 +50,15 @@ const AddToCart = ({ track }: { track: ITrack }) => {
 
   const openSinglePopUp = () => {
     if (store?.name === 'synchits' && !track.collections?.includes('synchits')) {
-      Report.failure(
-        "Oops!",
-        "This track is not available for download. <a href='mailto:storefront@audiosocket.com' style='color: #000; font-weight: bold;' >storefront@audiosocket.com</a>. <br/> Thank you!",
-        "Close",
-        {
-          plainText: false,
-        }
-      );
+      Modal.error({
+        title: "Oops!",
+        content: (
+          <div>
+            This track is not available for download. <a href='mailto:storefront@audiosocket.com' style={{color: '#000', fontWeight: 'bold'}} >storefront@audiosocket.com</a>. <br/> Thank you!
+          </div>
+        ),
+        okText: "Close",
+      });
       return true;
     }
 
@@ -159,12 +158,16 @@ const AddToCart = ({ track }: { track: ITrack }) => {
   };
 
   const NotAllowed = (message: string) => {
-    Report.failure("Alert", message, "Ok");
+    Modal.error({
+      title: "Alert",
+      content: message,
+      okText: "Ok",
+    });
   };
 
   return (
     <>
-      <OverlayTrigger overlay={<Tooltip>License Track</Tooltip>}>
+      <Tooltip title="License Track">
         <a onClick={() => openSinglePopUp()}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -255,7 +258,7 @@ const AddToCart = ({ track }: { track: ITrack }) => {
             </g>
           </svg>
         </a>
-      </OverlayTrigger>
+      </Tooltip>
       <Modal
         title={`License Track #${track.id}`}
         open={isModalOpen}

@@ -3,7 +3,7 @@ import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { filter, isEmpty } from "lodash";
-import Form from "react-bootstrap/Form";
+import { Form, Input, Select, Radio } from "antd";
 import Image, { StaticImageData } from "next/image";
 import disnep from "../images/brands/disney.svg";
 import hbo from "../images/brands/hbo.svg";
@@ -31,7 +31,6 @@ import artist from "../images/artist.jpeg";
 import arrowsSlide from "../images/arrows-slide.png";
 import Carousel from "@itseasy21/react-elastic-carousel";
 import "react-multi-carousel/lib/styles.css";
-import $ from "jquery";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
 import { useRouter } from "next/router";
@@ -74,8 +73,8 @@ function toggleClass(e: {
   var x = e.clientX;
   var y = e.clientY;
   var result = 690 - y;
-  $(".tab").each(function (i, obj) {
-    obj.classList.remove("tabSelected");
+  document.querySelectorAll(".tab").forEach((element) => {
+    element.classList.remove("tabSelected");
   });
 
   e.currentTarget.classList.add("tabSelected");
@@ -289,18 +288,6 @@ const Home: NextPage = () => {
         />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
-
-        <link
-          rel="stylesheet"
-          type="text/css"
-          href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"
-        />
-
-        <link
-          rel="stylesheet"
-          type="text/css"
-          href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"
-        />
       </Head>
 
       <section className={`heroSection ${isSyncHit && "syncHits"}`}>
@@ -341,10 +328,12 @@ const Home: NextPage = () => {
             <Image src={cocacola} alt="Cocacola" className="heroBrand" />
           </div>
 
-          <div className="testimonialContainer">
+          <div
+          // className="testimonialContainer"
+          >
             <div className="moodContent">
               <div className="moodText">
-                <h2>Curated Playlists</h2>4
+                <h2>Curated Playlists</h2>
                 {isSyncHit ? (
                   <p>
                     Explore our most popular playlists to find ready-to-use
@@ -361,95 +350,84 @@ const Home: NextPage = () => {
                 {/* <Link legacyBehavior href="/playlist/creatorKits">
                   <a className="btn btnMainOutline">Creator Kits</a>
                 </Link> */}
-                <Link
-                  href="/playlists/list/mood"
-                  className="btn btnMainOutline"
-                >
+                <Link href="/playlists/list/mood" className="btnMainOutline">
                   Moods
                 </Link>
-                <Link
-                  href="/playlists/list/genres"
-                  className="btn btnMainOutline"
-                >
+                <Link href="/playlists/list/genres" className="btnMainOutline">
                   Genres
                 </Link>
-                <Link
-                  href="/playlists/list/themes"
-                  className="btn btnMainOutline"
-                >
+                <Link href="/playlists/list/themes" className="btnMainOutline">
                   Themes
                 </Link>
               </div>
               <div className="MoodFilterDropdown ShowOntablet">
-                <Form>
-                  <div className="roundedForm">
-                    <select
-                      aria-label="Default select example"
-                      className="form-control circularInput"
-                      onChange={(event) => {
-                        if (!isEmpty(event.target.value)) {
-                          router.push(
-                            `/playlists/list/${event.target.value}`,
-                            undefined,
-                            {
-                              shallow: true,
-                            }
-                          );
-                        }
-                      }}
+                <div className="roundedForm">
+                  <select
+                    aria-label="Default select example"
+                    className="form-control circularInput"
+                    onChange={(event) => {
+                      if (!isEmpty(event.target.value)) {
+                        router.push(
+                          `/playlists/list/${event.target.value}`,
+                          undefined,
+                          {
+                            shallow: true,
+                          }
+                        );
+                      }
+                    }}
+                  >
+                    {/* <option>Creator Kits</option> */}
+                    <option value="">Select...</option>
+                    <option value="mood">Moods</option>
+                    <option value="genre">Genres</option>
+                    <option value="theme">Themes</option>
+                  </select>
+                  {/* <div className="circularBtn">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="13.328"
+                      height="16.414"
+                      viewBox="0 0 13.328 16.414"
                     >
-                      {/* <option>Creator Kits</option> */}
-                      <option value="">Select...</option>
-                      <option value="mood">Moods</option>
-                      <option value="genre">Genres</option>
-                      <option value="theme">Themes</option>
-                    </select>
-                    <div className="circularBtn">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="13.328"
-                        height="16.414"
-                        viewBox="0 0 13.328 16.414"
-                      >
-                        <g id="icon-arrow-down" transform="translate(1.414 1)">
-                          <path
-                            id="Shape_1938"
-                            data-name="Shape 1938"
-                            d="M334.432,2393.5v14"
-                            transform="translate(-329.182 -2393.497)"
-                            fill="none"
-                            stroke="#313438"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                          />
-                          <path
-                            id="Shape_1939"
-                            data-name="Shape 1939"
-                            d="M337.432,2402.5l-5.25-5.25"
-                            transform="translate(-332.182 -2388.497)"
-                            fill="none"
-                            stroke="#313438"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                          />
-                          <path
-                            id="Shape_1940"
-                            data-name="Shape 1940"
-                            d="M334.432,2402.5l5.25-5.25"
-                            transform="translate(-329.182 -2388.497)"
-                            fill="none"
-                            stroke="#313438"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                          />
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-                </Form>
+                      <g id="icon-arrow-down" transform="translate(1.414 1)">
+                        <path
+                          id="Shape_1938"
+                          data-name="Shape 1938"
+                          d="M334.432,2393.5v14"
+                          transform="translate(-329.182 -2393.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        />
+                        <path
+                          id="Shape_1939"
+                          data-name="Shape 1939"
+                          d="M337.432,2402.5l-5.25-5.25"
+                          transform="translate(-332.182 -2388.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        />
+                        <path
+                          id="Shape_1940"
+                          data-name="Shape 1940"
+                          d="M334.432,2402.5l5.25-5.25"
+                          transform="translate(-329.182 -2388.497)"
+                          fill="none"
+                          stroke="#313438"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        />
+                      </g>
+                    </svg>
+                  </div> */}
+                </div>
               </div>
             </div>
 
@@ -500,23 +478,26 @@ const Home: NextPage = () => {
         </div>
       </section>
 
+      {/* /***************** TRENDING & VIRAL SCSS CODE *********************/}
+
       <section className="trendingSection">
         <div className="curveUp">
           <Image src={curveGrey} alt="curve-brown" />
         </div>
         <div className="fixed-container">
-          <div className="row">
-            <div className="col-md-12 col-lg-6 col-one">
+          <div className="trending-row">
+            <div className="trending-col col-one">
               <div className="textContent">
                 <h1>
-                  {" "}
                   {isSyncHit
                     ? "On-Trend Sounds, Zero Hassle."
                     : "Viral sounds, at the ready."}
                 </h1>
                 <span></span>
                 {isSyncHit ? (
-                  <p>
+                  <p
+                  // style={{ marginBottom: "14px" }}
+                  >
                     Our artists have millions of streams across TikTok, Spotify,
                     and YouTube. The SyncHits catalog is packed with catchy
                     hooks, emotional builds, and viral energy—no generic stock
@@ -524,7 +505,9 @@ const Home: NextPage = () => {
                     creator-ready.
                   </p>
                 ) : (
-                  <p>
+                  <p
+                  // style={{ marginBottom: "14px" }}
+                  >
                     Our artists boast millions of streams across TikTok,
                     Spotify, and YouTube, capturing the pulse of today&#39;s
                     trends. This isn&#39;t stock music—our catalog is an emotive
@@ -541,8 +524,8 @@ const Home: NextPage = () => {
                 </Link>
               </div>
             </div>
-            <div className="col-md-12 col-lg-6 col-two">
-              <div className="imgDiv">
+            <div className="trending-col col-two">
+              <div className="trendingImg">
                 <Image src={trending} alt="trending" />
               </div>
             </div>
@@ -550,10 +533,12 @@ const Home: NextPage = () => {
         </div>
       </section>
 
+      {/* /***************** ARTIST HEARTBEAT CSCC CODE *********************/}
+
       <section className="featureArtistSection">
-        <div className="container-fluid">
-          <div className="row">
-            <div className="col-lg-6 p-0">
+        <div className="featureArtistContainer">
+          <div className="featureArtistRow">
+            <div className="featureArtistCol imgCol">
               <div className="imgDiv">
                 <Image src={artist} alt="artist" className="imgArtistMob" />
                 <div className="artists-area">
@@ -561,11 +546,9 @@ const Home: NextPage = () => {
                 </div>
               </div>
             </div>
-            <div className="col-lg-6 p-0">
+            <div className="featureArtistCol textCol">
               <div className="textContent">
-                {/* <Image src={fire} alt="fire" className="imgFire" /> */}
-                <h1>
-                  {" "}
+                <h1 style={{ marginBottom: "7px" }}>
                   {isSyncHit
                     ? "Creators First. Always."
                     : "Artists are the heartbeat of Audiosocket."}
@@ -573,7 +556,7 @@ const Home: NextPage = () => {
                 <span className="blueBar"></span>
                 {isSyncHit ? (
                   <p>
-                    SyncHits was made for today’s creators—YouTubers,
+                    SyncHits was made for today's creators—YouTubers,
                     podcasters, streamers, and storytellers who need music that
                     connects. Your content deserves more than background noise.
                     It deserves sound that enhances, elevates, and inspires.
@@ -593,6 +576,7 @@ const Home: NextPage = () => {
           </div>
         </div>
       </section>
+
       {!store?.internal && (
         <>
           <section className="howToUse">
@@ -720,77 +704,72 @@ const Home: NextPage = () => {
                           </p>
                         </div>
                         <div className="stepContent selectOption">
-                          <Form>
-                            {/* <Form.Label className="stepsLabel">
-                          Select Genre : <span>{genre}</span>
-                        </Form.Label> */}
-                            <div className="roundedForm">
-                              <select
-                                aria-label="Default select example"
-                                className="form-control circularInput"
-                                onChange={handleGenreChange}
-                                placeholder="Select Genre"
-                              >
-                                <option key="selectGenre" value="">
-                                  {" "}
-                                  Select Genre
+                          <div className="roundedForm">
+                            <select
+                              aria-label="Default select example"
+                              className="form-control circularInput"
+                              onChange={handleGenreChange}
+                              placeholder="Select Genre"
+                            >
+                              <option key="selectGenre" value="">
+                                {" "}
+                                Select Genre
+                              </option>
+                              {genresArray.map((filter) => (
+                                <option key={filter.id} value={filter.value}>
+                                  {filter.value}
                                 </option>
-                                {genresArray.map((filter) => (
-                                  <option key={filter.id} value={filter.value}>
-                                    {filter.value}
-                                  </option>
-                                ))}
-                              </select>
+                              ))}
+                            </select>
 
-                              <div className="circularBtn">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="13.328"
-                                  height="16.414"
-                                  viewBox="0 0 13.328 16.414"
+                            <div className="circularBtn">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="13.328"
+                                height="16.414"
+                                viewBox="0 0 13.328 16.414"
+                              >
+                                <g
+                                  id="icon-arrow-down"
+                                  transform="translate(1.414 1)"
                                 >
-                                  <g
-                                    id="icon-arrow-down"
-                                    transform="translate(1.414 1)"
-                                  >
-                                    <path
-                                      id="Shape_1938"
-                                      data-name="Shape 1938"
-                                      d="M334.432,2393.5v14"
-                                      transform="translate(-329.182 -2393.497)"
-                                      fill="none"
-                                      stroke="#313438"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth="2"
-                                    />
-                                    <path
-                                      id="Shape_1939"
-                                      data-name="Shape 1939"
-                                      d="M337.432,2402.5l-5.25-5.25"
-                                      transform="translate(-332.182 -2388.497)"
-                                      fill="none"
-                                      stroke="#313438"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth="2"
-                                    />
-                                    <path
-                                      id="Shape_1940"
-                                      data-name="Shape 1940"
-                                      d="M334.432,2402.5l5.25-5.25"
-                                      transform="translate(-329.182 -2388.497)"
-                                      fill="none"
-                                      stroke="#313438"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth="2"
-                                    />
-                                  </g>
-                                </svg>
-                              </div>
+                                  <path
+                                    id="Shape_1938"
+                                    data-name="Shape 1938"
+                                    d="M334.432,2393.5v14"
+                                    transform="translate(-329.182 -2393.497)"
+                                    fill="none"
+                                    stroke="#313438"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                  />
+                                  <path
+                                    id="Shape_1939"
+                                    data-name="Shape 1939"
+                                    d="M337.432,2402.5l-5.25-5.25"
+                                    transform="translate(-332.182 -2388.497)"
+                                    fill="none"
+                                    stroke="#313438"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                  />
+                                  <path
+                                    id="Shape_1940"
+                                    data-name="Shape 1940"
+                                    d="M334.432,2402.5l5.25-5.25"
+                                    transform="translate(-329.182 -2388.497)"
+                                    fill="none"
+                                    stroke="#313438"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                  />
+                                </g>
+                              </svg>
                             </div>
-                          </Form>
+                          </div>
                         </div>
                       </div>
                       <div className="stepsWrapper">
@@ -801,29 +780,43 @@ const Home: NextPage = () => {
                             Select Vocals : <span>{vocal}</span>
                           </p>
                         </div>
-                        <div className="stepContent">
-                          <Form className="newThemeRadio">
-                            {/* <Form.Label className="stepsLabel">
-                          Select Vocals : <span>{vocal}</span>
-                        </Form.Label> */}
-                            {["radio"].map((type) => (
-                              <div key={`inline-${type}`}>
-                                {vocalsArray.map((filter) => (
-                                  <Form.Check
-                                    key={filter.id}
-                                    label={filter.value}
-                                    name="group1"
-                                    type={type}
-                                    id={`inline-${filter.id}-1`}
-                                    value={filter.value}
-                                    onClick={handleVocalsChange}
-                                  />
-                                ))}
-                              </div>
+                        {/* <div className="stepContent">
+                          <Radio.Group
+                            className="newThemeRadio"
+                            onChange={handleVocalsChange}
+                          >
+                            {vocalsArray.map((filter) => (
+                              <Radio key={filter.id} value={filter.value}>
+                                {filter.value}
+                              </Radio>
                             ))}
-                          </Form>
+                          </Radio.Group>
+                        </div> */}
+
+                        <div className="stepContent">
+                          <div className="newThemeRadio customRadioGroup">
+                            {vocalsArray.map((filter) => (
+                              <label
+                                key={filter.id}
+                                className="customRadioLabel "
+                              >
+                                <input
+                                  type="radio"
+                                  name="vocals"
+                                  value={filter.value}
+                                  onChange={handleVocalsChange}
+                                  className="customRadioInput"
+                                />
+                                <span className="customRadioBox"></span>
+                                <span className="customRadioText">
+                                  {filter.value}
+                                </span>
+                              </label>
+                            ))}
+                          </div>
                         </div>
                       </div>
+
                       <div className="stepsWrapper">
                         <div className="stepSection">
                           <h5>Step 3 :</h5>
@@ -955,7 +948,11 @@ const Home: NextPage = () => {
                           or by the type of project you’re working on.
                         </p>
                         <div
-                          className="catalogBtn-block text-center mt-5"
+                          className="catalogBtn-block"
+                          style={{
+                            textAlign: "center",
+                            marginTop: "3rem",
+                          }}
                           onClick={handleSearchPlaylists}
                         >
                           <button className="btn btnMainLarge btn-green">
@@ -1270,7 +1267,12 @@ const Home: NextPage = () => {
 
           <Solutions />
           <Plans />
-          <section className="slickSlider p-0">
+          <section
+            className="slickSlider p-0"
+            style={{
+              background: "red",
+            }}
+          >
             <div className="featuredPlacementSection">
               {/* <div className="stars">
             <Image src={stars} alt="stars" />

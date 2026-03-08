@@ -1,7 +1,8 @@
-@import './variables-mixins.scss';
+@use "./variables-mixins.scss" as *;
 
 .loginWrapper {
-  max-width: 597px;
+  max-width: 567px;
+  // background: red;
   width: 100%;
   margin: 0 auto;
   padding: 36px 15px 70px;
@@ -37,11 +38,13 @@
   }
 
   .formwrapper {
-    padding: 32px 27px 31.5px 30px;
-    border-radius: 30px;
-    box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.16);
-    border: solid 1px #979da2;
-    background-color: white;
+    // padding: 32px 27px 31.5px 30px;
+    // border-radius: 30px;
+    // box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.16);
+    // border: solid 1px #979da2;
+    // background-color: white;
+    background-color: transparent;
+
     .or {
       position: relative;
       span {
@@ -61,10 +64,30 @@
         height: 1px;
         background-color: #dcdfe2;
         position: absolute;
-        content: '';
+        content: "";
         left: 0;
         transform: translateY(-50%);
         top: 50%;
+      }
+    }
+
+    // Add close button styles
+    .closeBtn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+      line-height: 1;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+
+      &:hover {
+        color: #333;
       }
     }
   }
@@ -118,17 +141,16 @@
           grid-gap: 10px;
           @include align-items(center);
           .icon {
-            background: url('../images/iconFacebook.svg') no-repeat center;
+            background: url("../images/iconFacebook.svg") no-repeat center;
             height: 20px;
             width: 20px;
-
           }
         }
         &:hover {
           background-color: #2d88ff;
           color: $white;
           .icon {
-            background: url('../images/iconFacebookhover.svg') no-repeat center;
+            background: url("../images/iconFacebookhover.svg") no-repeat center;
           }
         }
       }
@@ -147,14 +169,14 @@
           grid-gap: 10px;
           @include align-items(center);
           .icon {
-            background: url('../images/iconGoogle.svg') no-repeat center;
+            background: url("../images/iconGoogle.svg") no-repeat center;
             height: 20px;
             width: 20px;
           }
         }
         &:hover {
-          background-color: #DB4437;
-          border-color: #DB4437;
+          background-color: #db4437;
+          border-color: #db4437;
           color: $white;
         }
       }
@@ -171,7 +193,7 @@
           grid-gap: 10px;
           @include align-items(center);
           .icon {
-            background: url('../images/iconLinkedin.svg') no-repeat center;
+            background: url("../images/iconLinkedin.svg") no-repeat center;
             height: 20px;
             width: 20px;
           }
@@ -180,7 +202,7 @@
           background-color: #006192;
           color: $white;
           .icon {
-            background: url('../images/iconLinkedinhover.svg') no-repeat center;
+            background: url("../images/iconLinkedinhover.svg") no-repeat center;
           }
         }
       }
@@ -192,7 +214,8 @@
       margin: 0 auto;
       .fieldControl {
         margin-bottom: 20px;
-        .forgotPassword{
+
+        .forgotPassword {
           text-align: right;
           margin-top: 3px;
           a {

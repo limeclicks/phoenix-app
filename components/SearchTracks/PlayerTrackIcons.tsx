@@ -1,6 +1,5 @@
 import React from "react";
-import { Dropdown, Tooltip, Row, Col } from "react-bootstrap";
-import OverlayTrigger from "react-bootstrap/OverlayTrigger";
+import { Dropdown, Tooltip } from "antd";
 import { ITrack } from "../../store/tracksSlice";
 import AddToFavorites from "./AddToFavorites";
 import TrackInfo from "./TrackInfo";
@@ -29,12 +28,18 @@ const PlayerTrackIcons = ({ track }: ITrackProps) => {
         <AddToFavorites id={track.id} />
         {!isSFX && <TrackInfo track={track} />}
         <AddToCart track={track} />
-        <Dropdown>
-          <OverlayTrigger overlay={<Tooltip>More</Tooltip>}>
-            <Dropdown.Toggle
-              variant=""
-              id="dropdown-autoclose-true dropdown-button-drop-up"
-            >
+        <Dropdown
+          menu={{
+            items: [
+              {
+                key: 'share',
+                label: <ShareTrack title={`Share ${track.title}`} id={track.id} />
+              }
+            ]
+          }}
+        >
+          <Tooltip title="More">
+            <a onClick={(e) => e.preventDefault()}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="22"
@@ -88,13 +93,8 @@ const PlayerTrackIcons = ({ track }: ITrackProps) => {
                   />
                 </g>
               </svg>
-            </Dropdown.Toggle>
-          </OverlayTrigger>
-          <Dropdown.Menu>
-            <Dropdown.Item>
-              <ShareTrack title={`Share ${track.title}`} id={track.id} />
-            </Dropdown.Item>
-          </Dropdown.Menu>
+            </a>
+          </Tooltip>
         </Dropdown>
         </div>
       </div>
@@ -103,12 +103,54 @@ const PlayerTrackIcons = ({ track }: ITrackProps) => {
         <div className="rowParticipant controls">
             {!isSFX && <TrackInfo track={track} />}
             <AddToCart track={track} />
-            <Dropdown>
-            <OverlayTrigger overlay={<Tooltip>More</Tooltip>}>
-                <Dropdown.Toggle
-                variant=""
-                id="dropdown-autoclose-true dropdown-button-drop-up"
-                >
+            <Dropdown
+              menu={{
+                items: [
+                  {
+                    key: 'share',
+                    label: <ShareTrack title={`Share ${track.title}`} id={track.id} />
+                  },
+                  {
+                    key: 'similar',
+                    label: (
+                      <>
+                        {!isSFX && <SimilarSearch track={track} />}
+                        <span className="span-text">Track</span>
+                      </>
+                    )
+                  },
+                  {
+                    key: 'download',
+                    label: (
+                      <>
+                        <DownloadIcon track={track} />
+                        <span className="span-text">Download</span>
+                      </>
+                    )
+                  },
+                  {
+                    key: 'playlist',
+                    label: (
+                      <>
+                        <AddToPlaylist track={track} />
+                        <span className="span-text">Add To Playlist</span>
+                      </>
+                    )
+                  },
+                  {
+                    key: 'favorites',
+                    label: (
+                      <>
+                        <AddToFavorites id={track.id} />
+                        <span className="span-text">Add To Favorites</span>
+                      </>
+                    )
+                  }
+                ]
+              }}
+            >
+            <Tooltip title="More">
+                <a onClick={(e) => e.preventDefault()}>
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="22"
@@ -162,33 +204,8 @@ const PlayerTrackIcons = ({ track }: ITrackProps) => {
                     />
                     </g>
                 </svg>
-                </Dropdown.Toggle>
-            </OverlayTrigger>
-            <Dropdown.Menu align="start">
-                <Dropdown.Item>
-                    <ShareTrack title={`Share ${track.title}`} id={track.id} />
-                </Dropdown.Item>
-                
-                <Dropdown.Item>
-                    {!isSFX && <SimilarSearch track={track} />}
-                    <span className="span-text">Track</span>
-                </Dropdown.Item>
-
-                <Dropdown.Item>
-                    <DownloadIcon track={track} />
-                    <span className="span-text">Download</span>
-                </Dropdown.Item>
-
-                <Dropdown.Item>
-                    <AddToPlaylist track={track} />
-                    <span className="span-text">Add To Playlist</span>
-                </Dropdown.Item>
-
-                <Dropdown.Item>
-                    <AddToFavorites id={track.id} />
-                    <span className="span-text">Add To Favorites</span>
-                </Dropdown.Item>
-            </Dropdown.Menu>
+                </a>
+            </Tooltip>
             </Dropdown>
         </div>
       </div>

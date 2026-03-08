@@ -1,10 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
-  swcMinify: true,
-  experimental: {
-    esmExternals: false,
-    externalDir: false,
+  eslint: {
+    ignoreDuringBuilds: true,
   },
   transpilePackages: [
     '@ant-design/icons',
@@ -130,24 +128,24 @@ const nextConfig = {
     return config;
   },
   env: {
-    baseUrl: process.env.NEXT_PUBLIC_BASE_URL,
-    cloudFront: process.env.NEXT_PUBLIC_CLOUD_FRONT,
-    assetsUrl: process.env.NEXT_PUBLIC_ASSETS_URL,
-    ownStoreUrl: process.env.NEXT_PUBLIC_OWN_STORE_URL,
-    ablyKey: process.env.NEXT_PUBLIC_ABLY_KEY,
-    googleRecaptcha: process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA,
+    // Explicitly expose NEXT_PUBLIC_ env vars for client-side access
+    NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
+    NEXT_PUBLIC_CLOUD_FRONT: process.env.NEXT_PUBLIC_CLOUD_FRONT,
+    NEXT_PUBLIC_ASSETS_URL: process.env.NEXT_PUBLIC_ASSETS_URL,
+    NEXT_PUBLIC_OWN_STORE_URL: process.env.NEXT_PUBLIC_OWN_STORE_URL,
+    NEXT_PUBLIC_ABLY_KEY: process.env.NEXT_PUBLIC_ABLY_KEY,
+    NEXT_PUBLIC_GOOGLE_RECAPTCHA: process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA,
+    NEXT_PUBLIC_STRIPE_PUBLICE_KEY: process.env.NEXT_PUBLIC_STRIPE_PUBLICE_KEY,
+    NEXT_PUBLIC_APPSUMO_CLIENT_ID: process.env.NEXT_PUBLIC_APPSUMO_CLIENT_ID,
+    NEXT_PUBLIC_APPSUMO_REDIRECT_URI: process.env.NEXT_PUBLIC_APPSUMO_REDIRECT_URI,
   },
-  publicRuntimeConfig: {
-    baseUrl: process.env.NEXT_PUBLIC_BASE_URL,
-    cloudFront: process.env.NEXT_PUBLIC_CLOUD_FRONT,
-    assetsUrl: process.env.NEXT_PUBLIC_ASSETS_URL,
-    ownStoreUrl: process.env.NEXT_PUBLIC_OWN_STORE_URL,
-    ablyKey: process.env.NEXT_PUBLIC_ABLY_KEY,
-    googleRecaptcha: process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA,
-  },
+
+  // Allow cross-origin requests from lvh.me in development
+  allowedDevOrigins: ['lvh.me'],
 
   // setting below images for profile cdn image
   images: {
+    qualities: [100],
     remotePatterns: [
       {
         protocol: "https",

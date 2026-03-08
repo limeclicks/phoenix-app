@@ -1,7 +1,5 @@
 import React from "react";
-import { Button, Card } from "antd";
-import { ArrowRightOutlined } from "@ant-design/icons";
-import { Col, Row } from "react-bootstrap";
+import { Button, Col, Row } from "antd";
 import useWindowResize from "../../hooks/useWindowSize";
 
 const CheckoutCard = ({
@@ -11,9 +9,9 @@ const CheckoutCard = ({
   onClick,
 }: {
   heading: string;
-    description: string;
-    optionIcon?: JSX.Element;
-    onClick: Function;
+  description: string;
+  optionIcon?: JSX.Element;
+  onClick: Function;
 }) => {
   const isMobile = useWindowResize();
   return (
@@ -22,11 +20,19 @@ const CheckoutCard = ({
       className="pointerCursor plan-options"
     >
       <Row>
-        <Col xs={12}>
-          <div>
-            <div className="flex-item">
-              <h5>{heading}</h5>
-              <Button
+        <Col xs={24} sm={24} md={24} lg={24}>
+          <div className="flex-item">
+            <h5
+              style={{
+                fontSize: "1.25rem",
+                marginBottom: "0.5rem",
+                lineHeight: "1.2",
+              }}
+            >
+              {heading}
+            </h5>
+            <Button
+              type="text"
               style={{
                 textDecoration: "none",
                 border: "none",
@@ -35,13 +41,10 @@ const CheckoutCard = ({
             >
               {optionIcon}
             </Button>
-            
-            </div>
-            <p className="m-0">{description}</p>
           </div>
-        </Col>
-        <Col xs={1}>
-          
+          <p className="m-0" style={{ margin: "0" }}>
+            {description}
+          </p>
         </Col>
       </Row>
     </div>

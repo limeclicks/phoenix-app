@@ -1,8 +1,7 @@
 import React, { useState, useRef } from "react";
-import ReCAPTCHA from 'react-google-recaptcha';
+import ReCAPTCHA from "react-google-recaptcha";
 import { useSelector, useDispatch } from "react-redux";
 import Link from "next/link";
-import { Modal } from "react-bootstrap";
 import { Alert, Row, Col, Button, Form, Input, Select } from "antd";
 import signup from "../../styles/Signup.module.scss";
 import { setLoadingStatus } from "../../store/authSlice";
@@ -10,12 +9,13 @@ import { signUp, validateEmailUniqueness } from "../../store/services/auth";
 import { AppDispatch, RootState } from "../../store";
 
 interface IProps {
-  changeForm(): (type: string) => void;
+  changeForm: (type: string) => void;
+  onClose?: () => void; // Add this prop
 }
 
 const Option = Select.Option;
 
-const SignUp = ({ changeForm }: IProps) => {
+const SignUp = ({ changeForm, onClose }: IProps) => {
   const { loading, error } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch<AppDispatch>();
   const recaptchaRef = useRef<ReCAPTCHA>(null);
@@ -43,7 +43,7 @@ const SignUp = ({ changeForm }: IProps) => {
     // @ts-ignore
     dispatch(signUp(payload));
     // @ts-ignore
-    window.fpr('referral', { email: payload.email });
+    window.fpr("referral", { email: payload.email });
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -55,27 +55,41 @@ const SignUp = ({ changeForm }: IProps) => {
   };
 
   return (
-    <Modal.Body>
+    <>
       <div className={signup.signupWrapper}>
         <div className={signup.signupHeading}>
           <div className={signup.useEmail}>
             <div className={signup.formwrapper}>
+              {/* Add close button here */}
+              <button
+                className={signup.closeBtn}
+                onClick={onClose}
+                type="button"
+              >
+                ×
+              </button>
+
               <div className={signup.useEmail}>
-                <Modal.Header closeButton>
+                <div className={signup.formHeader}>
                   <h2 style={{ borderBottom: "none" }}>Create Account</h2>
-                </Modal.Header>
+                </div>
                 <div className={signup.wrapper}>
                   <Form
                     name="signup"
-                    layout="inline"
+                    // layout="inline"
                     onFinish={onFinish}
                     onFinishFailed={onFinishFailed}
                     autoComplete="off"
                   >
-                    <Row gutter={12} className="mb-3">
+                    <Row
+                      gutter={12}
+                      className=""
+                      style={{ marginBottom: "1rem" }}
+                    >
                       <Col span={12}>
                         <Form.Item
                           name="firstName"
+                          className=""
                           rules={[
                             {
                               required: true,
@@ -103,24 +117,34 @@ const SignUp = ({ changeForm }: IProps) => {
                       </Col>
                     </Row>
 
-                    <Row gutter={12} className="mb-3">
+                    <Row
+                      gutter={12}
+                      className=""
+                      style={{ marginBottom: "1rem" }}
+                    >
                       <Col span={24}>
                         <Form.Item
                           name="email"
                           rules={[
-                            { type: 'email', message: 'The input is not valid E-mail!' },
-                            { required: true, message: 'Please enter E-mail!' },
+                            {
+                              type: "email",
+                              message: "The input is not valid E-mail!",
+                            },
+                            { required: true, message: "Please enter E-mail!" },
                             { validator: validateEmailUniqueness() },
                           ]}
                           hasFeedback
                         >
                           <Input placeholder="Email" />
                         </Form.Item>
-
                       </Col>
                     </Row>
 
-                    <Row gutter={12} className="mb-3">
+                    <Row
+                      gutter={12}
+                      className=""
+                      style={{ marginBottom: "1rem" }}
+                    >
                       <Col span={12}>
                         <Form.Item
                           name="password"
@@ -189,7 +213,11 @@ const SignUp = ({ changeForm }: IProps) => {
                     </Form.Item>
 
                     {error !== "" && (
-                      <Row gutter={12} className="mt-2" >
+                      <Row
+                        gutter={12}
+                        //  className="mt-2"
+                        style={{ marginTop: "0.5rem" }}
+                      >
                         <Col span={24}></Col>
                         <Alert
                           message={error}
@@ -199,14 +227,20 @@ const SignUp = ({ changeForm }: IProps) => {
                         />
                       </Row>
                     )}
-                    <Row gutter={12} className="mt-2 mb-0">
+                    <Row
+                      gutter={12}
+                      // className="mt-2 mb-0"
+                      style={{ marginTop: "0.5rem", marginBottom: "0rem" }}
+                    >
                       <Col span={24}>
                         <Form.Item>
-                          <ReCAPTCHA
-                            ref={recaptchaRef}
-                            sitekey={process.env.googleRecaptcha}
-                            onChange={onRecaptchaChange}
-                          />
+                          <div className={signup.recaptchaWrapper}>
+                            <ReCAPTCHA
+                              ref={recaptchaRef}
+                              sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA}
+                              onChange={onRecaptchaChange}
+                            />
+                          </div>
                         </Form.Item>
                       </Col>
                     </Row>
@@ -248,9 +282,14 @@ const SignUp = ({ changeForm }: IProps) => {
                   {/* @ts-ignore */}
                   <p>
                     Already have an account?
-                    <a onClick={(e) =>
-                      // @ts-ignore
-                      changeForm("in")}>Sign in</a>
+                    <a
+                      onClick={(e) =>
+                        // @ts-ignore
+                        changeForm("in")
+                      }
+                    >
+                      Sign in
+                    </a>
                   </p>
                 </div>
               </div>
@@ -264,7 +303,7 @@ const SignUp = ({ changeForm }: IProps) => {
           </div>
         </div>
       </div>
-    </Modal.Body>
+    </>
   );
 };
 

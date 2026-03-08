@@ -15,7 +15,7 @@ import { createLicense } from "../../store/services/license";
 import TrackInfo from "../SearchTracks/TrackInfo";
 import TrackPlay from "../SearchTracks/TrackPlay";
 
-const Cart = ({ }) => {
+const Cart = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
   const { loading, items, workingTitle, redirect } = useSelector(
@@ -105,7 +105,9 @@ const Cart = ({ }) => {
       <div className="trackListingBlock">
         <h1 className="listingPageHeading">Checkout</h1>
         <div className="trackListingHeading">
-          <h2>Items in Cart ({items.length})</h2>
+          <h2 style={{ marginBottom: "7px" }}>
+            Items in Cart ({items.length})
+          </h2>
         </div>
         <Row className="cart-table-header">
           <Col lg={8} md={8} sm={10}>
@@ -114,12 +116,28 @@ const Cart = ({ }) => {
           <Col lg={6} md={6} sm={6}>
             Working Title
           </Col>
-          <Col lg={4} md={6} sm={6} className="text-center">
+          <Col
+            lg={4}
+            md={6}
+            sm={6}
+            // className="text-center"
+            style={{ textAlign: "center" }}
+          >
             License Type
           </Col>
-          {user && user.appSumoSubStatus ? <></> : <Col lg={3} md={4} sm={2} className="text-center">
-            Price
-          </Col>}
+          {user && user.appSumoSubStatus ? (
+            <></>
+          ) : (
+            <Col
+              lg={3}
+              md={4}
+              sm={2}
+              // className="text-center"
+              style={{ textAlign: "center" }}
+            >
+              Price
+            </Col>
+          )}
           <Col lg={2}></Col>
         </Row>
         {items.map((item) => {
@@ -128,7 +146,11 @@ const Cart = ({ }) => {
               <Col span={8}>
                 <TrackPlay music={item.track} />
               </Col>
-              <Col span={6} className="pt-3">
+              <Col
+                span={6}
+                // className="pt-3"
+                style={{ paddingTop: "1rem" }}
+              >
                 <Input
                   placeholder="Enter work title…"
                   disabled={workingTitleSwtich}
@@ -136,15 +158,29 @@ const Cart = ({ }) => {
                   value={item.workingTitle}
                 />
               </Col>
-              <Col span={4} className="pt-4 text-center">
+              <Col
+                span={4}
+                // className="pt-4 text-center"
+                style={{ textAlign: "center", paddingTop: "1.5rem" }}
+              >
                 {item.license.name}
               </Col>
-              {user && user.appSumoSubStatus ? <></> :
-                <Col span={3} className="pt-4 text-center">
+              {user && user.appSumoSubStatus ? (
+                <></>
+              ) : (
+                <Col
+                  span={3}
+                  // className="pt-4 text-center"
+                  style={{ textAlign: "center", paddingTop: "1.5rem" }}
+                >
                   ${item.license.price}
                 </Col>
-              }
-              <Col span={2} className="pt-4" style={{ textAlign: "center" }}>
+              )}
+              <Col
+                span={2}
+                // className="pt-4"
+                style={{ textAlign: "center", paddingTop: "1.5rem" }}
+              >
                 <TrackInfo track={item.track} />
                 <Popconfirm
                   placement="top"
@@ -168,12 +204,14 @@ const Cart = ({ }) => {
             </Row>
           );
         })}
-        <Row className="mt-4">
+        <Row className="cartTable">
           <Col lg={12} md={12} sm={12} xs={24} className="cardColumn">
             <Card hoverable>
               {workingTitleSwtich ? (
                 <>
-                  <p>Please add your Video or Work Title to your License</p>
+                  <p className="cartInputHeading">
+                    Please add your Video or Work Title to your License
+                  </p>
                   <Input
                     placeholder="Enter work title…"
                     onChange={updateCartWorkingTitle}
@@ -182,7 +220,7 @@ const Cart = ({ }) => {
               ) : (
                 ""
               )}
-              <div className="mt-3 mb-3">
+              <div className="switchButtonSpacing">
                 <Switch
                   onChange={() => setworkingTitleSwtich(!workingTitleSwtich)}
                 />{" "}
@@ -192,42 +230,48 @@ const Cart = ({ }) => {
               <Button
                 type="primary"
                 size="large"
-                className="w-100"
+                className="checkoutButton"
                 disabled={enableCheckout()}
                 onClick={() => checkOutCart()}
                 loading={loading}
               >
-                {user && user.appSumoSubStatus ? <>Checkout and License Tracks</> : <>
-                  Checkout and License Tracks - $
-                  {sumBy(items, (item) => {
-                    return item.license.price;
-                  })}
-                </>}
-
+                {user && user.appSumoSubStatus ? (
+                  <>Checkout and License Tracks</>
+                ) : (
+                  <>
+                    Checkout and License Tracks - $
+                    {sumBy(items, (item) => {
+                      return item.license.price;
+                    })}
+                  </>
+                )}
               </Button>
-              <p className="mt-1 text-center">
-                By clicking checkout, you agree to your <a>license terms</a>.
+              <p className="licenseTermsHeading">
+                By clicking checkout, you agree to your license terms.
               </p>
             </Card>
           </Col>
-          {user && user.appSumoSubStatus ? <></> : <Col lg={12} md={12} sm={12} xs={24} className="priceColumn">
-            <div className="totalPrice">
-              <span>
-                Total:
-                <strong>
-                  $
-                  {((sum) => {
-                    return typeof sum === "number" ? sum.toFixed(2) : "0.00";
-                  })(
-                    sumBy(items, (item) => {
-                      return item.license ? item.license.price : 0;
-                    })
-                  )}
-                </strong>
-              </span>
-            </div>
-          </Col>
-          }
+          {user && user.appSumoSubStatus ? (
+            <></>
+          ) : (
+            <Col lg={12} md={12} sm={12} xs={24} className="priceColumn">
+              <div className="totalPrice">
+                <span>
+                  Total:
+                  <strong>
+                    $
+                    {((sum) => {
+                      return typeof sum === "number" ? sum.toFixed(2) : "0.00";
+                    })(
+                      sumBy(items, (item) => {
+                        return item.license ? item.license.price : 0;
+                      })
+                    )}
+                  </strong>
+                </span>
+              </div>
+            </Col>
+          )}
         </Row>
       </div>
     </div>

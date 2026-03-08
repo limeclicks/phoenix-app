@@ -20,7 +20,7 @@ export const localStoreDelete = (key: string) => {
 };
 
 let baseAxios = axios.create({
-  baseURL: process.env.baseUrl,
+  baseURL: process.env.NEXT_PUBLIC_BASE_URL,
   headers: {
     common: {
       "Access-Control-Allow-Origin": "*",

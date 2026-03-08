@@ -22,7 +22,7 @@ const DownloadPlaylist = () => {
   useEffect(() => {
     if (user) {
       // Initialize the Ably client with promises
-      const ably = new Ably.Realtime({ key: process.env.ablyKey });
+      const ably = new Ably.Realtime({ key: process.env.NEXT_PUBLIC_ABLY_KEY });
       const channelName = `user-${user._id}`;
       const channel = ably.channels.get(channelName);
 
