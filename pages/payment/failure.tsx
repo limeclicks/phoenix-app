@@ -24,6 +24,8 @@ const failure: NextPage = () => {
           got your back. Please refresh the page and give it another go. If the
           issue persists, please contact us with a description of the problem.
         </h4>
+        <br />
+        <br />
         <Link
           href={"mailto:storefront@audiosocket.com"}
           className="btn btnMainLarge"
