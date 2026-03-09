@@ -4,22 +4,40 @@ export default function Document() {
   return (
     <Html>
       <Head>
-        {/* Slick Carousel Styles */}
+        {/* Preload TypeKit with font-display swap */}
         <link
-          rel="stylesheet"
-          type="text/css"
-          href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"
+          rel="preload"
+          href="https://use.typekit.net/njq2ndz.css"
+          as="style"
+          crossOrigin="anonymous"
         />
-        <link
-          rel="stylesheet"
-          type="text/css"
-          href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"
-        />
-        {/* Existing fonts/styles/scripts */}
         <link
           rel="stylesheet"
           href="https://use.typekit.net/njq2ndz.css"
           crossOrigin="anonymous"
+        />
+        {/* Slick Carousel Styles — non-render-blocking via preload + lazy apply */}
+        <link
+          rel="preload"
+          href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"
+          as="style"
+        />
+        <link
+          rel="preload"
+          href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"
+          as="style"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              function loadSlickCSS(){
+                var s1=document.createElement('link');s1.rel='stylesheet';s1.href='//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css';document.head.appendChild(s1);
+                var s2=document.createElement('link');s2.rel='stylesheet';s2.href='//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css';document.head.appendChild(s2);
+              }
+              if(document.readyState==='complete')loadSlickCSS();
+              else window.addEventListener('load',loadSlickCSS);
+            `,
+          }}
         />
         <script
           async
