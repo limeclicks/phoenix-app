@@ -12294,16 +12294,23 @@ ul.pagination {
 .alt-versions-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.15s ease, color 0.15s ease;
 
   &:hover {
-    opacity: 0.8;
+    background: rgba(0, 0, 0, 0.05);
   }
 }
 
 .alt-versions-active {
-  opacity: 1;
+  background: rgba(193, 215, 46, 0.1);
+
+  &:hover {
+    background: rgba(193, 215, 46, 0.2);
+  }
 }
 
 .download-card-attr {

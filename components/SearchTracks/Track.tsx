@@ -88,7 +88,7 @@
 // export default Track;
 
 import React, { useState, useMemo, useCallback } from "react";
-import { Row, Col } from "antd";
+import { Row, Col, Tooltip } from "antd";
 import { RootState } from "../../store";
 import Waveform from "../AudioPlayer/Waveform";
 import { useSelector } from "react-redux";
@@ -98,6 +98,7 @@ import TrackPlay from "./TrackPlay";
 import TrackArtistIcons from "./TrackArtistIcons";
 import dynamic from "next/dynamic";
 import { filter } from "lodash";
+import { MdQueueMusic } from "react-icons/md";
 
 const AltVersionTrack = dynamic(() => import("./AltVersionTrack"), {
   ssr: false,
@@ -151,18 +152,34 @@ const Track = ({ music, showMoveBtn = false, isFromPlaylist = false }: ITrackPro
           <TrackPlay music={music} showMoveBtn={showMoveBtn} />
         </Col>
         <Col className="trackingWave" lg={12} md={6} sm={24} xs={24}>
-          {!music.processed ? (
-            <span>Processing....</span>
-          ) : (
-            <Waveform
-              trackId={music.id}
-              duration={music.duration}
-              // @ts-ignore
-              time={music.id == id ? currentTime : 0}
-              track={music.opusFile}
-              peakData={music.peakDataFile}
-            />
-          )}
+          <div style={{ display: "flex", alignItems: "center", width: "100%" }}>
+            <div style={{ width: "32px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              {altCount > 0 && (
+                <Tooltip title={`${altCount} alt. version${altCount > 1 ? "s" : ""}`}>
+                  <a
+                    onClick={(e) => { e.preventDefault(); handleToggleAlt(); }}
+                    className={`alt-versions-btn${showAltVersions ? " alt-versions-active" : ""}`}
+                  >
+                    <MdQueueMusic size={24} color={showAltVersions ? "#C1D72E" : "#6e7377"} />
+                  </a>
+                </Tooltip>
+              )}
+            </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              {!music.processed ? (
+                <span>Processing....</span>
+              ) : (
+                <Waveform
+                  trackId={music.id}
+                  duration={music.duration}
+                  // @ts-ignore
+                  time={music.id == id ? currentTime : 0}
+                  track={music.opusFile}
+                  peakData={music.peakDataFile}
+                />
+              )}
+            </div>
+          </div>
         </Col>
         <Col className="trackingDuration" lg={2} md={4} sm={24} xs={24}>
           {!music.processed ? null : (
@@ -177,12 +194,7 @@ const Track = ({ music, showMoveBtn = false, isFromPlaylist = false }: ITrackPro
           {isArtist ? (
             <TrackArtistIcons track={music} />
           ) : (
-            <TrackIcons
-              track={music}
-              altCount={altCount}
-              altExpanded={showAltVersions}
-              onToggleAlt={handleToggleAlt}
-            />
+            <TrackIcons track={music} />
           )}
         </Col>
       </Row>
