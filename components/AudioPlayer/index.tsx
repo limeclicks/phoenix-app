@@ -63,12 +63,15 @@ const Audio = () => {
       if (id !== 0 && !isPlaying) {
         // @ts-ignore
         player.current.audio.current.pause();
-      } else {
+      } else if (isPlaying) {
         // @ts-ignore
-        player.current.audio.current.play();
+        player.current.audio.current.play().catch(() => {
+          // Play may fail if audio source is still loading after a track change.
+          // onLoadedMetaData will handle auto-play once the new track is ready.
+        });
       }
     }
-  }, [isPlaying]);
+  }, [isPlaying, id]);
 
   const playNext = () => {
     const currentTracks = router.pathname.includes("playlist")
@@ -119,6 +122,11 @@ const Audio = () => {
                       },
                       type: 'track'
                     }));
+                  }
+                  // Auto-play once the new track's metadata is ready
+                  if (isPlaying) {
+                    // @ts-ignore
+                    player.current.audio.current.play().catch(() => {});
                   }
                 }
               }}
