@@ -153,7 +153,7 @@ const Track = ({ music, showMoveBtn = false, isFromPlaylist = false }: ITrackPro
         </Col>
         <Col className="trackingWave" lg={12} md={6} sm={24} xs={24}>
           <div style={{ display: "flex", alignItems: "center", width: "100%" }}>
-            <div style={{ width: "32px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ width: "36px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", marginRight: "6px" }}>
               {altCount > 0 && (
                 <Tooltip title={`${altCount} alt. version${altCount > 1 ? "s" : ""}`}>
                   <a
