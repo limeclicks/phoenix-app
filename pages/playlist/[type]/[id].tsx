@@ -37,13 +37,6 @@ const Track = dynamic(() => import("../../../components/SearchTracks/Track"), {
   ssr: false,
 });
 
-const AltVersionTrack = dynamic(
-  () => import("../../../components/SearchTracks/AltVersionTrack"),
-  {
-    ssr: false,
-  }
-);
-
 const Details: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { loading, current, removed, canEdit } = useSelector(
@@ -433,9 +426,6 @@ const Details: NextPage = () => {
                                             music={track}
                                             key={track.id}
                                             showMoveBtn={canEdit}
-                                          />
-                                          <AltVersionTrack
-                                            track={track}
                                             isFromPlaylist={true}
                                           />
                                         </>
@@ -521,8 +511,7 @@ const Details: NextPage = () => {
                   <>
                     {filteredTracks.map((track) => (
                       <div key={track.id} style={{ position: "relative" }}>
-                        <Track music={track} />
-                        <AltVersionTrack track={track} isFromPlaylist={true} />
+                        <Track music={track} isFromPlaylist={true} />
                         {canEdit && (
                           <Button
                             type="text"

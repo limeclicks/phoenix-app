@@ -10,17 +10,31 @@ import DownloadIcon from "../Download/DownloadIcon";
 import ShareTrack from "./ShareTrack";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
+import { MdQueueMusic } from "react-icons/md";
 
 interface ITrackProps {
   track: ITrack;
+  altCount?: number;
+  altExpanded?: boolean;
+  onToggleAlt?: () => void;
 }
 
-const TrackIcons = ({ track }: ITrackProps) => {
+const TrackIcons = ({ track, altCount = 0, altExpanded = false, onToggleAlt }: ITrackProps) => {
   const { isSFX } = useSelector((state: RootState) => state.search);
 
   return (
     <>
       <div className="rowParticipant controls track-icons">
+        {altCount > 0 && (
+          <Tooltip title={`${altCount} alt. version${altCount > 1 ? "s" : ""}`}>
+            <a
+              onClick={(e) => { e.preventDefault(); onToggleAlt?.(); }}
+              className={`alt-versions-btn${altExpanded ? " alt-versions-active" : ""}`}
+            >
+              <MdQueueMusic size={22} color={altExpanded ? "#C1D72E" : "#6e7377"} style={{ position: "relative", top: "3px" }} />
+            </a>
+          </Tooltip>
+        )}
         {!isSFX && <SimilarSearch track={track} />}
         <DownloadIcon track={track} />
         <AddToPlaylist track={track} />
