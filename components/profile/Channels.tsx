@@ -180,7 +180,7 @@ const Channels = () => {
               </Form.Item>
             </Col>
 
-            {user?.planType === "personal" ? (
+            {user?.planType === "personal" || user?.planType === "commercial" ? (
               <>
                 <Col span={24}>
                   <h4 className="profileInput">
