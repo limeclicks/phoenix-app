@@ -58,11 +58,8 @@ const SelfWriterPROModal = () => {
             },
           ]}
           initialValue={"NS (no society)"}
-          hasFeedback
         >
-          <div style={{ marginBottom: "10px" }}>
-            <Select options={proOptions} />
-          </div>
+          <Select options={proOptions} style={{ marginBottom: "10px" }} />
         </Form.Item>
         <ConditionallyRender condition={proField === "Other"}>
           <Form.Item

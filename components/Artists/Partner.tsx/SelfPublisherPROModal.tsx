@@ -57,7 +57,6 @@ const SelfPublisherPROModal = () => {
             }
           ]}
           initialValue={"NS (no society)"}
-          hasFeedback
         >
           <Select options={proOptions} />
         </Form.Item>
