@@ -80,10 +80,16 @@ export default function Document() {
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              window.helpcrunchSettings = {
-                organization: 'audiosocket',
-                appId: 'a5bb0a39-6bb8-496b-85bb-1d239c33061b',
-              };
+              (function() {
+                var subdomain = window.location.hostname.split('.')[0];
+                var appId = subdomain === 'portal'
+                  ? '7ab7d67f-f2a5-4bf6-8c05-c3e6cac33885'
+                  : 'a5bb0a39-6bb8-496b-85bb-1d239c33061b';
+                window.helpcrunchSettings = {
+                  organization: 'audiosocket',
+                  appId: appId,
+                };
+              })();
             `,
           }}
         />
