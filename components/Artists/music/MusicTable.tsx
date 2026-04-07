@@ -56,8 +56,8 @@ const MusicTable: React.FC = () => {
       title: 'Release Date',
       dataIndex: 'releaseDate',
       key: 'releaseDate',
-      render: (record) => {
-        return dayjs(record.releaseDate).format('YYYY - MM - DD');
+      render: (_, record) => {
+        return dayjs(record.createdAt).format('YYYY - MM - DD');
       }
     },
     {
