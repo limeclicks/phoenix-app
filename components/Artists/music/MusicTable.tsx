@@ -18,6 +18,7 @@ interface DataType {
   cpi: string;
   _id: string;
   status: string;
+  createdAt: string;
 }
 
 const MusicTable: React.FC = () => {
