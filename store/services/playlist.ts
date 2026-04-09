@@ -42,8 +42,11 @@ export const update = createAsyncThunk(
 
 export const show = createAsyncThunk(
   'playList/show',
-  async (playlistId: any, thunkAPI) => {
-    const response = await baseAxios.get(`/playlists/${playlistId}`)
+  async (params: { playlistId: string; page?: number; limit?: number } | string, thunkAPI) => {
+    const playlistId = typeof params === 'string' ? params : params.playlistId
+    const page = typeof params === 'string' ? 1 : (params.page || 1)
+    const limit = typeof params === 'string' ? 100 : (params.limit || 100)
+    const response = await baseAxios.get(`/playlists/${playlistId}?page=${page}&limit=${limit}`)
     let formatResponse = cloneDeep(response.data)
     formatResponse.trackItems = filter(formatResponse.trackItems, (track) => { return track.id })
     return formatResponse

@@ -7,7 +7,7 @@ import Image from "next/image";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { cloneDeep, sum } from "lodash";
 import playlist from "../../../styles/playlist.module.scss";
-import { Row, Col, Button, Modal, Breadcrumb } from "antd";
+import { Row, Col, Button, Modal, Breadcrumb, Pagination } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
 import {
@@ -46,7 +46,7 @@ const AltVersionTrack = dynamic(
 
 const Details: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, current, removed, canEdit } = useSelector(
+  const { loading, current, removed, canEdit, pagination } = useSelector(
     (state: RootState) => state.playList
   );
   const { user } = useSelector((state: RootState) => state.auth);
@@ -60,11 +60,13 @@ const Details: NextPage = () => {
     });
   }, []);
 
+  const currentPage = router.query.page ? parseInt(router.query.page as string, 10) : 1;
+
   useEffect(() => {
     if (router.query.id) {
-      dispatch(show(router.query.id));
+      dispatch(show({ playlistId: router.query.id as string, page: currentPage, limit: 100 }));
     }
-  }, [router.query.id]);
+  }, [router.query.id, currentPage]);
 
   useEffect(() => {
     if (current && user && current.creator === user._id) {
@@ -149,6 +151,17 @@ const Details: NextPage = () => {
 
     return `${hoursStr}:${minutesStr}:${secondsStr}`;
   };
+
+  const handlePageChange = useCallback((page: number) => {
+    router.push(
+      {
+        pathname: router.pathname,
+        query: { ...router.query, page: page.toString() },
+      },
+      undefined,
+      { shallow: true }
+    );
+  }, [router]);
 
   // only show tracks whose collections overlap with our vanity-url collection
   const filteredTracks: ITrack[] = current
@@ -274,7 +287,7 @@ const Details: NextPage = () => {
 
                       <div className={playlist.playlistStats}>
                         <div className={playlist.tracksCount}>
-                          Total Tracks: <span>{filteredTracks.length}</span>
+                          Total Tracks: <span>{pagination.totalTracks || filteredTracks.length}</span>
                         </div>
                         <div className={playlist.tracksCount}>
                           Total Duration:{" "}
@@ -339,6 +352,19 @@ const Details: NextPage = () => {
                     </div>
                   </Col>
                 </Row>
+
+                {pagination.totalPages > 1 && (
+                  <div style={{ display: "flex", justifyContent: "center", margin: "20px 0" }}>
+                    <Pagination
+                      current={currentPage}
+                      total={pagination.totalTracks}
+                      pageSize={pagination.limit}
+                      onChange={handlePageChange}
+                      showSizeChanger={false}
+                      showTotal={(total, range) => `${range[0]}-${range[1]} of ${total} tracks`}
+                    />
+                  </div>
+                )}
 
                 {canEdit ? (
                   <DragDropContext
@@ -549,6 +575,19 @@ const Details: NextPage = () => {
                       </div>
                     ))}
                   </>
+                )}
+
+                {pagination.totalPages > 1 && (
+                  <div style={{ display: "flex", justifyContent: "center", margin: "20px 0" }}>
+                    <Pagination
+                      current={currentPage}
+                      total={pagination.totalTracks}
+                      pageSize={pagination.limit}
+                      onChange={handlePageChange}
+                      showSizeChanger={false}
+                      showTotal={(total, range) => `${range[0]}-${range[1]} of ${total} tracks`}
+                    />
+                  </div>
                 )}
               </div>
             </div>

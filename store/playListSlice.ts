@@ -33,6 +33,12 @@ export interface IPlayList {
   childTracks?: Array<any>;
   partnerDestination?: string;
   partnerStation?: string;
+  pagination: {
+    page: number;
+    limit: number;
+    totalTracks: number;
+    totalPages: number;
+  };
 }
 
 const initialState = {
@@ -50,7 +56,13 @@ const initialState = {
   removed: false,
   canEdit: false,
   downloadPopup: false,
-  copyPopup: false
+  copyPopup: false,
+  pagination: {
+    page: 1,
+    limit: 100,
+    totalTracks: 0,
+    totalPages: 0,
+  },
 } as IPlayList;
 
 const playListSlice = createSlice({
@@ -112,6 +124,9 @@ const playListSlice = createSlice({
     builder.addCase(show.fulfilled, (state, action: PayloadAction<any>) => {
       state.loading = false;
       state.current = action.payload;
+      if (action.payload.pagination) {
+        state.pagination = action.payload.pagination;
+      }
     });
     builder.addCase(
       showExisting.fulfilled,
