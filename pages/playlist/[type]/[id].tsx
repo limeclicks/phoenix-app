@@ -353,19 +353,6 @@ const Details: NextPage = () => {
                   </Col>
                 </Row>
 
-                {pagination.totalPages > 1 && (
-                  <div style={{ display: "flex", justifyContent: "center", margin: "20px 0" }}>
-                    <Pagination
-                      current={currentPage}
-                      total={pagination.totalTracks}
-                      pageSize={pagination.limit}
-                      onChange={handlePageChange}
-                      showSizeChanger={false}
-                      showTotal={(total, range) => `${range[0]}-${range[1]} of ${total} tracks`}
-                    />
-                  </div>
-                )}
-
                 {canEdit ? (
                   <DragDropContext
                     onDragStart={handleOnDragStart}
@@ -578,14 +565,27 @@ const Details: NextPage = () => {
                 )}
 
                 {pagination.totalPages > 1 && (
-                  <div style={{ display: "flex", justifyContent: "center", margin: "20px 0" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      padding: "24px 0 32px",
+                      marginTop: "16px",
+                      borderTop: "1px solid #e8e8e8",
+                    }}
+                  >
                     <Pagination
                       current={currentPage}
                       total={pagination.totalTracks}
                       pageSize={pagination.limit}
                       onChange={handlePageChange}
                       showSizeChanger={false}
-                      showTotal={(total, range) => `${range[0]}-${range[1]} of ${total} tracks`}
+                      showTotal={(total, range) => (
+                        <span style={{ color: "#888", fontSize: "13px", marginRight: "16px" }}>
+                          Showing {range[0]}-{range[1]} of {total} tracks
+                        </span>
+                      )}
                     />
                   </div>
                 )}
