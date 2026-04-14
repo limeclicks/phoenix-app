@@ -7,7 +7,7 @@ import Image from "next/image";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { cloneDeep, sum } from "lodash";
 import playlist from "../../../styles/playlist.module.scss";
-import { Row, Col, Button, Modal, Breadcrumb, Pagination } from "antd";
+import { Row, Col, Button, Modal, Breadcrumb, Pagination, Checkbox } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../store";
 import {
@@ -15,6 +15,8 @@ import {
   setRemovedStatus,
   updateCurrent,
   setCanEdit,
+  setDrawerStatus,
+  updateItems,
 } from "../../../store/playListSlice";
 import {
   show,
@@ -46,7 +48,7 @@ const AltVersionTrack = dynamic(
 
 const Details: NextPage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, current, removed, canEdit, pagination } = useSelector(
+  const { loading, current, removed, canEdit, pagination, drawer, items } = useSelector(
     (state: RootState) => state.playList
   );
   const { user } = useSelector((state: RootState) => state.auth);
@@ -171,6 +173,36 @@ const Details: NextPage = () => {
           track.collections.some((col) => collection.includes(col))
       )
     : [];
+
+  const visibleTracks = canEdit ? (current?.trackItems || []) : filteredTracks;
+  const allSelected = visibleTracks.length > 0 && visibleTracks.every(
+    (track: ITrack) => items.some((item: any) => item.id === track.id)
+  );
+  const someSelected = !allSelected && visibleTracks.some(
+    (track: ITrack) => items.some((item: any) => item.id === track.id)
+  );
+
+  const handleSelectAll = useCallback(() => {
+    if (allSelected) {
+      // Deselect all visible tracks (keep any items from other pages)
+      const visibleIds = new Set(visibleTracks.map((t: ITrack) => t.id));
+      const remaining = items.filter((item: any) => !visibleIds.has(item.id));
+      dispatch(updateItems(remaining));
+      if (remaining.length === 0) {
+        dispatch(setDrawerStatus(false));
+      }
+    } else {
+      // Add all visible tracks to items (merge with existing)
+      const merged = cloneDeep(items);
+      visibleTracks.forEach((track: ITrack) => {
+        if (!merged.some((item: any) => item.id === track.id)) {
+          merged.push(track);
+        }
+      });
+      dispatch(updateItems(merged));
+      dispatch(setDrawerStatus(true));
+    }
+  }, [allSelected, visibleTracks, items, dispatch]);
 
   return (
     <>
@@ -334,10 +366,17 @@ const Details: NextPage = () => {
                 <Row>
                   <Col lg={16} md={12} sm={8} xs={24}>
                     <div
-                      style={{ color: "#6e7377", paddingLeft: "25px" }}
+                      style={{ color: "#6e7377", paddingLeft: "25px", display: "flex", alignItems: "center", gap: "10px" }}
                       className="sortingHeading"
                     >
-                      <div className="sortingArtistName">Title/Artist</div>
+                      <Checkbox
+                        checked={allSelected}
+                        indeterminate={someSelected}
+                        onChange={handleSelectAll}
+                      />
+                      <div className="sortingArtistName">
+                        {allSelected ? "Deselect All" : "Select All"}
+                      </div>
                     </div>
                   </Col>
                   <Col lg={8} md={12} sm={16} xs={24}>
