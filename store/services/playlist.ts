@@ -121,6 +121,16 @@ export const removeTrackFromPlaylist = createAsyncThunk(
   }
 )
 
+export const bulkRemoveTracksFromPlaylist = createAsyncThunk(
+  'playList/bulkRemoveTracks',
+  async (payload: { playlistId: string; trackIds: string[] }, thunkAPI) => {
+    const response = await baseAxios.delete(`/playlists/${payload.playlistId}/tracks/bulk`, {
+      data: { trackIds: payload.trackIds }
+    })
+    return response.data
+  }
+)
+
 export const reorderTracks = createAsyncThunk(
   'playList/reorderTracks',
   async (payload: { playlistId: string; trackItems: Array<{ item: number; order: number }> }, thunkAPI) => {

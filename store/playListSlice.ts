@@ -12,6 +12,7 @@ import {
   showExisting,
   addTracksToPlaylist,
   removeTrackFromPlaylist,
+  bulkRemoveTracksFromPlaylist,
 } from "./services/playlist";
 
 export interface IPlayList {
@@ -189,6 +190,23 @@ const playListSlice = createSlice({
         const trackIdToRemove = action.meta.arg.trackId;
         state.current.trackItems = state.current.trackItems.filter((track: any) => track.id != trackIdToRemove);
       }
+    });
+    builder.addCase(bulkRemoveTracksFromPlaylist.pending, (state) => {
+      state.loading = true;
+    });
+    builder.addCase(bulkRemoveTracksFromPlaylist.fulfilled, (state, action) => {
+      state.loading = false;
+      state.items = [];
+      state.drawer = false;
+      if (state.current && action.meta.arg.playlistId === state.current._id) {
+        const removedIds = new Set(action.meta.arg.trackIds.map(String));
+        state.current.trackItems = state.current.trackItems.filter(
+          (track: any) => !removedIds.has(String(track.id))
+        );
+      }
+    });
+    builder.addCase(bulkRemoveTracksFromPlaylist.rejected, (state) => {
+      state.loading = false;
     });
   },
 });

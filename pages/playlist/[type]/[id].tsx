@@ -22,12 +22,13 @@ import {
   show,
   update,
   removeTrackFromPlaylist,
+  bulkRemoveTracksFromPlaylist,
   reorderTracks,
 } from "../../../store/services/playlist";
 import EditPlaylistDraw from "../../../components/Playlists/EditPlaylistDraw";
 import RemovePlaylist from "../../../components/Playlists/RemovePlaylist";
 import SharePlaylist from "../../../components/Playlists/SharePlaylist";
-import { FaEdit, FaSearch, FaTrash } from "react-icons/fa";
+import { FaEdit, FaSearch, FaTrash, FaExclamationTriangle } from "react-icons/fa";
 import { ITrack } from "../../../store/tracksSlice";
 import DownloadPlaylist from "../../../components/Playlists/DownloadPlaylist";
 import logo from "../../../images/logoAudiosocket.svg";
@@ -204,6 +205,29 @@ const Details: NextPage = () => {
     }
   }, [allSelected, visibleTracks, items, dispatch]);
 
+  const [bulkDeleteModalOpen, setBulkDeleteModalOpen] = useState(false);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
+
+  const selectedCount = items.length;
+
+  const handleBulkDelete = useCallback(() => {
+    setBulkDeleteModalOpen(true);
+  }, []);
+
+  const confirmBulkDelete = useCallback(() => {
+    setBulkDeleting(true);
+    const trackIds = items.map((item: any) => item.id.toString());
+    dispatch(
+      bulkRemoveTracksFromPlaylist({
+        playlistId: current._id,
+        trackIds,
+      })
+    ).then(() => {
+      setBulkDeleting(false);
+      setBulkDeleteModalOpen(false);
+    });
+  }, [items, current, dispatch]);
+
   return (
     <>
       {current ? (
@@ -226,6 +250,17 @@ const Details: NextPage = () => {
               }
               50% {
                 opacity: 0.5;
+              }
+            }
+
+            @keyframes slideUp {
+              from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+              }
+              to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
               }
             }
 
@@ -631,6 +666,183 @@ const Details: NextPage = () => {
               </div>
             </div>
           </div>
+
+          {/* Floating Action Bar - appears when tracks are selected */}
+          {canEdit && selectedCount > 0 && (
+            <div
+              style={{
+                position: "fixed",
+                bottom: "32px",
+                left: "50%",
+                transform: "translateX(-50%)",
+                zIndex: 1000,
+                display: "flex",
+                alignItems: "center",
+                gap: "16px",
+                background: "rgba(30, 32, 36, 0.95)",
+                backdropFilter: "blur(12px)",
+                borderRadius: "16px",
+                padding: "14px 24px",
+                boxShadow: "0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.08)",
+                animation: "slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+              }}
+            >
+              <div
+                style={{
+                  background: "rgba(255,255,255,0.1)",
+                  borderRadius: "10px",
+                  padding: "6px 14px",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  color: "#fff",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {selectedCount} track{selectedCount !== 1 ? "s" : ""} selected
+              </div>
+
+              <Button
+                danger
+                type="primary"
+                icon={<FaTrash style={{ marginRight: "6px" }} />}
+                onClick={handleBulkDelete}
+                style={{
+                  borderRadius: "10px",
+                  height: "40px",
+                  padding: "0 20px",
+                  fontWeight: 600,
+                  display: "flex",
+                  alignItems: "center",
+                  fontSize: "14px",
+                }}
+              >
+                Remove Selected
+              </Button>
+
+              <Button
+                type="text"
+                onClick={() => {
+                  dispatch(updateItems([]));
+                  dispatch(setDrawerStatus(false));
+                }}
+                style={{
+                  borderRadius: "10px",
+                  height: "40px",
+                  padding: "0 16px",
+                  color: "rgba(255,255,255,0.6)",
+                  fontSize: "14px",
+                }}
+              >
+                Clear
+              </Button>
+            </div>
+          )}
+
+          {/* Bulk Delete Confirmation Modal */}
+          <Modal
+            open={bulkDeleteModalOpen}
+            onCancel={() => !bulkDeleting && setBulkDeleteModalOpen(false)}
+            footer={null}
+            centered
+            closable={!bulkDeleting}
+            width={480}
+            styles={{ body: { padding: "32px 24px 24px" } }}
+          >
+            <div style={{ textAlign: "center" }}>
+              <div
+                style={{
+                  width: "64px",
+                  height: "64px",
+                  borderRadius: "50%",
+                  background: "rgba(255, 59, 48, 0.1)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  margin: "0 auto 20px",
+                }}
+              >
+                <FaExclamationTriangle
+                  style={{ fontSize: "28px", color: "#ff3b30" }}
+                />
+              </div>
+
+              <h3
+                style={{
+                  fontSize: "20px",
+                  fontWeight: 600,
+                  marginBottom: "8px",
+                  color: "#1a1c1d",
+                }}
+              >
+                Remove {selectedCount} Track{selectedCount !== 1 ? "s" : ""}?
+              </h3>
+
+              <p
+                style={{
+                  fontSize: "14px",
+                  color: "#6e7377",
+                  marginBottom: "8px",
+                  lineHeight: 1.5,
+                }}
+              >
+                You are about to remove{" "}
+                <strong style={{ color: "#1a1c1d" }}>
+                  {selectedCount} track{selectedCount !== 1 ? "s" : ""}
+                </strong>{" "}
+                from <strong style={{ color: "#1a1c1d" }}>{current?.title}</strong>.
+              </p>
+              <p
+                style={{
+                  fontSize: "13px",
+                  color: "#ff3b30",
+                  marginBottom: "28px",
+                  lineHeight: 1.5,
+                }}
+              >
+                This action is permanent and cannot be undone. The tracks will be
+                removed from this playlist immediately.
+              </p>
+
+              <div
+                style={{
+                  display: "flex",
+                  gap: "12px",
+                  justifyContent: "center",
+                }}
+              >
+                <Button
+                  size="large"
+                  onClick={() => setBulkDeleteModalOpen(false)}
+                  disabled={bulkDeleting}
+                  style={{
+                    borderRadius: "10px",
+                    padding: "0 28px",
+                    height: "44px",
+                    fontWeight: 500,
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  danger
+                  type="primary"
+                  size="large"
+                  loading={bulkDeleting}
+                  onClick={confirmBulkDelete}
+                  style={{
+                    borderRadius: "10px",
+                    padding: "0 28px",
+                    height: "44px",
+                    fontWeight: 600,
+                  }}
+                >
+                  {bulkDeleting
+                    ? "Removing..."
+                    : `Yes, Remove ${selectedCount} Track${selectedCount !== 1 ? "s" : ""}`}
+                </Button>
+              </div>
+            </div>
+          </Modal>
         </>
       ) : null}
     </>
