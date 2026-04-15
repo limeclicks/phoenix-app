@@ -11,12 +11,6 @@ import { setLoadStatus } from "../../../store/tracksSlice";
 import { cloneDeep, isEmpty, times } from "lodash";
 import dynamic from "next/dynamic";
 import TrackMetaInfo from "../../../components/SearchTracks/TrackMetaInfo";
-const AltVersionTrack = dynamic(
-  () => import("../../../components/SearchTracks/AltVersionTrack"),
-  {
-    ssr: false
-  }
-);
 const ChildTracks = dynamic(
   () => import("../../../components/SearchTracks/ChildTracks"),
   {
@@ -153,7 +147,6 @@ const Details: NextPage = () => {
               {tracks.map((track) => (
                 <React.Fragment key={`track${track.id}`}>
                   <Track music={track} />
-                  <AltVersionTrack track={track} />
                 </React.Fragment>
               ))}
 

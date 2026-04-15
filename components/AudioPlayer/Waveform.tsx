@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import WaveSurfer from "wavesurfer.js";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../store";
@@ -12,14 +12,18 @@ type WaveProps = {
   peakData: string;
 };
 
+const SILENT_MP3 =
+  "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV";
+
 const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
-  const containerRef = useRef<HTMLDivElement>();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const waveSurferRef = useRef<WaveSurfer | null>(null);
   const dispatch = useDispatch();
   const { id } = useSelector((state: RootState) => state.player);
-  const [waveSurf, setWaveSurf] = useState<WaveSurfer | null>(null);
 
+  // Create WaveSurfer once on mount
   useEffect(() => {
-    const waveSurfer = WaveSurfer.create({
+    const ws = WaveSurfer.create({
       container: containerRef.current!,
       progressColor: "#C1D72E",
       cursorColor: "",
@@ -34,63 +38,64 @@ const Waveform = ({ trackId, duration, time, track, peakData }: WaveProps) => {
       partialRender: true,
     });
 
+    waveSurferRef.current = ws;
+
+    return () => {
+      ws.destroy();
+      waveSurferRef.current = null;
+    };
+  }, []);
+
+  // Load peak data when track changes
+  useEffect(() => {
+    const ws = waveSurferRef.current;
+    if (!ws || !peakData) return;
+
     const cloudFrontUrl = process.env.NEXT_PUBLIC_CLOUD_FRONT;
-    if (!cloudFrontUrl) {
-      console.error("NEXT_PUBLIC_CLOUD_FRONT is not defined");
-      return;
-    }
+    if (!cloudFrontUrl) return;
 
     fetch(`${cloudFrontUrl}/${peakData}`)
       .then((response) => {
-        if (!response.ok) {
-          // Silently skip if peak data is missing
-          return null;
-        }
+        if (!response.ok) return null;
         return response.json();
       })
       .then((peaks) => {
-        if (!peaks) return;
-        // load peaks into wavesurfer.js
-        waveSurfer.load(
-          "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV",
-          peaks
-        );
+        if (!peaks || !waveSurferRef.current) return;
+        waveSurferRef.current.load(SILENT_MP3, peaks);
       })
-      .catch(() => {
-        // Silently ignore fetch errors (network issues, missing files, etc.)
-      });
+      .catch(() => {});
+  }, [peakData]);
 
-    setWaveSurf(waveSurfer);
-
-    return () => {
-      waveSurfer.destroy();
-    };
-  }, [track]);
-
+  // Seek listener — properly cleaned up
   useEffect(() => {
-    if (waveSurf && duration && duration !== 0) {
+    const ws = waveSurferRef.current;
+    if (!ws || id === 0) return;
+
+    const handleSeek = (position: number) => {
+      if (trackId === id) {
+        dispatch(updateSeekTo(parseFloat(position.toFixed(2))));
+      }
+    };
+
+    ws.on("seek", handleSeek);
+    return () => {
+      ws.un("seek", handleSeek);
+    };
+  }, [id, trackId, dispatch]);
+
+  // Update progress visualization
+  useEffect(() => {
+    const ws = waveSurferRef.current;
+    if (ws && duration && duration !== 0) {
       const durationFloat = parseFloat(duration.toFixed(1));
       const progress = (time / durationFloat).toFixed(2);
-      waveSurf.drawer!.progress(progress);
+      ws.drawer!.progress(progress);
     }
-  }, [duration, time, waveSurf]);
-
-  useEffect(() => {
-    if (waveSurf && id !== 0) {
-      waveSurf.on("seek", function (position) {
-        if (trackId === id) {
-          dispatch(updateSeekTo(parseFloat(position.toFixed("2"))));
-        }
-      });
-    }
-  }, [id]);
+  }, [duration, time]);
 
   return (
     <div
-      style={{
-        width: "100%",
-        // backgroundColor: "red",
-      }}
+      style={{ width: "100%" }}
       ref={containerRef as React.RefObject<HTMLDivElement>}
     />
   );

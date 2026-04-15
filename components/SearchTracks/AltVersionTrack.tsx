@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { Collapse } from "antd";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
 import { filter } from "lodash";
@@ -13,13 +12,14 @@ const Track = dynamic(() => import("./Track"), {
 interface ITrackProps {
   track: ITrack;
   isFromPlaylist?: boolean;
+  expanded?: boolean;
+  onClose?: () => void;
 }
 
-const AltVersionTrack = ({ track, isFromPlaylist }: ITrackProps) => {
+const AltVersionTrack = ({ track, isFromPlaylist, expanded = false, onClose }: ITrackProps) => {
   const tracksChildTracks = useSelector((state: RootState) => state.tracks.childTracks);
   const playlistChildTracks = useSelector((state: RootState) => state.playList.current?.childTracks);
   const [tracks, setTracks] = useState<ITrack[]>([]);
-  const { Panel } = Collapse;
 
   useEffect(() => {
     const childTracks = isFromPlaylist ? playlistChildTracks : tracksChildTracks;
@@ -35,20 +35,20 @@ const AltVersionTrack = ({ track, isFromPlaylist }: ITrackProps) => {
     setTracks(filteredTracks);
   }, [isFromPlaylist, playlistChildTracks, tracksChildTracks, track.id]);
 
+  if (tracks.length === 0) return null;
+
   return (
-    <>
-      {tracks.length > 0 && (
-        <Collapse className="alt-collapse" accordion>
-          <Panel header={`${tracks.length} alt. versions`} key="1">
-            <div className="altVersions">
-              {tracks.map((track) => (
-                <Track music={track} key={`altversion${track.id}`} />
-              ))}
-            </div>
-          </Panel>
-        </Collapse>
-      )}
-    </>
+    <div className="alt-collapse">
+      <div className="alt-panel-header" onClick={onClose}>
+        <span>{tracks.length} alt. version{tracks.length > 1 ? "s" : ""}</span>
+        <span className="alt-panel-hide">click to hide</span>
+      </div>
+      <div className="altVersions">
+        {tracks.map((t) => (
+          <Track music={t} key={`altversion${t.id}`} isFromPlaylist={isFromPlaylist} />
+        ))}
+      </div>
+    </div>
   );
 };
 
