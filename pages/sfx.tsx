@@ -18,6 +18,12 @@ import PerPage from "../components/Search/PerPage";
 import MusicJourney from "../components/SearchTracks/MusicJourney";
 import { Skeleton } from "antd";
 
+const AltVersionTrack = dynamic(
+  () => import("../components/SearchTracks/AltVersionTrack"),
+  {
+    ssr: false,
+  }
+);
 const Track = dynamic(() => import("../components/SearchTracks/Track"), {
   ssr: false,
 });
@@ -173,9 +179,10 @@ const SFX: NextPage = () => {
           )}
           <div>
             {tracks.map((track) => (
-              <React.Fragment key={track.id}>
-                <Track music={track} />
-              </React.Fragment>
+              <>
+                <Track music={track} key={track.id} />
+                <AltVersionTrack track={track} key={`child${track.id}`} />
+              </>
             ))}
             {loading && tracks.length === 0 && (
               <div className="loading-tracks">

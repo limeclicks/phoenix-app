@@ -280,6 +280,10 @@ import PerPage from "../components/Search/PerPage";
 import MusicJourney from "../components/SearchTracks/MusicJourney";
 import { Skeleton } from "antd";
 
+const AltVersionTrack = dynamic(
+  () => import("../components/SearchTracks/AltVersionTrack"),
+  { ssr: false }
+);
 const Track = dynamic(() => import("../components/SearchTracks/Track"), {
   ssr: false,
 });
@@ -470,6 +474,7 @@ const Search: NextPage = () => {
             {tracks.map((track) => (
               <React.Fragment key={`track${track.id}`}>
                 <Track music={track} />
+                <AltVersionTrack track={track} />
               </React.Fragment>
             ))}
 
