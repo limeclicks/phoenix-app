@@ -133,12 +133,8 @@ const NewOrEditForm = ({ edit = false }) => {
 
   const onNewFinish = (values: any) => {
     dispatch(setLoadingStatus(true));
-    let updateItems = edit ? current.trackItems : items;
-    let payload = {
+    let payload: any = {
       title: values.title,
-      trackItems: updateItems.map((track, index) => {
-        return { item: track.id, order: index + 1 };
-      }),
       mood: values.mood,
       genre: values.genre,
       theme: values.theme,
@@ -153,11 +149,14 @@ const NewOrEditForm = ({ edit = false }) => {
     if (thumbnail) {
       payload["thumbnail"] = thumbnail;
     }
-    // @ts-ignore
     if (edit) {
       payload["id"] = current._id;
       dispatch(update(payload));
     } else {
+      payload["trackItems"] = items.map((track, index) => ({
+        item: track.id,
+        order: index + 1,
+      }));
       form.resetFields();
       dispatch(create(payload));
     }
